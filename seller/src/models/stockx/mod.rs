@@ -1,0 +1,12 @@
+pub mod get_stockx_catalog_response;
+pub use self::get_stockx_catalog_response::GetStockxCatalogResponse;
+pub mod get_stockx_catalog_response_data;
+pub use self::get_stockx_catalog_response_data::GetStockxCatalogResponseData;
+pub mod get_stockx_catalog_variant_market_data_response;
+pub use self::get_stockx_catalog_variant_market_data_response::GetStockxCatalogVariantMarketDataResponse;
+pub mod get_stockx_catalog_variant_market_data_response_data;
+pub use self::get_stockx_catalog_variant_market_data_response_data::GetStockxCatalogVariantMarketDataResponseData;
+pub mod list_stockx_catalog_variants_item;
+pub use self::list_stockx_catalog_variants_item::ListStockxCatalogVariantsItem;
+pub mod list_stockx_catalog_variants_response;
+pub use self::list_stockx_catalog_variants_response::ListStockxCatalogVariantsResponse;

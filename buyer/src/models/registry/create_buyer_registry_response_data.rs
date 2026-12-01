@@ -23,12 +23,12 @@ pub struct CreateBuyerRegistryResponseData {
     pub owner_user_id: String,
     #[serde(rename = "kind")]
     pub kind: String,
+    #[serde(rename = "token")]
+    pub token: String,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "wishlistId")]
     pub wishlist_id: String,
-    #[serde(rename = "token")]
-    pub token: String,
     #[serde(rename = "eventDate", skip_serializing_if = "Option::is_none")]
     pub event_date: Option<String>,
     #[serde(rename = "shipAddressId", skip_serializing_if = "Option::is_none")]
@@ -36,16 +36,16 @@ pub struct CreateBuyerRegistryResponseData {
 }
 
 impl CreateBuyerRegistryResponseData {
-    pub fn new(id: String, created_at: String, updated_at: String, owner_user_id: String, kind: String, wishlist_id: String, token: String) -> CreateBuyerRegistryResponseData {
+    pub fn new(id: String, created_at: String, updated_at: String, owner_user_id: String, kind: String, token: String, wishlist_id: String) -> CreateBuyerRegistryResponseData {
         CreateBuyerRegistryResponseData {
             id,
             created_at,
             updated_at,
             owner_user_id,
             kind,
+            token,
             message: None,
             wishlist_id,
-            token,
             event_date: None,
             ship_address_id: None,
         }

@@ -29,14 +29,17 @@ Method | HTTP request | Description
 
 ## create_buyer_identify
 
-> crate::models::CreateBuyerIdentifyResponse create_buyer_identify()
+> crate::models::CreateBuyerIdentifyResponse create_buyer_identify(create_buyer_identify_request)
 Identify a held object and return a HUD-ready answer.
 
 The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). `hud` is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_identify_request** | **CreateBuyerIdentifyRequest** |  | [required] |
 
 ### Return type
 
@@ -48,7 +51,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -56,14 +59,17 @@ This endpoint does not need any parameter.
 
 ## create_buyer_lockon
 
-> crate::models::CreateBuyerLockonResponse create_buyer_lockon()
+> crate::models::CreateBuyerLockonResponse create_buyer_lockon(create_buyer_lockon_request)
 Lock on to an object the buyer is holding.
 
 Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_lockon_request** | **CreateBuyerLockonRequest** |  | [required] |
 
 ### Return type
 
@@ -75,7 +81,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -83,7 +89,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_lockon_confirm
 
-> crate::models::CreateBuyerLockonConfirmResponse create_buyer_lockon_confirm(id)
+> crate::models::CreateBuyerLockonConfirmResponse create_buyer_lockon_confirm(id, create_buyer_lockon_confirm_request)
 The buyer picked one of the candidates.
 
 Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
@@ -94,6 +100,7 @@ Promotes a text match to a CONFIRMED identity — the strongest evidence in the 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_lockon_confirm_request** | **CreateBuyerLockonConfirmRequest** |  | [required] |
 
 ### Return type
 
@@ -105,7 +112,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -113,7 +120,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_lockon_observe
 
-> crate::models::CreateBuyerLockonConfirmResponse create_buyer_lockon_observe(id)
+> crate::models::CreateBuyerLockonConfirmResponse create_buyer_lockon_observe(id, create_buyer_lockon_observe_request)
 Add what this frame revealed, and get the current best answer.
 
 Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed > barcode > ocr > visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, `candidates` comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
@@ -124,6 +131,7 @@ Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_lockon_observe_request** | Option<**CreateBuyerLockonObserveRequest**> |  |  |
 
 ### Return type
 
@@ -135,7 +143,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -143,14 +151,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_scan
 
-> crate::models::CreateBuyerScanResponse create_buyer_scan()
+> crate::models::CreateBuyerScanResponse create_buyer_scan(create_buyer_scan_request)
 Identify a physical item and find the cheapest place to buy it.
 
 Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, `comparable` is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_scan_request** | **CreateBuyerScanRequest** |  | [required] |
 
 ### Return type
 
@@ -162,7 +173,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -170,14 +181,17 @@ This endpoint does not need any parameter.
 
 ## create_buyer_scan_session
 
-> crate::models::CreateBuyerScanSessionResponse create_buyer_scan_session()
+> crate::models::CreateBuyerScanSessionResponse create_buyer_scan_session(create_buyer_scan_session_request)
 Open a Live Shop session.
 
 Call this when the glasses connect, then pass the returned id as `sessionId` on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_scan_session_request** | Option<**CreateBuyerScanSessionRequest**> |  |  |
 
 ### Return type
 
@@ -189,7 +203,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -225,14 +239,20 @@ Name | Type | Description  | Required | Notes
 
 ## get_buyer_anywhere
 
-> crate::models::GetBuyerAnywhereResponse get_buyer_anywhere()
+> crate::models::GetBuyerAnywhereResponse get_buyer_anywhere(ns, value, page_price_cents, currency)
 Cheapest source for an item — Crossly first, then other retailers.
 
 Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. `shippingUnknown: true` means a compared price omitted postage, so present the result as \"before postage\" rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ns** | **String** | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting. | [required] |
+**value** | **String** |  | [required] |
+**page_price_cents** | Option<**f32**> | What the buyer is looking at, so \"cheaper\" means cheaper than THAT. |  |
+**currency** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -461,7 +481,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_buyer_catalog_browse
 
-> crate::models::ListBuyerCatalogBrowseResponse list_buyer_catalog_browse(q, format, returns, sold, size, color, ships_to, sort, min_price_cents, max_price_cents, page, limit)
+> crate::models::ListBuyerCatalogBrowseResponse list_buyer_catalog_browse(q, format, returns, sold, size, color, ships_to, sort, min_price_cents, max_price_cents, page, limit, brand, condition, category, subcategory, free_shipping, local_pickup, deals, state, zip)
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
 
 Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (`minPriceCents=2500` is $25.00). `sold=true` returns recent sales of matching listings (last 90 days) with `soldPriceCents` and `soldAt`, instead of live stock.
@@ -483,6 +503,15 @@ Name | Type | Description  | Required | Notes
 **max_price_cents** | Option<**i32**> | Highest price, in cents. |  |
 **page** | Option<**i32**> | 1-indexed page. |  |[default to 1]
 **limit** | Option<**i32**> | Rows per page. |  |[default to 24]
+**brand** | Option<**String**> |  |  |
+**condition** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**subcategory** | Option<**String**> |  |  |
+**free_shipping** | Option<**String**> |  |  |
+**local_pickup** | Option<**String**> |  |  |
+**deals** | Option<**String**> |  |  |
+**state** | Option<**String**> |  |  |
+**zip** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -532,14 +561,28 @@ Name | Type | Description  | Required | Notes
 
 ## list_buyer_catalog_search
 
-> crate::models::ListBuyerCatalogSearchResponse list_buyer_catalog_search()
+> crate::models::ListBuyerCatalogSearchResponse list_buyer_catalog_search(q, brand, category, condition, seller, min_price_cents, max_price_cents, listed_after, in_stock_only, sort, limit, cursor)
 Search the Crossly catalogue.
 
 Keyset-paginated. Pass the `nextCursor` you were given back as `cursor`; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. `sort=popular` is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | Option<**String**> |  |  |
+**brand** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**condition** | Option<**String**> |  |  |
+**seller** | Option<**String**> |  |  |
+**min_price_cents** | Option<**f32**> |  |  |
+**max_price_cents** | Option<**f32**> |  |  |
+**listed_after** | Option<**String**> |  |  |
+**in_stock_only** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**cursor** | Option<**String**> |  |  |
 
 ### Return type
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,10 +21,10 @@ pub struct CreateSpatialScenePlaceResponseData {
     pub updated_at: String,
     #[serde(rename = "inventoryItemId")]
     pub inventory_item_id: String,
-    #[serde(rename = "nodeId")]
-    pub node_id: String,
     #[serde(rename = "pinned")]
     pub pinned: bool,
+    #[serde(rename = "nodeId")]
+    pub node_id: String,
     #[serde(rename = "sceneId")]
     pub scene_id: String,
     #[serde(rename = "inventoryUnitId", skip_serializing_if = "Option::is_none")]
@@ -34,14 +34,14 @@ pub struct CreateSpatialScenePlaceResponseData {
 }
 
 impl CreateSpatialScenePlaceResponseData {
-    pub fn new(id: String, created_at: String, updated_at: String, inventory_item_id: String, node_id: String, pinned: bool, scene_id: String, slot_index: f32) -> CreateSpatialScenePlaceResponseData {
+    pub fn new(id: String, created_at: String, updated_at: String, inventory_item_id: String, pinned: bool, node_id: String, scene_id: String, slot_index: f32) -> CreateSpatialScenePlaceResponseData {
         CreateSpatialScenePlaceResponseData {
             id,
             created_at,
             updated_at,
             inventory_item_id,
-            node_id,
             pinned,
+            node_id,
             scene_id,
             inventory_unit_id: None,
             slot_index,

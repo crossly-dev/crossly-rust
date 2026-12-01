@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,28 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_sourcing_receipt`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSourcingReceiptParams {
+    pub create_sourcing_receipt_request: crate::models::CreateSourcingReceiptRequest
+}
+
+/// struct for passing parameters to the method [`list_sourcing_demand`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSourcingDemandParams {
+    pub days: Option<i32>,
+    pub min_looks: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_sourcing_demand_mine`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSourcingDemandMineParams {
+    pub days: Option<i32>,
+    pub min_lookers: Option<i32>,
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`create_sourcing_receipt`]
@@ -68,8 +90,12 @@ pub enum ListSourcingDemandMineError {
 }
 
 
-pub async fn create_sourcing_receipt(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSourcingReceiptResponse, Error<CreateSourcingReceiptError>> {
+pub async fn create_sourcing_receipt(configuration: &configuration::Configuration, params: CreateSourcingReceiptParams) -> Result<crate::models::CreateSourcingReceiptResponse, Error<CreateSourcingReceiptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sourcing_receipt_request = params.create_sourcing_receipt_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -82,6 +108,7 @@ pub async fn create_sourcing_receipt(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sourcing_receipt_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -98,8 +125,11 @@ pub async fn create_sourcing_receipt(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_sourcing_receipt(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSourcingReceiptResponse, Error<GetSourcingReceiptError>> {
+pub async fn get_sourcing_receipt(configuration: &configuration::Configuration) -> Result<crate::models::GetSourcingReceiptResponse, Error<GetSourcingReceiptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -129,8 +159,14 @@ pub async fn get_sourcing_receipt(configuration: &configuration::Configuration, 
 }
 
 /// Aggregate demand observed by the Scout extension, ranked by MISSES — the times somebody asked and we had nothing. `medianPageCents` is what the retailers were charging, which is the number to source against. Anonymous in every case; there is no per-buyer view of this.
-pub async fn list_sourcing_demand(configuration: &configuration::Configuration, days: Option<i32>, min_looks: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListSourcingDemandResponse, Error<ListSourcingDemandError>> {
+pub async fn list_sourcing_demand(configuration: &configuration::Configuration, params: ListSourcingDemandParams) -> Result<crate::models::ListSourcingDemandResponse, Error<ListSourcingDemandError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let min_looks = params.min_looks;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -168,8 +204,14 @@ pub async fn list_sourcing_demand(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_sourcing_demand_mine(configuration: &configuration::Configuration, days: Option<i32>, min_lookers: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListSourcingDemandMineResponse, Error<ListSourcingDemandMineError>> {
+pub async fn list_sourcing_demand_mine(configuration: &configuration::Configuration, params: ListSourcingDemandMineParams) -> Result<crate::models::ListSourcingDemandMineResponse, Error<ListSourcingDemandMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let min_lookers = params.min_lookers;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 

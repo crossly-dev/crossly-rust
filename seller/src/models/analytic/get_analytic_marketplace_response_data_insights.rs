@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,6 +25,8 @@ pub struct GetAnalyticMarketplaceResponseDataInsights {
     pub metric_id: Option<MetricId>,
     #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
     pub action: Option<Box<crate::models::GetAnalyticMarketplaceResponseDataInsightsAction>>,
+    #[serde(rename = "subject", skip_serializing_if = "Option::is_none")]
+    pub subject: Option<Box<crate::models::GetAnalyticMarketplaceResponseDataInsightsSubject>>,
 }
 
 impl GetAnalyticMarketplaceResponseDataInsights {
@@ -36,6 +38,7 @@ impl GetAnalyticMarketplaceResponseDataInsights {
             body,
             metric_id: None,
             action: None,
+            subject: None,
         }
     }
 }
@@ -109,6 +112,16 @@ pub enum MetricId {
     OfferAcceptRate,
     #[serde(rename = "avgOfferPctOfAsk")]
     AvgOfferPctOfAsk,
+    #[serde(rename = "offersSent")]
+    OffersSent,
+    #[serde(rename = "offerConvertRate")]
+    OfferConvertRate,
+    #[serde(rename = "offerGrossSales")]
+    OfferGrossSales,
+    #[serde(rename = "offerNetProfit")]
+    OfferNetProfit,
+    #[serde(rename = "offerDiscountGiven")]
+    OfferDiscountGiven,
     #[serde(rename = "views")]
     Views,
     #[serde(rename = "favorites")]

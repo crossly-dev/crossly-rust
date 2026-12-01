@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,14 +35,22 @@ pub struct ListEmailProvidersItem {
     pub last_tested_at: Option<String>,
     #[serde(rename = "lastTestOk", skip_serializing_if = "Option::is_none")]
     pub last_test_ok: Option<bool>,
+    /// A sanitized line (spec SE4), never the provider's own text.
     #[serde(rename = "lastTestError", skip_serializing_if = "Option::is_none")]
     pub last_test_error: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
+    #[serde(rename = "lastUsedAt", skip_serializing_if = "Option::is_none")]
+    pub last_used_at: Option<String>,
+    /// What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
+    #[serde(rename = "uses")]
+    pub uses: Vec<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
 }
 
 impl ListEmailProvidersItem {
-    pub fn new(id: String, provider: String, provider_label: String, label: String, from_email: String, config_preview: ::std::collections::HashMap<String, serde_json::Value>, is_default: bool, created_at: String) -> ListEmailProvidersItem {
+    pub fn new(id: String, provider: String, provider_label: String, label: String, from_email: String, config_preview: ::std::collections::HashMap<String, serde_json::Value>, is_default: bool, uses: Vec<String>, created_at: String) -> ListEmailProvidersItem {
         ListEmailProvidersItem {
             id,
             provider,
@@ -56,6 +64,9 @@ impl ListEmailProvidersItem {
             last_tested_at: None,
             last_test_ok: None,
             last_test_error: None,
+            storefront_id: None,
+            last_used_at: None,
+            uses,
             created_at,
         }
     }

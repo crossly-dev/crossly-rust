@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,9 +20,9 @@ pub struct ListAutomaticDiscountsItem {
     #[serde(rename = "kind")]
     pub kind: Kind,
     #[serde(rename = "tiers")]
-    pub tiers: Vec<crate::models::ListAutomaticDiscountsItemTiers>,
+    pub tiers: Vec<crate::models::MinQtyPercentBps>,
     #[serde(rename = "appliesTo")]
-    pub applies_to: Box<crate::models::ListAutomaticDiscountsItemAppliesTo>,
+    pub applies_to: Box<crate::models::ListPromoRulesItemConditionsEligible>,
     #[serde(rename = "exclusions")]
     pub exclusions: Box<crate::models::ListAutomaticDiscountsItemExclusions>,
     #[serde(rename = "channels")]
@@ -40,7 +40,7 @@ pub struct ListAutomaticDiscountsItem {
 }
 
 impl ListAutomaticDiscountsItem {
-    pub fn new(id: String, name: String, kind: Kind, tiers: Vec<crate::models::ListAutomaticDiscountsItemTiers>, applies_to: crate::models::ListAutomaticDiscountsItemAppliesTo, exclusions: crate::models::ListAutomaticDiscountsItemExclusions, channels: Vec<crate::models::ListAutomaticDiscountsItemChannelsItem>, schedule: crate::models::ListAutomaticDiscountsItemSchedule, stacking: crate::models::ListAutomaticDiscountsItemStacking, active: bool, created_at: String, updated_at: String) -> ListAutomaticDiscountsItem {
+    pub fn new(id: String, name: String, kind: Kind, tiers: Vec<crate::models::MinQtyPercentBps>, applies_to: crate::models::ListPromoRulesItemConditionsEligible, exclusions: crate::models::ListAutomaticDiscountsItemExclusions, channels: Vec<crate::models::ListAutomaticDiscountsItemChannelsItem>, schedule: crate::models::ListAutomaticDiscountsItemSchedule, stacking: crate::models::ListAutomaticDiscountsItemStacking, active: bool, created_at: String, updated_at: String) -> ListAutomaticDiscountsItem {
         ListAutomaticDiscountsItem {
             id,
             name,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -52,7 +52,7 @@ pub struct ListWeb3LaunchesItem {
     #[serde(rename = "phase")]
     pub phase: Phase,
     #[serde(rename = "creator")]
-    pub creator: Box<crate::models::NameObject>,
+    pub creator: Box<crate::models::NameObject2>,
     /// Card checkout (Crossmint) is set up and the collection is verified there.
     #[serde(rename = "card")]
     pub card: bool,
@@ -73,7 +73,7 @@ pub struct ListWeb3LaunchesItem {
 }
 
 impl ListWeb3LaunchesItem {
-    pub fn new(id: String, chain: Chain, status: Status, name: String, symbol: String, max_supply: f32, minted: f32, price_wei: String, public_start: String, max_per_wallet: f32, royalty_bps: f32, platform_bps: f32, phase: Phase, creator: crate::models::NameObject, card: bool, allowlist: bool, revealed: bool) -> ListWeb3LaunchesItem {
+    pub fn new(id: String, chain: Chain, status: Status, name: String, symbol: String, max_supply: f32, minted: f32, price_wei: String, public_start: String, max_per_wallet: f32, royalty_bps: f32, platform_bps: f32, phase: Phase, creator: crate::models::NameObject2, card: bool, allowlist: bool, revealed: bool) -> ListWeb3LaunchesItem {
         ListWeb3LaunchesItem {
             id,
             chain,
@@ -148,12 +148,12 @@ impl Default for Status {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Phase {
+    #[serde(rename = "upcoming")]
+    Upcoming,
     #[serde(rename = "public")]
     Public,
     #[serde(rename = "ended")]
     Ended,
-    #[serde(rename = "upcoming")]
-    Upcoming,
     #[serde(rename = "holder")]
     Holder,
     #[serde(rename = "sold_out")]
@@ -162,7 +162,7 @@ pub enum Phase {
 
 impl Default for Phase {
     fn default() -> Phase {
-        Self::Public
+        Self::Upcoming
     }
 }
 

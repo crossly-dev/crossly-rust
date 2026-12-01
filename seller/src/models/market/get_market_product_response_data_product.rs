@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,16 +27,18 @@ pub struct GetMarketProductResponseDataProduct {
     pub status: String,
     #[serde(rename = "retailCents", skip_serializing_if = "Option::is_none")]
     pub retail_cents: Option<f32>,
+    #[serde(rename = "externalId", skip_serializing_if = "Option::is_none")]
+    pub external_id: Option<String>,
+    #[serde(rename = "approvedAt", skip_serializing_if = "Option::is_none")]
+    pub approved_at: Option<String>,
     #[serde(rename = "imageUrl", skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
+    #[serde(rename = "featured")]
+    pub featured: bool,
     #[serde(rename = "categorySlug")]
     pub category_slug: String,
     #[serde(rename = "approvedByUserId", skip_serializing_if = "Option::is_none")]
     pub approved_by_user_id: Option<String>,
-    #[serde(rename = "approvedAt", skip_serializing_if = "Option::is_none")]
-    pub approved_at: Option<String>,
-    #[serde(rename = "externalId", skip_serializing_if = "Option::is_none")]
-    pub external_id: Option<String>,
     #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     #[serde(rename = "colorway", skip_serializing_if = "Option::is_none")]
@@ -65,8 +67,6 @@ pub struct GetMarketProductResponseDataProduct {
     pub allow_pre_bid: bool,
     #[serde(rename = "preBidOpensAt", skip_serializing_if = "Option::is_none")]
     pub pre_bid_opens_at: Option<String>,
-    #[serde(rename = "featured")]
-    pub featured: bool,
     #[serde(rename = "externalSource", skip_serializing_if = "Option::is_none")]
     pub external_source: Option<String>,
     #[serde(rename = "externalSyncedAt", skip_serializing_if = "Option::is_none")]
@@ -96,7 +96,7 @@ pub struct GetMarketProductResponseDataProduct {
 }
 
 impl GetMarketProductResponseDataProduct {
-    pub fn new(images: crate::models::GetMarketProductResponseDataProductImages, id: String, name: String, created_at: String, status: String, category_slug: String, proposed_variants: Vec<crate::models::GetMarketProductResponseDataProductProposedVariants>, verification: ::std::collections::HashMap<String, serde_json::Value>, allow_pre_bid: bool, featured: bool, graded_grade_keys: Vec<String>, trades_count: f32, popularity: f32, color_family: Vec<String>) -> GetMarketProductResponseDataProduct {
+    pub fn new(images: crate::models::GetMarketProductResponseDataProductImages, id: String, name: String, created_at: String, status: String, featured: bool, category_slug: String, proposed_variants: Vec<crate::models::GetMarketProductResponseDataProductProposedVariants>, verification: ::std::collections::HashMap<String, serde_json::Value>, allow_pre_bid: bool, graded_grade_keys: Vec<String>, trades_count: f32, popularity: f32, color_family: Vec<String>) -> GetMarketProductResponseDataProduct {
         GetMarketProductResponseDataProduct {
             images: Box::new(images),
             id,
@@ -105,11 +105,12 @@ impl GetMarketProductResponseDataProduct {
             created_at,
             status,
             retail_cents: None,
+            external_id: None,
+            approved_at: None,
             image_url: None,
+            featured,
             category_slug,
             approved_by_user_id: None,
-            approved_at: None,
-            external_id: None,
             model: None,
             colorway: None,
             style_code: None,
@@ -124,7 +125,6 @@ impl GetMarketProductResponseDataProduct {
             preferred_provider_slug: None,
             allow_pre_bid,
             pre_bid_opens_at: None,
-            featured,
             external_source: None,
             external_synced_at: None,
             graded_grade_keys,

@@ -14,6 +14,18 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_checkout`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCheckoutParams {
+    pub create_buyer_checkout_request: crate::models::CreateBuyerCheckoutRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_checkout_control`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerCheckoutControlParams {
+    pub update_buyer_checkout_control_request: crate::models::UpdateBuyerCheckoutControlRequest
+}
+
 
 /// struct for typed errors of method [`create_buyer_checkout`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -56,8 +68,12 @@ pub enum UpdateBuyerCheckoutControlError {
 
 
 /// An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key's limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail `variants`), pass listingVariantId: without one the quote is refused and `details.options` names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with `authentication_required` and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \"eur\") charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
-pub async fn create_buyer_checkout(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerCheckoutResponse, Error<CreateBuyerCheckoutError>> {
+pub async fn create_buyer_checkout(configuration: &configuration::Configuration, params: CreateBuyerCheckoutParams) -> Result<crate::models::CreateBuyerCheckoutResponse, Error<CreateBuyerCheckoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_checkout_request = params.create_buyer_checkout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -70,6 +86,7 @@ pub async fn create_buyer_checkout(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_checkout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -87,8 +104,11 @@ pub async fn create_buyer_checkout(configuration: &configuration::Configuration,
 }
 
 /// Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
-pub async fn get_buyer_checkout_control(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerCheckoutControlResponse, Error<GetBuyerCheckoutControlError>> {
+pub async fn get_buyer_checkout_control(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerCheckoutControlResponse, Error<GetBuyerCheckoutControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -118,8 +138,12 @@ pub async fn get_buyer_checkout_control(configuration: &configuration::Configura
 }
 
 /// A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
-pub async fn update_buyer_checkout_control(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerCheckoutControlResponse, Error<UpdateBuyerCheckoutControlError>> {
+pub async fn update_buyer_checkout_control(configuration: &configuration::Configuration, params: UpdateBuyerCheckoutControlParams) -> Result<crate::models::GetBuyerCheckoutControlResponse, Error<UpdateBuyerCheckoutControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_checkout_control_request = params.update_buyer_checkout_control_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -132,6 +156,7 @@ pub async fn update_buyer_checkout_control(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_checkout_control_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

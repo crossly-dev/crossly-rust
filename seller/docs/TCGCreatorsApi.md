@@ -21,12 +21,15 @@ Method | HTTP request | Description
 
 ## create_tcg_creator_game
 
-> crate::models::CreateTcgCreatorGameResponse create_tcg_creator_game()
+> crate::models::CreateTcgCreatorGameResponse create_tcg_creator_game(create_tcg_creator_game_request)
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_tcg_creator_game_request** | **CreateTcgCreatorGameRequest** |  | [required] |
 
 ### Return type
 
@@ -38,7 +41,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -46,12 +49,15 @@ This endpoint does not need any parameter.
 
 ## create_tcg_creator_game_check
 
-> crate::models::CreateTcgCreatorGameCheckResponse create_tcg_creator_game_check()
+> crate::models::CreateTcgCreatorGameCheckResponse create_tcg_creator_game_check(create_tcg_creator_game_request)
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_tcg_creator_game_request** | **CreateTcgCreatorGameRequest** |  | [required] |
 
 ### Return type
 
@@ -63,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -100,7 +106,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_creator_game_starter
 
-> crate::models::CreateTcgStarterResponse create_tcg_creator_game_starter(id)
+> crate::models::CreateTcgStarterResponse create_tcg_creator_game_starter(id, create_tcg_creator_game_starter_request)
 Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
 
 ### Parameters
@@ -109,6 +115,7 @@ Claim a creator game's free starter deck by its key (once per account; account-b
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_tcg_creator_game_starter_request** | Option<**CreateTcgCreatorGameStarterRequest**> |  |  |
 
 ### Return type
 
@@ -120,7 +127,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

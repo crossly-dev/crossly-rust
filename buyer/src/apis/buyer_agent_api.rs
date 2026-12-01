@@ -14,6 +14,39 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_agent_session_act`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAgentSessionActParams {
+    pub id: String,
+    pub create_buyer_agent_session_act_request: crate::models::CreateBuyerAgentSessionActRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_agent_session_react`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAgentSessionReactParams {
+    pub id: String,
+    pub create_buyer_agent_session_react_request: crate::models::CreateBuyerAgentSessionReactRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_agent_session_turn`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAgentSessionTurnParams {
+    pub id: String,
+    pub create_buyer_agent_session_turn_request: crate::models::CreateBuyerAgentSessionTurnRequest
+}
+
+/// struct for passing parameters to the method [`delete_buyer_agent_session`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerAgentSessionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_agent_session`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerAgentSessionParams {
+    pub id: String
+}
+
 
 /// struct for typed errors of method [`create_buyer_agent_session`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -107,8 +140,11 @@ pub enum ListBuyerAgentSessionsError {
 }
 
 
-pub async fn create_buyer_agent_session(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerAgentSessionResponse, Error<CreateBuyerAgentSessionError>> {
+pub async fn create_buyer_agent_session(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerAgentSessionResponse, Error<CreateBuyerAgentSessionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -137,8 +173,13 @@ pub async fn create_buyer_agent_session(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_agent_session_act(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerAgentSessionActResponse, Error<CreateBuyerAgentSessionActError>> {
+pub async fn create_buyer_agent_session_act(configuration: &configuration::Configuration, params: CreateBuyerAgentSessionActParams) -> Result<crate::models::CreateBuyerAgentSessionActResponse, Error<CreateBuyerAgentSessionActError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_agent_session_act_request = params.create_buyer_agent_session_act_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -151,6 +192,7 @@ pub async fn create_buyer_agent_session_act(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_agent_session_act_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -167,8 +209,13 @@ pub async fn create_buyer_agent_session_act(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_buyer_agent_session_react(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteBuyerAgentSessionResponse, Error<CreateBuyerAgentSessionReactError>> {
+pub async fn create_buyer_agent_session_react(configuration: &configuration::Configuration, params: CreateBuyerAgentSessionReactParams) -> Result<crate::models::DeleteBuyerAgentSessionResponse, Error<CreateBuyerAgentSessionReactError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_agent_session_react_request = params.create_buyer_agent_session_react_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -181,6 +228,7 @@ pub async fn create_buyer_agent_session_react(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_agent_session_react_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -197,8 +245,13 @@ pub async fn create_buyer_agent_session_react(configuration: &configuration::Con
     }
 }
 
-pub async fn create_buyer_agent_session_turn(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerAgentSessionTurnResponse, Error<CreateBuyerAgentSessionTurnError>> {
+pub async fn create_buyer_agent_session_turn(configuration: &configuration::Configuration, params: CreateBuyerAgentSessionTurnParams) -> Result<crate::models::CreateBuyerAgentSessionTurnResponse, Error<CreateBuyerAgentSessionTurnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_agent_session_turn_request = params.create_buyer_agent_session_turn_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -211,6 +264,7 @@ pub async fn create_buyer_agent_session_turn(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_agent_session_turn_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -227,8 +281,12 @@ pub async fn create_buyer_agent_session_turn(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_buyer_agent_session(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteBuyerAgentSessionResponse, Error<DeleteBuyerAgentSessionError>> {
+pub async fn delete_buyer_agent_session(configuration: &configuration::Configuration, params: DeleteBuyerAgentSessionParams) -> Result<crate::models::DeleteBuyerAgentSessionResponse, Error<DeleteBuyerAgentSessionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -257,8 +315,12 @@ pub async fn delete_buyer_agent_session(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_buyer_agent_session(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerAgentSessionResponse, Error<GetBuyerAgentSessionError>> {
+pub async fn get_buyer_agent_session(configuration: &configuration::Configuration, params: GetBuyerAgentSessionParams) -> Result<crate::models::GetBuyerAgentSessionResponse, Error<GetBuyerAgentSessionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -287,8 +349,11 @@ pub async fn get_buyer_agent_session(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_buyer_agent_sessions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerAgentSessionsResponse, Error<ListBuyerAgentSessionsError>> {
+pub async fn list_buyer_agent_sessions(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerAgentSessionsResponse, Error<ListBuyerAgentSessionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

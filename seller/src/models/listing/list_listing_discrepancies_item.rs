@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,12 +27,12 @@ pub struct ListListingDiscrepanciesItem {
     pub account_slot: f32,
     #[serde(rename = "marketplaceId")]
     pub marketplace_id: String,
-    #[serde(rename = "lastError", skip_serializing_if = "Option::is_none")]
-    pub last_error: Option<String>,
     #[serde(rename = "source")]
     pub source: String,
     #[serde(rename = "listingId")]
     pub listing_id: String,
+    #[serde(rename = "lastError", skip_serializing_if = "Option::is_none")]
+    pub last_error: Option<String>,
     #[serde(rename = "field")]
     pub field: String,
     #[serde(rename = "ourValue", skip_serializing_if = "Option::is_none")]
@@ -59,9 +59,9 @@ impl ListListingDiscrepanciesItem {
             platform,
             account_slot,
             marketplace_id,
-            last_error: None,
             source,
             listing_id,
+            last_error: None,
             field,
             our_value: None,
             remote_value: None,

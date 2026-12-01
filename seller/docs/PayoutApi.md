@@ -136,12 +136,19 @@ This endpoint does not need any parameter.
 
 ## get_payout_estimate
 
-> crate::models::GetPayoutEstimateResponse get_payout_estimate()
+> crate::models::GetPayoutEstimateResponse get_payout_estimate(platform, price_cents, shipping_cents, shipping_paid_by, weight_oz)
 What one platform nets at a given price, after fees and shipping.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** | The platform id (e.g. ebay, poshmark). | [required] |
+**price_cents** | **f32** | The sale price, in cents. | [required] |
+**shipping_cents** | Option<**f32**> | Shipping charged or paid, in cents. |  |
+**shipping_paid_by** | Option<**String**> |  |  |
+**weight_oz** | Option<**f32**> | Package weight in ounces, for platforms whose label cost depends on it. |  |
 
 ### Return type
 

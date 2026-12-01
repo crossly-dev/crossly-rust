@@ -21,20 +21,20 @@ pub struct CreateBuyerCompanyApprovalResponseData {
     pub expires_at: Option<String>,
     #[serde(rename = "status")]
     pub status: String,
-    #[serde(rename = "amountCents")]
-    pub amount_cents: f32,
-    #[serde(rename = "decidedAt", skip_serializing_if = "Option::is_none")]
-    pub decided_at: Option<String>,
-    #[serde(rename = "usedAt", skip_serializing_if = "Option::is_none")]
-    pub used_at: Option<String>,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
-    #[serde(rename = "poReference", skip_serializing_if = "Option::is_none")]
-    pub po_reference: Option<String>,
     #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
+    #[serde(rename = "amountCents")]
+    pub amount_cents: f32,
+    #[serde(rename = "poReference", skip_serializing_if = "Option::is_none")]
+    pub po_reference: Option<String>,
+    #[serde(rename = "decidedAt", skip_serializing_if = "Option::is_none")]
+    pub decided_at: Option<String>,
     #[serde(rename = "decisionNote", skip_serializing_if = "Option::is_none")]
     pub decision_note: Option<String>,
+    #[serde(rename = "usedAt", skip_serializing_if = "Option::is_none")]
+    pub used_at: Option<String>,
     #[serde(rename = "requesterUserId")]
     pub requester_user_id: String,
     #[serde(rename = "companyId")]
@@ -44,19 +44,19 @@ pub struct CreateBuyerCompanyApprovalResponseData {
 }
 
 impl CreateBuyerCompanyApprovalResponseData {
-    pub fn new(id: String, created_at: String, status: String, amount_cents: f32, seller_user_id: String, requester_user_id: String, company_id: String) -> CreateBuyerCompanyApprovalResponseData {
+    pub fn new(id: String, created_at: String, status: String, seller_user_id: String, amount_cents: f32, requester_user_id: String, company_id: String) -> CreateBuyerCompanyApprovalResponseData {
         CreateBuyerCompanyApprovalResponseData {
             id,
             created_at,
             expires_at: None,
             status,
-            amount_cents,
-            decided_at: None,
-            used_at: None,
-            seller_user_id,
-            po_reference: None,
             note: None,
+            seller_user_id,
+            amount_cents,
+            po_reference: None,
+            decided_at: None,
             decision_note: None,
+            used_at: None,
             requester_user_id,
             company_id,
             decided_by_user_id: None,

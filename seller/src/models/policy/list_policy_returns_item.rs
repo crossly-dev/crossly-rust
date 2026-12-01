@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,22 +27,22 @@ pub struct ListPolicyReturnsItem {
     pub shipped_at: Option<String>,
     #[serde(rename = "refundedAt", skip_serializing_if = "Option::is_none")]
     pub refunded_at: Option<String>,
+    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
+    #[serde(rename = "receivedAt", skip_serializing_if = "Option::is_none")]
+    pub received_at: Option<String>,
     #[serde(rename = "buyerUserId")]
     pub buyer_user_id: String,
     #[serde(rename = "reason")]
     pub reason: String,
-    #[serde(rename = "receivedAt", skip_serializing_if = "Option::is_none")]
-    pub received_at: Option<String>,
     #[serde(rename = "labelUrl", skip_serializing_if = "Option::is_none")]
     pub label_url: Option<String>,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
     #[serde(rename = "refundStripeId", skip_serializing_if = "Option::is_none")]
     pub refund_stripe_id: Option<String>,
     #[serde(rename = "purchaseId")]
     pub purchase_id: String,
-    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
-    pub note: Option<String>,
     #[serde(rename = "feeCents")]
     pub fee_cents: f32,
     #[serde(rename = "trackingCode", skip_serializing_if = "Option::is_none")]
@@ -53,10 +53,12 @@ pub struct ListPolicyReturnsItem {
     pub refund_cents: f32,
     #[serde(rename = "prepaidLabel")]
     pub prepaid_label: bool,
+    #[serde(rename = "refundStoreCreditCents", skip_serializing_if = "Option::is_none")]
+    pub refund_store_credit_cents: Option<f32>,
 }
 
 impl ListPolicyReturnsItem {
-    pub fn new(id: String, created_at: String, status: String, buyer_user_id: String, reason: String, seller_user_id: String, purchase_id: String, fee_cents: f32, refund_cents: f32, prepaid_label: bool) -> ListPolicyReturnsItem {
+    pub fn new(id: String, created_at: String, status: String, seller_user_id: String, buyer_user_id: String, reason: String, purchase_id: String, fee_cents: f32, refund_cents: f32, prepaid_label: bool) -> ListPolicyReturnsItem {
         ListPolicyReturnsItem {
             order_id: None,
             id,
@@ -65,19 +67,20 @@ impl ListPolicyReturnsItem {
             carrier: None,
             shipped_at: None,
             refunded_at: None,
+            note: None,
+            seller_user_id,
+            received_at: None,
             buyer_user_id,
             reason,
-            received_at: None,
             label_url: None,
-            seller_user_id,
             refund_stripe_id: None,
             purchase_id,
-            note: None,
             fee_cents,
             tracking_code: None,
             fit: None,
             refund_cents,
             prepaid_label,
+            refund_store_credit_cents: None,
         }
     }
 }

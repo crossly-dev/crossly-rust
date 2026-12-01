@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,44 +23,44 @@ pub struct CreateBrandingEventCancelResponseData {
     pub description: Option<String>,
     #[serde(rename = "status")]
     pub status: String,
-    #[serde(rename = "title")]
-    pub title: String,
     #[serde(rename = "slug")]
     pub slug: String,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
+    #[serde(rename = "kind")]
+    pub kind: String,
+    #[serde(rename = "capacity", skip_serializing_if = "Option::is_none")]
+    pub capacity: Option<f32>,
+    #[serde(rename = "title")]
+    pub title: String,
     #[serde(rename = "endsAt", skip_serializing_if = "Option::is_none")]
     pub ends_at: Option<String>,
     #[serde(rename = "cancelledAt", skip_serializing_if = "Option::is_none")]
     pub cancelled_at: Option<String>,
-    #[serde(rename = "kind")]
-    pub kind: String,
-    #[serde(rename = "config")]
-    pub config: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "sellerUserId")]
     pub seller_user_id: String,
+    #[serde(rename = "seriesId", skip_serializing_if = "Option::is_none")]
+    pub series_id: Option<String>,
+    #[serde(rename = "config")]
+    pub config: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "coverImageUrl", skip_serializing_if = "Option::is_none")]
     pub cover_image_url: Option<String>,
     #[serde(rename = "viewCount")]
     pub view_count: f32,
     #[serde(rename = "startsAt")]
     pub starts_at: String,
+    #[serde(rename = "listingIds")]
+    pub listing_ids: Vec<String>,
     #[serde(rename = "liveStreamId", skip_serializing_if = "Option::is_none")]
     pub live_stream_id: Option<String>,
     #[serde(rename = "timezone", skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
-    #[serde(rename = "listingIds")]
-    pub listing_ids: Vec<String>,
     #[serde(rename = "notifiedAt", skip_serializing_if = "Option::is_none")]
     pub notified_at: Option<String>,
     #[serde(rename = "discountCodeId", skip_serializing_if = "Option::is_none")]
     pub discount_code_id: Option<String>,
     #[serde(rename = "cancelReason", skip_serializing_if = "Option::is_none")]
     pub cancel_reason: Option<String>,
-    #[serde(rename = "seriesId", skip_serializing_if = "Option::is_none")]
-    pub series_id: Option<String>,
-    #[serde(rename = "capacity", skip_serializing_if = "Option::is_none")]
-    pub capacity: Option<f32>,
     #[serde(rename = "locationType")]
     pub location_type: String,
     #[serde(rename = "locationText", skip_serializing_if = "Option::is_none")]
@@ -90,32 +90,32 @@ pub struct CreateBrandingEventCancelResponseData {
 }
 
 impl CreateBrandingEventCancelResponseData {
-    pub fn new(id: String, created_at: String, updated_at: String, status: String, title: String, slug: String, kind: String, config: ::std::collections::HashMap<String, serde_json::Value>, seller_user_id: String, view_count: f32, starts_at: String, listing_ids: Vec<String>, location_type: String, rsvp_enabled: bool, feature_on_storefront: bool, notify_followers: bool, cohost_user_ids: Vec<String>, ticketing_enabled: bool, check_in_enabled: bool, reminders_sent: Vec<f32>) -> CreateBrandingEventCancelResponseData {
+    pub fn new(id: String, created_at: String, updated_at: String, status: String, slug: String, kind: String, title: String, seller_user_id: String, config: ::std::collections::HashMap<String, serde_json::Value>, view_count: f32, starts_at: String, listing_ids: Vec<String>, location_type: String, rsvp_enabled: bool, feature_on_storefront: bool, notify_followers: bool, cohost_user_ids: Vec<String>, ticketing_enabled: bool, check_in_enabled: bool, reminders_sent: Vec<f32>) -> CreateBrandingEventCancelResponseData {
         CreateBrandingEventCancelResponseData {
             id,
             created_at,
             updated_at,
             description: None,
             status,
-            title,
             slug,
             storefront_id: None,
+            kind,
+            capacity: None,
+            title,
             ends_at: None,
             cancelled_at: None,
-            kind,
-            config,
             seller_user_id,
+            series_id: None,
+            config,
             cover_image_url: None,
             view_count,
             starts_at,
+            listing_ids,
             live_stream_id: None,
             timezone: None,
-            listing_ids,
             notified_at: None,
             discount_code_id: None,
             cancel_reason: None,
-            series_id: None,
-            capacity: None,
             location_type,
             location_text: None,
             location_url: None,

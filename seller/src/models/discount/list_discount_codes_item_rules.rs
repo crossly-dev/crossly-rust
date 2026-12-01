@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -18,13 +18,13 @@ pub struct ListDiscountCodesItemRules {
     #[serde(rename = "bxgy", skip_serializing_if = "Option::is_none")]
     pub bxgy: Option<Box<crate::models::ListDiscountCodesItemRulesBxgy>>,
     #[serde(rename = "spendTiers")]
-    pub spend_tiers: Vec<crate::models::ListDiscountCodesItemRulesSpendTiers>,
+    pub spend_tiers: Vec<crate::models::CreateDiscountCodeRequestRulesSpendTiers>,
     #[serde(rename = "fixedPriceSet", skip_serializing_if = "Option::is_none")]
-    pub fixed_price_set: Option<Box<crate::models::ListDiscountCodesItemRulesFixedPriceSet>>,
+    pub fixed_price_set: Option<Box<crate::models::CreateDiscountCodeRequestRulesFixedPriceSet>>,
     #[serde(rename = "requirements")]
     pub requirements: Box<crate::models::ListDiscountCodesItemRulesRequirements>,
     #[serde(rename = "appliesTo")]
-    pub applies_to: Box<crate::models::ListAutomaticDiscountsItemAppliesTo>,
+    pub applies_to: Box<crate::models::ListPromoRulesItemConditionsEligible>,
     #[serde(rename = "exclusions")]
     pub exclusions: Box<crate::models::ListAutomaticDiscountsItemExclusions>,
     #[serde(rename = "limits")]
@@ -42,7 +42,7 @@ pub struct ListDiscountCodesItemRules {
 }
 
 impl ListDiscountCodesItemRules {
-    pub fn new(value: crate::models::ListDiscountCodesItemRulesValue, spend_tiers: Vec<crate::models::ListDiscountCodesItemRulesSpendTiers>, requirements: crate::models::ListDiscountCodesItemRulesRequirements, applies_to: crate::models::ListAutomaticDiscountsItemAppliesTo, exclusions: crate::models::ListAutomaticDiscountsItemExclusions, limits: crate::models::ListDiscountCodesItemRulesLimits, schedule: crate::models::ListDiscountCodesItemRulesSchedule, stacking: crate::models::ListAutomaticDiscountsItemStacking, delivery: Delivery, channels: Vec<crate::models::ListDiscountCodesItemRulesChannelsItem>, display: crate::models::ListDiscountCodesItemRulesDisplay) -> ListDiscountCodesItemRules {
+    pub fn new(value: crate::models::ListDiscountCodesItemRulesValue, spend_tiers: Vec<crate::models::CreateDiscountCodeRequestRulesSpendTiers>, requirements: crate::models::ListDiscountCodesItemRulesRequirements, applies_to: crate::models::ListPromoRulesItemConditionsEligible, exclusions: crate::models::ListAutomaticDiscountsItemExclusions, limits: crate::models::ListDiscountCodesItemRulesLimits, schedule: crate::models::ListDiscountCodesItemRulesSchedule, stacking: crate::models::ListAutomaticDiscountsItemStacking, delivery: Delivery, channels: Vec<crate::models::ListDiscountCodesItemRulesChannelsItem>, display: crate::models::ListDiscountCodesItemRulesDisplay) -> ListDiscountCodesItemRules {
         ListDiscountCodesItemRules {
             value: Box::new(value),
             bxgy: None,

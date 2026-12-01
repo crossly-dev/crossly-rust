@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -18,10 +18,10 @@ pub struct ListWalletDefaultsItemResolved {
     pub source: Source,
     #[serde(rename = "label", skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(rename = "family")]
-    pub family: Family,
     #[serde(rename = "address")]
     pub address: String,
+    #[serde(rename = "family")]
+    pub family: Family,
     #[serde(rename = "walletId")]
     pub wallet_id: String,
     #[serde(rename = "isCrosslyWallet")]
@@ -30,12 +30,12 @@ pub struct ListWalletDefaultsItemResolved {
 
 impl ListWalletDefaultsItemResolved {
     /// What resolves today (the stored choice, the only wallet, the Crossly wallet), or null = none.
-    pub fn new(source: Source, family: Family, address: String, wallet_id: String, is_crossly_wallet: bool) -> ListWalletDefaultsItemResolved {
+    pub fn new(source: Source, address: String, family: Family, wallet_id: String, is_crossly_wallet: bool) -> ListWalletDefaultsItemResolved {
         ListWalletDefaultsItemResolved {
             source,
             label: None,
-            family,
             address,
+            family,
             wallet_id,
             is_crossly_wallet,
         }

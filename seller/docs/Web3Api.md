@@ -116,6 +116,7 @@ Method | HTTP request | Description
 [**list_web3_search**](Web3Api.md#list_web3_search) | **GET** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**list_web3_search_tokens**](Web3Api.md#list_web3_search_tokens) | **GET** /v1/web3/search/tokens | Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 [**list_web3_store_wallet_balances**](Web3Api.md#list_web3_store_wallet_balances) | **GET** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store's selling wallets, read on chain.
+[**list_web3_store_wallet_marketplaces**](Web3Api.md#list_web3_store_wallet_marketplaces) | **GET** /v1/web3/store-wallets/marketplaces | Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
 [**list_web3_store_wallets**](Web3Api.md#list_web3_store_wallets) | **GET** /v1/web3/store-wallets | List the store's selling wallets (X-Storefront-Id; default store when omitted).
 [**list_web3_wallets**](Web3Api.md#list_web3_wallets) | **GET** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**list_web3_watchlist**](Web3Api.md#list_web3_watchlist) | **GET** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -126,18 +127,22 @@ Method | HTTP request | Description
 [**update_web3_marketplace_key**](Web3Api.md#update_web3_marketplace_key) | **PUT** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**update_web3_store_wallet**](Web3Api.md#update_web3_store_wallet) | **PATCH** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**update_web3_store_wallet_default**](Web3Api.md#update_web3_store_wallet_default) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store's default selling wallet on its network (EVM or Solana).
+[**update_web3_store_wallet_marketplace**](Web3Api.md#update_web3_store_wallet_marketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
 [**update_web3_wallet**](Web3Api.md#update_web3_wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: `autoImport` (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and `label`.
 
 
 
 ## create_web3_alert
 
-> crate::models::IdResponse create_web3_alert()
+> crate::models::IdResponse create_web3_alert(create_web3_alert_request)
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_alert_request** | **CreateWeb3AlertRequest** |  | [required] |
 
 ### Return type
 
@@ -149,7 +154,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -157,12 +162,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_auction
 
-> crate::models::CreateWeb3AuctionResponse create_web3_auction()
+> crate::models::CreateWeb3AuctionResponse create_web3_auction(create_web3_auction_request)
 Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_auction_request** | **CreateWeb3AuctionRequest** |  | [required] |
 
 ### Return type
 
@@ -174,7 +182,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -210,12 +218,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_creator_claim
 
-> crate::models::CreateWeb3CreatorClaimResponse create_web3_creator_claim()
+> crate::models::CreateWeb3CreatorClaimResponse create_web3_creator_claim(create_web3_creator_claim_request)
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_creator_claim_request** | **CreateWeb3CreatorClaimRequest** |  | [required] |
 
 ### Return type
 
@@ -227,7 +238,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -235,12 +246,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_crosslist
 
-> crate::models::CreateWeb3CrosslistResponse create_web3_crosslist()
+> crate::models::CreateWeb3CrosslistResponse create_web3_crosslist(create_web3_crosslist_request)
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_crosslist_request** | **CreateWeb3CrosslistRequest** |  | [required] |
 
 ### Return type
 
@@ -252,7 +266,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -288,12 +302,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_favorite
 
-> crate::models::CreateWeb3FavoriteResponse create_web3_favorite()
+> crate::models::CreateWeb3FavoriteResponse create_web3_favorite(create_web3_favorite_request)
 Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_favorite_request** | **CreateWeb3FavoriteRequest** |  | [required] |
 
 ### Return type
 
@@ -305,7 +322,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -313,12 +330,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_launch
 
-> crate::models::ListWeb3LaunchesItem create_web3_launch()
+> crate::models::ListWeb3LaunchesItem create_web3_launch(create_web3_launch_request)
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_launch_request** | **CreateWeb3LaunchRequest** |  | [required] |
 
 ### Return type
 
@@ -330,7 +350,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -478,12 +498,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_order
 
-> crate::models::CreateWeb3OrderResponse create_web3_order()
+> crate::models::CreateWeb3OrderResponse create_web3_order(create_web3_order_request)
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_order_request** | **CreateWeb3OrderRequest** |  | [required] |
 
 ### Return type
 
@@ -495,7 +518,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -532,12 +555,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_order_fulfillment_batch
 
-> crate::models::CreateWeb3OrderFulfillmentBatchResponse create_web3_order_fulfillment_batch()
+> crate::models::CreateWeb3OrderFulfillmentBatchResponse create_web3_order_fulfillment_batch(create_web3_order_fulfillment_batch_request)
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_order_fulfillment_batch_request** | **CreateWeb3OrderFulfillmentBatchRequest** |  | [required] |
 
 ### Return type
 
@@ -549,7 +575,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -557,12 +583,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_phygital
 
-> crate::models::CreateWeb3PhygitalResponse create_web3_phygital()
+> crate::models::CreateWeb3PhygitalResponse create_web3_phygital(create_web3_phygital_request)
 Make an NFT you hold redeemable for one of your physical inventory items.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_phygital_request** | **CreateWeb3PhygitalRequest** |  | [required] |
 
 ### Return type
 
@@ -574,7 +603,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -582,7 +611,7 @@ This endpoint does not need any parameter.
 
 ## create_web3_phygital_redeem
 
-> crate::models::CreateWeb3PhygitalRedeemResponse create_web3_phygital_redeem(id)
+> crate::models::CreateWeb3PhygitalRedeemResponse create_web3_phygital_redeem(id, create_web3_phygital_redeem_request)
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
 
 ### Parameters
@@ -591,6 +620,7 @@ Redeem a phygital you hold (checked on-chain) for its physical item, with a ship
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_web3_phygital_redeem_request** | **CreateWeb3PhygitalRedeemRequest** |  | [required] |
 
 ### Return type
 
@@ -602,7 +632,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -610,7 +640,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_phygital_redemption_ship
 
-> crate::models::OkResponse create_web3_phygital_redemption_ship(id)
+> crate::models::OkResponse create_web3_phygital_redemption_ship(id, create_web3_phygital_redemption_ship_request)
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
 
 ### Parameters
@@ -619,6 +649,7 @@ Mark a redemption shipped with its carrier and tracking number; the redeemer is 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_web3_phygital_redemption_ship_request** | **CreateWeb3PhygitalRedemptionShipRequest** |  | [required] |
 
 ### Return type
 
@@ -630,7 +661,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -638,12 +669,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_rarible_draft
 
-> crate::models::CreateWeb3RaribleDraftResponse create_web3_rarible_draft()
+> crate::models::CreateWeb3RaribleDraftResponse create_web3_rarible_draft(create_web3_rarible_draft_request)
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_rarible_draft_request** | **CreateWeb3RaribleDraftRequest** |  | [required] |
 
 ### Return type
 
@@ -655,7 +689,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -663,12 +697,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_rarible_listing
 
-> crate::models::OrderHashResponse create_web3_rarible_listing()
+> crate::models::OrderHashResponse create_web3_rarible_listing(create_web3_rarible_listing_request)
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_rarible_listing_request** | **CreateWeb3RaribleListingRequest** |  | [required] |
 
 ### Return type
 
@@ -680,7 +717,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -688,7 +725,7 @@ This endpoint does not need any parameter.
 
 ## create_web3_solana_list_tx
 
-> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_list_tx(marketplace)
+> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_list_tx(marketplace, create_web3_solana_list_tx_request)
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
 
 ### Parameters
@@ -697,6 +734,7 @@ Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **marketplace** | **String** |  | [required] |
+**create_web3_solana_list_tx_request** | **CreateWeb3SolanaListTxRequest** |  | [required] |
 
 ### Return type
 
@@ -708,7 +746,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -716,7 +754,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_listing
 
-> crate::models::OrderHashResponse create_web3_solana_listing(marketplace)
+> crate::models::OrderHashResponse create_web3_solana_listing(marketplace, create_web3_solana_listing_request)
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
 
 ### Parameters
@@ -725,6 +763,7 @@ Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **marketplace** | **String** |  | [required] |
+**create_web3_solana_listing_request** | **CreateWeb3SolanaListingRequest** |  | [required] |
 
 ### Return type
 
@@ -736,7 +775,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -744,12 +783,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_offer
 
-> crate::models::OrderHashResponse create_web3_solana_offer()
+> crate::models::OrderHashResponse create_web3_solana_offer(create_web3_solana_offer_request)
 Record a sent bid; it is recorded only once its trade state exists on chain.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_solana_offer_request** | **CreateWeb3SolanaOfferRequest** |  | [required] |
 
 ### Return type
 
@@ -761,7 +803,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -769,7 +811,7 @@ This endpoint does not need any parameter.
 
 ## create_web3_solana_offer_accept_tx
 
-> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_offer_accept_tx(hash)
+> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_offer_accept_tx(hash, create_web3_solana_offer_accept_tx_request)
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
 
 ### Parameters
@@ -778,6 +820,7 @@ Build the sale into a bid from your linked wallet that holds the NFT (sell + exe
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_offer_accept_tx_request** | **CreateWeb3SolanaOfferAcceptTxRequest** |  | [required] |
 
 ### Return type
 
@@ -789,7 +832,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -797,7 +840,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_offer_cancel_tx
 
-> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_offer_cancel_tx(hash)
+> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_offer_cancel_tx(hash, create_web3_solana_offer_cancel_tx_request)
 Build the cancel of your bid: the SOL your other bids do not need comes back.
 
 ### Parameters
@@ -806,6 +849,7 @@ Build the cancel of your bid: the SOL your other bids do not need comes back.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_offer_cancel_tx_request** | **CreateWeb3SolanaOfferCancelTxRequest** |  | [required] |
 
 ### Return type
 
@@ -817,7 +861,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -825,7 +869,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_offer_confirm
 
-> crate::models::CreateWeb3SolanaOfferConfirmResponse create_web3_solana_offer_confirm(hash)
+> crate::models::CreateWeb3SolanaOfferConfirmResponse create_web3_solana_offer_confirm(hash, create_web3_solana_offer_confirm_request)
 Apply a sent accept or cancel once the chain shows the bid closed.
 
 ### Parameters
@@ -834,6 +878,7 @@ Apply a sent accept or cancel once the chain shows the bid closed.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_offer_confirm_request** | **CreateWeb3SolanaOfferConfirmRequest** |  | [required] |
 
 ### Return type
 
@@ -845,7 +890,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -853,12 +898,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_offer_tx
 
-> crate::models::CreateWeb3SolanaOfferTxResponse create_web3_solana_offer_tx()
+> crate::models::CreateWeb3SolanaOfferTxResponse create_web3_solana_offer_tx(create_web3_solana_offer_tx_request)
 Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_solana_offer_tx_request** | **CreateWeb3SolanaOfferTxRequest** |  | [required] |
 
 ### Return type
 
@@ -870,7 +918,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -878,7 +926,7 @@ This endpoint does not need any parameter.
 
 ## create_web3_solana_order_buy_tx
 
-> crate::models::CreateWeb3SolanaOrderBuyTxResponse create_web3_solana_order_buy_tx(hash)
+> crate::models::CreateWeb3SolanaOrderBuyTxResponse create_web3_solana_order_buy_tx(hash, create_web3_solana_order_buy_tx_request)
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
 
 ### Parameters
@@ -887,6 +935,7 @@ Build the unsigned transaction that buys a Solana listing (price capped at the l
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_order_buy_tx_request** | **CreateWeb3SolanaOrderBuyTxRequest** |  | [required] |
 
 ### Return type
 
@@ -898,7 +947,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -906,7 +955,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_order_confirm
 
-> crate::models::CreateWeb3SolanaOfferConfirmResponse create_web3_solana_order_confirm(hash)
+> crate::models::CreateWeb3SolanaOfferConfirmResponse create_web3_solana_order_confirm(hash, create_web3_solana_order_confirm_request)
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
 
 ### Parameters
@@ -915,6 +964,7 @@ Apply a sent Solana buy or delist to the book (the transaction is read back from
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_order_confirm_request** | **CreateWeb3SolanaOrderConfirmRequest** |  | [required] |
 
 ### Return type
 
@@ -926,7 +976,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -934,7 +984,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_solana_order_delist_tx
 
-> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_order_delist_tx(hash)
+> crate::models::CreateWeb3SolanaListTxResponse create_web3_solana_order_delist_tx(hash, create_web3_solana_offer_cancel_tx_request)
 Build the unsigned transaction that takes your Solana listing down.
 
 ### Parameters
@@ -943,6 +993,7 @@ Build the unsigned transaction that takes your Solana listing down.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **hash** | **String** |  | [required] |
+**create_web3_solana_offer_cancel_tx_request** | **CreateWeb3SolanaOfferCancelTxRequest** |  | [required] |
 
 ### Return type
 
@@ -954,7 +1005,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1112,12 +1163,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_store_wallet
 
-> crate::models::CreateWeb3StoreWalletResponse create_web3_store_wallet()
+> crate::models::CreateWeb3StoreWalletResponse create_web3_store_wallet(create_web3_store_wallet_request)
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_store_wallet_request** | **CreateWeb3StoreWalletRequest** |  | [required] |
 
 ### Return type
 
@@ -1129,7 +1183,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1137,12 +1191,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_store_wallet_challenge
 
-> crate::models::CreateWeb3WalletChallengeResponse create_web3_store_wallet_challenge()
+> crate::models::CreateWeb3WalletChallengeResponse create_web3_store_wallet_challenge(create_web3_wallet_challenge_request)
 Start adding a selling wallet to the store: the message the wallet signs.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_wallet_challenge_request** | **CreateWeb3WalletChallengeRequest** |  | [required] |
 
 ### Return type
 
@@ -1154,7 +1211,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1162,7 +1219,7 @@ This endpoint does not need any parameter.
 
 ## create_web3_store_wallet_import
 
-> crate::models::CreateWeb3WalletImportResponse create_web3_store_wallet_import(wallet_id)
+> crate::models::CreateWeb3WalletImportResponse create_web3_store_wallet_import(wallet_id, create_web3_store_wallet_import_request)
 Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
 
 ### Parameters
@@ -1171,6 +1228,7 @@ Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet t
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **wallet_id** | **String** |  | [required] |
+**create_web3_store_wallet_import_request** | **CreateWeb3StoreWalletImportRequest** |  | [required] |
 
 ### Return type
 
@@ -1182,7 +1240,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1218,12 +1276,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_store_wallet_verify
 
-> crate::models::CreateWeb3StoreWalletResponse create_web3_store_wallet_verify()
+> crate::models::CreateWeb3StoreWalletResponse create_web3_store_wallet_verify(create_web3_store_wallet_verify_request)
 Finish adding a selling wallet: verify its signature and link it to the store.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_store_wallet_verify_request** | **CreateWeb3StoreWalletVerifyRequest** |  | [required] |
 
 ### Return type
 
@@ -1235,7 +1296,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1273,12 +1334,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_transaction
 
-> crate::models::CreateWeb3TransactionResponse create_web3_transaction()
+> crate::models::CreateWeb3TransactionResponse create_web3_transaction(create_web3_transaction_request)
 Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_transaction_request** | **CreateWeb3TransactionRequest** |  | [required] |
 
 ### Return type
 
@@ -1290,7 +1354,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1298,12 +1362,15 @@ This endpoint does not need any parameter.
 
 ## create_web3_wallet_challenge
 
-> crate::models::CreateWeb3WalletChallengeResponse create_web3_wallet_challenge()
+> crate::models::CreateWeb3WalletChallengeResponse create_web3_wallet_challenge(create_web3_wallet_challenge_request)
 Start linking a wallet: returns the message the wallet must sign.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_wallet_challenge_request** | **CreateWeb3WalletChallengeRequest** |  | [required] |
 
 ### Return type
 
@@ -1315,7 +1382,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1379,12 +1446,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_web3_wallet_verify
 
-> crate::models::CreateWeb3WalletVerifyResponse create_web3_wallet_verify()
+> crate::models::CreateWeb3WalletVerifyResponse create_web3_wallet_verify(create_web3_wallet_verify_request)
 Finish linking a wallet with its signature over the challenge message.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_web3_wallet_verify_request** | **CreateWeb3WalletVerifyRequest** |  | [required] |
 
 ### Return type
 
@@ -1396,7 +1466,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1685,12 +1755,16 @@ This endpoint does not need any parameter.
 
 ## get_web3_browse
 
-> crate::models::GetWeb3BrowseResponse get_web3_browse()
+> crate::models::GetWeb3BrowseResponse get_web3_browse(chain, category)
 The Web3 directory's categories and chains, with how many collections each holds.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -1797,7 +1871,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_web3_collection_item
 
-> crate::models::GetWeb3CollectionItemResponse get_web3_collection_item(chain, contract)
+> crate::models::GetWeb3CollectionItemResponse get_web3_collection_item(chain, contract, offset, limit, q, sort, _trait, listed, page_key)
 A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
 
 ### Parameters
@@ -1807,6 +1881,13 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chain** | **String** |  | [required] |
 **contract** | **String** |  | [required] |
+**offset** | Option<**f32**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**q** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**_trait** | Option<**String**> |  |  |
+**listed** | Option<**bool**> |  |  |
+**page_key** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -1855,7 +1936,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_web3_collection_trait_token
 
-> crate::models::GetWeb3CollectionTraitTokenResponse get_web3_collection_trait_token(chain, contract)
+> crate::models::GetWeb3CollectionTraitTokenResponse get_web3_collection_trait_token(chain, contract, _type, value)
 Token ids in a collection with one trait — what a trait offer commits to.
 
 ### Parameters
@@ -1865,6 +1946,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chain** | **String** |  | [required] |
 **contract** | **String** |  | [required] |
+**_type** | **String** |  | [required] |
+**value** | **String** |  | [required] |
 
 ### Return type
 
@@ -1938,12 +2021,17 @@ Name | Type | Description  | Required | Notes
 
 ## get_web3_crosslist_quote
 
-> crate::models::GetWeb3CrosslistQuoteResponse get_web3_crosslist_quote()
+> crate::models::GetWeb3CrosslistQuoteResponse get_web3_crosslist_quote(chain, contract, token_id)
 Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | **String** |  | [required] |
+**contract** | **String** |  | [required] |
+**token_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -2128,7 +2216,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_web3_order_fulfillment
 
-> crate::models::GetWeb3OrderFulfillmentResponse get_web3_order_fulfillment(chain, hash)
+> crate::models::GetWeb3OrderFulfillmentResponse get_web3_order_fulfillment(chain, hash, token_id)
 The signed order a taker passes to Seaport, after re-checking it can still fill.
 
 ### Parameters
@@ -2138,6 +2226,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chain** | **String** |  | [required] |
 **hash** | **String** |  | [required] |
+**token_id** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -2237,12 +2326,15 @@ This endpoint does not need any parameter.
 
 ## get_web3_portfolio_tax
 
-> crate::models::GetWeb3PortfolioTaxResponse get_web3_portfolio_tax()
+> crate::models::GetWeb3PortfolioTaxResponse get_web3_portfolio_tax(year)
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**year** | **f32** |  | [required] |
 
 ### Return type
 
@@ -2485,12 +2577,18 @@ Name | Type | Description  | Required | Notes
 
 ## list_web3_activity
 
-> crate::models::ListWeb3ActivityResponse list_web3_activity()
+> crate::models::ListWeb3ActivityResponse list_web3_activity(chain, contract, token_id, limit)
 Listings, offers, sales and cancels in the Crossly book, newest first.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**contract** | Option<**String**> |  |  |
+**token_id** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2560,12 +2658,16 @@ This endpoint does not need any parameter.
 
 ## list_web3_auctions
 
-> crate::models::ListWeb3AuctionsResponse list_web3_auctions()
+> crate::models::ListWeb3AuctionsResponse list_web3_auctions(chain, limit)
 Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2585,12 +2687,24 @@ This endpoint does not need any parameter.
 
 ## list_web3_browse_collections
 
-> crate::models::ListWeb3BrowseCollectionsResponse list_web3_browse_collections()
+> crate::models::ListWeb3BrowseCollectionsResponse list_web3_browse_collections(chain, category, q, sort, listed, verified, floor_min, floor_max, limit, offset)
 Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**q** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**listed** | Option<**bool**> |  |  |
+**verified** | Option<**bool**> |  |  |
+**floor_min** | Option<**String**> | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain. |  |
+**floor_max** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**offset** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2610,12 +2724,17 @@ This endpoint does not need any parameter.
 
 ## list_web3_browse_tokens
 
-> crate::models::ListWeb3BrowseTokensResponse list_web3_browse_tokens()
+> crate::models::ListWeb3BrowseTokensResponse list_web3_browse_tokens(chain, category, limit)
 Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2635,12 +2754,17 @@ This endpoint does not need any parameter.
 
 ## list_web3_bundles
 
-> crate::models::ListWeb3BundlesResponse list_web3_bundles()
+> crate::models::ListWeb3BundlesResponse list_web3_bundles(chain, contract, limit)
 Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**contract** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2660,7 +2784,7 @@ This endpoint does not need any parameter.
 
 ## list_web3_collection_history
 
-> crate::models::ListWeb3CollectionHistoryResponse list_web3_collection_history(chain, contract)
+> crate::models::ListWeb3CollectionHistoryResponse list_web3_collection_history(chain, contract, days)
 Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
 
 ### Parameters
@@ -2670,6 +2794,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chain** | **String** |  | [required] |
 **contract** | **String** |  | [required] |
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2689,12 +2814,16 @@ Name | Type | Description  | Required | Notes
 
 ## list_web3_collections
 
-> crate::models::ListWeb3CollectionsResponse list_web3_collections()
+> crate::models::ListWeb3CollectionsResponse list_web3_collections(chain, limit)
 Collections ranked by 30-day Crossly volume, with floor and listed count.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2842,12 +2971,19 @@ This endpoint does not need any parameter.
 
 ## list_web3_listings
 
-> crate::models::ListWeb3ListingsResponse list_web3_listings()
+> crate::models::ListWeb3ListingsResponse list_web3_listings(page, limit, chain, contract, sort)
 Open NFT listings in the Crossly book — the cheapest per token.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**page** | Option<**f32**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**chain** | Option<**String**> |  |  |
+**contract** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -2973,12 +3109,18 @@ This endpoint does not need any parameter.
 
 ## list_web3_rankings
 
-> crate::models::ListWeb3RankingsResponse list_web3_rankings()
+> crate::models::ListWeb3RankingsResponse list_web3_rankings(window, chain, category, limit)
 Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**window** | Option<**String**> |  |  |
+**chain** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -3023,12 +3165,18 @@ This endpoint does not need any parameter.
 
 ## list_web3_sales
 
-> crate::models::ListWeb3SalesResponse list_web3_sales()
+> crate::models::ListWeb3SalesResponse list_web3_sales(chain, category, limit, before)
 The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**chain** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**before** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -3048,12 +3196,15 @@ This endpoint does not need any parameter.
 
 ## list_web3_search
 
-> crate::models::ListWeb3SearchResponse list_web3_search()
+> crate::models::ListWeb3SearchResponse list_web3_search(q)
 Find collections by contract address (every chain) or by name.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | **String** |  | [required] |
 
 ### Return type
 
@@ -3073,12 +3224,15 @@ This endpoint does not need any parameter.
 
 ## list_web3_search_tokens
 
-> crate::models::ListWeb3SearchTokensResponse list_web3_search_tokens()
+> crate::models::ListWeb3SearchTokensResponse list_web3_search_tokens(q)
 Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | **String** |  | [required] |
 
 ### Return type
 
@@ -3108,6 +3262,31 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_web3_store_wallet_marketplaces
+
+> crate::models::ListWeb3StoreWalletMarketplacesResponse list_web3_store_wallet_marketplaces()
+Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -3198,12 +3377,15 @@ This endpoint does not need any parameter.
 
 ## update_web3_holder_perk
 
-> crate::models::UpdateWeb3HolderPerkResponse update_web3_holder_perk()
+> crate::models::UpdateWeb3HolderPerkResponse update_web3_holder_perk(update_web3_holder_perk_request)
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_web3_holder_perk_request** | **UpdateWeb3HolderPerkRequest** |  | [required] |
 
 ### Return type
 
@@ -3215,7 +3397,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3307,7 +3489,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_web3_marketplace_key
 
-> crate::models::ListWeb3MarketplaceKeysItem update_web3_marketplace_key(marketplace)
+> crate::models::ListWeb3MarketplaceKeysItem update_web3_marketplace_key(marketplace, update_web3_marketplace_key_request)
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
 ### Parameters
@@ -3316,6 +3498,7 @@ Save your own API key for a marketplace (checked against the marketplace first w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **marketplace** | **String** |  | [required] |
+**update_web3_marketplace_key_request** | **UpdateWeb3MarketplaceKeyRequest** |  | [required] |
 
 ### Return type
 
@@ -3327,7 +3510,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3335,7 +3518,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_web3_store_wallet
 
-> crate::models::UpdateWeb3StoreWalletResponse update_web3_store_wallet(wallet_id)
+> crate::models::UpdateWeb3StoreWalletResponse update_web3_store_wallet(wallet_id, update_web3_store_wallet_request)
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 
 ### Parameters
@@ -3344,6 +3527,7 @@ Turn on or off whether syncing this store wallet adds new NFTs to the store’s 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **wallet_id** | **String** |  | [required] |
+**update_web3_store_wallet_request** | **UpdateWeb3StoreWalletRequest** |  | [required] |
 
 ### Return type
 
@@ -3355,7 +3539,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3384,6 +3568,36 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_web3_store_wallet_marketplace
+
+> crate::models::UpdateWeb3StoreWalletResponse update_web3_store_wallet_marketplace(wallet_id, marketplace, enabled_request)
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**wallet_id** | **String** |  | [required] |
+**marketplace** | **String** |  | [required] |
+**enabled_request** | **EnabledRequest** |  | [required] |
+
+### Return type
+
+**crate::models::UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

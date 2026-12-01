@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,32 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_creator_experience_key`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorExperienceKeyParams {
+    pub create_creator_experience_key_request: Option<crate::models::CreateCreatorExperienceKeyRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_experience_key_rotate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorExperienceKeyRotateParams {
+    pub id: String,
+    pub create_creator_experience_key_rotate_request: Option<crate::models::CreateCreatorExperienceKeyRotateRequest>
+}
+
+/// struct for passing parameters to the method [`delete_creator_experience_key`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCreatorExperienceKeyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_creator_experience_keys`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorExperienceKeysParams {
+    pub include_revoked: Option<bool>,
+    pub experience_id: Option<String>
+}
 
 
 /// struct for typed errors of method [`create_creator_experience_key`]
@@ -81,8 +107,12 @@ pub enum ListCreatorExperienceKeysError {
 }
 
 
-pub async fn create_creator_experience_key(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCreatorExperienceKeyResponse, Error<CreateCreatorExperienceKeyError>> {
+pub async fn create_creator_experience_key(configuration: &configuration::Configuration, params: CreateCreatorExperienceKeyParams) -> Result<crate::models::CreateCreatorExperienceKeyResponse, Error<CreateCreatorExperienceKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_experience_key_request = params.create_creator_experience_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -95,6 +125,7 @@ pub async fn create_creator_experience_key(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_experience_key_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -111,8 +142,13 @@ pub async fn create_creator_experience_key(configuration: &configuration::Config
     }
 }
 
-pub async fn create_creator_experience_key_rotate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCreatorExperienceKeyRotateResponse, Error<CreateCreatorExperienceKeyRotateError>> {
+pub async fn create_creator_experience_key_rotate(configuration: &configuration::Configuration, params: CreateCreatorExperienceKeyRotateParams) -> Result<crate::models::CreateCreatorExperienceKeyRotateResponse, Error<CreateCreatorExperienceKeyRotateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_creator_experience_key_rotate_request = params.create_creator_experience_key_rotate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -125,6 +161,7 @@ pub async fn create_creator_experience_key_rotate(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_experience_key_rotate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -141,8 +178,12 @@ pub async fn create_creator_experience_key_rotate(configuration: &configuration:
     }
 }
 
-pub async fn delete_creator_experience_key(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteCreatorExperienceKeyResponse, Error<DeleteCreatorExperienceKeyError>> {
+pub async fn delete_creator_experience_key(configuration: &configuration::Configuration, params: DeleteCreatorExperienceKeyParams) -> Result<crate::models::DeleteCreatorExperienceKeyResponse, Error<DeleteCreatorExperienceKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -171,8 +212,11 @@ pub async fn delete_creator_experience_key(configuration: &configuration::Config
     }
 }
 
-pub async fn get_creator_entitlement(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorEntitlementResponse, Error<GetCreatorEntitlementError>> {
+pub async fn get_creator_entitlement(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorEntitlementResponse, Error<GetCreatorEntitlementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -201,14 +245,25 @@ pub async fn get_creator_entitlement(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_creator_experience_keys(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorExperienceKeysResponse, Error<ListCreatorExperienceKeysError>> {
+pub async fn list_creator_experience_keys(configuration: &configuration::Configuration, params: ListCreatorExperienceKeysParams) -> Result<crate::models::ListCreatorExperienceKeysResponse, Error<ListCreatorExperienceKeysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let include_revoked = params.include_revoked;
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/creator/experience-keys", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = include_revoked {
+        local_var_req_builder = local_var_req_builder.query(&[("includeRevoked", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = experience_id {
+        local_var_req_builder = local_var_req_builder.query(&[("experienceId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }

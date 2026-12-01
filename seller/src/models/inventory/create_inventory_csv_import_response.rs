@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,14 +36,17 @@ pub struct CreateInventoryCsvImportResponse {
     #[serde(rename = "skippedOverLimit")]
     pub skipped_over_limit: f32,
     #[serde(rename = "capacity")]
-    pub capacity: Box<crate::models::CreateInventoryCsvImportResponseCapacity>,
+    pub capacity: Box<crate::models::CreateImportCompetitorResponseCapacity>,
     /// True when nothing was written — a preview pass.
     #[serde(rename = "dryRun")]
     pub dry_run: bool,
+    /// Per-row outcome, in file order — only when the caller asked (`withRows`).
+    #[serde(rename = "rows", skip_serializing_if = "Option::is_none")]
+    pub rows: Option<Vec<crate::models::CreateInventoryCsvImportResponseRows>>,
 }
 
 impl CreateInventoryCsvImportResponse {
-    pub fn new(problems: Vec<crate::models::CreateInventoryCsvImportResponseProblems>, problem_count: f32, max_rows: f32, created: f32, updated: f32, usable: f32, total_rows: f32, listings_created: f32, skipped_over_limit: f32, capacity: crate::models::CreateInventoryCsvImportResponseCapacity, dry_run: bool) -> CreateInventoryCsvImportResponse {
+    pub fn new(problems: Vec<crate::models::CreateInventoryCsvImportResponseProblems>, problem_count: f32, max_rows: f32, created: f32, updated: f32, usable: f32, total_rows: f32, listings_created: f32, skipped_over_limit: f32, capacity: crate::models::CreateImportCompetitorResponseCapacity, dry_run: bool) -> CreateInventoryCsvImportResponse {
         CreateInventoryCsvImportResponse {
             problems,
             problem_count,
@@ -56,6 +59,7 @@ impl CreateInventoryCsvImportResponse {
             skipped_over_limit,
             capacity: Box::new(capacity),
             dry_run,
+            rows: None,
         }
     }
 }

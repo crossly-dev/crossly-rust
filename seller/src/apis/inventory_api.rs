@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,661 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_catalog_match_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCatalogMatchConfirmParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_catalog_match_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCatalogMatchDismissParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryParams {
+    pub create_inventory_request: crate::models::CreateInventoryRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_adjust`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryAdjustParams {
+    pub id: String,
+    pub create_inventory_adjust_request: crate::models::CreateInventoryAdjustRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_bulk_archive`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryBulkArchiveParams {
+    pub create_sale_bulk_delete_request: crate::models::CreateSaleBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_bulk_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryBulkDeleteParams {
+    pub create_inventory_bulk_delete_request: crate::models::CreateInventoryBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_bulk_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryBulkLabelParams {
+    pub create_inventory_bulk_label_request: crate::models::CreateInventoryBulkLabelRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_bulk_restore`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryBulkRestoreParams {
+    pub create_sale_bulk_delete_request: crate::models::CreateSaleBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_catalog_match_refresh`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryCatalogMatchRefreshParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_inventory_csv_export`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryCsvExportParams {
+    pub create_inventory_csv_export_request: Option<crate::models::CreateInventoryCsvExportRequest>
+}
+
+/// struct for passing parameters to the method [`create_inventory_csv_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryCsvImportParams {
+    pub create_inventory_csv_import_request: crate::models::CreateInventoryCsvImportRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_hold_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryHoldReleaseParams {
+    pub hold_id: String,
+    pub create_inventory_hold_release_request: Option<crate::models::CreateInventoryHoldReleaseRequest>
+}
+
+/// struct for passing parameters to the method [`create_inventory_label_print`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryLabelPrintParams {
+    pub create_inventory_label_print_request: Option<crate::models::CreateInventoryLabelPrintRequest>
+}
+
+/// struct for passing parameters to the method [`create_inventory_label_rename`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryLabelRenameParams {
+    pub create_listing_tag_rename_request: crate::models::CreateListingTagRenameRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_merge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryMergeParams {
+    pub create_inventory_merge_request: crate::models::CreateInventoryMergeRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_move`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryMoveParams {
+    pub create_inventory_move_request: crate::models::CreateInventoryMoveRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_stock_count_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryStockCountApplyParams {
+    pub id: String,
+    pub create_inventory_stock_count_apply_request: Option<crate::models::CreateInventoryStockCountApplyRequest>
+}
+
+/// struct for passing parameters to the method [`create_inventory_unit_identifier`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryUnitIdentifierParams {
+    pub id: String,
+    pub create_inventory_unit_identifier_request: crate::models::CreateInventoryUnitIdentifierRequest
+}
+
+/// struct for passing parameters to the method [`create_inventory_unit_lookup`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInventoryUnitLookupParams {
+    pub create_inventory_unit_lookup_request: crate::models::CreateInventoryUnitLookupRequest
+}
+
+/// struct for passing parameters to the method [`create_location`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLocationParams {
+    pub create_location_request: crate::models::CreateLocationRequest
+}
+
+/// struct for passing parameters to the method [`create_restock_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRestockOrderParams {
+    pub create_restock_order_request: crate::models::CreateRestockOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_restock_order_pay_with_funding`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRestockOrderPayWithFundingParams {
+    pub id: String,
+    pub create_restock_order_pay_with_funding_request: crate::models::CreateRestockOrderPayWithFundingRequest
+}
+
+/// struct for passing parameters to the method [`create_restock_order_receive`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRestockOrderReceiveParams {
+    pub id: String,
+    pub create_restock_order_receive_request: crate::models::CreateRestockOrderReceiveRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_deed_lease`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyDeedLeaseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_deed_list`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyDeedListParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_deed_maintenance`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyDeedMaintenanceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_lease_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyLeaseAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_lease_end`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyLeaseEndParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_lease_rent`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyLeaseRentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_listing_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyListingBuyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_listing_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyListingCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_shop_staff_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialShopStaffPayParams {
+    pub grant_id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetClaimParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_owned_upkeep`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetOwnedUpkeepParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_plot_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetPlotBuyParams {
+    pub slug: String,
+    pub number: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_request_found`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetRequestFoundParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteInventoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_location`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLocationParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_restock_order`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteRestockOrderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_spatial_street_plot`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteSpatialStreetPlotParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_game_event_summary`]
+#[derive(Clone, Debug, Default)]
+pub struct GetGameEventSummaryParams {
+    pub event_id: String
+}
+
+/// struct for passing parameters to the method [`get_game_hunt_build`]
+#[derive(Clone, Debug, Default)]
+pub struct GetGameHuntBuildParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_home`]
+#[derive(Clone, Debug, Default)]
+pub struct GetHomeParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_catalog_match`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryCatalogMatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_kit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryKitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_sell_through`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventorySellThroughParams {
+    pub start: Option<String>,
+    pub end: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_inventory_sku_exist`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventorySkuExistParams {
+    pub sku: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_stale`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryStaleParams {
+    pub days: Option<f32>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_inventory_stock_count`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryStockCountParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_stock_count_variance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryStockCountVarianceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inventory_value_history`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInventoryValueHistoryParams {
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_location_content`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLocationContentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_reputation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetReputationParams {
+    pub profile: String
+}
+
+/// struct for passing parameters to the method [`get_restock_order`]
+#[derive(Clone, Debug, Default)]
+pub struct GetRestockOrderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_address`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialAddressParams {
+    pub street: String,
+    pub number: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_auction_public`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialAuctionPublicParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_auction_room`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialAuctionRoomParams {
+    pub scene_id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_employee_config`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialEmployeeConfigParams {
+    pub scene_id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_public`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialPublicParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_scene`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialSceneParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_scene_warehouse`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialSceneWarehouseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_street`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialStreetParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_street_plot_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialStreetPlotQuoteParams {
+    pub slug: String,
+    pub number: String
+}
+
+/// struct for passing parameters to the method [`get_world_room_funnel`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldRoomFunnelParams {
+    pub scene_id: String,
+    pub days: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_world_shelf`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldShelfParams {
+    pub listing_slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_skus_cheapest`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldSkusCheapestParams {
+    pub sku_id: String
+}
+
+/// struct for passing parameters to the method [`list_catalog_matches`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCatalogMatchesParams {
+    pub limit: Option<i32>,
+    /// Keyset cursor: createdAt of the last row seen.
+    pub before: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_game_hunts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListGameHuntsParams {
+    pub place: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    pub search: Option<String>,
+    pub status: Option<String>,
+    /// Physical goods or Web3 assets (NFTs). Omit for both.
+    pub kind: Option<String>,
+    /// Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
+    pub platforms: Option<String>,
+    /// \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+    pub platform_mode: Option<String>,
+    /// \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
+    pub kits: Option<String>,
+    /// Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    pub assignee: Option<String>,
+    /// Exact SKU match: look up the row a supplier product maps to.
+    pub sku: Option<String>,
+    /// Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
+    pub updated_since: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_inventory_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryActivityParams {
+    pub id: String,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_inventory_adjustments`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryAdjustmentsParams {
+    pub reason: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub item_id: Option<String>,
+    pub limit: Option<f32>,
+    pub before: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_inventory_holds`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryHoldsParams {
+    pub id: String,
+    pub history: Option<bool>
+}
+
+/// struct for passing parameters to the method [`list_inventory_ids`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryIdsParams {
+    /// Exact inventory status (e.g. active, archived).
+    pub status: Option<String>,
+    /// Matches the title or brand (case-insensitive substring).
+    pub search: Option<String>,
+    /// Top-level category of a listing the item is on (category.main).
+    pub category: Option<String>,
+    /// Only items with a platform listing on this platform.
+    pub platform: Option<String>,
+    /// Comma-separated labels; an item needs at least one of them.
+    pub labels: Option<String>,
+    /// 'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+    pub kind: Option<String>,
+    /// Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    pub assignee: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_inventory_reorder`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryReorderParams {
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_inventory_stock_counts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryStockCountsParams {
+    pub status: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_inventory_units`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInventoryUnitsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_job_appraisals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListJobAppraisalsParams {
+    pub category: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_job_shifts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListJobShiftsParams {
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_locations`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLocationsParams {
+    /// true = archived locations too.
+    pub archived: Option<bool>
+}
+
+/// struct for passing parameters to the method [`list_restock_orders`]
+#[derive(Clone, Debug, Default)]
+pub struct ListRestockOrdersParams {
+    pub status: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_spatial_auction_room_lots`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialAuctionRoomLotsParams {
+    pub scene_id: String
+}
+
+/// struct for passing parameters to the method [`list_spatial_employee_sessions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialEmployeeSessionsParams {
+    pub since: Option<String>,
+    pub until: Option<String>,
+    pub scene_id: Option<String>,
+    pub unpaid_only: Option<bool>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_spatial_employee_usage`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialEmployeeUsageParams {
+    pub since: Option<String>,
+    pub until: Option<String>,
+    pub scene_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_spatial_moments`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialMomentsParams {
+    pub limit: Option<i32>,
+    pub ready: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_spatial_public_offers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialPublicOffersParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_spatial_scene_movements`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialSceneMovementsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_world_item_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldItemSearchParams {
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_room_wants`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldRoomWantsParams {
+    pub scene_id: String
+}
+
+/// struct for passing parameters to the method [`search_inventory_units`]
+#[derive(Clone, Debug, Default)]
+pub struct SearchInventoryUnitsParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub location_id: Option<String>,
+    pub item_id: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInventoryParams {
+    pub id: String,
+    pub update_inventory_request: crate::models::UpdateInventoryRequest
+}
+
+/// struct for passing parameters to the method [`update_inventory_assignee_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInventoryAssigneeByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_inventory_kit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInventoryKitParams {
+    pub id: String,
+    pub update_inventory_kit_request: crate::models::UpdateInventoryKitRequest
+}
+
+/// struct for passing parameters to the method [`update_location`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLocationParams {
+    pub id: String,
+    pub update_location_request: crate::models::UpdateLocationRequest
+}
+
+/// struct for passing parameters to the method [`update_restock_order`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateRestockOrderParams {
+    pub id: String,
+    pub update_restock_order_request: Option<crate::models::UpdateRestockOrderRequest>
+}
+
+/// struct for passing parameters to the method [`update_spatial_employee_config`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialEmployeeConfigParams {
+    pub update_spatial_employee_config_request: Option<crate::models::UpdateSpatialEmployeeConfigRequest>
+}
+
+/// struct for passing parameters to the method [`update_spatial_shop_staff_wage`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialShopStaffWageParams {
+    pub grant_id: String
+}
 
 
 /// struct for typed errors of method [`create_catalog_match_confirm`]
@@ -45,6 +700,19 @@ pub enum CreateCatalogMatchDismissError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateInventoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_inventory_adjust`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInventoryAdjustError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -158,6 +826,32 @@ pub enum CreateInventoryCsvImportError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_inventory_hold_release`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInventoryHoldReleaseError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_inventory_label_print`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInventoryLabelPrintError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_inventory_label_rename`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -184,6 +878,32 @@ pub enum CreateInventoryMergeError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_inventory_move`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInventoryMoveError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_inventory_stock_count_apply`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInventoryStockCountApplyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_inventory_unit_identifier`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -201,6 +921,58 @@ pub enum CreateInventoryUnitIdentifierError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateInventoryUnitLookupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_location`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLocationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_restock_order`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateRestockOrderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_restock_order_pay_with_funding`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateRestockOrderPayWithFundingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_restock_order_receive`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateRestockOrderReceiveError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -405,10 +1177,10 @@ pub enum DeleteInventoryError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`delete_spatial_street_plot`]
+/// struct for typed errors of method [`delete_location`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum DeleteSpatialStreetPlotError {
+pub enum DeleteLocationError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -418,10 +1190,23 @@ pub enum DeleteSpatialStreetPlotError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`get_analytic_inventory`]
+/// struct for typed errors of method [`delete_restock_order`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum GetAnalyticInventoryError {
+pub enum DeleteRestockOrderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_spatial_street_plot`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSpatialStreetPlotError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -548,10 +1333,36 @@ pub enum GetInventoryFacetError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_inventory_kit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInventoryKitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_inventory_label`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetInventoryLabelError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_inventory_label_print_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInventoryLabelPrintSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -600,10 +1411,62 @@ pub enum GetInventorySkuExistError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_inventory_stale`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInventoryStaleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_inventory_stock_count`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInventoryStockCountError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_inventory_stock_count_variance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInventoryStockCountVarianceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_inventory_value_history`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetInventoryValueHistoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_location_content`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLocationContentError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -656,6 +1519,19 @@ pub enum GetReputationError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetReputationMineError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_restock_order`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetRestockOrderError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1029,10 +1905,75 @@ pub enum ListInventoryActivityError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_inventory_adjustments`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListInventoryAdjustmentsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_inventory_hold_issues`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListInventoryHoldIssuesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_inventory_holds`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListInventoryHoldsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_inventory_ids`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListInventoryIdsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_inventory_reorder`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListInventoryReorderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_inventory_stock_counts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListInventoryStockCountsError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1081,10 +2022,36 @@ pub enum ListJobShiftsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_locations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLocationsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_main_stage_events`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListMainStageEventsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_restock_orders`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListRestockOrdersError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1328,10 +2295,101 @@ pub enum ListWorldRoomWantsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`search_inventory_units`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum SearchInventoryUnitsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_inventory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateInventoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_inventory_assignee`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInventoryAssigneeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_inventory_assignee_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInventoryAssigneeByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_inventory_kit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInventoryKitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_inventory_label_print_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInventoryLabelPrintSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_location`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLocationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_restock_order`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateRestockOrderError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1368,8 +2426,12 @@ pub enum UpdateSpatialShopStaffWageError {
 }
 
 
-pub async fn create_catalog_match_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCatalogMatchConfirmResponse, Error<CreateCatalogMatchConfirmError>> {
+pub async fn create_catalog_match_confirm(configuration: &configuration::Configuration, params: CreateCatalogMatchConfirmParams) -> Result<crate::models::CreateCatalogMatchConfirmResponse, Error<CreateCatalogMatchConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1398,8 +2460,12 @@ pub async fn create_catalog_match_confirm(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_catalog_match_dismiss(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCatalogMatchConfirmResponse, Error<CreateCatalogMatchDismissError>> {
+pub async fn create_catalog_match_dismiss(configuration: &configuration::Configuration, params: CreateCatalogMatchDismissParams) -> Result<crate::models::CreateCatalogMatchConfirmResponse, Error<CreateCatalogMatchDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1428,8 +2494,12 @@ pub async fn create_catalog_match_dismiss(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryResponse, Error<CreateInventoryError>> {
+pub async fn create_inventory(configuration: &configuration::Configuration, params: CreateInventoryParams) -> Result<crate::models::CreateInventoryResponse, Error<CreateInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_request = params.create_inventory_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1442,6 +2512,7 @@ pub async fn create_inventory(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1458,8 +2529,49 @@ pub async fn create_inventory(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn create_inventory_bulk_archive(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryBulkArchiveResponse, Error<CreateInventoryBulkArchiveError>> {
+/// Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+pub async fn create_inventory_adjust(configuration: &configuration::Configuration, params: CreateInventoryAdjustParams) -> Result<crate::models::CreateInventoryAdjustResponse, Error<CreateInventoryAdjustError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inventory_adjust_request = params.create_inventory_adjust_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/{id}/adjust", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_adjust_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateInventoryAdjustError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_inventory_bulk_archive(configuration: &configuration::Configuration, params: CreateInventoryBulkArchiveParams) -> Result<crate::models::CreateInventoryBulkArchiveResponse, Error<CreateInventoryBulkArchiveError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sale_bulk_delete_request = params.create_sale_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1472,6 +2584,7 @@ pub async fn create_inventory_bulk_archive(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sale_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1488,8 +2601,12 @@ pub async fn create_inventory_bulk_archive(configuration: &configuration::Config
     }
 }
 
-pub async fn create_inventory_bulk_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryBulkDeleteResponse, Error<CreateInventoryBulkDeleteError>> {
+pub async fn create_inventory_bulk_delete(configuration: &configuration::Configuration, params: CreateInventoryBulkDeleteParams) -> Result<crate::models::CreateInventoryBulkDeleteResponse, Error<CreateInventoryBulkDeleteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_bulk_delete_request = params.create_inventory_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1502,6 +2619,7 @@ pub async fn create_inventory_bulk_delete(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1518,8 +2636,12 @@ pub async fn create_inventory_bulk_delete(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_inventory_bulk_label(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkUpdateResponse, Error<CreateInventoryBulkLabelError>> {
+pub async fn create_inventory_bulk_label(configuration: &configuration::Configuration, params: CreateInventoryBulkLabelParams) -> Result<crate::models::CreateInventoryBulkLabelResponse, Error<CreateInventoryBulkLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_bulk_label_request = params.create_inventory_bulk_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1532,6 +2654,7 @@ pub async fn create_inventory_bulk_label(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_bulk_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1549,8 +2672,11 @@ pub async fn create_inventory_bulk_label(configuration: &configuration::Configur
 }
 
 /// Two bodies. {ids, mode: \"set\"|\"increase\"|\"decrease\", value, syncMarketplaces?} applies one value to every id. {mode: \"set\", items: [{id, quantity}], syncMarketplaces?} sets each item to its own quantity (1-5000 items, each id once; a repeated id, more than 5000 items, or a body mixing items with ids/value is a 400 naming both shapes). The value is the AVAILABLE stock (reserved units of open orders are kept). Stock changes at once; live listings are pushed in the background against the returned bulkJobId (anything dropping to 0 is delisted). Response: {affected, skipped, bulkJobId?}: skipped = ids that did not move (already at that number, or not yours). Send an Idempotency-Key to retry safely.
-pub async fn create_inventory_bulk_quantity(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryBulkQuantityResponse, Error<CreateInventoryBulkQuantityError>> {
+pub async fn create_inventory_bulk_quantity(configuration: &configuration::Configuration) -> Result<crate::models::CreateInventoryBulkQuantityResponse, Error<CreateInventoryBulkQuantityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1579,8 +2705,12 @@ pub async fn create_inventory_bulk_quantity(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_inventory_bulk_restore(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryBulkRestoreResponse, Error<CreateInventoryBulkRestoreError>> {
+pub async fn create_inventory_bulk_restore(configuration: &configuration::Configuration, params: CreateInventoryBulkRestoreParams) -> Result<crate::models::CreateInventoryBulkRestoreResponse, Error<CreateInventoryBulkRestoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sale_bulk_delete_request = params.create_sale_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1593,6 +2723,7 @@ pub async fn create_inventory_bulk_restore(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sale_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1609,8 +2740,12 @@ pub async fn create_inventory_bulk_restore(configuration: &configuration::Config
     }
 }
 
-pub async fn create_inventory_catalog_match_refresh(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInventoryCatalogMatchRefreshResponse, Error<CreateInventoryCatalogMatchRefreshError>> {
+pub async fn create_inventory_catalog_match_refresh(configuration: &configuration::Configuration, params: CreateInventoryCatalogMatchRefreshParams) -> Result<crate::models::CreateInventoryCatalogMatchRefreshResponse, Error<CreateInventoryCatalogMatchRefreshError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1639,8 +2774,12 @@ pub async fn create_inventory_catalog_match_refresh(configuration: &configuratio
     }
 }
 
-pub async fn create_inventory_csv_export(configuration: &configuration::Configuration, ) -> Result<String, Error<CreateInventoryCsvExportError>> {
+pub async fn create_inventory_csv_export(configuration: &configuration::Configuration, params: CreateInventoryCsvExportParams) -> Result<String, Error<CreateInventoryCsvExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_csv_export_request = params.create_inventory_csv_export_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1653,6 +2792,7 @@ pub async fn create_inventory_csv_export(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_csv_export_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1669,8 +2809,12 @@ pub async fn create_inventory_csv_export(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_inventory_csv_import(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryCsvImportResponse, Error<CreateInventoryCsvImportError>> {
+pub async fn create_inventory_csv_import(configuration: &configuration::Configuration, params: CreateInventoryCsvImportParams) -> Result<crate::models::CreateInventoryCsvImportResponse, Error<CreateInventoryCsvImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_csv_import_request = params.create_inventory_csv_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1683,6 +2827,7 @@ pub async fn create_inventory_csv_import(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_csv_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1699,8 +2844,85 @@ pub async fn create_inventory_csv_import(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_inventory_label_rename(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdatedResponse, Error<CreateInventoryLabelRenameError>> {
+/// Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+pub async fn create_inventory_hold_release(configuration: &configuration::Configuration, params: CreateInventoryHoldReleaseParams) -> Result<crate::models::CreateInventoryHoldReleaseResponse, Error<CreateInventoryHoldReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hold_id = params.hold_id;
+    let create_inventory_hold_release_request = params.create_inventory_hold_release_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/holds/{holdId}/release", local_var_configuration.base_path, holdId=crate::apis::urlencode(hold_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_hold_release_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateInventoryHoldReleaseError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+pub async fn create_inventory_label_print(configuration: &configuration::Configuration, params: CreateInventoryLabelPrintParams) -> Result<crate::models::CreateInventoryLabelPrintResponse, Error<CreateInventoryLabelPrintError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_label_print_request = params.create_inventory_label_print_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/labels/print", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_label_print_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateInventoryLabelPrintError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_inventory_label_rename(configuration: &configuration::Configuration, params: CreateInventoryLabelRenameParams) -> Result<crate::models::UpdatedResponse, Error<CreateInventoryLabelRenameError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_tag_rename_request = params.create_listing_tag_rename_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1713,6 +2935,7 @@ pub async fn create_inventory_label_rename(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_tag_rename_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1729,8 +2952,12 @@ pub async fn create_inventory_label_rename(configuration: &configuration::Config
     }
 }
 
-pub async fn create_inventory_merge(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryMergeResponse, Error<CreateInventoryMergeError>> {
+pub async fn create_inventory_merge(configuration: &configuration::Configuration, params: CreateInventoryMergeParams) -> Result<crate::models::CreateInventoryMergeResponse, Error<CreateInventoryMergeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_merge_request = params.create_inventory_merge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1743,6 +2970,7 @@ pub async fn create_inventory_merge(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_merge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1759,9 +2987,87 @@ pub async fn create_inventory_merge(configuration: &configuration::Configuration
     }
 }
 
-/// Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
-pub async fn create_inventory_unit_identifier(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInventoryUnitIdentifierResponse, Error<CreateInventoryUnitIdentifierError>> {
+/// Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+pub async fn create_inventory_move(configuration: &configuration::Configuration, params: CreateInventoryMoveParams) -> Result<crate::models::CreateInventoryMoveResponse, Error<CreateInventoryMoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_move_request = params.create_inventory_move_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/move", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_move_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateInventoryMoveError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+pub async fn create_inventory_stock_count_apply(configuration: &configuration::Configuration, params: CreateInventoryStockCountApplyParams) -> Result<crate::models::CreateInventoryStockCountApplyResponse, Error<CreateInventoryStockCountApplyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inventory_stock_count_apply_request = params.create_inventory_stock_count_apply_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/stock-counts/{id}/apply", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_stock_count_apply_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateInventoryStockCountApplyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
+pub async fn create_inventory_unit_identifier(configuration: &configuration::Configuration, params: CreateInventoryUnitIdentifierParams) -> Result<crate::models::CreateInventoryUnitIdentifierResponse, Error<CreateInventoryUnitIdentifierError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inventory_unit_identifier_request = params.create_inventory_unit_identifier_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1774,6 +3080,7 @@ pub async fn create_inventory_unit_identifier(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_unit_identifier_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1790,9 +3097,13 @@ pub async fn create_inventory_unit_identifier(configuration: &configuration::Con
     }
 }
 
-/// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
-pub async fn create_inventory_unit_lookup(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInventoryUnitLookupResponse, Error<CreateInventoryUnitLookupError>> {
+/// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
+pub async fn create_inventory_unit_lookup(configuration: &configuration::Configuration, params: CreateInventoryUnitLookupParams) -> Result<crate::models::CreateInventoryUnitLookupResponse, Error<CreateInventoryUnitLookupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inventory_unit_lookup_request = params.create_inventory_unit_lookup_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1805,6 +3116,7 @@ pub async fn create_inventory_unit_lookup(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_unit_lookup_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1821,9 +3133,159 @@ pub async fn create_inventory_unit_lookup(configuration: &configuration::Configu
     }
 }
 
-/// Body `{ rentWeeklyCents }` ($1-$5,000). The plot must be vacant and its maintenance current. Terms freeze when a tenant accepts.
-pub async fn create_spatial_property_deed_lease(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyDeedLeaseResponse, Error<CreateSpatialPropertyDeedLeaseError>> {
+/// `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+pub async fn create_location(configuration: &configuration::Configuration, params: CreateLocationParams) -> Result<crate::models::LocationResponse, Error<CreateLocationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_location_request = params.create_location_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/locations", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_location_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLocationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+pub async fn create_restock_order(configuration: &configuration::Configuration, params: CreateRestockOrderParams) -> Result<crate::models::CreateRestockOrderResponse, Error<CreateRestockOrderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_restock_order_request = params.create_restock_order_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_restock_order_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateRestockOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+pub async fn create_restock_order_pay_with_funding(configuration: &configuration::Configuration, params: CreateRestockOrderPayWithFundingParams) -> Result<crate::models::CreateRestockOrderPayWithFundingResponse, Error<CreateRestockOrderPayWithFundingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_restock_order_pay_with_funding_request = params.create_restock_order_pay_with_funding_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders/{id}/pay-with-funding", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_restock_order_pay_with_funding_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateRestockOrderPayWithFundingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+pub async fn create_restock_order_receive(configuration: &configuration::Configuration, params: CreateRestockOrderReceiveParams) -> Result<crate::models::CreateRestockOrderReceiveResponse, Error<CreateRestockOrderReceiveError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_restock_order_receive_request = params.create_restock_order_receive_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders/{id}/receive", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_restock_order_receive_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateRestockOrderReceiveError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ rentWeeklyCents }` ($1-$5,000). The plot must be vacant and its maintenance current. Terms freeze when a tenant accepts.
+pub async fn create_spatial_property_deed_lease(configuration: &configuration::Configuration, params: CreateSpatialPropertyDeedLeaseParams) -> Result<crate::models::CreateSpatialPropertyDeedLeaseResponse, Error<CreateSpatialPropertyDeedLeaseError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1853,8 +3315,12 @@ pub async fn create_spatial_property_deed_lease(configuration: &configuration::C
 }
 
 /// Body `{ priceCents }` ($1-$100,000). The deed's maintenance must be current. A lease on it carries on with the buyer.
-pub async fn create_spatial_property_deed_list(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyDeedListResponse, Error<CreateSpatialPropertyDeedListError>> {
+pub async fn create_spatial_property_deed_list(configuration: &configuration::Configuration, params: CreateSpatialPropertyDeedListParams) -> Result<crate::models::CreateSpatialPropertyDeedListResponse, Error<CreateSpatialPropertyDeedListError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1884,8 +3350,12 @@ pub async fn create_spatial_property_deed_list(configuration: &configuration::Co
 }
 
 /// Body `{ weeks }` (1-12). Extends `paidThrough` from the later of now and the current date.
-pub async fn create_spatial_property_deed_maintenance(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyDeedMaintenanceResponse, Error<CreateSpatialPropertyDeedMaintenanceError>> {
+pub async fn create_spatial_property_deed_maintenance(configuration: &configuration::Configuration, params: CreateSpatialPropertyDeedMaintenanceParams) -> Result<crate::models::CreateSpatialPropertyDeedMaintenanceResponse, Error<CreateSpatialPropertyDeedMaintenanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1915,8 +3385,12 @@ pub async fn create_spatial_property_deed_maintenance(configuration: &configurat
 }
 
 /// Pays the first week to the owner from your EARNED CBX and moves your (public) shop onto the plot.
-pub async fn create_spatial_property_lease_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldMarketPlotRentResponse, Error<CreateSpatialPropertyLeaseAcceptError>> {
+pub async fn create_spatial_property_lease_accept(configuration: &configuration::Configuration, params: CreateSpatialPropertyLeaseAcceptParams) -> Result<crate::models::CreateWorldMarketPlotRentResponse, Error<CreateSpatialPropertyLeaseAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1946,8 +3420,12 @@ pub async fn create_spatial_property_lease_accept(configuration: &configuration:
 }
 
 /// The tenant's showroom leaves the plot.
-pub async fn create_spatial_property_lease_end(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyLeaseEndResponse, Error<CreateSpatialPropertyLeaseEndError>> {
+pub async fn create_spatial_property_lease_end(configuration: &configuration::Configuration, params: CreateSpatialPropertyLeaseEndParams) -> Result<crate::models::CreateSpatialPropertyLeaseEndResponse, Error<CreateSpatialPropertyLeaseEndError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1977,8 +3455,12 @@ pub async fn create_spatial_property_lease_end(configuration: &configuration::Co
 }
 
 /// Body `{ weeks }` (1-12). While the owner's deed is delinquent rent is WAIVED (`waived: true`), never collected.
-pub async fn create_spatial_property_lease_rent(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyLeaseRentResponse, Error<CreateSpatialPropertyLeaseRentError>> {
+pub async fn create_spatial_property_lease_rent(configuration: &configuration::Configuration, params: CreateSpatialPropertyLeaseRentParams) -> Result<crate::models::CreateSpatialPropertyLeaseRentResponse, Error<CreateSpatialPropertyLeaseRentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2008,8 +3490,12 @@ pub async fn create_spatial_property_lease_rent(configuration: &configuration::C
 }
 
 /// Pays the asking price from your EARNED CBX to the seller (Crossly takes the 2% skim). The deed, its maintenance clock and any lease pass to you; your shop moves onto the plot if it is vacant. 409 if it has just sold.
-pub async fn create_spatial_property_listing_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialPropertyListingBuyResponse, Error<CreateSpatialPropertyListingBuyError>> {
+pub async fn create_spatial_property_listing_buy(configuration: &configuration::Configuration, params: CreateSpatialPropertyListingBuyParams) -> Result<crate::models::CreateSpatialPropertyListingBuyResponse, Error<CreateSpatialPropertyListingBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2039,8 +3525,12 @@ pub async fn create_spatial_property_listing_buy(configuration: &configuration::
 }
 
 /// Only a listing nobody is buying right now.
-pub async fn create_spatial_property_listing_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<CreateSpatialPropertyListingCancelError>> {
+pub async fn create_spatial_property_listing_cancel(configuration: &configuration::Configuration, params: CreateSpatialPropertyListingCancelParams) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<CreateSpatialPropertyListingCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2070,8 +3560,12 @@ pub async fn create_spatial_property_listing_cancel(configuration: &configuratio
 }
 
 /// Body `{ weeks }` (1-4). Paid from your EARNED CBX to theirs. 403 while paying staff is not open.
-pub async fn create_spatial_shop_staff_pay(configuration: &configuration::Configuration, grant_id: &str) -> Result<crate::models::CreateSpatialShopStaffPayResponse, Error<CreateSpatialShopStaffPayError>> {
+pub async fn create_spatial_shop_staff_pay(configuration: &configuration::Configuration, params: CreateSpatialShopStaffPayParams) -> Result<crate::models::CreateSpatialShopStaffPayResponse, Error<CreateSpatialShopStaffPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let grant_id = params.grant_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2101,8 +3595,12 @@ pub async fn create_spatial_shop_staff_pay(configuration: &configuration::Config
 }
 
 /// Seats your shop on the lowest vacant plot of an OPEN street and returns its `index` and `address`; calling it again returns the plot you already have. Your shop must be public (400 otherwise). A street that takes shops by application or invitation answers 400; a full street you do not own answers 409. Main Street grows instead of filling.
-pub async fn create_spatial_street_claim(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateSpatialStreetClaimResponse, Error<CreateSpatialStreetClaimError>> {
+pub async fn create_spatial_street_claim(configuration: &configuration::Configuration, params: CreateSpatialStreetClaimParams) -> Result<crate::models::CreateSpatialStreetClaimResponse, Error<CreateSpatialStreetClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2132,8 +3630,12 @@ pub async fn create_spatial_street_claim(configuration: &configuration::Configur
 }
 
 /// Body `{ weeks }` (1-12). Extends `paidThrough` from the later of now and the current date.
-pub async fn create_spatial_street_owned_upkeep(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialStreetOwnedUpkeepResponse, Error<CreateSpatialStreetOwnedUpkeepError>> {
+pub async fn create_spatial_street_owned_upkeep(configuration: &configuration::Configuration, params: CreateSpatialStreetOwnedUpkeepParams) -> Result<crate::models::CreateSpatialStreetOwnedUpkeepResponse, Error<CreateSpatialStreetOwnedUpkeepError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2163,8 +3665,13 @@ pub async fn create_spatial_street_owned_upkeep(configuration: &configuration::C
 }
 
 /// Pays the quoted price from your EARNED CBX at spot and moves your shop onto the plot. Includes the first weeks of maintenance. 409 if the plot is taken or was just bought; 403 while property is not open.
-pub async fn create_spatial_street_plot_buy(configuration: &configuration::Configuration, slug: &str, number: &str) -> Result<crate::models::CreateSpatialStreetPlotBuyResponse, Error<CreateSpatialStreetPlotBuyError>> {
+pub async fn create_spatial_street_plot_buy(configuration: &configuration::Configuration, params: CreateSpatialStreetPlotBuyParams) -> Result<crate::models::CreateSpatialStreetPlotBuyResponse, Error<CreateSpatialStreetPlotBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let number = params.number;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2194,8 +3701,11 @@ pub async fn create_spatial_street_plot_buy(configuration: &configuration::Confi
 }
 
 /// Body `{ name, slug?, admission? }`. Free: the name (3-32 letters, numbers, spaces and ' & . -) and its web address (derived from the name when omitted) are held for Crossly's review. Crossly's own streets and room addresses are never available. You need a public shop, and hold one street at most. 409 when the address is taken or you already hold one.
-pub async fn create_spatial_street_request(configuration: &configuration::Configuration, ) -> Result<crate::models::SpatialStreetResponse, Error<CreateSpatialStreetRequestError>> {
+pub async fn create_spatial_street_request(configuration: &configuration::Configuration) -> Result<crate::models::SpatialStreetResponse, Error<CreateSpatialStreetRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2225,8 +3735,12 @@ pub async fn create_spatial_street_request(configuration: &configuration::Config
 }
 
 /// Pays the founding premium from your EARNED CBX at spot and opens the street: its plots exist, the first weeks of upkeep are included, and your shop stands on it. 403 \"CBX opens at mint\" until the token is live; 409 before approval.
-pub async fn create_spatial_street_request_found(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SpatialStreetResponse, Error<CreateSpatialStreetRequestFoundError>> {
+pub async fn create_spatial_street_request_found(configuration: &configuration::Configuration, params: CreateSpatialStreetRequestFoundParams) -> Result<crate::models::SpatialStreetResponse, Error<CreateSpatialStreetRequestFoundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2255,8 +3769,12 @@ pub async fn create_spatial_street_request_found(configuration: &configuration::
     }
 }
 
-pub async fn delete_inventory(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteInventoryError>> {
+pub async fn delete_inventory(configuration: &configuration::Configuration, params: DeleteInventoryParams) -> Result<crate::models::OkResponse, Error<DeleteInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2285,9 +3803,83 @@ pub async fn delete_inventory(configuration: &configuration::Configuration, id: 
     }
 }
 
-/// The plot goes vacant and its address may be taken by another shop. `left: false` when your shop was not on it.
-pub async fn delete_spatial_street_plot(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<DeleteSpatialStreetPlotError>> {
+/// Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+pub async fn delete_location(configuration: &configuration::Configuration, params: DeleteLocationParams) -> Result<crate::models::LocationResponse, Error<DeleteLocationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/locations/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteLocationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// A sent order is closed instead (409 `restock_order_locked`).
+pub async fn delete_restock_order(configuration: &configuration::Configuration, params: DeleteRestockOrderParams) -> Result<crate::models::DeleteWorldOutfitResponse, Error<DeleteRestockOrderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteRestockOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// The plot goes vacant and its address may be taken by another shop. `left: false` when your shop was not on it.
+pub async fn delete_spatial_street_plot(configuration: &configuration::Configuration, params: DeleteSpatialStreetPlotParams) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<DeleteSpatialStreetPlotError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2316,74 +3908,12 @@ pub async fn delete_spatial_street_plot(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_analytic_inventory(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, maturity: Option<i32>) -> Result<crate::models::GetAnalyticInventoryResponse, Error<GetAnalyticInventoryError>> {
+pub async fn get_game_event_summary(configuration: &configuration::Configuration, params: GetGameEventSummaryParams) -> Result<crate::models::GetGameEventSummaryResponse, Error<GetGameEventSummaryError>> {
     let local_var_configuration = configuration;
 
-    let local_var_client = &local_var_configuration.client;
+    // unbox the parameters
+    let event_id = params.event_id;
 
-    let local_var_uri_str = format!("{}/v1/analytics/inventory", local_var_configuration.base_path);
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
-
-    if let Some(ref local_var_str) = range {
-        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = from {
-        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = to {
-        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = compare {
-        local_var_req_builder = local_var_req_builder.query(&[("compare", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = cmp_from {
-        local_var_req_builder = local_var_req_builder.query(&[("cmpFrom", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = cmp_to {
-        local_var_req_builder = local_var_req_builder.query(&[("cmpTo", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = labels {
-        local_var_req_builder = local_var_req_builder.query(&[("labels", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = platforms {
-        local_var_req_builder = local_var_req_builder.query(&[("platforms", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = category {
-        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = brand {
-        local_var_req_builder = local_var_req_builder.query(&[("brand", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = tz {
-        local_var_req_builder = local_var_req_builder.query(&[("tz", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_str) = maturity {
-        local_var_req_builder = local_var_req_builder.query(&[("maturity", &local_var_str.to_string())]);
-    }
-    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
-        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
-    }
-    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
-        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
-    };
-
-    let local_var_req = local_var_req_builder.build()?;
-    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
-
-    let local_var_status = local_var_resp.status();
-    let local_var_content = local_var_resp.text().await?;
-
-    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
-        serde_json::from_str(&local_var_content).map_err(Error::from)
-    } else {
-        let local_var_entity: Option<GetAnalyticInventoryError> = serde_json::from_str(&local_var_content).ok();
-        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
-        Err(Error::ResponseError(local_var_error))
-    }
-}
-
-pub async fn get_game_event_summary(configuration: &configuration::Configuration, event_id: &str) -> Result<crate::models::GetGameEventSummaryResponse, Error<GetGameEventSummaryError>> {
-    let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2412,8 +3942,12 @@ pub async fn get_game_event_summary(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_game_hunt_build(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetGameHuntBuildResponse, Error<GetGameHuntBuildError>> {
+pub async fn get_game_hunt_build(configuration: &configuration::Configuration, params: GetGameHuntBuildParams) -> Result<crate::models::GetGameHuntBuildResponse, Error<GetGameHuntBuildError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2442,8 +3976,11 @@ pub async fn get_game_hunt_build(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_game_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetGameLeaderboardResponse, Error<GetGameLeaderboardError>> {
+pub async fn get_game_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::GetGameLeaderboardResponse, Error<GetGameLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2472,8 +4009,12 @@ pub async fn get_game_leaderboard(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_home(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetHomeResponse, Error<GetHomeError>> {
+pub async fn get_home(configuration: &configuration::Configuration, params: GetHomeParams) -> Result<crate::models::GetHomeResponse, Error<GetHomeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2502,8 +4043,11 @@ pub async fn get_home(configuration: &configuration::Configuration, slug: &str) 
     }
 }
 
-pub async fn get_home_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetHomeResponse, Error<GetHomeMineError>> {
+pub async fn get_home_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetHomeResponse, Error<GetHomeMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2532,8 +4076,12 @@ pub async fn get_home_mine(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn get_inventory(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetInventoryResponse, Error<GetInventoryError>> {
+pub async fn get_inventory(configuration: &configuration::Configuration, params: GetInventoryParams) -> Result<crate::models::GetInventoryResponse, Error<GetInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2562,8 +4110,11 @@ pub async fn get_inventory(configuration: &configuration::Configuration, id: &st
     }
 }
 
-pub async fn get_inventory_aging(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInventoryAgingResponse, Error<GetInventoryAgingError>> {
+pub async fn get_inventory_aging(configuration: &configuration::Configuration) -> Result<crate::models::GetInventoryAgingResponse, Error<GetInventoryAgingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2592,8 +4143,12 @@ pub async fn get_inventory_aging(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_inventory_catalog_match(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetInventoryCatalogMatchResponse, Error<GetInventoryCatalogMatchError>> {
+pub async fn get_inventory_catalog_match(configuration: &configuration::Configuration, params: GetInventoryCatalogMatchParams) -> Result<crate::models::GetInventoryCatalogMatchResponse, Error<GetInventoryCatalogMatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2622,8 +4177,11 @@ pub async fn get_inventory_catalog_match(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_inventory_facet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetListingFacetResponse, Error<GetInventoryFacetError>> {
+pub async fn get_inventory_facet(configuration: &configuration::Configuration) -> Result<crate::models::GetListingFacetResponse, Error<GetInventoryFacetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2652,8 +4210,46 @@ pub async fn get_inventory_facet(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_inventory_label(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInventoryLabelResponse, Error<GetInventoryLabelError>> {
+/// A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+pub async fn get_inventory_kit(configuration: &configuration::Configuration, params: GetInventoryKitParams) -> Result<crate::models::GetInventoryKitResponse, Error<GetInventoryKitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/{id}/kit", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInventoryKitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_inventory_label(configuration: &configuration::Configuration) -> Result<crate::models::GetInventoryLabelResponse, Error<GetInventoryLabelError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2682,8 +4278,45 @@ pub async fn get_inventory_label(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_inventory_label_stat(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInventoryLabelStatResponse, Error<GetInventoryLabelStatError>> {
+/// What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+pub async fn get_inventory_label_print_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetInventoryLabelPrintSettingResponse, Error<GetInventoryLabelPrintSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/labels/print-settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInventoryLabelPrintSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_inventory_label_stat(configuration: &configuration::Configuration) -> Result<crate::models::GetInventoryLabelStatResponse, Error<GetInventoryLabelStatError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2712,14 +4345,25 @@ pub async fn get_inventory_label_stat(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_inventory_sell_through(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInventorySellThroughResponse, Error<GetInventorySellThroughError>> {
+pub async fn get_inventory_sell_through(configuration: &configuration::Configuration, params: GetInventorySellThroughParams) -> Result<crate::models::GetInventorySellThroughResponse, Error<GetInventorySellThroughError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let start = params.start;
+    let end = params.end;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/inventory/sell-through", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = start {
+        local_var_req_builder = local_var_req_builder.query(&[("start", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = end {
+        local_var_req_builder = local_var_req_builder.query(&[("end", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -2742,8 +4386,12 @@ pub async fn get_inventory_sell_through(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_inventory_sku_exist(configuration: &configuration::Configuration, sku: &str) -> Result<crate::models::GetListingSkuExistResponse, Error<GetInventorySkuExistError>> {
+pub async fn get_inventory_sku_exist(configuration: &configuration::Configuration, params: GetInventorySkuExistParams) -> Result<crate::models::GetListingSkuExistResponse, Error<GetInventorySkuExistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let sku = params.sku;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2773,14 +4421,136 @@ pub async fn get_inventory_sku_exist(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_inventory_value_history(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInventoryValueHistoryResponse, Error<GetInventoryValueHistoryError>> {
+pub async fn get_inventory_stale(configuration: &configuration::Configuration, params: GetInventoryStaleParams) -> Result<crate::models::GetInventoryStaleResponse, Error<GetInventoryStaleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/stale", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInventoryStaleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+pub async fn get_inventory_stock_count(configuration: &configuration::Configuration, params: GetInventoryStockCountParams) -> Result<crate::models::GetInventoryStockCountResponse, Error<GetInventoryStockCountError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/stock-counts/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInventoryStockCountError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+pub async fn get_inventory_stock_count_variance(configuration: &configuration::Configuration, params: GetInventoryStockCountVarianceParams) -> Result<crate::models::GetInventoryStockCountVarianceResponse, Error<GetInventoryStockCountVarianceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/stock-counts/{id}/variance", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInventoryStockCountVarianceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_inventory_value_history(configuration: &configuration::Configuration, params: GetInventoryValueHistoryParams) -> Result<crate::models::GetInventoryValueHistoryResponse, Error<GetInventoryValueHistoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/inventory/value-history", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -2803,8 +4573,46 @@ pub async fn get_inventory_value_history(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_main_stage(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMainStageResponse, Error<GetMainStageError>> {
+/// The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+pub async fn get_location_content(configuration: &configuration::Configuration, params: GetLocationContentParams) -> Result<crate::models::GetLocationContentResponse, Error<GetLocationContentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/locations/{id}/contents", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLocationContentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_main_stage(configuration: &configuration::Configuration) -> Result<crate::models::GetMainStageResponse, Error<GetMainStageError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2833,8 +4641,11 @@ pub async fn get_main_stage(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_pet_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPetMineResponse, Error<GetPetMineError>> {
+pub async fn get_pet_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetPetMineResponse, Error<GetPetMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2863,8 +4674,12 @@ pub async fn get_pet_mine(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn get_reputation(configuration: &configuration::Configuration, profile: &str) -> Result<crate::models::GetReputationResponse, Error<GetReputationError>> {
+pub async fn get_reputation(configuration: &configuration::Configuration, params: GetReputationParams) -> Result<crate::models::GetReputationResponse, Error<GetReputationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let profile = params.profile;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2893,8 +4708,11 @@ pub async fn get_reputation(configuration: &configuration::Configuration, profil
     }
 }
 
-pub async fn get_reputation_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetReputationMineResponse, Error<GetReputationMineError>> {
+pub async fn get_reputation_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetReputationMineResponse, Error<GetReputationMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2923,9 +4741,49 @@ pub async fn get_reputation_mine(configuration: &configuration::Configuration, )
     }
 }
 
-/// Resolves `<street>/<number>` to the shop's `publicSlug` and `name`. 404 when the plot is vacant or its shop is not public.
-pub async fn get_spatial_address(configuration: &configuration::Configuration, street: &str, number: &str) -> Result<crate::models::GetSpatialAddressResponse, Error<GetSpatialAddressError>> {
+/// Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+pub async fn get_restock_order(configuration: &configuration::Configuration, params: GetRestockOrderParams) -> Result<crate::models::GetRestockOrderResponse, Error<GetRestockOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetRestockOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Resolves `<street>/<number>` to the shop's `publicSlug` and `name`. 404 when the plot is vacant or its shop is not public.
+pub async fn get_spatial_address(configuration: &configuration::Configuration, params: GetSpatialAddressParams) -> Result<crate::models::GetSpatialAddressResponse, Error<GetSpatialAddressError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let street = params.street;
+    let number = params.number;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2955,8 +4813,12 @@ pub async fn get_spatial_address(configuration: &configuration::Configuration, s
 }
 
 /// The bridge between the public room directory and this auction surface: /api/v1/spatial/public hands out SLUGS, while everything else here is keyed by scene id, and the two are deliberately not interchangeable. Resolves `public` rooms ONLY — an `unlisted` room is a bearer link, and crowd-shaped features stay off in those — so a slug that works on /api/v1/spatial/public/{slug} may still answer 404 here. The reply carries the `sceneId` you then pass to the room state, lots and bid endpoints. Same reading rules as the room state: amounts in CENTS, `minimumNextBidCents` rather than your own arithmetic, no reserve amount.
-pub async fn get_spatial_auction_public(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetSpatialAuctionPublicResponse, Error<GetSpatialAuctionPublicError>> {
+pub async fn get_spatial_auction_public(configuration: &configuration::Configuration, params: GetSpatialAuctionPublicParams) -> Result<crate::models::GetSpatialAuctionPublicResponse, Error<GetSpatialAuctionPublicError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2986,8 +4848,12 @@ pub async fn get_spatial_auction_public(configuration: &configuration::Configura
 }
 
 /// Serves whoever may ENTER the room, not only its owner — a saleroom restricted to the host would leave every visitor polling a 404 while standing in it. `hosting: false` with a null `auction` is a described empty answer, not an error. READ `currentLot.minimumNextBidCents`, never `currentBidCents + bidIncrementCents`: the first bid on a lot is floored at the START price rather than start + step, so deriving it locally raises the entry price on any lot with a real increment. All amounts are CENTS. `reserveMet` says whether the seller's floor has been cleared; the floor ITSELF is never published, because a crowd that can read it bids to it and stops. `serverTime` is this server's clock, handed over so you can age the session without trusting your own — there is no per-lot deadline to report, because a lot closes when a human drops the hammer and not when a timer expires. A room you may not enter answers 404, the same as one that does not exist.
-pub async fn get_spatial_auction_room(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::GetSpatialAuctionRoomResponse, Error<GetSpatialAuctionRoomError>> {
+pub async fn get_spatial_auction_room(configuration: &configuration::Configuration, params: GetSpatialAuctionRoomParams) -> Result<crate::models::GetSpatialAuctionRoomResponse, Error<GetSpatialAuctionRoomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3016,8 +4882,11 @@ pub async fn get_spatial_auction_room(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_spatial_emote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialEmoteResponse, Error<GetSpatialEmoteError>> {
+pub async fn get_spatial_emote(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialEmoteResponse, Error<GetSpatialEmoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3047,8 +4916,12 @@ pub async fn get_spatial_emote(configuration: &configuration::Configuration, ) -
 }
 
 /// Owner-only, and 404 for a room this account does not own — the same answer a room that does not exist gives, so this cannot be used to discover scene ids. `config: null` means the room has never had an employee configured, which is different from one that exists and is switched off (`enabled: false`). THE SIGNING SECRET IS NEVER RETURNED, here or anywhere else. It is encrypted at rest and handed back in plaintext exactly once, in the response to the PUT that minted it; `hasAgentSecret` is the only thing any read path will say about it, and re-reading it is impossible by construction rather than by omission. `suspendedAt` non-null means the employee is off the floor because a charge was refused — `suspendedReason` says which — and saving the config again clears it. `brainKind` is idle (stands there), rules (the list in `rules`, evaluated in order, first match wins) or agent (your own endpoint decides).
-pub async fn get_spatial_employee_config(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::GetSpatialEmployeeConfigResponse, Error<GetSpatialEmployeeConfigError>> {
+pub async fn get_spatial_employee_config(configuration: &configuration::Configuration, params: GetSpatialEmployeeConfigParams) -> Result<crate::models::GetSpatialEmployeeConfigResponse, Error<GetSpatialEmployeeConfigError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3078,8 +4951,11 @@ pub async fn get_spatial_employee_config(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_spatial_party(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialPartyResponse, Error<GetSpatialPartyError>> {
+pub async fn get_spatial_party(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialPartyResponse, Error<GetSpatialPartyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3109,8 +4985,11 @@ pub async fn get_spatial_party(configuration: &configuration::Configuration, ) -
 }
 
 /// Each deed with its address, price, weekly maintenance, `paidThrough`, `status` (active, grace, delinquent — a delinquent owner cannot collect rent; past three weeks late a deed is foreclosed) and any lease; plus the leases you rent as a tenant.
-pub async fn get_spatial_property(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialPropertyResponse, Error<GetSpatialPropertyError>> {
+pub async fn get_spatial_property(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialPropertyResponse, Error<GetSpatialPropertyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3140,8 +5019,12 @@ pub async fn get_spatial_property(configuration: &configuration::Configuration, 
 }
 
 /// The room behind a share link: container geometry in METRES matching the real physical object, the solved arrangement, and one row per object on the shelves. REDACTED relative to the owner's view — no cost, no storage location, no listing status — so do not expect the fields /v1/spatial/scenes/{id} returns. Each placement carries `pinned`: true means a HUMAN put it there and it will not move; false means a layout SOLVER chose, and it may choose differently once the stock changes, so an unpinned placement is never a statement about where something physically is. `solved.overflow` lists what did not fit — a non-empty array means the room is INCOMPLETE and `stats.itemCount` exceeds what is on screen. Resolves rooms shared as `unlisted` as well as `public`: holding the link is the permission.
-pub async fn get_spatial_public(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetSpatialPublicResponse, Error<GetSpatialPublicError>> {
+pub async fn get_spatial_public(configuration: &configuration::Configuration, params: GetSpatialPublicParams) -> Result<crate::models::GetSpatialPublicResponse, Error<GetSpatialPublicError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3171,8 +5054,12 @@ pub async fn get_spatial_public(configuration: &configuration::Configuration, sl
 }
 
 /// Returns the space profile (container geometry in METRES, matching the real physical object), the solved placements, and the items. Placements carry a `pinned` flag: true means a human put it there and the layout solver will not move it; false means the solver chose, and it may choose differently once the stock changes. `overflow` lists anything that did not fit — it is reported, never silently dropped.
-pub async fn get_spatial_scene(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetSpatialSceneResponse, Error<GetSpatialSceneError>> {
+pub async fn get_spatial_scene(configuration: &configuration::Configuration, params: GetSpatialSceneParams) -> Result<crate::models::GetSpatialSceneResponse, Error<GetSpatialSceneError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3202,8 +5089,12 @@ pub async fn get_spatial_scene(configuration: &configuration::Configuration, id:
 }
 
 /// For a room of kind `warehouse`. Racks are your own storage units (pallet racks, shelving, garment rails, floor totes) with their location `code` (the one written to each item's storage location when stock is placed), a floor position in METRES, and `capacity` / `stocked` / `fill`. `positioned: false` means you never stood the rack anywhere and it was laid out for you. Each rack lists the items on it with the full code of the level or bin they sit in. A non-warehouse room is a 400.
-pub async fn get_spatial_scene_warehouse(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetSpatialSceneWarehouseResponse, Error<GetSpatialSceneWarehouseError>> {
+pub async fn get_spatial_scene_warehouse(configuration: &configuration::Configuration, params: GetSpatialSceneWarehouseParams) -> Result<crate::models::GetSpatialSceneWarehouseResponse, Error<GetSpatialSceneWarehouseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3233,8 +5124,11 @@ pub async fn get_spatial_scene_warehouse(configuration: &configuration::Configur
 }
 
 /// Staff are people holding a `staff` grant on your shop (invite them through the room-sharing flow). They may arrange the shop and move its stock, nothing else. `wageWeeklyCents` is paid by you in CBX; `pending` is an invite not yet accepted.
-pub async fn get_spatial_shop_staff(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialShopStaffResponse, Error<GetSpatialShopStaffError>> {
+pub async fn get_spatial_shop_staff(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialShopStaffResponse, Error<GetSpatialShopStaffError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3264,8 +5158,12 @@ pub async fn get_spatial_shop_staff(configuration: &configuration::Configuration
 }
 
 /// Plots in order from the entrance. Each has its `index` (0-based), house `number` (1-based), `address` (`<street>/<number>`, stable for as long as the shop stands there) and `label` (\"12 Main Street\"). `shop` is the open shop's directory entry, or null for a vacant plot; `shuttered: true` is a plot whose shop is not public right now — it keeps its address. `reserved` plots are newcomer plots: occupiable, never sold or leased. Each open shop's plot carries `life`: `soldToday` (the seller's sales today, America/New_York) and `window` (up to three live listings: listingId, slug, title, priceCents, imageUrl). The street carries `life.billboards` (promoted listings, paid per sale, then Crossly house ads) and `life.buskers` (shop owners on it who are live now).
-pub async fn get_spatial_street(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetSpatialStreetResponse, Error<GetSpatialStreetError>> {
+pub async fn get_spatial_street(configuration: &configuration::Configuration, params: GetSpatialStreetParams) -> Result<crate::models::GetSpatialStreetResponse, Error<GetSpatialStreetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3295,8 +5193,11 @@ pub async fn get_spatial_street(configuration: &configuration::Configuration, sl
 }
 
 /// The founding premium `priceCents` (paid in CBX at spot, from EARNED balance), weekly upkeep `maintenanceWeeklyCents`, `includedWeeks` of upkeep included, `plots` on a founded street, `maxPerOwner`, the `admissions` an owner may pick (open | apply | invite), `cbx` {open, reason} -- closed until mint -- and, for the token owner, `refusal`: why they cannot ask yet (no public shop, already holding a street), or null.
-pub async fn get_spatial_street_founding(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialStreetFoundingResponse, Error<GetSpatialStreetFoundingError>> {
+pub async fn get_spatial_street_founding(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialStreetFoundingResponse, Error<GetSpatialStreetFoundingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3326,8 +5227,13 @@ pub async fn get_spatial_street_founding(configuration: &configuration::Configur
 }
 
 /// Price in CENTS (paid in CBX at spot), weekly maintenance in cents, weeks included with a purchase, and whether it can be bought now. Newcomer plots (1-2) are never sold.
-pub async fn get_spatial_street_plot_quote(configuration: &configuration::Configuration, slug: &str, number: &str) -> Result<crate::models::GetSpatialStreetPlotQuoteResponse, Error<GetSpatialStreetPlotQuoteError>> {
+pub async fn get_spatial_street_plot_quote(configuration: &configuration::Configuration, params: GetSpatialStreetPlotQuoteParams) -> Result<crate::models::GetSpatialStreetPlotQuoteResponse, Error<GetSpatialStreetPlotQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let number = params.number;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3356,8 +5262,11 @@ pub async fn get_spatial_street_plot_quote(configuration: &configuration::Config
     }
 }
 
-pub async fn get_world_pulse(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldPulseResponse, Error<GetWorldPulseError>> {
+pub async fn get_world_pulse(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldPulseResponse, Error<GetWorldPulseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3386,8 +5295,13 @@ pub async fn get_world_pulse(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_world_room_funnel(configuration: &configuration::Configuration, scene_id: &str, days: Option<i32>) -> Result<crate::models::GetWorldRoomFunnelResponse, Error<GetWorldRoomFunnelError>> {
+pub async fn get_world_room_funnel(configuration: &configuration::Configuration, params: GetWorldRoomFunnelParams) -> Result<crate::models::GetWorldRoomFunnelResponse, Error<GetWorldRoomFunnelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3419,8 +5333,12 @@ pub async fn get_world_room_funnel(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_world_shelf(configuration: &configuration::Configuration, listing_slug: &str) -> Result<crate::models::GetWorldShelfResponse, Error<GetWorldShelfError>> {
+pub async fn get_world_shelf(configuration: &configuration::Configuration, params: GetWorldShelfParams) -> Result<crate::models::GetWorldShelfResponse, Error<GetWorldShelfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_slug = params.listing_slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3449,8 +5367,12 @@ pub async fn get_world_shelf(configuration: &configuration::Configuration, listi
     }
 }
 
-pub async fn get_world_skus_cheapest(configuration: &configuration::Configuration, sku_id: &str) -> Result<crate::models::GetWorldSkusCheapestResponse, Error<GetWorldSkusCheapestError>> {
+pub async fn get_world_skus_cheapest(configuration: &configuration::Configuration, params: GetWorldSkusCheapestParams) -> Result<crate::models::GetWorldSkusCheapestResponse, Error<GetWorldSkusCheapestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let sku_id = params.sku_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3479,8 +5401,13 @@ pub async fn get_world_skus_cheapest(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_catalog_matches(configuration: &configuration::Configuration, limit: Option<i32>, before: Option<String>) -> Result<crate::models::ListCatalogMatchesResponse, Error<ListCatalogMatchesError>> {
+pub async fn list_catalog_matches(configuration: &configuration::Configuration, params: ListCatalogMatchesParams) -> Result<crate::models::ListCatalogMatchesResponse, Error<ListCatalogMatchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+    let before = params.before;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3515,8 +5442,11 @@ pub async fn list_catalog_matches(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_festivals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFestivalsResponse, Error<ListFestivalsError>> {
+pub async fn list_festivals(configuration: &configuration::Configuration) -> Result<crate::models::ListFestivalsResponse, Error<ListFestivalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3545,8 +5475,11 @@ pub async fn list_festivals(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_game_break_upcoming(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGameBreakUpcomingResponse, Error<ListGameBreakUpcomingError>> {
+pub async fn list_game_break_upcoming(configuration: &configuration::Configuration) -> Result<crate::models::ListGameBreakUpcomingResponse, Error<ListGameBreakUpcomingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3575,8 +5508,11 @@ pub async fn list_game_break_upcoming(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_game_hunt_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGameHuntMineResponse, Error<ListGameHuntMineError>> {
+pub async fn list_game_hunt_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListGameHuntMineResponse, Error<ListGameHuntMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3605,8 +5541,12 @@ pub async fn list_game_hunt_mine(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_game_hunts(configuration: &configuration::Configuration, place: Option<&str>) -> Result<crate::models::ListGameHuntsResponse, Error<ListGameHuntsError>> {
+pub async fn list_game_hunts(configuration: &configuration::Configuration, params: ListGameHuntsParams) -> Result<crate::models::ListGameHuntsResponse, Error<ListGameHuntsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let place = params.place;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3638,8 +5578,11 @@ pub async fn list_game_hunts(configuration: &configuration::Configuration, place
     }
 }
 
-pub async fn list_game_result_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGameResultMineResponse, Error<ListGameResultMineError>> {
+pub async fn list_game_result_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListGameResultMineResponse, Error<ListGameResultMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3668,8 +5611,11 @@ pub async fn list_game_result_mine(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_home_mine_builders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListHomeMineBuildersResponse, Error<ListHomeMineBuildersError>> {
+pub async fn list_home_mine_builders(configuration: &configuration::Configuration) -> Result<crate::models::ListHomeMineBuildersResponse, Error<ListHomeMineBuildersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3698,8 +5644,11 @@ pub async fn list_home_mine_builders(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_home_of_the_week(configuration: &configuration::Configuration, ) -> Result<crate::models::ListHomeOfTheWeekResponse, Error<ListHomeOfTheWeekError>> {
+pub async fn list_home_of_the_week(configuration: &configuration::Configuration) -> Result<crate::models::ListHomeOfTheWeekResponse, Error<ListHomeOfTheWeekError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3728,8 +5677,22 @@ pub async fn list_home_of_the_week(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_inventory(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>, search: Option<&str>, status: Option<&str>, kind: Option<&str>, platforms: Option<&str>, platform_mode: Option<&str>, sku: Option<&str>, updated_since: Option<String>) -> Result<crate::models::ListInventoryResponse, Error<ListInventoryError>> {
+pub async fn list_inventory(configuration: &configuration::Configuration, params: ListInventoryParams) -> Result<crate::models::ListInventoryResponse, Error<ListInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let search = params.search;
+    let status = params.status;
+    let kind = params.kind;
+    let platforms = params.platforms;
+    let platform_mode = params.platform_mode;
+    let kits = params.kits;
+    let assignee = params.assignee;
+    let sku = params.sku;
+    let updated_since = params.updated_since;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3756,6 +5719,12 @@ pub async fn list_inventory(configuration: &configuration::Configuration, page: 
     }
     if let Some(ref local_var_str) = platform_mode {
         local_var_req_builder = local_var_req_builder.query(&[("platformMode", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = kits {
+        local_var_req_builder = local_var_req_builder.query(&[("kits", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = sku {
         local_var_req_builder = local_var_req_builder.query(&[("sku", &local_var_str.to_string())]);
@@ -3785,8 +5754,13 @@ pub async fn list_inventory(configuration: &configuration::Configuration, page: 
     }
 }
 
-pub async fn list_inventory_activity(configuration: &configuration::Configuration, id: &str, limit: Option<i32>) -> Result<crate::models::ListInventoryActivityResponse, Error<ListInventoryActivityError>> {
+pub async fn list_inventory_activity(configuration: &configuration::Configuration, params: ListInventoryActivityParams) -> Result<crate::models::ListInventoryActivityResponse, Error<ListInventoryActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3818,14 +5792,176 @@ pub async fn list_inventory_activity(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_inventory_ids(configuration: &configuration::Configuration, ) -> Result<crate::models::ListListingIdsResponse, Error<ListInventoryIdsError>> {
+/// Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+pub async fn list_inventory_adjustments(configuration: &configuration::Configuration, params: ListInventoryAdjustmentsParams) -> Result<crate::models::ListInventoryAdjustmentsResponse, Error<ListInventoryAdjustmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let reason = params.reason;
+    let from = params.from;
+    let to = params.to;
+    let item_id = params.item_id;
+    let limit = params.limit;
+    let before = params.before;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/adjustments", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = reason {
+        local_var_req_builder = local_var_req_builder.query(&[("reason", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = item_id {
+        local_var_req_builder = local_var_req_builder.query(&[("itemId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListInventoryAdjustmentsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+pub async fn list_inventory_hold_issues(configuration: &configuration::Configuration) -> Result<crate::models::ListInventoryHoldIssuesResponse, Error<ListInventoryHoldIssuesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/holds/issues", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListInventoryHoldIssuesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+pub async fn list_inventory_holds(configuration: &configuration::Configuration, params: ListInventoryHoldsParams) -> Result<crate::models::ListInventoryHoldsResponse, Error<ListInventoryHoldsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let history = params.history;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/{id}/holds", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = history {
+        local_var_req_builder = local_var_req_builder.query(&[("history", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListInventoryHoldsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_inventory_ids(configuration: &configuration::Configuration, params: ListInventoryIdsParams) -> Result<crate::models::ListListingIdsResponse, Error<ListInventoryIdsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let search = params.search;
+    let category = params.category;
+    let platform = params.platform;
+    let labels = params.labels;
+    let kind = params.kind;
+    let assignee = params.assignee;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/inventory/ids", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = search {
+        local_var_req_builder = local_var_req_builder.query(&[("search", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = labels {
+        local_var_req_builder = local_var_req_builder.query(&[("labels", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3848,9 +5984,93 @@ pub async fn list_inventory_ids(configuration: &configuration::Configuration, ) 
     }
 }
 
-/// Each identifier carries a `strength` describing what it proves: `strong` was recorded before the item sold, `good` at packing, `weak` only after it shipped. The grade is derived from when it was recorded, never from the value itself.
-pub async fn list_inventory_units(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListInventoryUnitsResponse, Error<ListInventoryUnitsError>> {
+/// Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+pub async fn list_inventory_reorder(configuration: &configuration::Configuration, params: ListInventoryReorderParams) -> Result<crate::models::ListInventoryReorderResponse, Error<ListInventoryReorderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/reorder", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListInventoryReorderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+pub async fn list_inventory_stock_counts(configuration: &configuration::Configuration, params: ListInventoryStockCountsParams) -> Result<crate::models::ListInventoryStockCountsResponse, Error<ListInventoryStockCountsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/stock-counts", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListInventoryStockCountsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Each identifier carries a `strength` describing what it proves: `strong` was recorded before the item sold, `good` at packing, `weak` only after it shipped. The grade is derived from when it was recorded, never from the value itself.
+pub async fn list_inventory_units(configuration: &configuration::Configuration, params: ListInventoryUnitsParams) -> Result<crate::models::ListInventoryUnitsResponse, Error<ListInventoryUnitsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3879,8 +6099,13 @@ pub async fn list_inventory_units(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_job_appraisals(configuration: &configuration::Configuration, category: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListJobAppraisalsResponse, Error<ListJobAppraisalsError>> {
+pub async fn list_job_appraisals(configuration: &configuration::Configuration, params: ListJobAppraisalsParams) -> Result<crate::models::ListJobAppraisalsResponse, Error<ListJobAppraisalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let category = params.category;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3915,8 +6140,12 @@ pub async fn list_job_appraisals(configuration: &configuration::Configuration, c
     }
 }
 
-pub async fn list_job_shifts(configuration: &configuration::Configuration, limit: Option<i32>) -> Result<crate::models::ListJobShiftsResponse, Error<ListJobShiftsError>> {
+pub async fn list_job_shifts(configuration: &configuration::Configuration, params: ListJobShiftsParams) -> Result<crate::models::ListJobShiftsResponse, Error<ListJobShiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3948,8 +6177,49 @@ pub async fn list_job_shifts(configuration: &configuration::Configuration, limit
     }
 }
 
-pub async fn list_main_stage_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMainStageEventsResponse, Error<ListMainStageEventsError>> {
+/// Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+pub async fn list_locations(configuration: &configuration::Configuration, params: ListLocationsParams) -> Result<crate::models::ListLocationsResponse, Error<ListLocationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let archived = params.archived;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/locations", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = archived {
+        local_var_req_builder = local_var_req_builder.query(&[("archived", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListLocationsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_main_stage_events(configuration: &configuration::Configuration) -> Result<crate::models::ListMainStageEventsResponse, Error<ListMainStageEventsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3978,9 +6248,55 @@ pub async fn list_main_stage_events(configuration: &configuration::Configuration
     }
 }
 
-/// In lot-number order, which is the order the auctioneer reaches them. Each row carries the same fields as the current lot — `minimumNextBidCents` is the figure the bid transaction evaluates against, and every amount is CENTS. A lot with a `hammerAt` has been sold and one with `skipped: true` failed its reserve; neither takes further bids. The reserve AMOUNT is absent by design and `reserveMet` is the only thing said about it. Which lot is UP is not derivable from this list — the auctioneer is the authority and may skip ahead — so take that from the room state endpoint rather than from the lowest open lot number. A room hosting nothing answers an empty list, not a 404: 404 here means the room does not exist or you may not enter it.
-pub async fn list_spatial_auction_room_lots(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::ListSpatialAuctionRoomLotsResponse, Error<ListSpatialAuctionRoomLotsError>> {
+/// Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+pub async fn list_restock_orders(configuration: &configuration::Configuration, params: ListRestockOrdersParams) -> Result<crate::models::ListRestockOrdersResponse, Error<ListRestockOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListRestockOrdersError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// In lot-number order, which is the order the auctioneer reaches them. Each row carries the same fields as the current lot — `minimumNextBidCents` is the figure the bid transaction evaluates against, and every amount is CENTS. A lot with a `hammerAt` has been sold and one with `skipped: true` failed its reserve; neither takes further bids. The reserve AMOUNT is absent by design and `reserveMet` is the only thing said about it. Which lot is UP is not derivable from this list — the auctioneer is the authority and may skip ahead — so take that from the room state endpoint rather than from the lowest open lot number. A room hosting nothing answers an empty list, not a 404: 404 here means the room does not exist or you may not enter it.
+pub async fn list_spatial_auction_room_lots(configuration: &configuration::Configuration, params: ListSpatialAuctionRoomLotsParams) -> Result<crate::models::ListSpatialAuctionRoomLotsResponse, Error<ListSpatialAuctionRoomLotsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4010,8 +6326,11 @@ pub async fn list_spatial_auction_room_lots(configuration: &configuration::Confi
 }
 
 /// One row per room you OWN that currently has a live-auction session bound into it, with that session's title, status and schedule joined in so you do not have to fetch each one to find out whether anything is running. Empty is the ordinary answer: hosting nothing is the normal state of every room on the platform. This is deliberately not \"rooms I could bid in\" — that is the public directory at /api/v1/spatial/public, and enumerating every stranger's saleroom here would be a different endpoint wearing this one's name. `topics.auction` is the WebSocket topic the price moves on; `topics.room` is null until the room has been shared.
-pub async fn list_spatial_auction_rooms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialAuctionRoomsResponse, Error<ListSpatialAuctionRoomsError>> {
+pub async fn list_spatial_auction_rooms(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialAuctionRoomsResponse, Error<ListSpatialAuctionRoomsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4041,8 +6360,11 @@ pub async fn list_spatial_auction_rooms(configuration: &configuration::Configura
 }
 
 /// Live resale listings, cheapest first: address, `priceCents` (paid in CBX at spot), Crossly's `feeCents` (the 2% CBX skim), weekly maintenance, and the deed's `status` and `paidThrough` — a buyer inherits the maintenance clock. `?street=` narrows to one street.
-pub async fn list_spatial_deed_listings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialDeedListingsResponse, Error<ListSpatialDeedListingsError>> {
+pub async fn list_spatial_deed_listings(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialDeedListingsResponse, Error<ListSpatialDeedListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4072,8 +6394,17 @@ pub async fn list_spatial_deed_listings(configuration: &configuration::Configura
 }
 
 /// Newest first, filtered by `since`/`until` (ISO 8601, default 30 days, max 366) and optionally by `sceneId`. `unpaidOnly` narrows to the conversations that settled without payment. This is what makes a usage total checkable by hand: each row carries the interval it was priced from. `engagedMs` is SERVER-measured, from two timestamps this server wrote — no client reports its own duration anywhere in this feature — and it is null, not zero, while the conversation is still running. `settledAt` null with an `endedAt` set means billing has not yet run; `unpaidReason` set means it ran and moved nothing. Base units are STRINGS (64-bit integers). THE CUSTOMER IS NOT NAMED. Billing is per customer, but no row here carries a visitor identity — a bill is an account of what was spent, not a list of who walked in, and publishing the user ids of strangers through a seller API key is a different feature with a different consent question.
-pub async fn list_spatial_employee_sessions(configuration: &configuration::Configuration, since: Option<&str>, until: Option<&str>, scene_id: Option<&str>, unpaid_only: Option<bool>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListSpatialEmployeeSessionsResponse, Error<ListSpatialEmployeeSessionsError>> {
+pub async fn list_spatial_employee_sessions(configuration: &configuration::Configuration, params: ListSpatialEmployeeSessionsParams) -> Result<crate::models::ListSpatialEmployeeSessionsResponse, Error<ListSpatialEmployeeSessionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let since = params.since;
+    let until = params.until;
+    let scene_id = params.scene_id;
+    let unpaid_only = params.unpaid_only;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4121,8 +6452,14 @@ pub async fn list_spatial_employee_sessions(configuration: &configuration::Confi
 }
 
 /// One row per room that had at least one conversation in the window; rooms with none are ABSENT rather than reported as zero. `since`/`until` are ISO 8601 and default to the last 30 days, and a window may span at most 366 days — longer is a 400, not a silently shortened period. Money: `billedCents` is COSM cents that were actually charged, and it is the figure to report. `burnBaseUnits` and `poolBaseUnits` are COSM base units as STRINGS because they are 64-bit integers — half the fee is destroyed and half moves to the employee-tax pool. `openConversations` are running right now: measured, not yet billed, and contributing 0 to every money field until they settle, so a total read mid-conversation is a floor rather than a final figure. `unpaidConversations` were settled WITHOUT payment — the seller was short of COSM or COSM is not live on this deployment — and each of those also suspended the employee in that room; they are not a debt and will never be retried. `meta.totals` is the same window summed in the database, not the sum of the rows. `meta.rate` restates the price so a figure can be checked by hand: billing is per STARTED minute, per CUSTOMER, only while somebody is engaged. An employee standing in an empty shop costs nothing.
-pub async fn list_spatial_employee_usage(configuration: &configuration::Configuration, since: Option<&str>, until: Option<&str>, scene_id: Option<&str>) -> Result<crate::models::ListSpatialEmployeeUsageResponse, Error<ListSpatialEmployeeUsageError>> {
+pub async fn list_spatial_employee_usage(configuration: &configuration::Configuration, params: ListSpatialEmployeeUsageParams) -> Result<crate::models::ListSpatialEmployeeUsageResponse, Error<ListSpatialEmployeeUsageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let since = params.since;
+    let until = params.until;
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4160,8 +6497,13 @@ pub async fn list_spatial_employee_usage(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_spatial_moments(configuration: &configuration::Configuration, limit: Option<i32>, ready: Option<&str>) -> Result<crate::models::ListSpatialMomentsResponse, Error<ListSpatialMomentsError>> {
+pub async fn list_spatial_moments(configuration: &configuration::Configuration, params: ListSpatialMomentsParams) -> Result<crate::models::ListSpatialMomentsResponse, Error<ListSpatialMomentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+    let ready = params.ready;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4196,8 +6538,11 @@ pub async fn list_spatial_moments(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_spatial_party_wishlist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<ListSpatialPartyWishlistError>> {
+pub async fn list_spatial_party_wishlist(configuration: &configuration::Configuration) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<ListSpatialPartyWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4227,8 +6572,11 @@ pub async fn list_spatial_party_wishlist(configuration: &configuration::Configur
 }
 
 /// The directory behind world-hopping. A room becomes public when its owner shares it; this lists those, newest first, with enough to draw a doorway AND enough to choose one — name, slug, category, itemCount, up to four previewImages, forSaleCount, a priceFromCents/priceToCents band and updatedAt. The band is the cheapest and dearest thing for sale in the room, never a quote for one object: /api/public/spatial/{slug}/offers is the authority on that. Fetch the room itself from /api/public/spatial/{slug}. Rooms with no items are omitted: an empty room is not a destination.
-pub async fn list_spatial_public(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialPublicResponse, Error<ListSpatialPublicError>> {
+pub async fn list_spatial_public(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialPublicResponse, Error<ListSpatialPublicError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4258,8 +6606,12 @@ pub async fn list_spatial_public(configuration: &configuration::Configuration, )
 }
 
 /// Price, stock, condition and grade for everything in the room its owner is actually selling. Correlate to the room by `itemId`, which is the SAME id the scene payload publishes per item — never by title. An item in the room with no row here is not for sale; an empty array means the owner is showing the collection rather than selling it, which is a different answer from a 404 (no such shared room). SEPARATE CALL ON PURPOSE: the room's geometry is stable for minutes, a price is not — it changes whenever the seller edits a listing. Re-read this before quoting, and do not cache a price alongside a cached room. `priceCents` is CENTS. `available` is remaining stock, or null when the listing declares none; null is unknown, not zero. Where an item sits inside more than one active listing, the offer quoted is the one for that item alone rather than a bundle it belongs to.
-pub async fn list_spatial_public_offers(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListSpatialPublicOffersResponse, Error<ListSpatialPublicOffersError>> {
+pub async fn list_spatial_public_offers(configuration: &configuration::Configuration, params: ListSpatialPublicOffersParams) -> Result<crate::models::ListSpatialPublicOffersResponse, Error<ListSpatialPublicOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4289,8 +6641,12 @@ pub async fn list_spatial_public_offers(configuration: &configuration::Configura
 }
 
 /// One row per physical transition: which item, from which node, to which node, when, and of what kind (placed/moved/picked/shipped/received/removed). Nodes are referenced by id; the `fromCode`/`toCode` strings are display snapshots of the location code AT THE TIME and are not stable identifiers — correlate on the node ids. `since`/`until` are ISO timestamps, defaulting to the last seven days and clamped to 90. Movements are NOT attributed to individual team members on this surface: a token has no team role, so there is no honest way to decide whether its holder may see who did the work.
-pub async fn list_spatial_scene_movements(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListSpatialSceneMovementsResponse, Error<ListSpatialSceneMovementsError>> {
+pub async fn list_spatial_scene_movements(configuration: &configuration::Configuration, params: ListSpatialSceneMovementsParams) -> Result<crate::models::ListSpatialSceneMovementsResponse, Error<ListSpatialSceneMovementsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4320,8 +6676,11 @@ pub async fn list_spatial_scene_movements(configuration: &configuration::Configu
 }
 
 /// The seller's ONE shop (kind `shop`, every display in one boutique) and their warehouse. Both are created on first read rather than requiring setup, so this call is safe to treat as the entry point. Older per-category rooms may also be listed as kind `collection`; they are no longer created or shown to visitors.
-pub async fn list_spatial_scenes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialScenesResponse, Error<ListSpatialScenesError>> {
+pub async fn list_spatial_scenes(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialScenesResponse, Error<ListSpatialScenesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4351,8 +6710,11 @@ pub async fn list_spatial_scenes(configuration: &configuration::Configuration, )
 }
 
 /// One per street your shop stands on, Main Street first.
-pub async fn list_spatial_shop_addresses(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialShopAddressesResponse, Error<ListSpatialShopAddressesError>> {
+pub async fn list_spatial_shop_addresses(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialShopAddressesResponse, Error<ListSpatialShopAddressesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4382,8 +6744,11 @@ pub async fn list_spatial_shop_addresses(configuration: &configuration::Configur
 }
 
 /// Each shop you hold a live staff grant on, with your wage.
-pub async fn list_spatial_staffing(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialStaffingResponse, Error<ListSpatialStaffingError>> {
+pub async fn list_spatial_staffing(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialStaffingResponse, Error<ListSpatialStaffingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4412,9 +6777,12 @@ pub async fn list_spatial_staffing(configuration: &configuration::Configuration,
     }
 }
 
-/// Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
-pub async fn list_spatial_street_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialStreetMineResponse, Error<ListSpatialStreetMineError>> {
+/// Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+pub async fn list_spatial_street_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialStreetMineResponse, Error<ListSpatialStreetMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4444,8 +6812,11 @@ pub async fn list_spatial_street_mine(configuration: &configuration::Configurati
 }
 
 /// Active streets with `plotCount` and how many plots are `occupied`. `platform: true` is Crossly's own street (Main Street), where every public shop has a plot.
-pub async fn list_spatial_streets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialStreetsResponse, Error<ListSpatialStreetsError>> {
+pub async fn list_spatial_streets(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialStreetsResponse, Error<ListSpatialStreetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4474,8 +6845,11 @@ pub async fn list_spatial_streets(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_world_blocks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldBlocksResponse, Error<ListWorldBlocksError>> {
+pub async fn list_world_blocks(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldBlocksResponse, Error<ListWorldBlocksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4504,8 +6878,12 @@ pub async fn list_world_blocks(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_world_item_search(configuration: &configuration::Configuration, q: Option<&str>) -> Result<crate::models::ListWorldItemSearchResponse, Error<ListWorldItemSearchError>> {
+pub async fn list_world_item_search(configuration: &configuration::Configuration, params: ListWorldItemSearchParams) -> Result<crate::models::ListWorldItemSearchResponse, Error<ListWorldItemSearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4537,8 +6915,12 @@ pub async fn list_world_item_search(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_world_room_wants(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::ListWorldRoomWantsResponse, Error<ListWorldRoomWantsError>> {
+pub async fn list_world_room_wants(configuration: &configuration::Configuration, params: ListWorldRoomWantsParams) -> Result<crate::models::ListWorldRoomWantsResponse, Error<ListWorldRoomWantsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4567,12 +6949,109 @@ pub async fn list_world_room_wants(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_inventory(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInventoryResponse, Error<UpdateInventoryError>> {
+/// `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+pub async fn search_inventory_units(configuration: &configuration::Configuration, params: SearchInventoryUnitsParams) -> Result<crate::models::SearchInventoryUnitsResponse, Error<SearchInventoryUnitsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let location_id = params.location_id;
+    let item_id = params.item_id;
+    let limit = params.limit;
+    let offset = params.offset;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/units", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = location_id {
+        local_var_req_builder = local_var_req_builder.query(&[("locationId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = item_id {
+        local_var_req_builder = local_var_req_builder.query(&[("itemId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<SearchInventoryUnitsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_inventory(configuration: &configuration::Configuration, params: UpdateInventoryParams) -> Result<crate::models::CreateInventoryResponse, Error<UpdateInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_inventory_request = params.update_inventory_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/inventory/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_inventory_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateInventoryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_inventory_assignee(configuration: &configuration::Configuration) -> Result<crate::models::UpdateOrderAssigneeResponse, Error<UpdateInventoryAssigneeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/assignee", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -4591,19 +7070,93 @@ pub async fn update_inventory(configuration: &configuration::Configuration, id: 
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<UpdateInventoryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<UpdateInventoryAssigneeError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-/// A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
-pub async fn update_spatial_employee_config(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateSpatialEmployeeConfigResponse, Error<UpdateSpatialEmployeeConfigError>> {
+pub async fn update_inventory_assignee_by_id(configuration: &configuration::Configuration, params: UpdateInventoryAssigneeByIdParams) -> Result<crate::models::UpdateOrderAssigneeByIdResponse, Error<UpdateInventoryAssigneeByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/spatial/employee/config", local_var_configuration.base_path);
+    let local_var_uri_str = format!("{}/v1/inventory/{id}/assignee", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateInventoryAssigneeByIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+pub async fn update_inventory_kit(configuration: &configuration::Configuration, params: UpdateInventoryKitParams) -> Result<crate::models::UpdateInventoryKitResponse, Error<UpdateInventoryKitError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_inventory_kit_request = params.update_inventory_kit_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/{id}/kit", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_inventory_kit_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateInventoryKitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+pub async fn update_inventory_label_print_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetInventoryLabelPrintSettingResponse, Error<UpdateInventoryLabelPrintSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inventory/labels/print-settings", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -4622,6 +7175,116 @@ pub async fn update_spatial_employee_config(configuration: &configuration::Confi
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<UpdateInventoryLabelPrintSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+pub async fn update_location(configuration: &configuration::Configuration, params: UpdateLocationParams) -> Result<crate::models::LocationResponse, Error<UpdateLocationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_location_request = params.update_location_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/locations/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_location_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLocationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+pub async fn update_restock_order(configuration: &configuration::Configuration, params: UpdateRestockOrderParams) -> Result<crate::models::CreateRestockOrderResponse, Error<UpdateRestockOrderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_restock_order_request = params.update_restock_order_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/restock-orders/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_restock_order_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateRestockOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+pub async fn update_spatial_employee_config(configuration: &configuration::Configuration, params: UpdateSpatialEmployeeConfigParams) -> Result<crate::models::UpdateSpatialEmployeeConfigResponse, Error<UpdateSpatialEmployeeConfigError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_spatial_employee_config_request = params.update_spatial_employee_config_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/spatial/employee/config", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_spatial_employee_config_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<UpdateSpatialEmployeeConfigError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
@@ -4629,8 +7292,12 @@ pub async fn update_spatial_employee_config(configuration: &configuration::Confi
 }
 
 /// Body `{ wageWeeklyCents }` ($1-$2,000), or null to clear it.
-pub async fn update_spatial_shop_staff_wage(configuration: &configuration::Configuration, grant_id: &str) -> Result<crate::models::UpdateSpatialShopStaffWageResponse, Error<UpdateSpatialShopStaffWageError>> {
+pub async fn update_spatial_shop_staff_wage(configuration: &configuration::Configuration, params: UpdateSpatialShopStaffWageParams) -> Result<crate::models::UpdateSpatialShopStaffWageResponse, Error<UpdateSpatialShopStaffWageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let grant_id = params.grant_id;
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,8 +19,11 @@ pub struct GetOauthInitResponse {
     pub one_shot: Option<bool>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
-    #[serde(rename = "requestUrl", skip_serializing_if = "Option::is_none")]
-    pub request_url: Option<String>,
+    /// Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.
+    #[serde(rename = "connectWith", skip_serializing_if = "Option::is_none")]
+    pub connect_with: Option<String>,
+    #[serde(rename = "docsUrl", skip_serializing_if = "Option::is_none")]
+    pub docs_url: Option<String>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 }
@@ -31,7 +34,8 @@ impl GetOauthInitResponse {
             url: None,
             one_shot: None,
             status: None,
-            request_url: None,
+            connect_with: None,
+            docs_url: None,
             message: None,
         }
     }

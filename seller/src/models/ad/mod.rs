@@ -1,3 +1,5 @@
+pub mod create_ad_offsite_campaign_request;
+pub use self::create_ad_offsite_campaign_request::CreateAdOffsiteCampaignRequest;
 pub mod create_ad_offsite_campaign_response;
 pub use self::create_ad_offsite_campaign_response::CreateAdOffsiteCampaignResponse;
 pub mod create_ad_offsite_campaign_response_data;
@@ -20,6 +22,8 @@ pub mod get_ad_offsite_response_data;
 pub use self::get_ad_offsite_response_data::GetAdOffsiteResponseData;
 pub mod get_ad_offsite_response_data_terms;
 pub use self::get_ad_offsite_response_data_terms::GetAdOffsiteResponseDataTerms;
+pub mod update_ad_offsite_request;
+pub use self::update_ad_offsite_request::UpdateAdOffsiteRequest;
 pub mod update_ad_offsite_response;
 pub use self::update_ad_offsite_response::UpdateAdOffsiteResponse;
 pub mod update_ad_offsite_response_data;

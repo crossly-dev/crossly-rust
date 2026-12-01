@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -39,10 +39,13 @@ pub struct GetStorefrontProfileResponseDataProfile {
     /// Whether \"Visit our website\" links to the site (only when the site is published).
     #[serde(rename = "linkWebsite")]
     pub link_website: bool,
+    /// Load the published website's pixels (and its cookie banner) on this Crossly Shop page too. Off by default.
+    #[serde(rename = "useSiteTracking")]
+    pub use_site_tracking: bool,
 }
 
 impl GetStorefrontProfileResponseDataProfile {
-    pub fn new(version: f32, tagline: String, bio: String, accent: String, announcement: crate::models::GetStorefrontProfileResponseDataProfileAnnouncement, shelves: Vec<crate::models::GetStorefrontProfileResponseDataProfileShelves>, blocks: Vec<crate::models::GetStorefrontProfileResponseDataProfileBlocks>, all_items: crate::models::GetStorefrontProfileResponseDataProfileAllItems, link_website: bool) -> GetStorefrontProfileResponseDataProfile {
+    pub fn new(version: f32, tagline: String, bio: String, accent: String, announcement: crate::models::GetStorefrontProfileResponseDataProfileAnnouncement, shelves: Vec<crate::models::GetStorefrontProfileResponseDataProfileShelves>, blocks: Vec<crate::models::GetStorefrontProfileResponseDataProfileBlocks>, all_items: crate::models::GetStorefrontProfileResponseDataProfileAllItems, link_website: bool, use_site_tracking: bool) -> GetStorefrontProfileResponseDataProfile {
         GetStorefrontProfileResponseDataProfile {
             version,
             banner_image_url: None,
@@ -55,6 +58,7 @@ impl GetStorefrontProfileResponseDataProfile {
             blocks,
             all_items: Box::new(all_items),
             link_website,
+            use_site_tracking,
         }
     }
 }

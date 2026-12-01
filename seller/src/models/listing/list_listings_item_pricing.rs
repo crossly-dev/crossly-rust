@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,6 +17,9 @@ pub struct ListListingsItemPricing {
     pub avg_asking: Option<Box<crate::models::ListListingsItemPricingAvgAsking>>,
     #[serde(rename = "avgSale", skip_serializing_if = "Option::is_none")]
     pub avg_sale: Option<Box<crate::models::ListListingsItemPricingAvgAsking>>,
+    /// The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages.
+    #[serde(rename = "byPlatform", skip_serializing_if = "Option::is_none")]
+    pub by_platform: Option<Vec<crate::models::ListListingsItemPricingByPlatform>>,
 }
 
 impl ListListingsItemPricing {
@@ -24,6 +27,7 @@ impl ListListingsItemPricing {
         ListListingsItemPricing {
             avg_asking: None,
             avg_sale: None,
+            by_platform: None,
         }
     }
 }

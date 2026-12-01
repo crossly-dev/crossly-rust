@@ -14,12 +14,15 @@ Method | HTTP request | Description
 
 ## create_comp_watchlist
 
-> crate::models::ListCompWatchlistsItem create_comp_watchlist()
+> crate::models::ListCompWatchlistsItem create_comp_watchlist(create_comp_watchlist_request)
 Create a sold-comp watchlist.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_comp_watchlist_request** | **CreateCompWatchlistRequest** |  | [required] |
 
 ### Return type
 
@@ -31,7 +34,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

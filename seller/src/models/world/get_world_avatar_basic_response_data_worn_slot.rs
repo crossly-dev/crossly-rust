@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,23 +15,23 @@
 pub struct GetWorldAvatarBasicResponseDataWornSlot {
     #[serde(rename = "top")]
     pub top: Top,
+    #[serde(rename = "bottom")]
+    pub bottom: Bottom,
     #[serde(rename = "shoes")]
     pub shoes: Shoes,
     #[serde(rename = "outer")]
     pub outer: Outer,
-    #[serde(rename = "bottom")]
-    pub bottom: Bottom,
     #[serde(rename = "hat")]
     pub hat: Hat,
 }
 
 impl GetWorldAvatarBasicResponseDataWornSlot {
-    pub fn new(top: Top, shoes: Shoes, outer: Outer, bottom: Bottom, hat: Hat) -> GetWorldAvatarBasicResponseDataWornSlot {
+    pub fn new(top: Top, bottom: Bottom, shoes: Shoes, outer: Outer, hat: Hat) -> GetWorldAvatarBasicResponseDataWornSlot {
         GetWorldAvatarBasicResponseDataWornSlot {
             top,
+            bottom,
             shoes,
             outer,
-            bottom,
             hat,
         }
     }
@@ -56,6 +56,28 @@ pub enum Top {
 
 impl Default for Top {
     fn default() -> Top {
+        Self::Head
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Bottom {
+    #[serde(rename = "avatar_head")]
+    Head,
+    #[serde(rename = "avatar_body")]
+    Body,
+    #[serde(rename = "avatar_outer")]
+    Outer,
+    #[serde(rename = "avatar_legs")]
+    Legs,
+    #[serde(rename = "avatar_feet")]
+    Feet,
+    #[serde(rename = "avatar_back")]
+    Back,
+}
+
+impl Default for Bottom {
+    fn default() -> Bottom {
         Self::Head
     }
 }
@@ -100,28 +122,6 @@ pub enum Outer {
 
 impl Default for Outer {
     fn default() -> Outer {
-        Self::Head
-    }
-}
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum Bottom {
-    #[serde(rename = "avatar_head")]
-    Head,
-    #[serde(rename = "avatar_body")]
-    Body,
-    #[serde(rename = "avatar_outer")]
-    Outer,
-    #[serde(rename = "avatar_legs")]
-    Legs,
-    #[serde(rename = "avatar_feet")]
-    Feet,
-    #[serde(rename = "avatar_back")]
-    Back,
-}
-
-impl Default for Bottom {
-    fn default() -> Bottom {
         Self::Head
     }
 }

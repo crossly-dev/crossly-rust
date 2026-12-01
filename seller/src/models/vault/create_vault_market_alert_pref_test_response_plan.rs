@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,21 +17,21 @@ pub struct CreateVaultMarketAlertPrefTestResponsePlan {
     pub email: Email,
     #[serde(rename = "push")]
     pub push: Push,
-    #[serde(rename = "webhook")]
-    pub webhook: Webhook,
     #[serde(rename = "telegram")]
     pub telegram: Telegram,
+    #[serde(rename = "webhook")]
+    pub webhook: Webhook,
     #[serde(rename = "terminal")]
     pub terminal: Terminal,
 }
 
 impl CreateVaultMarketAlertPrefTestResponsePlan {
-    pub fn new(email: Email, push: Push, webhook: Webhook, telegram: Telegram, terminal: Terminal) -> CreateVaultMarketAlertPrefTestResponsePlan {
+    pub fn new(email: Email, push: Push, telegram: Telegram, webhook: Webhook, terminal: Terminal) -> CreateVaultMarketAlertPrefTestResponsePlan {
         CreateVaultMarketAlertPrefTestResponsePlan {
             email,
             push,
-            webhook,
             telegram,
+            webhook,
             terminal,
         }
     }
@@ -40,10 +40,10 @@ impl CreateVaultMarketAlertPrefTestResponsePlan {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Email {
-    #[serde(rename = "unavailable")]
-    Unavailable,
     #[serde(rename = "off")]
     Off,
+    #[serde(rename = "unavailable")]
+    Unavailable,
     #[serde(rename = "send")]
     Send,
     #[serde(rename = "quiet")]
@@ -52,16 +52,16 @@ pub enum Email {
 
 impl Default for Email {
     fn default() -> Email {
-        Self::Unavailable
+        Self::Off
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Push {
-    #[serde(rename = "unavailable")]
-    Unavailable,
     #[serde(rename = "off")]
     Off,
+    #[serde(rename = "unavailable")]
+    Unavailable,
     #[serde(rename = "send")]
     Send,
     #[serde(rename = "quiet")]
@@ -70,34 +70,16 @@ pub enum Push {
 
 impl Default for Push {
     fn default() -> Push {
-        Self::Unavailable
-    }
-}
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum Webhook {
-    #[serde(rename = "unavailable")]
-    Unavailable,
-    #[serde(rename = "off")]
-    Off,
-    #[serde(rename = "send")]
-    Send,
-    #[serde(rename = "quiet")]
-    Quiet,
-}
-
-impl Default for Webhook {
-    fn default() -> Webhook {
-        Self::Unavailable
+        Self::Off
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Telegram {
-    #[serde(rename = "unavailable")]
-    Unavailable,
     #[serde(rename = "off")]
     Off,
+    #[serde(rename = "unavailable")]
+    Unavailable,
     #[serde(rename = "send")]
     Send,
     #[serde(rename = "quiet")]
@@ -106,16 +88,34 @@ pub enum Telegram {
 
 impl Default for Telegram {
     fn default() -> Telegram {
-        Self::Unavailable
+        Self::Off
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Webhook {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "unavailable")]
+    Unavailable,
+    #[serde(rename = "send")]
+    Send,
+    #[serde(rename = "quiet")]
+    Quiet,
+}
+
+impl Default for Webhook {
+    fn default() -> Webhook {
+        Self::Off
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Terminal {
-    #[serde(rename = "unavailable")]
-    Unavailable,
     #[serde(rename = "off")]
     Off,
+    #[serde(rename = "unavailable")]
+    Unavailable,
     #[serde(rename = "send")]
     Send,
     #[serde(rename = "quiet")]
@@ -124,7 +124,7 @@ pub enum Terminal {
 
 impl Default for Terminal {
     fn default() -> Terminal {
-        Self::Unavailable
+        Self::Off
     }
 }
 

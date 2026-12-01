@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,50 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_payout_connect_onboard`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePayoutConnectOnboardParams {
+    pub create_payout_connect_onboard_request: crate::models::CreatePayoutConnectOnboardRequest
+}
+
+/// struct for passing parameters to the method [`create_payout_identity_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePayoutIdentityLinkParams {
+    pub create_payout_connect_onboard_request: crate::models::CreatePayoutConnectOnboardRequest
+}
+
+/// struct for passing parameters to the method [`create_payout_payout`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePayoutPayoutParams {
+    pub create_payout_payout_request: crate::models::CreatePayoutPayoutRequest
+}
+
+/// struct for passing parameters to the method [`get_payout_estimate`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPayoutEstimateParams {
+    /// The platform id (e.g. ebay, poshmark).
+    pub platform: String,
+    /// The sale price, in cents.
+    pub price_cents: f32,
+    /// Shipping charged or paid, in cents.
+    pub shipping_cents: Option<f32>,
+    pub shipping_paid_by: Option<String>,
+    /// Package weight in ounces, for platforms whose label cost depends on it.
+    pub weight_oz: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_payout_identity`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPayoutIdentityParams {
+    pub fresh: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_payout_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePayoutScheduleParams {
+    pub update_payout_schedule_request: crate::models::UpdatePayoutScheduleRequest
+}
 
 
 /// struct for typed errors of method [`create_payout_connect_onboard`]
@@ -147,8 +191,12 @@ pub enum UpdatePayoutScheduleError {
 
 
 /// country (ISO 3166-1 alpha-2) defaults to the storefront ship-from country, then US. Fixed once the account exists. Nothing is set up until a person completes the link.
-pub async fn create_payout_connect_onboard(configuration: &configuration::Configuration, create_payout_connect_onboard_request: crate::models::CreatePayoutConnectOnboardRequest) -> Result<crate::models::CreatePayoutConnectOnboardResponse, Error<CreatePayoutConnectOnboardError>> {
+pub async fn create_payout_connect_onboard(configuration: &configuration::Configuration, params: CreatePayoutConnectOnboardParams) -> Result<crate::models::CreatePayoutConnectOnboardResponse, Error<CreatePayoutConnectOnboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_payout_connect_onboard_request = params.create_payout_connect_onboard_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -179,8 +227,12 @@ pub async fn create_payout_connect_onboard(configuration: &configuration::Config
 }
 
 /// Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
-pub async fn create_payout_identity_link(configuration: &configuration::Configuration, create_payout_connect_onboard_request: crate::models::CreatePayoutConnectOnboardRequest) -> Result<crate::models::CreatePayoutIdentityLinkResponse, Error<CreatePayoutIdentityLinkError>> {
+pub async fn create_payout_identity_link(configuration: &configuration::Configuration, params: CreatePayoutIdentityLinkParams) -> Result<crate::models::CreatePayoutIdentityLinkResponse, Error<CreatePayoutIdentityLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_payout_connect_onboard_request = params.create_payout_connect_onboard_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -211,8 +263,12 @@ pub async fn create_payout_identity_link(configuration: &configuration::Configur
 }
 
 /// amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
-pub async fn create_payout_payout(configuration: &configuration::Configuration, create_payout_payout_request: crate::models::CreatePayoutPayoutRequest) -> Result<crate::models::CreatePayoutPayoutResponse, Error<CreatePayoutPayoutError>> {
+pub async fn create_payout_payout(configuration: &configuration::Configuration, params: CreatePayoutPayoutParams) -> Result<crate::models::CreatePayoutPayoutResponse, Error<CreatePayoutPayoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_payout_payout_request = params.create_payout_payout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -243,8 +299,11 @@ pub async fn create_payout_payout(configuration: &configuration::Configuration, 
 }
 
 /// status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account's country yet.
-pub async fn get_payout_connect(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPayoutConnectResponse, Error<GetPayoutConnectError>> {
+pub async fn get_payout_connect(configuration: &configuration::Configuration) -> Result<crate::models::GetPayoutConnectResponse, Error<GetPayoutConnectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -273,14 +332,33 @@ pub async fn get_payout_connect(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_payout_estimate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPayoutEstimateResponse, Error<GetPayoutEstimateError>> {
+pub async fn get_payout_estimate(configuration: &configuration::Configuration, params: GetPayoutEstimateParams) -> Result<crate::models::GetPayoutEstimateResponse, Error<GetPayoutEstimateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let price_cents = params.price_cents;
+    let shipping_cents = params.shipping_cents;
+    let shipping_paid_by = params.shipping_paid_by;
+    let weight_oz = params.weight_oz;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/payout/estimate", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("platform", &platform.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("priceCents", &price_cents.to_string())]);
+    if let Some(ref local_var_str) = shipping_cents {
+        local_var_req_builder = local_var_req_builder.query(&[("shippingCents", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = shipping_paid_by {
+        local_var_req_builder = local_var_req_builder.query(&[("shippingPaidBy", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = weight_oz {
+        local_var_req_builder = local_var_req_builder.query(&[("weightOz", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -303,8 +381,11 @@ pub async fn get_payout_estimate(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_payout_gross_for_net(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPayoutGrossForNetResponse, Error<GetPayoutGrossForNetError>> {
+pub async fn get_payout_gross_for_net(configuration: &configuration::Configuration) -> Result<crate::models::GetPayoutGrossForNetResponse, Error<GetPayoutGrossForNetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -334,8 +415,12 @@ pub async fn get_payout_gross_for_net(configuration: &configuration::Configurati
 }
 
 /// status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe's requirement keys as plain-words lines ({ keys, label }); errors carry Stripe's reason. Cached up to 60 s; fresh=1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
-pub async fn get_payout_identity(configuration: &configuration::Configuration, fresh: Option<&str>) -> Result<crate::models::GetPayoutIdentityResponse, Error<GetPayoutIdentityError>> {
+pub async fn get_payout_identity(configuration: &configuration::Configuration, params: GetPayoutIdentityParams) -> Result<crate::models::GetPayoutIdentityResponse, Error<GetPayoutIdentityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let fresh = params.fresh;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -368,8 +453,11 @@ pub async fn get_payout_identity(configuration: &configuration::Configuration, f
 }
 
 /// connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
-pub async fn get_payout_wallet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPayoutWalletResponse, Error<GetPayoutWalletError>> {
+pub async fn get_payout_wallet(configuration: &configuration::Configuration) -> Result<crate::models::GetPayoutWalletResponse, Error<GetPayoutWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -398,8 +486,11 @@ pub async fn get_payout_wallet(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_payout_compare(configuration: &configuration::Configuration, ) -> Result<crate::models::ListPayoutCompareResponse, Error<ListPayoutCompareError>> {
+pub async fn list_payout_compare(configuration: &configuration::Configuration) -> Result<crate::models::ListPayoutCompareResponse, Error<ListPayoutCompareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -428,8 +519,12 @@ pub async fn list_payout_compare(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_payout_schedule(configuration: &configuration::Configuration, update_payout_schedule_request: crate::models::UpdatePayoutScheduleRequest) -> Result<crate::models::UpdatePayoutScheduleResponse, Error<UpdatePayoutScheduleError>> {
+pub async fn update_payout_schedule(configuration: &configuration::Configuration, params: UpdatePayoutScheduleParams) -> Result<crate::models::UpdatePayoutScheduleResponse, Error<UpdatePayoutScheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_payout_schedule_request = params.update_payout_schedule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 

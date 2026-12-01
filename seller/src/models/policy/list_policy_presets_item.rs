@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,6 +31,8 @@ pub struct ListPolicyPresetsItem {
     pub user_id: String,
     #[serde(rename = "isDefault")]
     pub is_default: bool,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "kind")]
     pub kind: String,
     #[serde(rename = "revision")]
@@ -51,6 +53,7 @@ impl ListPolicyPresetsItem {
             updated_at,
             user_id,
             is_default,
+            storefront_id: None,
             kind,
             revision,
             has_domestic_rules,

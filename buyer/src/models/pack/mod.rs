@@ -1,3 +1,7 @@
+pub mod create_buyer_pack_fairness_rotate_request;
+pub use self::create_buyer_pack_fairness_rotate_request::CreateBuyerPackFairnessRotateRequest;
+pub mod create_buyer_pack_open_request;
+pub use self::create_buyer_pack_open_request::CreateBuyerPackOpenRequest;
 pub mod create_buyer_pack_open_response;
 pub use self::create_buyer_pack_open_response::CreateBuyerPackOpenResponse;
 pub mod create_buyer_pack_open_response_data;

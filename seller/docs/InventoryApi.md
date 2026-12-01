@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_catalog_match_confirm**](InventoryApi.md#create_catalog_match_confirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**create_catalog_match_dismiss**](InventoryApi.md#create_catalog_match_dismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**create_inventory**](InventoryApi.md#create_inventory) | **POST** /v1/inventory | Create a new inventory item.
+[**create_inventory_adjust**](InventoryApi.md#create_inventory_adjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**create_inventory_bulk_archive**](InventoryApi.md#create_inventory_bulk_archive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**create_inventory_bulk_delete**](InventoryApi.md#create_inventory_bulk_delete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**create_inventory_bulk_label**](InventoryApi.md#create_inventory_bulk_label) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -15,10 +16,18 @@ Method | HTTP request | Description
 [**create_inventory_catalog_match_refresh**](InventoryApi.md#create_inventory_catalog_match_refresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**create_inventory_csv_export**](InventoryApi.md#create_inventory_csv_export) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**create_inventory_csv_import**](InventoryApi.md#create_inventory_csv_import) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**create_inventory_hold_release**](InventoryApi.md#create_inventory_hold_release) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**create_inventory_label_print**](InventoryApi.md#create_inventory_label_print) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**create_inventory_label_rename**](InventoryApi.md#create_inventory_label_rename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**create_inventory_merge**](InventoryApi.md#create_inventory_merge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**create_inventory_move**](InventoryApi.md#create_inventory_move) | **POST** /v1/inventory/move | Move inventory items to a location.
+[**create_inventory_stock_count_apply**](InventoryApi.md#create_inventory_stock_count_apply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**create_inventory_unit_identifier**](InventoryApi.md#create_inventory_unit_identifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**create_inventory_unit_lookup**](InventoryApi.md#create_inventory_unit_lookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+[**create_inventory_unit_lookup**](InventoryApi.md#create_inventory_unit_lookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**create_location**](InventoryApi.md#create_location) | **POST** /v1/locations | Create an inventory location.
+[**create_restock_order**](InventoryApi.md#create_restock_order) | **POST** /v1/restock-orders | Create a restock purchase order.
+[**create_restock_order_pay_with_funding**](InventoryApi.md#create_restock_order_pay_with_funding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**create_restock_order_receive**](InventoryApi.md#create_restock_order_receive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**create_spatial_property_deed_lease**](InventoryApi.md#create_spatial_property_deed_lease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**create_spatial_property_deed_list**](InventoryApi.md#create_spatial_property_deed_list) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**create_spatial_property_deed_maintenance**](InventoryApi.md#create_spatial_property_deed_maintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot's maintenance forward.
@@ -34,8 +43,9 @@ Method | HTTP request | Description
 [**create_spatial_street_request**](InventoryApi.md#create_spatial_street_request) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 [**create_spatial_street_request_found**](InventoryApi.md#create_spatial_street_request_found) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**delete_inventory**](InventoryApi.md#delete_inventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+[**delete_location**](InventoryApi.md#delete_location) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+[**delete_restock_order**](InventoryApi.md#delete_restock_order) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**delete_spatial_street_plot**](InventoryApi.md#delete_spatial_street_plot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**get_analytic_inventory**](InventoryApi.md#get_analytic_inventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**get_game_event_summary**](InventoryApi.md#get_game_event_summary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**get_game_hunt_build**](InventoryApi.md#get_game_hunt_build) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**get_game_leaderboard**](InventoryApi.md#get_game_leaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \"A player\" in their place.
@@ -45,15 +55,22 @@ Method | HTTP request | Description
 [**get_inventory_aging**](InventoryApi.md#get_inventory_aging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**get_inventory_catalog_match**](InventoryApi.md#get_inventory_catalog_match) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item's catalog binding (if confirmed) and its pending match suggestions.
 [**get_inventory_facet**](InventoryApi.md#get_inventory_facet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user's inventory.
+[**get_inventory_kit**](InventoryApi.md#get_inventory_kit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit's contents.
 [**get_inventory_label**](InventoryApi.md#get_inventory_label) | **GET** /v1/inventory/labels | List every distinct label across this user's inventory.
+[**get_inventory_label_print_setting**](InventoryApi.md#get_inventory_label_print_setting) | **GET** /v1/inventory/labels/print-settings | The store's default label template and fields, and every template.
 [**get_inventory_label_stat**](InventoryApi.md#get_inventory_label_stat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**get_inventory_sell_through**](InventoryApi.md#get_inventory_sell_through) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**get_inventory_sku_exist**](InventoryApi.md#get_inventory_sku_exist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user's inventory.
+[**get_inventory_stale**](InventoryApi.md#get_inventory_stale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**get_inventory_stock_count**](InventoryApi.md#get_inventory_stock_count) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**get_inventory_stock_count_variance**](InventoryApi.md#get_inventory_stock_count_variance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**get_inventory_value_history**](InventoryApi.md#get_inventory_value_history) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**get_location_content**](InventoryApi.md#get_location_content) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**get_main_stage**](InventoryApi.md#get_main_stage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**get_pet_mine**](InventoryApi.md#get_pet_mine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**get_reputation**](InventoryApi.md#get_reputation) | **GET** /v1/reputation/{profile} | Somebody's public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**get_reputation_mine**](InventoryApi.md#get_reputation_mine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**get_restock_order**](InventoryApi.md#get_restock_order) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**get_spatial_address**](InventoryApi.md#get_spatial_address) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**get_spatial_auction_public**](InventoryApi.md#get_spatial_auction_public) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**get_spatial_auction_room**](InventoryApi.md#get_spatial_auction_room) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -82,11 +99,18 @@ Method | HTTP request | Description
 [**list_home_of_the_week**](InventoryApi.md#list_home_of_the_week) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**list_inventory**](InventoryApi.md#list_inventory) | **GET** /v1/inventory | List inventory items.
 [**list_inventory_activity**](InventoryApi.md#list_inventory_activity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**list_inventory_adjustments**](InventoryApi.md#list_inventory_adjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
+[**list_inventory_hold_issues**](InventoryApi.md#list_inventory_hold_issues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**list_inventory_holds**](InventoryApi.md#list_inventory_holds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**list_inventory_ids**](InventoryApi.md#list_inventory_ids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+[**list_inventory_reorder**](InventoryApi.md#list_inventory_reorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**list_inventory_stock_counts**](InventoryApi.md#list_inventory_stock_counts) | **GET** /v1/inventory/stock-counts | List stock counts.
 [**list_inventory_units**](InventoryApi.md#list_inventory_units) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**list_job_appraisals**](InventoryApi.md#list_job_appraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**list_job_shifts**](InventoryApi.md#list_job_shifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**list_locations**](InventoryApi.md#list_locations) | **GET** /v1/locations | List the store's inventory locations (warehouses, zones, shelves, bins).
 [**list_main_stage_events**](InventoryApi.md#list_main_stage_events) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**list_restock_orders**](InventoryApi.md#list_restock_orders) | **GET** /v1/restock-orders | List restock purchase orders.
 [**list_spatial_auction_room_lots**](InventoryApi.md#list_spatial_auction_room_lots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**list_spatial_auction_rooms**](InventoryApi.md#list_spatial_auction_rooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**list_spatial_deed_listings**](InventoryApi.md#list_spatial_deed_listings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -100,12 +124,19 @@ Method | HTTP request | Description
 [**list_spatial_scenes**](InventoryApi.md#list_spatial_scenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**list_spatial_shop_addresses**](InventoryApi.md#list_spatial_shop_addresses) | **GET** /v1/spatial/shop/addresses | Your shop's addresses.
 [**list_spatial_staffing**](InventoryApi.md#list_spatial_staffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**list_spatial_street_mine**](InventoryApi.md#list_spatial_street_mine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**list_spatial_street_mine**](InventoryApi.md#list_spatial_street_mine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**list_spatial_streets**](InventoryApi.md#list_spatial_streets) | **GET** /v1/spatial/streets | Every street in the world.
 [**list_world_blocks**](InventoryApi.md#list_world_blocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**list_world_item_search**](InventoryApi.md#list_world_item_search) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/<roomSlug>?item=<itemId> opens it there.
 [**list_world_room_wants**](InventoryApi.md#list_world_room_wants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\"I'd buy this\"), most wanted first: itemId and how many people.
+[**search_inventory_units**](InventoryApi.md#search_inventory_units) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**update_inventory**](InventoryApi.md#update_inventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**update_inventory_assignee**](InventoryApi.md#update_inventory_assignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**update_inventory_assignee_by_id**](InventoryApi.md#update_inventory_assignee_by_id) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**update_inventory_kit**](InventoryApi.md#update_inventory_kit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit's contents.
+[**update_inventory_label_print_setting**](InventoryApi.md#update_inventory_label_print_setting) | **PUT** /v1/inventory/labels/print-settings | Set the store's default label template and fields.
+[**update_location**](InventoryApi.md#update_location) | **PATCH** /v1/locations/{id} | Change an inventory location.
+[**update_restock_order**](InventoryApi.md#update_restock_order) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**update_spatial_employee_config**](InventoryApi.md#update_spatial_employee_config) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**update_spatial_shop_staff_wage**](InventoryApi.md#update_spatial_shop_staff_wage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member's weekly wage.
 
@@ -169,12 +200,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_inventory
 
-> crate::models::CreateInventoryResponse create_inventory()
+> crate::models::CreateInventoryResponse create_inventory(create_inventory_request)
 Create a new inventory item.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_request** | **CreateInventoryRequest** |  | [required] |
 
 ### Return type
 
@@ -186,7 +220,38 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_inventory_adjust
+
+> crate::models::CreateInventoryAdjustResponse create_inventory_adjust(id, create_inventory_adjust_request)
+Adjust stock with a reason.
+
+Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_inventory_adjust_request** | **CreateInventoryAdjustRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateInventoryAdjustResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -194,12 +259,15 @@ This endpoint does not need any parameter.
 
 ## create_inventory_bulk_archive
 
-> crate::models::CreateInventoryBulkArchiveResponse create_inventory_bulk_archive()
+> crate::models::CreateInventoryBulkArchiveResponse create_inventory_bulk_archive(create_sale_bulk_delete_request)
 Bulk archive inventory items (soft).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest** |  | [required] |
 
 ### Return type
 
@@ -211,7 +279,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -219,12 +287,15 @@ This endpoint does not need any parameter.
 
 ## create_inventory_bulk_delete
 
-> crate::models::CreateInventoryBulkDeleteResponse create_inventory_bulk_delete()
+> crate::models::CreateInventoryBulkDeleteResponse create_inventory_bulk_delete(create_inventory_bulk_delete_request)
 Bulk delete inventory items (delinks listings).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_bulk_delete_request** | **CreateInventoryBulkDeleteRequest** |  | [required] |
 
 ### Return type
 
@@ -236,7 +307,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -244,16 +315,19 @@ This endpoint does not need any parameter.
 
 ## create_inventory_bulk_label
 
-> crate::models::CreateListingBulkUpdateResponse create_inventory_bulk_label()
+> crate::models::CreateInventoryBulkLabelResponse create_inventory_bulk_label(create_inventory_bulk_label_request)
 Bulk add/remove labels on inventory items.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_bulk_label_request** | **CreateInventoryBulkLabelRequest** |  | [required] |
 
 ### Return type
 
-**crate::models::CreateListingBulkUpdateResponse**
+**crate::models::CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -261,7 +335,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -296,12 +370,15 @@ This endpoint does not need any parameter.
 
 ## create_inventory_bulk_restore
 
-> crate::models::CreateInventoryBulkRestoreResponse create_inventory_bulk_restore()
+> crate::models::CreateInventoryBulkRestoreResponse create_inventory_bulk_restore(create_sale_bulk_delete_request)
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest** |  | [required] |
 
 ### Return type
 
@@ -313,7 +390,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -349,12 +426,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_inventory_csv_export
 
-> String create_inventory_csv_export()
+> String create_inventory_csv_export(create_inventory_csv_export_request)
 Export inventory as CSV. Round-trips back through csv/import.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_csv_export_request** | Option<**CreateInventoryCsvExportRequest**> |  |  |
 
 ### Return type
 
@@ -366,20 +446,23 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: application/json
+- **Content-Type**: application/json
+- **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
 ## create_inventory_csv_import
 
-> crate::models::CreateInventoryCsvImportResponse create_inventory_csv_import()
+> crate::models::CreateInventoryCsvImportResponse create_inventory_csv_import(create_inventory_csv_import_request)
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_csv_import_request** | **CreateInventoryCsvImportRequest** |  | [required] |
 
 ### Return type
 
@@ -391,7 +474,68 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_inventory_hold_release
+
+> crate::models::CreateInventoryHoldReleaseResponse create_inventory_hold_release(hold_id, create_inventory_hold_release_request)
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**hold_id** | **String** |  | [required] |
+**create_inventory_hold_release_request** | Option<**CreateInventoryHoldReleaseRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_inventory_label_print
+
+> crate::models::CreateInventoryLabelPrintResponse create_inventory_label_print(create_inventory_label_print_request)
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_label_print_request** | Option<**CreateInventoryLabelPrintRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateInventoryLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -399,12 +543,15 @@ This endpoint does not need any parameter.
 
 ## create_inventory_label_rename
 
-> crate::models::UpdatedResponse create_inventory_label_rename()
+> crate::models::UpdatedResponse create_inventory_label_rename(create_listing_tag_rename_request)
 Rename a label across every inventory item.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_listing_tag_rename_request** | **CreateListingTagRenameRequest** |  | [required] |
 
 ### Return type
 
@@ -416,7 +563,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -424,12 +571,15 @@ This endpoint does not need any parameter.
 
 ## create_inventory_merge
 
-> crate::models::CreateInventoryMergeResponse create_inventory_merge()
+> crate::models::CreateInventoryMergeResponse create_inventory_merge(create_inventory_merge_request)
 Merge inventory items that are the same physical item into one (stock is not summed).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_merge_request** | **CreateInventoryMergeRequest** |  | [required] |
 
 ### Return type
 
@@ -441,7 +591,68 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_inventory_move
+
+> crate::models::CreateInventoryMoveResponse create_inventory_move(create_inventory_move_request)
+Move inventory items to a location.
+
+Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_move_request** | **CreateInventoryMoveRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateInventoryMoveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_inventory_stock_count_apply
+
+> crate::models::CreateInventoryStockCountApplyResponse create_inventory_stock_count_apply(id, create_inventory_stock_count_apply_request)
+Apply a stock count as a recount.
+
+Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_inventory_stock_count_apply_request** | Option<**CreateInventoryStockCountApplyRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -449,7 +660,7 @@ This endpoint does not need any parameter.
 
 ## create_inventory_unit_identifier
 
-> crate::models::CreateInventoryUnitIdentifierResponse create_inventory_unit_identifier(id)
+> crate::models::CreateInventoryUnitIdentifierResponse create_inventory_unit_identifier(id, create_inventory_unit_identifier_request)
 Record a serial, IMEI, or licence key against an inventory item.
 
 Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
@@ -460,6 +671,7 @@ Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_inventory_unit_identifier_request** | **CreateInventoryUnitIdentifierRequest** |  | [required] |
 
 ### Return type
 
@@ -471,7 +683,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -479,14 +691,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_inventory_unit_lookup
 
-> crate::models::CreateInventoryUnitLookupResponse create_inventory_unit_lookup()
-Find a unit by identifier.
+> crate::models::CreateInventoryUnitLookupResponse create_inventory_unit_lookup(create_inventory_unit_lookup_request)
+Find a unit by identifier, or by any scanned code.
 
-\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_inventory_unit_lookup_request** | **CreateInventoryUnitLookupRequest** |  | [required] |
 
 ### Return type
 
@@ -498,7 +713,129 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_location
+
+> crate::models::LocationResponse create_location(create_location_request)
+Create an inventory location.
+
+`code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_location_request** | **CreateLocationRequest** |  | [required] |
+
+### Return type
+
+**crate::models::LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_restock_order
+
+> crate::models::CreateRestockOrderResponse create_restock_order(create_restock_order_request)
+Create a restock purchase order.
+
+A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_restock_order_request** | **CreateRestockOrderRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_restock_order_pay_with_funding
+
+> crate::models::CreateRestockOrderPayWithFundingResponse create_restock_order_pay_with_funding(id, create_restock_order_pay_with_funding_request)
+Pay a restock purchase order with Crossly Funding.
+
+Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_restock_order_pay_with_funding_request** | **CreateRestockOrderPayWithFundingRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_restock_order_receive
+
+> crate::models::CreateRestockOrderReceiveResponse create_restock_order_receive(id, create_restock_order_receive_request)
+Receive units of a restock purchase order into stock.
+
+`lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_restock_order_receive_request** | **CreateRestockOrderReceiveRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateRestockOrderReceiveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -950,6 +1287,66 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## delete_location
+
+> crate::models::LocationResponse delete_location(id)
+Archive an inventory location.
+
+Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## delete_restock_order
+
+> crate::models::DeleteWorldOutfitResponse delete_restock_order(id)
+Delete a draft restock purchase order.
+
+A sent order is closed instead (409 `restock_order_locked`).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::DeleteWorldOutfitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## delete_spatial_street_plot
 
 > crate::models::CreateWorldCrewLeaveResponse delete_spatial_street_plot(slug)
@@ -967,45 +1364,6 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 **crate::models::CreateWorldCrewLeaveResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-
-## get_analytic_inventory
-
-> crate::models::GetAnalyticInventoryResponse get_analytic_inventory(range, from, to, compare, cmp_from, cmp_to, labels, platforms, category, brand, tz, maturity)
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**range** | Option<**String**> | Reporting window. Default 30d. custom needs from and to. |  |
-**from** | Option<**String**> | YYYY-MM-DD, inclusive, in tz. Only with range=custom. |  |
-**to** | Option<**String**> | YYYY-MM-DD, inclusive, in tz. Only with range=custom. |  |
-**compare** | Option<**String**> | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). |  |
-**cmp_from** | Option<**String**> | YYYY-MM-DD. Only with compare=custom. |  |
-**cmp_to** | Option<**String**> | YYYY-MM-DD. Only with compare=custom. |  |
-**labels** | Option<**String**> | Comma-separated inventory labels (any of them). |  |
-**platforms** | Option<**String**> | Comma-separated platform ids. |  |
-**category** | Option<**String**> | Canonical main-category key. |  |
-**brand** | Option<**String**> | Brand name. |  |
-**tz** | Option<**String**> | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. |  |
-**maturity** | Option<**i32**> | Days an item has to sell within to count as sold in the cohort. Default 30. |  |
-
-### Return type
-
-**crate::models::GetAnalyticInventoryResponse**
 
 ### Authorization
 
@@ -1259,6 +1617,36 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_inventory_kit
+
+> crate::models::GetInventoryKitResponse get_inventory_kit(id)
+Get an inventory kit's contents.
+
+A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_inventory_label
 
 > crate::models::GetInventoryLabelResponse get_inventory_label()
@@ -1271,6 +1659,33 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::GetInventoryLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_inventory_label_print_setting
+
+> crate::models::GetInventoryLabelPrintSettingResponse get_inventory_label_print_setting()
+The store's default label template and fields, and every template.
+
+What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -1311,12 +1726,16 @@ This endpoint does not need any parameter.
 
 ## get_inventory_sell_through
 
-> crate::models::GetInventorySellThroughResponse get_inventory_sell_through()
+> crate::models::GetInventorySellThroughResponse get_inventory_sell_through(start, end)
 Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**start** | Option<**String**> |  |  |
+**end** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -1362,18 +1781,141 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_inventory_stale
+
+> crate::models::GetInventoryStaleResponse get_inventory_stale(days, page, page_size)
+Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**days** | Option<**f32**> |  |  |
+**page** | Option<**f32**> |  |  |
+**page_size** | Option<**f32**> |  |  |
+
+### Return type
+
+**crate::models::GetInventoryStaleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_inventory_stock_count
+
+> crate::models::GetInventoryStockCountResponse get_inventory_stock_count(id)
+Get a stock count with its lines.
+
+One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetInventoryStockCountResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_inventory_stock_count_variance
+
+> crate::models::GetInventoryStockCountVarianceResponse get_inventory_stock_count_variance(id)
+Get what a stock count found against the books.
+
+Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_inventory_value_history
 
-> crate::models::GetInventoryValueHistoryResponse get_inventory_value_history()
+> crate::models::GetInventoryValueHistoryResponse get_inventory_value_history(days)
 Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
 **crate::models::GetInventoryValueHistoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_location_content
+
+> crate::models::GetLocationContentResponse get_location_content(id)
+Get what is stored in one inventory location.
+
+The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetLocationContentResponse**
 
 ### Authorization
 
@@ -1477,6 +2019,36 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::GetReputationMineResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_restock_order
+
+> crate::models::GetRestockOrderResponse get_restock_order(id)
+Get a restock purchase order with its lines and receipts.
+
+Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetRestockOrderResponse**
 
 ### Authorization
 
@@ -2212,7 +2784,7 @@ This endpoint does not need any parameter.
 
 ## list_inventory
 
-> crate::models::ListInventoryResponse list_inventory(page, limit, search, status, kind, platforms, platform_mode, sku, updated_since)
+> crate::models::ListInventoryResponse list_inventory(page, limit, search, status, kind, platforms, platform_mode, kits, assignee, sku, updated_since)
 List inventory items.
 
 ### Parameters
@@ -2227,6 +2799,8 @@ Name | Type | Description  | Required | Notes
 **kind** | Option<**String**> | Physical goods or Web3 assets (NFTs). Omit for both. |  |
 **platforms** | Option<**String**> | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. |  |
 **platform_mode** | Option<**String**> | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". |  |
+**kits** | Option<**String**> | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both. |  |
+**assignee** | Option<**String**> | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. |  |
 **sku** | Option<**String**> | Exact SKU match: look up the row a supplier product maps to. |  |
 **updated_since** | Option<**String**> | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. |  |
 
@@ -2275,10 +2849,47 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
-## list_inventory_ids
+## list_inventory_adjustments
 
-> crate::models::ListListingIdsResponse list_inventory_ids()
-Filter inventory → return matching id list.
+> crate::models::ListInventoryAdjustmentsResponse list_inventory_adjustments(reason, from, to, item_id, limit, before)
+List stock adjustments (the adjustments ledger).
+
+Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**reason** | Option<**String**> |  |  |
+**from** | Option<**String**> |  |  |
+**to** | Option<**String**> |  |  |
+**item_id** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**before** | Option<**String**> |  |  |
+
+### Return type
+
+**crate::models::ListInventoryAdjustmentsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_inventory_hold_issues
+
+> crate::models::ListInventoryHoldIssuesResponse list_inventory_hold_issues()
+List the stock problems the holds ledger finds.
+
+`held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
 
 ### Parameters
 
@@ -2286,7 +2897,133 @@ This endpoint does not need any parameter.
 
 ### Return type
 
+**crate::models::ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_inventory_holds
+
+> crate::models::ListInventoryHoldsResponse list_inventory_holds(id, history)
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**history** | Option<**bool**> |  |  |
+
+### Return type
+
+**crate::models::ListInventoryHoldsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_inventory_ids
+
+> crate::models::ListListingIdsResponse list_inventory_ids(status, search, category, platform, labels, kind, assignee)
+Filter inventory → return matching id list.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> | Exact inventory status (e.g. active, archived). |  |
+**search** | Option<**String**> | Matches the title or brand (case-insensitive substring). |  |
+**category** | Option<**String**> | Top-level category of a listing the item is on (category.main). |  |
+**platform** | Option<**String**> | Only items with a platform listing on this platform. |  |
+**labels** | Option<**String**> | Comma-separated labels; an item needs at least one of them. |  |
+**kind** | Option<**String**> | 'physical' or 'web3' (NFTs). Omit, or any other value, for both. |  |
+**assignee** | Option<**String**> | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. |  |
+
+### Return type
+
 **crate::models::ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_inventory_reorder
+
+> crate::models::ListInventoryReorderResponse list_inventory_reorder(limit)
+List items due a restock (at or below their reorder point).
+
+Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**f32**> |  |  |
+
+### Return type
+
+**crate::models::ListInventoryReorderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_inventory_stock_counts
+
+> crate::models::ListInventoryStockCountsResponse list_inventory_stock_counts(status, limit)
+List stock counts.
+
+Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+
+### Return type
+
+**crate::models::ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -2387,6 +3124,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## list_locations
+
+> crate::models::ListLocationsResponse list_locations(archived)
+List the store's inventory locations (warehouses, zones, shelves, bins).
+
+Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**archived** | Option<**bool**> | true = archived locations too. |  |
+
+### Return type
+
+**crate::models::ListLocationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## list_main_stage_events
 
 > crate::models::ListMainStageEventsResponse list_main_stage_events()
@@ -2399,6 +3166,37 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::ListMainStageEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_restock_orders
+
+> crate::models::ListRestockOrdersResponse list_restock_orders(status, limit)
+List restock purchase orders.
+
+Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+
+### Return type
+
+**crate::models::ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -2788,9 +3586,9 @@ This endpoint does not need any parameter.
 ## list_spatial_street_mine
 
 > crate::models::ListSpatialStreetMineResponse list_spatial_street_mine()
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
 
 ### Parameters
 
@@ -2920,21 +3718,28 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
-## update_inventory
+## search_inventory_units
 
-> crate::models::CreateInventoryResponse update_inventory(id)
-Update an inventory item (partial).
+> crate::models::SearchInventoryUnitsResponse search_inventory_units(q, status, location_id, item_id, limit, offset)
+Search the identified units of your store (serials, IMEIs) across every item.
+
+`q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** |  | [required] |
+**q** | Option<**String**> |  |  |
+**status** | Option<**String**> |  |  |
+**location_id** | Option<**String**> |  |  |
+**item_id** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**offset** | Option<**f32**> |  |  |
 
 ### Return type
 
-**crate::models::CreateInventoryResponse**
+**crate::models::SearchInventoryUnitsResponse**
 
 ### Authorization
 
@@ -2948,16 +3753,221 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## update_inventory
+
+> crate::models::CreateInventoryResponse update_inventory(id, update_inventory_request)
+Update an inventory item (partial).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**update_inventory_request** | **UpdateInventoryRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateInventoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_inventory_assignee
+
+> crate::models::UpdateOrderAssigneeResponse update_inventory_assignee()
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_inventory_assignee_by_id
+
+> crate::models::UpdateOrderAssigneeByIdResponse update_inventory_assignee_by_id(id)
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_inventory_kit
+
+> crate::models::UpdateInventoryKitResponse update_inventory_kit(id, update_inventory_kit_request)
+Set an inventory kit's contents.
+
+Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**update_inventory_kit_request** | **UpdateInventoryKitRequest** |  | [required] |
+
+### Return type
+
+**crate::models::UpdateInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_inventory_label_print_setting
+
+> crate::models::GetInventoryLabelPrintSettingResponse update_inventory_label_print_setting()
+Set the store's default label template and fields.
+
+Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_location
+
+> crate::models::LocationResponse update_location(id, update_location_request)
+Change an inventory location.
+
+Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**update_location_request** | **UpdateLocationRequest** |  | [required] |
+
+### Return type
+
+**crate::models::LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_restock_order
+
+> crate::models::CreateRestockOrderResponse update_restock_order(id, update_restock_order_request)
+Update a restock purchase order, send it or close it.
+
+Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**update_restock_order_request** | Option<**UpdateRestockOrderRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## update_spatial_employee_config
 
-> crate::models::UpdateSpatialEmployeeConfigResponse update_spatial_employee_config()
+> crate::models::UpdateSpatialEmployeeConfigResponse update_spatial_employee_config(update_spatial_employee_config_request)
 Create or replace the shop employee in one of your rooms.
 
 A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_spatial_employee_config_request** | Option<**UpdateSpatialEmployeeConfigRequest**> |  |  |
 
 ### Return type
 
@@ -2969,7 +3979,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

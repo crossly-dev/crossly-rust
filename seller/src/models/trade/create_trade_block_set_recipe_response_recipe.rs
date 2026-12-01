@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,16 +23,16 @@ pub struct CreateTradeBlockSetRecipeResponseRecipe {
     pub created_at: String,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
+    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(rename = "merchantId")]
+    pub merchant_id: String,
     #[serde(rename = "version")]
     pub version: f32,
     #[serde(rename = "reviewedAt", skip_serializing_if = "Option::is_none")]
     pub reviewed_at: Option<String>,
-    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
-    pub note: Option<String>,
     #[serde(rename = "members")]
-    pub members: Vec<crate::models::CreateTradeBlockSetRecipeResponseRecipeMembers>,
-    #[serde(rename = "merchantId")]
-    pub merchant_id: String,
+    pub members: Vec<crate::models::CreateTradeBlockEvolutionRecipeRequestInputA>,
     #[serde(rename = "creatorSubjectId")]
     pub creator_subject_id: String,
     #[serde(rename = "outputCosmeticId")]
@@ -42,18 +42,18 @@ pub struct CreateTradeBlockSetRecipeResponseRecipe {
 }
 
 impl CreateTradeBlockSetRecipeResponseRecipe {
-    pub fn new(id: String, name: String, active: bool, created_at: String, updated_at: String, version: f32, members: Vec<crate::models::CreateTradeBlockSetRecipeResponseRecipeMembers>, merchant_id: String, creator_subject_id: String, output_cosmetic_id: String) -> CreateTradeBlockSetRecipeResponseRecipe {
+    pub fn new(id: String, name: String, active: bool, created_at: String, updated_at: String, merchant_id: String, version: f32, members: Vec<crate::models::CreateTradeBlockEvolutionRecipeRequestInputA>, creator_subject_id: String, output_cosmetic_id: String) -> CreateTradeBlockSetRecipeResponseRecipe {
         CreateTradeBlockSetRecipeResponseRecipe {
             id,
             name,
             active,
             created_at,
             updated_at,
+            note: None,
+            merchant_id,
             version,
             reviewed_at: None,
-            note: None,
             members,
-            merchant_id,
             creator_subject_id,
             output_cosmetic_id,
             frozen_at: None,

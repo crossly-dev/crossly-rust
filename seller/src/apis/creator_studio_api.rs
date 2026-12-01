@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,363 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_creator_card_game_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardGameCheckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_card_game_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardGamePublishParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_card_set`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardSetParams {
+    pub create_creator_card_set_request: Option<crate::models::CreateCreatorCardSetRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_card_set_art`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardSetArtParams {
+    pub id: String,
+    pub slug: String,
+    pub create_creator_card_set_art_request: Option<crate::models::CreateCreatorCardSetArtRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_card_set_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardSetCheckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_card_set_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCardSetPublishParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_creation_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorCreationSubmitParams {
+    pub format: String,
+    pub id: String,
+    pub create_creator_creation_submit_request: Option<crate::models::CreateCreatorCreationSubmitRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorImportParams {
+    pub create_creator_import_request: Option<crate::models::CreateCreatorImportRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_import_commit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorImportCommitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_item_model`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemModelParams {
+    pub create_creator_item_model_request: Option<crate::models::CreateCreatorItemModelRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_item_model_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemModelCheckParams {
+    pub create_creator_item_model_check_request: Option<crate::models::CreateCreatorItemModelCheckRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_item_model_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemModelSubmitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_creator_item_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemPreviewParams {
+    pub create_creator_card_set_art_request: Option<crate::models::CreateCreatorCardSetArtRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_item_wearable`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemWearableParams {
+    pub create_creator_item_wearable_request: Option<crate::models::CreateCreatorItemWearableRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_item_wearable_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorItemWearableSubmitParams {
+    pub id: String,
+    pub create_creator_item_wearable_submit_request: Option<crate::models::CreateCreatorItemWearableSubmitRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_review_hide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorReviewHideParams {
+    pub review_id: String,
+    pub reason_request2: Option<crate::models::ReasonRequest2>
+}
+
+/// struct for passing parameters to the method [`create_creator_review_reply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorReviewReplyParams {
+    pub review_id: String,
+    pub create_creator_review_reply_request: Option<crate::models::CreateCreatorReviewReplyRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_review_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorReviewReportParams {
+    pub review_id: String,
+    pub reason_request: Option<crate::models::ReasonRequest>
+}
+
+/// struct for passing parameters to the method [`create_creator_review_unhide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCreatorReviewUnhideParams {
+    pub review_id: String
+}
+
+/// struct for passing parameters to the method [`delete_creator_card_game`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCreatorCardGameParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_creator_card_set`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCreatorCardSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_creator_item_model`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCreatorItemModelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_creator_item_wearable`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCreatorItemWearableParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_card_game`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCardGameParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_card_set`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCardSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_card_set_progress`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCardSetProgressParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_collection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCollectionParams {
+    pub collection_id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_collection_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCollectionPerkParams {
+    pub collection_id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_creation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCreationParams {
+    pub format: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_creation_status`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorCreationStatusParams {
+    pub format: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_earning_export`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorEarningExportParams {
+    pub format: Option<String>,
+    pub rail: Option<String>,
+    pub source: Option<String>,
+    pub state: Option<String>,
+    pub group: Option<String>,
+    pub game_id: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_creator_import`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorImportParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_item_model`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorItemModelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_item_wearable`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorItemWearableParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_creator_template`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorTemplateParams {
+    pub format: String
+}
+
+/// struct for passing parameters to the method [`get_creator_template_zip`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorTemplateZipParams {
+    pub format: String
+}
+
+/// struct for passing parameters to the method [`list_creator_creation_reviews`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorCreationReviewsParams {
+    pub format: String,
+    pub id: String,
+    pub cursor: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_creator_creations`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorCreationsParams {
+    pub kind: Option<String>,
+    pub format: Option<String>,
+    pub status: Option<String>,
+    pub collection: Option<String>,
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_creator_earning_trend`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorEarningTrendParams {
+    pub bucket: Option<String>,
+    pub rail: Option<String>,
+    pub group: Option<String>,
+    pub game_id: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_creator_earnings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorEarningsParams {
+    pub rail: Option<String>,
+    pub source: Option<String>,
+    pub group: Option<String>,
+    pub game_id: Option<String>,
+    pub state: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub cursor: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_creator_items`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorItemsParams {
+    pub kind: Option<String>,
+    pub status: Option<String>,
+    pub rail: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_creator_reviews`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCreatorReviewsParams {
+    pub kind: Option<String>,
+    pub state: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_creator_card_game`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCreatorCardGameParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_creator_card_set`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCreatorCardSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_creator_collection_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCreatorCollectionPerkParams {
+    pub collection_id: String
+}
+
+/// struct for passing parameters to the method [`update_creator_item_wearable`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCreatorItemWearableParams {
+    pub id: String,
+    pub update_creator_item_wearable_request: Option<crate::models::UpdateCreatorItemWearableRequest>
+}
+
+
+/// struct for typed errors of method [`create_creator_card_game`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateCreatorCardGameError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_creator_card_game_check`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateCreatorCardGameCheckError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_creator_card_game_publish`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateCreatorCardGamePublishError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`create_creator_card_set`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -236,6 +593,19 @@ pub enum CreateCreatorReviewUnhideError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_creator_card_game`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteCreatorCardGameError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_creator_card_set`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -266,6 +636,19 @@ pub enum DeleteCreatorItemModelError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteCreatorItemWearableError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_creator_card_game`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetCreatorCardGameError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -483,6 +866,19 @@ pub enum GetCreatorTemplateZipError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_creator_card_games`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListCreatorCardGamesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_creator_card_sets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -600,6 +996,19 @@ pub enum ListCreatorReviewsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_creator_card_game`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateCreatorCardGameError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_creator_card_set`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -640,8 +1049,113 @@ pub enum UpdateCreatorItemWearableError {
 }
 
 
-pub async fn create_creator_card_set(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetError>> {
+pub async fn create_creator_card_game(configuration: &configuration::Configuration) -> Result<crate::models::CreatorCardGameResponse, Error<CreateCreatorCardGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateCreatorCardGameError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_creator_card_game_check(configuration: &configuration::Configuration, params: CreateCreatorCardGameCheckParams) -> Result<crate::models::CreatorCardGameResponse, Error<CreateCreatorCardGameCheckError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games/{id}/check", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateCreatorCardGameCheckError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_creator_card_game_publish(configuration: &configuration::Configuration, params: CreateCreatorCardGamePublishParams) -> Result<crate::models::CreateCreatorCardGamePublishResponse, Error<CreateCreatorCardGamePublishError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games/{id}/publish", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateCreatorCardGamePublishError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_creator_card_set(configuration: &configuration::Configuration, params: CreateCreatorCardSetParams) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_card_set_request = params.create_creator_card_set_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -654,6 +1168,7 @@ pub async fn create_creator_card_set(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_card_set_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -670,8 +1185,14 @@ pub async fn create_creator_card_set(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_creator_card_set_art(configuration: &configuration::Configuration, id: &str, slug: &str) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetArtError>> {
+pub async fn create_creator_card_set_art(configuration: &configuration::Configuration, params: CreateCreatorCardSetArtParams) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetArtError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let slug = params.slug;
+    let create_creator_card_set_art_request = params.create_creator_card_set_art_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -684,6 +1205,7 @@ pub async fn create_creator_card_set_art(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_card_set_art_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -700,8 +1222,12 @@ pub async fn create_creator_card_set_art(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_creator_card_set_check(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetCheckError>> {
+pub async fn create_creator_card_set_check(configuration: &configuration::Configuration, params: CreateCreatorCardSetCheckParams) -> Result<crate::models::CreatorCardSetResponse, Error<CreateCreatorCardSetCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -730,8 +1256,12 @@ pub async fn create_creator_card_set_check(configuration: &configuration::Config
     }
 }
 
-pub async fn create_creator_card_set_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCreatorCardSetPublishResponse, Error<CreateCreatorCardSetPublishError>> {
+pub async fn create_creator_card_set_publish(configuration: &configuration::Configuration, params: CreateCreatorCardSetPublishParams) -> Result<crate::models::CreateCreatorCardSetPublishResponse, Error<CreateCreatorCardSetPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -760,8 +1290,14 @@ pub async fn create_creator_card_set_publish(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_creator_creation_submit(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::CreateCreatorCreationSubmitResponse, Error<CreateCreatorCreationSubmitError>> {
+pub async fn create_creator_creation_submit(configuration: &configuration::Configuration, params: CreateCreatorCreationSubmitParams) -> Result<crate::models::CreateCreatorCreationSubmitResponse, Error<CreateCreatorCreationSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+    let create_creator_creation_submit_request = params.create_creator_creation_submit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -774,6 +1310,7 @@ pub async fn create_creator_creation_submit(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_creation_submit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -790,8 +1327,12 @@ pub async fn create_creator_creation_submit(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_creator_import(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorImportResponse, Error<CreateCreatorImportError>> {
+pub async fn create_creator_import(configuration: &configuration::Configuration, params: CreateCreatorImportParams) -> Result<crate::models::GetCreatorImportResponse, Error<CreateCreatorImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_import_request = params.create_creator_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -804,6 +1345,7 @@ pub async fn create_creator_import(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -820,8 +1362,12 @@ pub async fn create_creator_import(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_creator_import_commit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCreatorImportCommitResponse, Error<CreateCreatorImportCommitError>> {
+pub async fn create_creator_import_commit(configuration: &configuration::Configuration, params: CreateCreatorImportCommitParams) -> Result<crate::models::CreateCreatorImportCommitResponse, Error<CreateCreatorImportCommitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -850,8 +1396,12 @@ pub async fn create_creator_import_commit(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_creator_item_model(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatorItemModelResponse, Error<CreateCreatorItemModelError>> {
+pub async fn create_creator_item_model(configuration: &configuration::Configuration, params: CreateCreatorItemModelParams) -> Result<crate::models::CreatorItemModelResponse, Error<CreateCreatorItemModelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_item_model_request = params.create_creator_item_model_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -864,6 +1414,7 @@ pub async fn create_creator_item_model(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_item_model_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -880,8 +1431,12 @@ pub async fn create_creator_item_model(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_creator_item_model_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCreatorItemModelCheckResponse, Error<CreateCreatorItemModelCheckError>> {
+pub async fn create_creator_item_model_check(configuration: &configuration::Configuration, params: CreateCreatorItemModelCheckParams) -> Result<crate::models::CreateCreatorItemModelCheckResponse, Error<CreateCreatorItemModelCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_item_model_check_request = params.create_creator_item_model_check_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -894,6 +1449,7 @@ pub async fn create_creator_item_model_check(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_item_model_check_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -910,8 +1466,12 @@ pub async fn create_creator_item_model_check(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_creator_item_model_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorItemModelResponse, Error<CreateCreatorItemModelSubmitError>> {
+pub async fn create_creator_item_model_submit(configuration: &configuration::Configuration, params: CreateCreatorItemModelSubmitParams) -> Result<crate::models::CreatorItemModelResponse, Error<CreateCreatorItemModelSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -940,8 +1500,12 @@ pub async fn create_creator_item_model_submit(configuration: &configuration::Con
     }
 }
 
-pub async fn create_creator_item_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCreatorItemPreviewResponse, Error<CreateCreatorItemPreviewError>> {
+pub async fn create_creator_item_preview(configuration: &configuration::Configuration, params: CreateCreatorItemPreviewParams) -> Result<crate::models::CreateCreatorItemPreviewResponse, Error<CreateCreatorItemPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_card_set_art_request = params.create_creator_card_set_art_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -954,6 +1518,7 @@ pub async fn create_creator_item_preview(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_card_set_art_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -970,8 +1535,12 @@ pub async fn create_creator_item_preview(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_creator_item_wearable(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatorItemWearableResponse, Error<CreateCreatorItemWearableError>> {
+pub async fn create_creator_item_wearable(configuration: &configuration::Configuration, params: CreateCreatorItemWearableParams) -> Result<crate::models::CreatorItemWearableResponse, Error<CreateCreatorItemWearableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_creator_item_wearable_request = params.create_creator_item_wearable_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -984,6 +1553,7 @@ pub async fn create_creator_item_wearable(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_item_wearable_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1000,8 +1570,13 @@ pub async fn create_creator_item_wearable(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_creator_item_wearable_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorItemWearableResponse, Error<CreateCreatorItemWearableSubmitError>> {
+pub async fn create_creator_item_wearable_submit(configuration: &configuration::Configuration, params: CreateCreatorItemWearableSubmitParams) -> Result<crate::models::CreatorItemWearableResponse, Error<CreateCreatorItemWearableSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_creator_item_wearable_submit_request = params.create_creator_item_wearable_submit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1014,6 +1589,7 @@ pub async fn create_creator_item_wearable_submit(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_item_wearable_submit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1030,8 +1606,13 @@ pub async fn create_creator_item_wearable_submit(configuration: &configuration::
     }
 }
 
-pub async fn create_creator_review_hide(configuration: &configuration::Configuration, review_id: &str) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewHideError>> {
+pub async fn create_creator_review_hide(configuration: &configuration::Configuration, params: CreateCreatorReviewHideParams) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewHideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let review_id = params.review_id;
+    let reason_request2 = params.reason_request2;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1044,6 +1625,7 @@ pub async fn create_creator_review_hide(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request2);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1060,8 +1642,13 @@ pub async fn create_creator_review_hide(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_creator_review_reply(configuration: &configuration::Configuration, review_id: &str) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewReplyError>> {
+pub async fn create_creator_review_reply(configuration: &configuration::Configuration, params: CreateCreatorReviewReplyParams) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewReplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let review_id = params.review_id;
+    let create_creator_review_reply_request = params.create_creator_review_reply_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1074,6 +1661,7 @@ pub async fn create_creator_review_reply(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_creator_review_reply_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1090,8 +1678,13 @@ pub async fn create_creator_review_reply(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_creator_review_report(configuration: &configuration::Configuration, review_id: &str) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewReportError>> {
+pub async fn create_creator_review_report(configuration: &configuration::Configuration, params: CreateCreatorReviewReportParams) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let review_id = params.review_id;
+    let reason_request = params.reason_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1104,6 +1697,7 @@ pub async fn create_creator_review_report(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1120,8 +1714,12 @@ pub async fn create_creator_review_report(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_creator_review_unhide(configuration: &configuration::Configuration, review_id: &str) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewUnhideError>> {
+pub async fn create_creator_review_unhide(configuration: &configuration::Configuration, params: CreateCreatorReviewUnhideParams) -> Result<crate::models::CreatorReviewResponse, Error<CreateCreatorReviewUnhideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let review_id = params.review_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1150,8 +1748,46 @@ pub async fn create_creator_review_unhide(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_creator_card_set(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteCreatorCardSetError>> {
+pub async fn delete_creator_card_game(configuration: &configuration::Configuration, params: DeleteCreatorCardGameParams) -> Result<(), Error<DeleteCreatorCardGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        Ok(())
+    } else {
+        let local_var_entity: Option<DeleteCreatorCardGameError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_creator_card_set(configuration: &configuration::Configuration, params: DeleteCreatorCardSetParams) -> Result<(), Error<DeleteCreatorCardSetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1180,8 +1816,12 @@ pub async fn delete_creator_card_set(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_creator_item_model(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteCreatorItemModelError>> {
+pub async fn delete_creator_item_model(configuration: &configuration::Configuration, params: DeleteCreatorItemModelParams) -> Result<(), Error<DeleteCreatorItemModelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1210,8 +1850,12 @@ pub async fn delete_creator_item_model(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_creator_item_wearable(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteCreatorItemWearableError>> {
+pub async fn delete_creator_item_wearable(configuration: &configuration::Configuration, params: DeleteCreatorItemWearableParams) -> Result<(), Error<DeleteCreatorItemWearableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1240,8 +1884,46 @@ pub async fn delete_creator_item_wearable(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_creator_card_set(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorCardSetResponse, Error<GetCreatorCardSetError>> {
+pub async fn get_creator_card_game(configuration: &configuration::Configuration, params: GetCreatorCardGameParams) -> Result<crate::models::CreatorCardGameResponse, Error<GetCreatorCardGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetCreatorCardGameError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_creator_card_set(configuration: &configuration::Configuration, params: GetCreatorCardSetParams) -> Result<crate::models::CreatorCardSetResponse, Error<GetCreatorCardSetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1270,8 +1952,12 @@ pub async fn get_creator_card_set(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_creator_card_set_progress(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetCreatorCardSetProgressResponse, Error<GetCreatorCardSetProgressError>> {
+pub async fn get_creator_card_set_progress(configuration: &configuration::Configuration, params: GetCreatorCardSetProgressParams) -> Result<crate::models::GetCreatorCardSetProgressResponse, Error<GetCreatorCardSetProgressError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1300,8 +1986,12 @@ pub async fn get_creator_card_set_progress(configuration: &configuration::Config
     }
 }
 
-pub async fn get_creator_collection(configuration: &configuration::Configuration, collection_id: &str) -> Result<crate::models::GetCreatorCollectionResponse, Error<GetCreatorCollectionError>> {
+pub async fn get_creator_collection(configuration: &configuration::Configuration, params: GetCreatorCollectionParams) -> Result<crate::models::GetCreatorCollectionResponse, Error<GetCreatorCollectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let collection_id = params.collection_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1330,8 +2020,12 @@ pub async fn get_creator_collection(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_creator_collection_perk(configuration: &configuration::Configuration, collection_id: &str) -> Result<crate::models::GetCreatorCollectionPerkResponse, Error<GetCreatorCollectionPerkError>> {
+pub async fn get_creator_collection_perk(configuration: &configuration::Configuration, params: GetCreatorCollectionPerkParams) -> Result<crate::models::GetCreatorCollectionPerkResponse, Error<GetCreatorCollectionPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let collection_id = params.collection_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1360,8 +2054,13 @@ pub async fn get_creator_collection_perk(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_creator_creation(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::GetCreatorCreationResponse, Error<GetCreatorCreationError>> {
+pub async fn get_creator_creation(configuration: &configuration::Configuration, params: GetCreatorCreationParams) -> Result<crate::models::GetCreatorCreationResponse, Error<GetCreatorCreationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1390,8 +2089,13 @@ pub async fn get_creator_creation(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_creator_creation_status(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::GetCreatorCreationStatusResponse, Error<GetCreatorCreationStatusError>> {
+pub async fn get_creator_creation_status(configuration: &configuration::Configuration, params: GetCreatorCreationStatusParams) -> Result<crate::models::GetCreatorCreationStatusResponse, Error<GetCreatorCreationStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1420,8 +2124,19 @@ pub async fn get_creator_creation_status(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_creator_earning_export(configuration: &configuration::Configuration, format: Option<&str>, rail: Option<&str>, source: Option<&str>, state: Option<&str>, group: Option<&str>, game_id: Option<&str>, from: Option<String>, to: Option<String>) -> Result<String, Error<GetCreatorEarningExportError>> {
+pub async fn get_creator_earning_export(configuration: &configuration::Configuration, params: GetCreatorEarningExportParams) -> Result<String, Error<GetCreatorEarningExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let rail = params.rail;
+    let source = params.source;
+    let state = params.state;
+    let group = params.group;
+    let game_id = params.game_id;
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1474,8 +2189,11 @@ pub async fn get_creator_earning_export(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_creator_earning_reconcile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorEarningReconcileResponse, Error<GetCreatorEarningReconcileError>> {
+pub async fn get_creator_earning_reconcile(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorEarningReconcileResponse, Error<GetCreatorEarningReconcileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1504,8 +2222,12 @@ pub async fn get_creator_earning_reconcile(configuration: &configuration::Config
     }
 }
 
-pub async fn get_creator_import(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetCreatorImportResponse, Error<GetCreatorImportError>> {
+pub async fn get_creator_import(configuration: &configuration::Configuration, params: GetCreatorImportParams) -> Result<crate::models::GetCreatorImportResponse, Error<GetCreatorImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1534,8 +2256,12 @@ pub async fn get_creator_import(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_creator_item_model(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorItemModelResponse, Error<GetCreatorItemModelError>> {
+pub async fn get_creator_item_model(configuration: &configuration::Configuration, params: GetCreatorItemModelParams) -> Result<crate::models::CreatorItemModelResponse, Error<GetCreatorItemModelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1564,8 +2290,11 @@ pub async fn get_creator_item_model(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_creator_item_template(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorItemTemplateResponse, Error<GetCreatorItemTemplateError>> {
+pub async fn get_creator_item_template(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorItemTemplateResponse, Error<GetCreatorItemTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1594,8 +2323,12 @@ pub async fn get_creator_item_template(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_creator_item_wearable(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorItemWearableResponse, Error<GetCreatorItemWearableError>> {
+pub async fn get_creator_item_wearable(configuration: &configuration::Configuration, params: GetCreatorItemWearableParams) -> Result<crate::models::CreatorItemWearableResponse, Error<GetCreatorItemWearableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1624,8 +2357,11 @@ pub async fn get_creator_item_wearable(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_creator_minting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorMintingResponse, Error<GetCreatorMintingError>> {
+pub async fn get_creator_minting(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorMintingResponse, Error<GetCreatorMintingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1654,8 +2390,11 @@ pub async fn get_creator_minting(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_creator_overview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorOverviewResponse, Error<GetCreatorOverviewError>> {
+pub async fn get_creator_overview(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorOverviewResponse, Error<GetCreatorOverviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1684,8 +2423,12 @@ pub async fn get_creator_overview(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_creator_template(configuration: &configuration::Configuration, format: &str) -> Result<crate::models::GetCreatorTemplateResponse, Error<GetCreatorTemplateError>> {
+pub async fn get_creator_template(configuration: &configuration::Configuration, params: GetCreatorTemplateParams) -> Result<crate::models::GetCreatorTemplateResponse, Error<GetCreatorTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1714,8 +2457,12 @@ pub async fn get_creator_template(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_creator_template_zip(configuration: &configuration::Configuration, format: &str) -> Result<std::path::PathBuf, Error<GetCreatorTemplateZipError>> {
+pub async fn get_creator_template_zip(configuration: &configuration::Configuration, params: GetCreatorTemplateZipParams) -> Result<std::path::PathBuf, Error<GetCreatorTemplateZipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1744,8 +2491,44 @@ pub async fn get_creator_template_zip(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_creator_card_sets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorCardSetsResponse, Error<ListCreatorCardSetsError>> {
+pub async fn list_creator_card_games(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorCardGamesResponse, Error<ListCreatorCardGamesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListCreatorCardGamesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_creator_card_sets(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorCardSetsResponse, Error<ListCreatorCardSetsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1774,14 +2557,27 @@ pub async fn list_creator_card_sets(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_creator_creation_reviews(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::ListCreatorCreationReviewsResponse, Error<ListCreatorCreationReviewsError>> {
+pub async fn list_creator_creation_reviews(configuration: &configuration::Configuration, params: ListCreatorCreationReviewsParams) -> Result<crate::models::ListCreatorCreationReviewsResponse, Error<ListCreatorCreationReviewsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/creator/creations/{format}/{id}/reviews", local_var_configuration.base_path, format=crate::apis::urlencode(format), id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1804,14 +2600,37 @@ pub async fn list_creator_creation_reviews(configuration: &configuration::Config
     }
 }
 
-pub async fn list_creator_creations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorCreationsResponse, Error<ListCreatorCreationsError>> {
+pub async fn list_creator_creations(configuration: &configuration::Configuration, params: ListCreatorCreationsParams) -> Result<crate::models::ListCreatorCreationsResponse, Error<ListCreatorCreationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let format = params.format;
+    let status = params.status;
+    let collection = params.collection;
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/creator/creations", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = format {
+        local_var_req_builder = local_var_req_builder.query(&[("format", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = collection {
+        local_var_req_builder = local_var_req_builder.query(&[("collection", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1834,8 +2653,17 @@ pub async fn list_creator_creations(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_creator_earning_trend(configuration: &configuration::Configuration, bucket: Option<&str>, rail: Option<&str>, group: Option<&str>, game_id: Option<&str>, from: Option<String>, to: Option<String>) -> Result<crate::models::ListCreatorEarningTrendResponse, Error<ListCreatorEarningTrendError>> {
+pub async fn list_creator_earning_trend(configuration: &configuration::Configuration, params: ListCreatorEarningTrendParams) -> Result<crate::models::ListCreatorEarningTrendResponse, Error<ListCreatorEarningTrendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let bucket = params.bucket;
+    let rail = params.rail;
+    let group = params.group;
+    let game_id = params.game_id;
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1882,8 +2710,20 @@ pub async fn list_creator_earning_trend(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_creator_earnings(configuration: &configuration::Configuration, rail: Option<&str>, source: Option<&str>, group: Option<&str>, game_id: Option<&str>, state: Option<&str>, from: Option<String>, to: Option<String>, cursor: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListCreatorEarningsResponse, Error<ListCreatorEarningsError>> {
+pub async fn list_creator_earnings(configuration: &configuration::Configuration, params: ListCreatorEarningsParams) -> Result<crate::models::ListCreatorEarningsResponse, Error<ListCreatorEarningsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let rail = params.rail;
+    let source = params.source;
+    let group = params.group;
+    let game_id = params.game_id;
+    let state = params.state;
+    let from = params.from;
+    let to = params.to;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1939,8 +2779,11 @@ pub async fn list_creator_earnings(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_creator_item_models(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorItemModelsResponse, Error<ListCreatorItemModelsError>> {
+pub async fn list_creator_item_models(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorItemModelsResponse, Error<ListCreatorItemModelsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1969,8 +2812,11 @@ pub async fn list_creator_item_models(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_creator_item_wearables(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorItemWearablesResponse, Error<ListCreatorItemWearablesError>> {
+pub async fn list_creator_item_wearables(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorItemWearablesResponse, Error<ListCreatorItemWearablesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1999,8 +2845,14 @@ pub async fn list_creator_item_wearables(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_creator_items(configuration: &configuration::Configuration, kind: Option<&str>, status: Option<&str>, rail: Option<&str>) -> Result<crate::models::ListCreatorItemsResponse, Error<ListCreatorItemsError>> {
+pub async fn list_creator_items(configuration: &configuration::Configuration, params: ListCreatorItemsParams) -> Result<crate::models::ListCreatorItemsResponse, Error<ListCreatorItemsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let status = params.status;
+    let rail = params.rail;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2038,8 +2890,14 @@ pub async fn list_creator_items(configuration: &configuration::Configuration, ki
     }
 }
 
-pub async fn list_creator_reviews(configuration: &configuration::Configuration, kind: Option<&str>, state: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListCreatorReviewsResponse, Error<ListCreatorReviewsError>> {
+pub async fn list_creator_reviews(configuration: &configuration::Configuration, params: ListCreatorReviewsParams) -> Result<crate::models::ListCreatorReviewsResponse, Error<ListCreatorReviewsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let state = params.state;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2077,8 +2935,46 @@ pub async fn list_creator_reviews(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_creator_card_set(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorCardSetResponse, Error<UpdateCreatorCardSetError>> {
+pub async fn update_creator_card_game(configuration: &configuration::Configuration, params: UpdateCreatorCardGameParams) -> Result<crate::models::CreatorCardGameResponse, Error<UpdateCreatorCardGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/creator/cards/games/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateCreatorCardGameError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_creator_card_set(configuration: &configuration::Configuration, params: UpdateCreatorCardSetParams) -> Result<crate::models::CreatorCardSetResponse, Error<UpdateCreatorCardSetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2107,8 +3003,12 @@ pub async fn update_creator_card_set(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn update_creator_collection_perk(configuration: &configuration::Configuration, collection_id: &str) -> Result<crate::models::GetCreatorCollectionPerkResponse, Error<UpdateCreatorCollectionPerkError>> {
+pub async fn update_creator_collection_perk(configuration: &configuration::Configuration, params: UpdateCreatorCollectionPerkParams) -> Result<crate::models::GetCreatorCollectionPerkResponse, Error<UpdateCreatorCollectionPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let collection_id = params.collection_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2137,8 +3037,13 @@ pub async fn update_creator_collection_perk(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_creator_item_wearable(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatorItemWearableResponse, Error<UpdateCreatorItemWearableError>> {
+pub async fn update_creator_item_wearable(configuration: &configuration::Configuration, params: UpdateCreatorItemWearableParams) -> Result<crate::models::CreatorItemWearableResponse, Error<UpdateCreatorItemWearableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_creator_item_wearable_request = params.update_creator_item_wearable_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2151,6 +3056,7 @@ pub async fn update_creator_item_wearable(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_creator_item_wearable_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

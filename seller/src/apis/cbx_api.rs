@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,308 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_cbx_accrual`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAccrualParams {
+    pub create_cbx_accrual_request: crate::models::CreateCbxAccrualRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_accrual_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAccrualPurchaseParams {
+    pub create_cbx_accrual_purchase_request: crate::models::CreateCbxAccrualPurchaseRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_accrual_reverse`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAccrualReverseParams {
+    pub accrual_id: String,
+    pub reason_request: crate::models::ReasonRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_ad_credit_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAdCreditPurchaseParams {
+    pub create_cbx_ad_credit_purchase_request: crate::models::CreateCbxAdCreditPurchaseRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_ad_credit_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAdCreditQuoteParams {
+    pub create_cbx_subject_stake_request: crate::models::CreateCbxSubjectStakeRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_ad_credit_spend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxAdCreditSpendParams {
+    pub create_cbx_ad_credit_spend_request: crate::models::CreateCbxAdCreditSpendRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_boost`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxBoostParams {
+    pub create_cbx_boost_request: crate::models::CreateCbxBoostRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_boost_pause`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxBoostPauseParams {
+    pub boost_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCampaignParams {
+    pub create_cbx_campaign_request: crate::models::CreateCbxCampaignRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_campaign_approve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCampaignApproveParams {
+    pub campaign_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_campaign_execute_by_campaign_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCampaignExecuteByCampaignIdParams {
+    pub campaign_id: String,
+    pub create_cbx_campaign_execute_by_campaign_id_request: crate::models::CreateCbxCampaignExecuteByCampaignIdRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_campaign_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCampaignPreviewParams {
+    pub campaign_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxClaimParams {
+    pub create_cbx_claim_request: crate::models::CreateCbxClaimRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_claim_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxClaimQuoteParams {
+    pub create_cbx_claim_quote_request: crate::models::CreateCbxClaimQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_claim_send`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxClaimSendParams {
+    pub claim_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_credit_draw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCreditDrawParams {
+    pub create_cbx_credit_draw_request: crate::models::CreateCbxCreditDrawRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_credit_freeze`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCreditFreezeParams {
+    pub create_cbx_credit_freeze_request: crate::models::CreateCbxCreditFreezeRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_credit_repay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxCreditRepayParams {
+    pub create_cbx_credit_repay_request: crate::models::CreateCbxCreditRepayRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_disbursement_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxDisbursementRuleParams {
+    pub create_cbx_disbursement_rule_request: crate::models::CreateCbxDisbursementRuleRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_disbursement_rule_active`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxDisbursementRuleActiveParams {
+    pub rule_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_disbursement_rule_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxDisbursementRuleCheckParams {
+    pub rule_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_earn_tier`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxEarnTierParams {
+    pub create_cbx_earn_tier_request: crate::models::CreateCbxEarnTierRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_rate_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxRateQuoteParams {
+    pub create_cbx_rate_quote_request: crate::models::CreateCbxRateQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_redemption`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxRedemptionParams {
+    pub create_cbx_redemption_request: crate::models::CreateCbxRedemptionRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_redemption_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxRedemptionQuoteParams {
+    pub create_cbx_redemption_quote_request: crate::models::CreateCbxRedemptionQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_reserve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxReserveParams {
+    pub create_cbx_reserve_request: crate::models::CreateCbxReserveRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_revenue_sweep`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxRevenueSweepParams {
+    pub create_cbx_revenue_sweep_request: Option<crate::models::CreateCbxRevenueSweepRequest>
+}
+
+/// struct for passing parameters to the method [`create_cbx_spend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSpendParams {
+    pub create_cbx_spend_request: crate::models::CreateCbxSpendRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_spend_reverse`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSpendReverseParams {
+    pub external_id: String,
+    pub reason_request: crate::models::ReasonRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_stake_tier`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxStakeTierParams {
+    pub create_cbx_stake_tier_request: crate::models::CreateCbxStakeTierRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_subject`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSubjectParams {
+    pub create_cbx_subject_request: crate::models::CreateCbxSubjectRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_subject_grant`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSubjectGrantParams {
+    pub subject_id: String,
+    pub create_cbx_subject_grant_request: crate::models::CreateCbxSubjectGrantRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_subject_spend_plan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSubjectSpendPlanParams {
+    pub subject_id: String,
+    pub create_cbx_subject_spend_plan_request: crate::models::CreateCbxSubjectSpendPlanRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_subject_stake`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSubjectStakeParams {
+    pub subject_id: String,
+    pub create_cbx_subject_stake_request: crate::models::CreateCbxSubjectStakeRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_subject_stake_unstake`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxSubjectStakeUnstakeParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`create_cbx_wallet_challenge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxWalletChallengeParams {
+    pub create_cbx_wallet_challenge_request: crate::models::CreateCbxWalletChallengeRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_wallet_payment_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxWalletPaymentConfirmParams {
+    pub create_cbx_wallet_payment_confirm_request: crate::models::CreateCbxWalletPaymentConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_wallet_payment_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxWalletPaymentQuoteParams {
+    pub create_cbx_wallet_payment_quote_request: crate::models::CreateCbxWalletPaymentQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_wallet_payment_resolve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxWalletPaymentResolveParams {
+    pub payment_id: String,
+    pub create_cbx_wallet_payment_resolve_request: crate::models::CreateCbxWalletPaymentResolveRequest
+}
+
+/// struct for passing parameters to the method [`create_cbx_wallet_verify`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCbxWalletVerifyParams {
+    pub create_cbx_wallet_verify_request: crate::models::CreateCbxWalletVerifyRequest
+}
+
+/// struct for passing parameters to the method [`get_cbx_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxClaimParams {
+    pub claim_id: String
+}
+
+/// struct for passing parameters to the method [`get_cbx_subject_balance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxSubjectBalanceParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cbx_subject_balance_by_subject_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxSubjectBalanceBySubjectIdParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cbx_subject_spent`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxSubjectSpentParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cbx_subject_stake`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxSubjectStakeParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cbx_subject_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCbxSubjectWalletParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_cbx_campaign_payouts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCbxCampaignPayoutsParams {
+    pub campaign_id: String
+}
+
+/// struct for passing parameters to the method [`list_cbx_subject_grants`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCbxSubjectGrantsParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_cbx_subject_ledger`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCbxSubjectLedgerParams {
+    pub subject_id: String,
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`create_cbx_accrual`]
@@ -862,8 +1164,12 @@ pub enum ListCbxWalletPaymentReviewError {
 
 
 /// The accrual is PENDING until its maturation window closes, then converts to CBX at that moment's market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
-pub async fn create_cbx_accrual(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxAccrualResponse, Error<CreateCbxAccrualError>> {
+pub async fn create_cbx_accrual(configuration: &configuration::Configuration, params: CreateCbxAccrualParams) -> Result<crate::models::CreateCbxAccrualResponse, Error<CreateCbxAccrualError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_accrual_request = params.create_cbx_accrual_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -876,6 +1182,7 @@ pub async fn create_cbx_accrual(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_accrual_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -893,8 +1200,12 @@ pub async fn create_cbx_accrual(configuration: &configuration::Configuration, ) 
 }
 
 /// Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and `boostBudgetExhausted` is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
-pub async fn create_cbx_accrual_purchase(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxAccrualPurchaseResponse, Error<CreateCbxAccrualPurchaseError>> {
+pub async fn create_cbx_accrual_purchase(configuration: &configuration::Configuration, params: CreateCbxAccrualPurchaseParams) -> Result<crate::models::CreateCbxAccrualPurchaseResponse, Error<CreateCbxAccrualPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_accrual_purchase_request = params.create_cbx_accrual_purchase_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -907,6 +1218,7 @@ pub async fn create_cbx_accrual_purchase(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_accrual_purchase_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -924,8 +1236,13 @@ pub async fn create_cbx_accrual_purchase(configuration: &configuration::Configur
 }
 
 /// Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody's balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
-pub async fn create_cbx_accrual_reverse(configuration: &configuration::Configuration, accrual_id: &str) -> Result<crate::models::CreateCbxSpendReverseResponse, Error<CreateCbxAccrualReverseError>> {
+pub async fn create_cbx_accrual_reverse(configuration: &configuration::Configuration, params: CreateCbxAccrualReverseParams) -> Result<crate::models::CreateCbxSpendReverseResponse, Error<CreateCbxAccrualReverseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let accrual_id = params.accrual_id;
+    let reason_request = params.reason_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -938,6 +1255,7 @@ pub async fn create_cbx_accrual_reverse(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -955,8 +1273,12 @@ pub async fn create_cbx_accrual_reverse(configuration: &configuration::Configura
 }
 
 /// Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
-pub async fn create_cbx_ad_credit_purchase(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxAdCreditPurchaseResponse, Error<CreateCbxAdCreditPurchaseError>> {
+pub async fn create_cbx_ad_credit_purchase(configuration: &configuration::Configuration, params: CreateCbxAdCreditPurchaseParams) -> Result<crate::models::CreateCbxAdCreditPurchaseResponse, Error<CreateCbxAdCreditPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_ad_credit_purchase_request = params.create_cbx_ad_credit_purchase_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -969,6 +1291,7 @@ pub async fn create_cbx_ad_credit_purchase(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_ad_credit_purchase_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -986,8 +1309,12 @@ pub async fn create_cbx_ad_credit_purchase(configuration: &configuration::Config
 }
 
 /// Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
-pub async fn create_cbx_ad_credit_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxAdCreditQuoteResponse, Error<CreateCbxAdCreditQuoteError>> {
+pub async fn create_cbx_ad_credit_quote(configuration: &configuration::Configuration, params: CreateCbxAdCreditQuoteParams) -> Result<crate::models::CreateCbxAdCreditQuoteResponse, Error<CreateCbxAdCreditQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_subject_stake_request = params.create_cbx_subject_stake_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1000,6 +1327,7 @@ pub async fn create_cbx_ad_credit_quote(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_subject_stake_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1017,8 +1345,12 @@ pub async fn create_cbx_ad_credit_quote(configuration: &configuration::Configura
 }
 
 /// Spends what the balance covers and reports the rest as `shortfallCents` — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool's share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
-pub async fn create_cbx_ad_credit_spend(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxAdCreditSpendResponse, Error<CreateCbxAdCreditSpendError>> {
+pub async fn create_cbx_ad_credit_spend(configuration: &configuration::Configuration, params: CreateCbxAdCreditSpendParams) -> Result<crate::models::CreateCbxAdCreditSpendResponse, Error<CreateCbxAdCreditSpendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_ad_credit_spend_request = params.create_cbx_ad_credit_spend_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1031,6 +1363,7 @@ pub async fn create_cbx_ad_credit_spend(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_ad_credit_spend_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1048,8 +1381,12 @@ pub async fn create_cbx_ad_credit_spend(configuration: &configuration::Configura
 }
 
 /// Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku > collection > category > all). Kinds: all, category, sku, collection.
-pub async fn create_cbx_boost(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxBoostResponse, Error<CreateCbxBoostError>> {
+pub async fn create_cbx_boost(configuration: &configuration::Configuration, params: CreateCbxBoostParams) -> Result<crate::models::CreateCbxBoostResponse, Error<CreateCbxBoostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_boost_request = params.create_cbx_boost_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1062,6 +1399,7 @@ pub async fn create_cbx_boost(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_boost_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1079,8 +1417,12 @@ pub async fn create_cbx_boost(configuration: &configuration::Configuration, ) ->
 }
 
 /// Pausing does not refund anything — already-accrued cashback is a promise already made to a buyer, and unwinding it would take back cashback somebody was shown at checkout. The remaining budget simply stops being spendable.
-pub async fn create_cbx_boost_pause(configuration: &configuration::Configuration, boost_id: &str) -> Result<crate::models::CreateCbxBoostPauseResponse, Error<CreateCbxBoostPauseError>> {
+pub async fn create_cbx_boost_pause(configuration: &configuration::Configuration, params: CreateCbxBoostPauseParams) -> Result<crate::models::CreateCbxBoostPauseResponse, Error<CreateCbxBoostPauseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let boost_id = params.boost_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1110,8 +1452,12 @@ pub async fn create_cbx_boost_pause(configuration: &configuration::Configuration
 }
 
 /// Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. `capPerSubject` is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
-pub async fn create_cbx_campaign(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxCampaignResponse, Error<CreateCbxCampaignError>> {
+pub async fn create_cbx_campaign(configuration: &configuration::Configuration, params: CreateCbxCampaignParams) -> Result<crate::models::CreateCbxCampaignResponse, Error<CreateCbxCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_campaign_request = params.create_cbx_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1124,6 +1470,7 @@ pub async fn create_cbx_campaign(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1140,8 +1487,12 @@ pub async fn create_cbx_campaign(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_cbx_campaign_approve(configuration: &configuration::Configuration, campaign_id: &str) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateCbxCampaignApproveError>> {
+pub async fn create_cbx_campaign_approve(configuration: &configuration::Configuration, params: CreateCbxCampaignApproveParams) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateCbxCampaignApproveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let campaign_id = params.campaign_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1171,8 +1522,13 @@ pub async fn create_cbx_campaign_approve(configuration: &configuration::Configur
 }
 
 /// Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
-pub async fn create_cbx_campaign_execute_by_campaign_id(configuration: &configuration::Configuration, campaign_id: &str) -> Result<crate::models::CreateCbxCampaignExecuteByCampaignIdResponse, Error<CreateCbxCampaignExecuteByCampaignIdError>> {
+pub async fn create_cbx_campaign_execute_by_campaign_id(configuration: &configuration::Configuration, params: CreateCbxCampaignExecuteByCampaignIdParams) -> Result<crate::models::CreateCbxCampaignExecuteByCampaignIdResponse, Error<CreateCbxCampaignExecuteByCampaignIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let campaign_id = params.campaign_id;
+    let create_cbx_campaign_execute_by_campaign_id_request = params.create_cbx_campaign_execute_by_campaign_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1185,6 +1541,7 @@ pub async fn create_cbx_campaign_execute_by_campaign_id(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_campaign_execute_by_campaign_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1202,8 +1559,12 @@ pub async fn create_cbx_campaign_execute_by_campaign_id(configuration: &configur
 }
 
 /// Returns every recipient and amount, plus a hash of the list. Re-previewing invalidates any prior approval by design — the approver signed off on a specific list, and if it has changed they have not approved what would now happen.
-pub async fn create_cbx_campaign_preview(configuration: &configuration::Configuration, campaign_id: &str) -> Result<crate::models::CreateCbxCampaignPreviewResponse, Error<CreateCbxCampaignPreviewError>> {
+pub async fn create_cbx_campaign_preview(configuration: &configuration::Configuration, params: CreateCbxCampaignPreviewParams) -> Result<crate::models::CreateCbxCampaignPreviewResponse, Error<CreateCbxCampaignPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let campaign_id = params.campaign_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1233,8 +1594,12 @@ pub async fn create_cbx_campaign_preview(configuration: &configuration::Configur
 }
 
 /// The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
-pub async fn create_cbx_claim(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxClaimResponse, Error<CreateCbxClaimError>> {
+pub async fn create_cbx_claim(configuration: &configuration::Configuration, params: CreateCbxClaimParams) -> Result<crate::models::CreateCbxClaimResponse, Error<CreateCbxClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_claim_request = params.create_cbx_claim_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1247,6 +1612,7 @@ pub async fn create_cbx_claim(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_claim_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1264,8 +1630,12 @@ pub async fn create_cbx_claim(configuration: &configuration::Configuration, ) ->
 }
 
 /// Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
-pub async fn create_cbx_claim_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxClaimQuoteResponse, Error<CreateCbxClaimQuoteError>> {
+pub async fn create_cbx_claim_quote(configuration: &configuration::Configuration, params: CreateCbxClaimQuoteParams) -> Result<crate::models::CreateCbxClaimQuoteResponse, Error<CreateCbxClaimQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_claim_quote_request = params.create_cbx_claim_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1278,6 +1648,7 @@ pub async fn create_cbx_claim_quote(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_claim_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1295,8 +1666,12 @@ pub async fn create_cbx_claim_quote(configuration: &configuration::Configuration
 }
 
 /// Re-checks every precondition rather than trusting the reservation: the delegation may have been revoked, the fee payer may have run dry, the address may have been flagged since. A response of `unconfirmed` means the transfer may have landed but confirmation was not observed — do NOT retry it, it needs reconciliation against the chain first.
-pub async fn create_cbx_claim_send(configuration: &configuration::Configuration, claim_id: &str) -> Result<crate::models::CreateCbxClaimSendResponse, Error<CreateCbxClaimSendError>> {
+pub async fn create_cbx_claim_send(configuration: &configuration::Configuration, params: CreateCbxClaimSendParams) -> Result<crate::models::CreateCbxClaimSendResponse, Error<CreateCbxClaimSendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let claim_id = params.claim_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1326,8 +1701,12 @@ pub async fn create_cbx_claim_send(configuration: &configuration::Configuration,
 }
 
 /// The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
-pub async fn create_cbx_credit_draw(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxCreditDrawResponse, Error<CreateCbxCreditDrawError>> {
+pub async fn create_cbx_credit_draw(configuration: &configuration::Configuration, params: CreateCbxCreditDrawParams) -> Result<crate::models::CreateCbxCreditDrawResponse, Error<CreateCbxCreditDrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_credit_draw_request = params.create_cbx_credit_draw_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1340,6 +1719,7 @@ pub async fn create_cbx_credit_draw(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_credit_draw_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1357,8 +1737,12 @@ pub async fn create_cbx_credit_draw(configuration: &configuration::Configuration
 }
 
 /// The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday's terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
-pub async fn create_cbx_credit_freeze(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxCreditFreezeResponse, Error<CreateCbxCreditFreezeError>> {
+pub async fn create_cbx_credit_freeze(configuration: &configuration::Configuration, params: CreateCbxCreditFreezeParams) -> Result<crate::models::CreateCbxCreditFreezeResponse, Error<CreateCbxCreditFreezeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_credit_freeze_request = params.create_cbx_credit_freeze_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1371,6 +1755,7 @@ pub async fn create_cbx_credit_freeze(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_credit_freeze_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1388,8 +1773,11 @@ pub async fn create_cbx_credit_freeze(configuration: &configuration::Configurati
 }
 
 /// The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
-pub async fn create_cbx_credit_refresh(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxCreditRefreshResponse, Error<CreateCbxCreditRefreshError>> {
+pub async fn create_cbx_credit_refresh(configuration: &configuration::Configuration) -> Result<crate::models::CreateCbxCreditRefreshResponse, Error<CreateCbxCreditRefreshError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1419,8 +1807,12 @@ pub async fn create_cbx_credit_refresh(configuration: &configuration::Configurat
 }
 
 /// `treasury` scope, which looks backwards next to a draw needing only `spend` and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
-pub async fn create_cbx_credit_repay(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxCreditRepayResponse, Error<CreateCbxCreditRepayError>> {
+pub async fn create_cbx_credit_repay(configuration: &configuration::Configuration, params: CreateCbxCreditRepayParams) -> Result<crate::models::CreateCbxCreditRepayResponse, Error<CreateCbxCreditRepayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_credit_repay_request = params.create_cbx_credit_repay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1433,6 +1825,7 @@ pub async fn create_cbx_credit_repay(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_credit_repay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1450,8 +1843,12 @@ pub async fn create_cbx_credit_repay(configuration: &configuration::Configuratio
 }
 
 /// Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. `checkCadenceHours` bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. `distributeBps` is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
-pub async fn create_cbx_disbursement_rule(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxDisbursementRuleResponse, Error<CreateCbxDisbursementRuleError>> {
+pub async fn create_cbx_disbursement_rule(configuration: &configuration::Configuration, params: CreateCbxDisbursementRuleParams) -> Result<crate::models::CreateCbxDisbursementRuleResponse, Error<CreateCbxDisbursementRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_disbursement_rule_request = params.create_cbx_disbursement_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1464,6 +1861,7 @@ pub async fn create_cbx_disbursement_rule(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_disbursement_rule_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1480,8 +1878,12 @@ pub async fn create_cbx_disbursement_rule(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_cbx_disbursement_rule_active(configuration: &configuration::Configuration, rule_id: &str) -> Result<crate::models::CreateCbxDisbursementRuleResponse, Error<CreateCbxDisbursementRuleActiveError>> {
+pub async fn create_cbx_disbursement_rule_active(configuration: &configuration::Configuration, params: CreateCbxDisbursementRuleActiveParams) -> Result<crate::models::CreateCbxDisbursementRuleResponse, Error<CreateCbxDisbursementRuleActiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let rule_id = params.rule_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1511,8 +1913,12 @@ pub async fn create_cbx_disbursement_rule_active(configuration: &configuration::
 }
 
 /// Gates in order: cadence, threshold, coverage. `outcome` names the one that stopped it — every evaluation is recorded including the declines, because \"why didn't the event happen\" is the question people ask and the answer is always a check that ran and said no. A missing or stale treasury snapshot declines on `coverage`: unknown coverage is not healthy coverage. Send dryRun to evaluate without opening a campaign or writing anything.
-pub async fn create_cbx_disbursement_rule_check(configuration: &configuration::Configuration, rule_id: &str) -> Result<crate::models::CreateCbxDisbursementRuleCheckResponse, Error<CreateCbxDisbursementRuleCheckError>> {
+pub async fn create_cbx_disbursement_rule_check(configuration: &configuration::Configuration, params: CreateCbxDisbursementRuleCheckParams) -> Result<crate::models::CreateCbxDisbursementRuleCheckResponse, Error<CreateCbxDisbursementRuleCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let rule_id = params.rule_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1542,8 +1948,12 @@ pub async fn create_cbx_disbursement_rule_check(configuration: &configuration::C
 }
 
 /// Setting `isDefault` moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \"what rate did this user get\" depend on row order.
-pub async fn create_cbx_earn_tier(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxEarnTierResponse, Error<CreateCbxEarnTierError>> {
+pub async fn create_cbx_earn_tier(configuration: &configuration::Configuration, params: CreateCbxEarnTierParams) -> Result<crate::models::CreateCbxEarnTierResponse, Error<CreateCbxEarnTierError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_earn_tier_request = params.create_cbx_earn_tier_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1556,6 +1966,7 @@ pub async fn create_cbx_earn_tier(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_earn_tier_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1573,8 +1984,12 @@ pub async fn create_cbx_earn_tier(configuration: &configuration::Configuration, 
 }
 
 /// Resolve the rate without accruing anything, so a checkout can show the real number and its reason. `source` tells you whether it came from your base rate, a tier, or a boost; `stakeBoostBps` is the part the user's own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
-pub async fn create_cbx_rate_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxRateQuoteResponse, Error<CreateCbxRateQuoteError>> {
+pub async fn create_cbx_rate_quote(configuration: &configuration::Configuration, params: CreateCbxRateQuoteParams) -> Result<crate::models::CreateCbxRateQuoteResponse, Error<CreateCbxRateQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_rate_quote_request = params.create_cbx_rate_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1587,6 +2002,7 @@ pub async fn create_cbx_rate_quote(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_rate_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1604,8 +2020,12 @@ pub async fn create_cbx_rate_quote(configuration: &configuration::Configuration,
 }
 
 /// Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
-pub async fn create_cbx_redemption(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxRedemptionResponse, Error<CreateCbxRedemptionError>> {
+pub async fn create_cbx_redemption(configuration: &configuration::Configuration, params: CreateCbxRedemptionParams) -> Result<crate::models::CreateCbxRedemptionResponse, Error<CreateCbxRedemptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_redemption_request = params.create_cbx_redemption_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1618,6 +2038,7 @@ pub async fn create_cbx_redemption(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_redemption_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1635,8 +2056,12 @@ pub async fn create_cbx_redemption(configuration: &configuration::Configuration,
 }
 
 /// Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
-pub async fn create_cbx_redemption_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxRedemptionQuoteResponse, Error<CreateCbxRedemptionQuoteError>> {
+pub async fn create_cbx_redemption_quote(configuration: &configuration::Configuration, params: CreateCbxRedemptionQuoteParams) -> Result<crate::models::CreateCbxRedemptionQuoteResponse, Error<CreateCbxRedemptionQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_redemption_quote_request = params.create_cbx_redemption_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1649,6 +2074,7 @@ pub async fn create_cbx_redemption_quote(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_redemption_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1665,8 +2091,12 @@ pub async fn create_cbx_redemption_quote(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_cbx_reserve(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxReserveResponse, Error<CreateCbxReserveError>> {
+pub async fn create_cbx_reserve(configuration: &configuration::Configuration, params: CreateCbxReserveParams) -> Result<crate::models::CreateCbxReserveResponse, Error<CreateCbxReserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_reserve_request = params.create_cbx_reserve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1679,6 +2109,7 @@ pub async fn create_cbx_reserve(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_reserve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1696,8 +2127,12 @@ pub async fn create_cbx_reserve(configuration: &configuration::Configuration, ) 
 }
 
 /// Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
-pub async fn create_cbx_revenue_sweep(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxRevenueSweepResponse, Error<CreateCbxRevenueSweepError>> {
+pub async fn create_cbx_revenue_sweep(configuration: &configuration::Configuration, params: CreateCbxRevenueSweepParams) -> Result<crate::models::CreateCbxRevenueSweepResponse, Error<CreateCbxRevenueSweepError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_revenue_sweep_request = params.create_cbx_revenue_sweep_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1710,6 +2145,7 @@ pub async fn create_cbx_revenue_sweep(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_revenue_sweep_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1727,8 +2163,12 @@ pub async fn create_cbx_revenue_sweep(configuration: &configuration::Configurati
 }
 
 /// Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
-pub async fn create_cbx_spend(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxSpendResponse, Error<CreateCbxSpendError>> {
+pub async fn create_cbx_spend(configuration: &configuration::Configuration, params: CreateCbxSpendParams) -> Result<crate::models::CreateCbxSpendResponse, Error<CreateCbxSpendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_spend_request = params.create_cbx_spend_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1741,6 +2181,7 @@ pub async fn create_cbx_spend(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_spend_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1758,8 +2199,13 @@ pub async fn create_cbx_spend(configuration: &configuration::Configuration, ) ->
 }
 
 /// Returns the user's tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
-pub async fn create_cbx_spend_reverse(configuration: &configuration::Configuration, external_id: &str) -> Result<crate::models::CreateCbxSpendReverseResponse, Error<CreateCbxSpendReverseError>> {
+pub async fn create_cbx_spend_reverse(configuration: &configuration::Configuration, params: CreateCbxSpendReverseParams) -> Result<crate::models::CreateCbxSpendReverseResponse, Error<CreateCbxSpendReverseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let external_id = params.external_id;
+    let reason_request = params.reason_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1772,6 +2218,7 @@ pub async fn create_cbx_spend_reverse(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1789,8 +2236,12 @@ pub async fn create_cbx_spend_reverse(configuration: &configuration::Configurati
 }
 
 /// A user gets the highest tier their amount clears. `cooldownDays` is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
-pub async fn create_cbx_stake_tier(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxStakeTierResponse, Error<CreateCbxStakeTierError>> {
+pub async fn create_cbx_stake_tier(configuration: &configuration::Configuration, params: CreateCbxStakeTierParams) -> Result<crate::models::CreateCbxStakeTierResponse, Error<CreateCbxStakeTierError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_stake_tier_request = params.create_cbx_stake_tier_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1803,6 +2254,7 @@ pub async fn create_cbx_stake_tier(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_stake_tier_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1820,8 +2272,12 @@ pub async fn create_cbx_stake_tier(configuration: &configuration::Configuration,
 }
 
 /// Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \"1\" without collision.
-pub async fn create_cbx_subject(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxSubjectResponse, Error<CreateCbxSubjectError>> {
+pub async fn create_cbx_subject(configuration: &configuration::Configuration, params: CreateCbxSubjectParams) -> Result<crate::models::CreateCbxSubjectResponse, Error<CreateCbxSubjectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_subject_request = params.create_cbx_subject_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1834,6 +2290,7 @@ pub async fn create_cbx_subject(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_subject_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1851,8 +2308,13 @@ pub async fn create_cbx_subject(configuration: &configuration::Configuration, ) 
 }
 
 /// Requires a funding `batchId` for every kind except `grant_makegood`. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
-pub async fn create_cbx_subject_grant(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::CreateCbxSubjectGrantResponse, Error<CreateCbxSubjectGrantError>> {
+pub async fn create_cbx_subject_grant(configuration: &configuration::Configuration, params: CreateCbxSubjectGrantParams) -> Result<crate::models::CreateCbxSubjectGrantResponse, Error<CreateCbxSubjectGrantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+    let create_cbx_subject_grant_request = params.create_cbx_subject_grant_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1865,6 +2327,7 @@ pub async fn create_cbx_subject_grant(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_subject_grant_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1882,8 +2345,13 @@ pub async fn create_cbx_subject_grant(configuration: &configuration::Configurati
 }
 
 /// The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a `shortfallBaseUnits` rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
-pub async fn create_cbx_subject_spend_plan(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::CreateCbxSubjectSpendPlanResponse, Error<CreateCbxSubjectSpendPlanError>> {
+pub async fn create_cbx_subject_spend_plan(configuration: &configuration::Configuration, params: CreateCbxSubjectSpendPlanParams) -> Result<crate::models::CreateCbxSubjectSpendPlanResponse, Error<CreateCbxSubjectSpendPlanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+    let create_cbx_subject_spend_plan_request = params.create_cbx_subject_spend_plan_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1896,6 +2364,7 @@ pub async fn create_cbx_subject_spend_plan(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_subject_spend_plan_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1913,8 +2382,13 @@ pub async fn create_cbx_subject_spend_plan(configuration: &configuration::Config
 }
 
 /// Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
-pub async fn create_cbx_subject_stake(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::CreateCbxSubjectStakeResponse, Error<CreateCbxSubjectStakeError>> {
+pub async fn create_cbx_subject_stake(configuration: &configuration::Configuration, params: CreateCbxSubjectStakeParams) -> Result<crate::models::CreateCbxSubjectStakeResponse, Error<CreateCbxSubjectStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+    let create_cbx_subject_stake_request = params.create_cbx_subject_stake_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1927,6 +2401,7 @@ pub async fn create_cbx_subject_stake(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_subject_stake_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1944,8 +2419,12 @@ pub async fn create_cbx_subject_stake(configuration: &configuration::Configurati
 }
 
 /// The earn boost stops immediately; the tokens stay locked until `unlocksAt`. The cooldown is read from the tier as configured NOW, which is the one place a later config change is allowed to matter — holding somebody to a longer wait the merchant has since abandoned would be the worse behaviour.
-pub async fn create_cbx_subject_stake_unstake(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::CreateCbxSubjectStakeUnstakeResponse, Error<CreateCbxSubjectStakeUnstakeError>> {
+pub async fn create_cbx_subject_stake_unstake(configuration: &configuration::Configuration, params: CreateCbxSubjectStakeUnstakeParams) -> Result<crate::models::CreateCbxSubjectStakeUnstakeResponse, Error<CreateCbxSubjectStakeUnstakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1975,8 +2454,12 @@ pub async fn create_cbx_subject_stake_unstake(configuration: &configuration::Con
 }
 
 /// Present the returned `message` verbatim to the user's wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
-pub async fn create_cbx_wallet_challenge(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxWalletChallengeResponse, Error<CreateCbxWalletChallengeError>> {
+pub async fn create_cbx_wallet_challenge(configuration: &configuration::Configuration, params: CreateCbxWalletChallengeParams) -> Result<crate::models::CreateCbxWalletChallengeResponse, Error<CreateCbxWalletChallengeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_wallet_challenge_request = params.create_cbx_wallet_challenge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1989,6 +2472,7 @@ pub async fn create_cbx_wallet_challenge(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_wallet_challenge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2006,8 +2490,12 @@ pub async fn create_cbx_wallet_challenge(configuration: &configuration::Configur
 }
 
 /// Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response `releaseDecision` is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. `release` means ship. `review` means hold — a person needs to look, and that includes the case where no screening provider is configured. `refuse` means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
-pub async fn create_cbx_wallet_payment_confirm(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxWalletPaymentConfirmResponse, Error<CreateCbxWalletPaymentConfirmError>> {
+pub async fn create_cbx_wallet_payment_confirm(configuration: &configuration::Configuration, params: CreateCbxWalletPaymentConfirmParams) -> Result<crate::models::CreateCbxWalletPaymentConfirmResponse, Error<CreateCbxWalletPaymentConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_wallet_payment_confirm_request = params.create_cbx_wallet_payment_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2020,6 +2508,7 @@ pub async fn create_cbx_wallet_payment_confirm(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_wallet_payment_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2037,8 +2526,12 @@ pub async fn create_cbx_wallet_payment_confirm(configuration: &configuration::Co
 }
 
 /// Returns an unsigned, base64 transaction. The buyer's wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. `lastValidBlockHeight` is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. `payerCanCover` is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \"no\". The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
-pub async fn create_cbx_wallet_payment_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxWalletPaymentQuoteResponse, Error<CreateCbxWalletPaymentQuoteError>> {
+pub async fn create_cbx_wallet_payment_quote(configuration: &configuration::Configuration, params: CreateCbxWalletPaymentQuoteParams) -> Result<crate::models::CreateCbxWalletPaymentQuoteResponse, Error<CreateCbxWalletPaymentQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_wallet_payment_quote_request = params.create_cbx_wallet_payment_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2051,6 +2544,7 @@ pub async fn create_cbx_wallet_payment_quote(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_wallet_payment_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2068,8 +2562,13 @@ pub async fn create_cbx_wallet_payment_quote(configuration: &configuration::Conf
 }
 
 /// Only moves a payment OUT of `review`, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
-pub async fn create_cbx_wallet_payment_resolve(configuration: &configuration::Configuration, payment_id: &str) -> Result<crate::models::CreateCbxWalletPaymentResolveResponse, Error<CreateCbxWalletPaymentResolveError>> {
+pub async fn create_cbx_wallet_payment_resolve(configuration: &configuration::Configuration, params: CreateCbxWalletPaymentResolveParams) -> Result<crate::models::CreateCbxWalletPaymentResolveResponse, Error<CreateCbxWalletPaymentResolveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let payment_id = params.payment_id;
+    let create_cbx_wallet_payment_resolve_request = params.create_cbx_wallet_payment_resolve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2082,6 +2581,7 @@ pub async fn create_cbx_wallet_payment_resolve(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_wallet_payment_resolve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2099,8 +2599,12 @@ pub async fn create_cbx_wallet_payment_resolve(configuration: &configuration::Co
 }
 
 /// The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
-pub async fn create_cbx_wallet_verify(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCbxWalletVerifyResponse, Error<CreateCbxWalletVerifyError>> {
+pub async fn create_cbx_wallet_verify(configuration: &configuration::Configuration, params: CreateCbxWalletVerifyParams) -> Result<crate::models::CreateCbxWalletVerifyResponse, Error<CreateCbxWalletVerifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cbx_wallet_verify_request = params.create_cbx_wallet_verify_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2113,6 +2617,7 @@ pub async fn create_cbx_wallet_verify(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cbx_wallet_verify_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2130,8 +2635,11 @@ pub async fn create_cbx_wallet_verify(configuration: &configuration::Configurati
 }
 
 /// Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
-pub async fn get_cbx_ad_credit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxAdCreditResponse, Error<GetCbxAdCreditError>> {
+pub async fn get_cbx_ad_credit(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxAdCreditResponse, Error<GetCbxAdCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2160,8 +2668,12 @@ pub async fn get_cbx_ad_credit(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_cbx_claim(configuration: &configuration::Configuration, claim_id: &str) -> Result<crate::models::GetCbxClaimResponse, Error<GetCbxClaimError>> {
+pub async fn get_cbx_claim(configuration: &configuration::Configuration, params: GetCbxClaimParams) -> Result<crate::models::GetCbxClaimResponse, Error<GetCbxClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let claim_id = params.claim_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2191,8 +2703,11 @@ pub async fn get_cbx_claim(configuration: &configuration::Configuration, claim_i
 }
 
 /// Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
-pub async fn get_cbx_credit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxCreditResponse, Error<GetCbxCreditError>> {
+pub async fn get_cbx_credit(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxCreditResponse, Error<GetCbxCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2222,8 +2737,11 @@ pub async fn get_cbx_credit(configuration: &configuration::Configuration, ) -> R
 }
 
 /// Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note `claimsEnabled`: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
-pub async fn get_cbx_me(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxMeResponse, Error<GetCbxMeError>> {
+pub async fn get_cbx_me(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxMeResponse, Error<GetCbxMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2253,8 +2771,11 @@ pub async fn get_cbx_me(configuration: &configuration::Configuration, ) -> Resul
 }
 
 /// Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
-pub async fn get_cbx_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxPoolResponse, Error<GetCbxPoolError>> {
+pub async fn get_cbx_pool(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxPoolResponse, Error<GetCbxPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2284,8 +2805,11 @@ pub async fn get_cbx_pool(configuration: &configuration::Configuration, ) -> Res
 }
 
 /// Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
-pub async fn get_cbx_revenue(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxRevenueResponse, Error<GetCbxRevenueError>> {
+pub async fn get_cbx_revenue(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxRevenueResponse, Error<GetCbxRevenueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2315,8 +2839,12 @@ pub async fn get_cbx_revenue(configuration: &configuration::Configuration, ) -> 
 }
 
 /// Two numbers because they are two different things. `pendingCents` is cashback earned but still inside its window — reversible, denominated in dollars, not yet tokens. `availableBaseUnits` is CBX they hold now. Amounts are strings because a token balance can exceed what a JSON number represents exactly.
-pub async fn get_cbx_subject_balance(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCbxSubjectBalanceResponse, Error<GetCbxSubjectBalanceError>> {
+pub async fn get_cbx_subject_balance(configuration: &configuration::Configuration, params: GetCbxSubjectBalanceParams) -> Result<crate::models::GetCbxSubjectBalanceResponse, Error<GetCbxSubjectBalanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2346,8 +2874,12 @@ pub async fn get_cbx_subject_balance(configuration: &configuration::Configuratio
 }
 
 /// EARNED is cashback and affiliate accruals — withdrawable once matured and above the claim floor. GRANTED is ad credit, wholesale draws and promos — spendable in your marketplace only, never withdrawable, so it creates no sell pressure. CONNECTED is the subject's own self-custodied CBX, reachable through a bounded delegation; it was never our liability and does not enter the reserve invariant. `connectedAvailableBaseUnits` is delegation HEADROOM, not a wallet balance — the subject may hold less than they approved, or have revoked on chain without telling us, so treat it as a ceiling and let the spend re-read the chain.
-pub async fn get_cbx_subject_balance_by_subject_id(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCbxSubjectBalanceBySubjectIdResponse, Error<GetCbxSubjectBalanceBySubjectIdError>> {
+pub async fn get_cbx_subject_balance_by_subject_id(configuration: &configuration::Configuration, params: GetCbxSubjectBalanceBySubjectIdParams) -> Result<crate::models::GetCbxSubjectBalanceBySubjectIdResponse, Error<GetCbxSubjectBalanceBySubjectIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2376,8 +2908,12 @@ pub async fn get_cbx_subject_balance_by_subject_id(configuration: &configuration
     }
 }
 
-pub async fn get_cbx_subject_spent(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCbxSubjectSpentResponse, Error<GetCbxSubjectSpentError>> {
+pub async fn get_cbx_subject_spent(configuration: &configuration::Configuration, params: GetCbxSubjectSpentParams) -> Result<crate::models::GetCbxSubjectSpentResponse, Error<GetCbxSubjectSpentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2407,8 +2943,12 @@ pub async fn get_cbx_subject_spent(configuration: &configuration::Configuration,
 }
 
 /// `availableBaseUnits` is the number a checkout must use — balance minus anything locked. `earnBoostBps` reads zero once an unstake has been requested, because the boost ends with the commitment; `feeDiscountBps` survives the cooldown, since withdrawing is exactly what somebody in cooldown is trying to do.
-pub async fn get_cbx_subject_stake(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCbxSubjectStakeResponse, Error<GetCbxSubjectStakeError>> {
+pub async fn get_cbx_subject_stake(configuration: &configuration::Configuration, params: GetCbxSubjectStakeParams) -> Result<crate::models::GetCbxSubjectStakeResponse, Error<GetCbxSubjectStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2437,8 +2977,12 @@ pub async fn get_cbx_subject_stake(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_cbx_subject_wallet(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCbxSubjectWalletResponse, Error<GetCbxSubjectWalletError>> {
+pub async fn get_cbx_subject_wallet(configuration: &configuration::Configuration, params: GetCbxSubjectWalletParams) -> Result<crate::models::GetCbxSubjectWalletResponse, Error<GetCbxSubjectWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2468,8 +3012,11 @@ pub async fn get_cbx_subject_wallet(configuration: &configuration::Configuration
 }
 
 /// Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
-pub async fn get_cbx_treasury(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCbxTreasuryResponse, Error<GetCbxTreasuryError>> {
+pub async fn get_cbx_treasury(configuration: &configuration::Configuration) -> Result<crate::models::GetCbxTreasuryResponse, Error<GetCbxTreasuryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2499,8 +3046,11 @@ pub async fn get_cbx_treasury(configuration: &configuration::Configuration, ) ->
 }
 
 /// Append-only. `purchase_cbx` and `grant` add; `ad_spend` and `expire` subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
-pub async fn list_cbx_ad_credit_ledger(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxAdCreditLedgerResponse, Error<ListCbxAdCreditLedgerError>> {
+pub async fn list_cbx_ad_credit_ledger(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxAdCreditLedgerResponse, Error<ListCbxAdCreditLedgerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2530,8 +3080,11 @@ pub async fn list_cbx_ad_credit_ledger(configuration: &configuration::Configurat
 }
 
 /// `spentCents` against `budgetCents` is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
-pub async fn list_cbx_boosts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxBoostsResponse, Error<ListCbxBoostsError>> {
+pub async fn list_cbx_boosts(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxBoostsResponse, Error<ListCbxBoostsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2561,8 +3114,12 @@ pub async fn list_cbx_boosts(configuration: &configuration::Configuration, ) -> 
 }
 
 /// The weight is kept so a payout can be explained to the person who received it. \"Why did I get this much\" should have an answer that is not \"the algorithm\".
-pub async fn list_cbx_campaign_payouts(configuration: &configuration::Configuration, campaign_id: &str) -> Result<crate::models::ListCbxCampaignPayoutsResponse, Error<ListCbxCampaignPayoutsError>> {
+pub async fn list_cbx_campaign_payouts(configuration: &configuration::Configuration, params: ListCbxCampaignPayoutsParams) -> Result<crate::models::ListCbxCampaignPayoutsResponse, Error<ListCbxCampaignPayoutsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let campaign_id = params.campaign_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2591,8 +3148,11 @@ pub async fn list_cbx_campaign_payouts(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_cbx_campaigns(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxCampaignsResponse, Error<ListCbxCampaignsError>> {
+pub async fn list_cbx_campaigns(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxCampaignsResponse, Error<ListCbxCampaignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2622,8 +3182,11 @@ pub async fn list_cbx_campaigns(configuration: &configuration::Configuration, ) 
 }
 
 /// Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
-pub async fn list_cbx_disbursement_progress(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxDisbursementProgressResponse, Error<ListCbxDisbursementProgressError>> {
+pub async fn list_cbx_disbursement_progress(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxDisbursementProgressResponse, Error<ListCbxDisbursementProgressError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2652,8 +3215,11 @@ pub async fn list_cbx_disbursement_progress(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_cbx_disbursement_rules(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxDisbursementRulesResponse, Error<ListCbxDisbursementRulesError>> {
+pub async fn list_cbx_disbursement_rules(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxDisbursementRulesResponse, Error<ListCbxDisbursementRulesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2683,8 +3249,11 @@ pub async fn list_cbx_disbursement_rules(configuration: &configuration::Configur
 }
 
 /// A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user's — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
-pub async fn list_cbx_earn_tiers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxEarnTiersResponse, Error<ListCbxEarnTiersError>> {
+pub async fn list_cbx_earn_tiers(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxEarnTiersResponse, Error<ListCbxEarnTiersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2714,8 +3283,11 @@ pub async fn list_cbx_earn_tiers(configuration: &configuration::Configuration, )
 }
 
 /// Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
-pub async fn list_cbx_redemption_services(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxRedemptionServicesResponse, Error<ListCbxRedemptionServicesError>> {
+pub async fn list_cbx_redemption_services(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxRedemptionServicesResponse, Error<ListCbxRedemptionServicesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2745,8 +3317,11 @@ pub async fn list_cbx_redemption_services(configuration: &configuration::Configu
 }
 
 /// Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
-pub async fn list_cbx_stake_tiers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxStakeTiersResponse, Error<ListCbxStakeTiersError>> {
+pub async fn list_cbx_stake_tiers(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxStakeTiersResponse, Error<ListCbxStakeTiersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2776,8 +3351,12 @@ pub async fn list_cbx_stake_tiers(configuration: &configuration::Configuration, 
 }
 
 /// That ordering is the allocation order: a spend consumes the grant closest to lapsing, so value about to expire is used before value that will not. Grants with no expiry sort last.
-pub async fn list_cbx_subject_grants(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::ListCbxSubjectGrantsResponse, Error<ListCbxSubjectGrantsError>> {
+pub async fn list_cbx_subject_grants(configuration: &configuration::Configuration, params: ListCbxSubjectGrantsParams) -> Result<crate::models::ListCbxSubjectGrantsResponse, Error<ListCbxSubjectGrantsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2807,8 +3386,13 @@ pub async fn list_cbx_subject_grants(configuration: &configuration::Configuratio
 }
 
 /// Append-only. The balance is the sum of these rows and there is no cached balance anywhere that could disagree with them.
-pub async fn list_cbx_subject_ledger(configuration: &configuration::Configuration, subject_id: &str, limit: Option<i32>) -> Result<crate::models::ListCbxSubjectLedgerResponse, Error<ListCbxSubjectLedgerError>> {
+pub async fn list_cbx_subject_ledger(configuration: &configuration::Configuration, params: ListCbxSubjectLedgerParams) -> Result<crate::models::ListCbxSubjectLedgerResponse, Error<ListCbxSubjectLedgerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2841,8 +3425,11 @@ pub async fn list_cbx_subject_ledger(configuration: &configuration::Configuratio
 }
 
 /// Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. `riskLevel` and `riskExposures` are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
-pub async fn list_cbx_wallet_payment_review(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCbxWalletPaymentReviewResponse, Error<ListCbxWalletPaymentReviewError>> {
+pub async fn list_cbx_wallet_payment_review(configuration: &configuration::Configuration) -> Result<crate::models::ListCbxWalletPaymentReviewResponse, Error<ListCbxWalletPaymentReviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

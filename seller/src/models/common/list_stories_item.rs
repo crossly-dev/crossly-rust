@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -41,6 +41,9 @@ pub struct ListStoriesItem {
     pub expires_at: String,
     #[serde(rename = "createdAt")]
     pub created_at: String,
+    /// Scheduled: when it goes up (ISO); null once it is up.
+    #[serde(rename = "publishAt", skip_serializing_if = "Option::is_none")]
+    pub publish_at: Option<String>,
 }
 
 impl ListStoriesItem {
@@ -60,6 +63,7 @@ impl ListStoriesItem {
             view_count,
             expires_at,
             created_at,
+            publish_at: None,
         }
     }
 }

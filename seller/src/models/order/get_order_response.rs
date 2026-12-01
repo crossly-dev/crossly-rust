@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,6 +19,10 @@ pub struct GetOrderResponse {
     pub carrier_tracking: CarrierTracking,
     #[serde(rename = "trade", skip_serializing_if = "Option::is_none")]
     pub trade: Option<Box<crate::models::GetOrderResponseTrade>>,
+    #[serde(rename = "buyerCompany", skip_serializing_if = "Option::is_none")]
+    pub buyer_company: Option<Box<crate::models::GetOrderResponseBuyerCompany>>,
+    #[serde(rename = "buyerAddress", skip_serializing_if = "Option::is_none")]
+    pub buyer_address: Option<Box<crate::models::GetOrderResponseBuyerAddress>>,
     /// DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
     #[serde(rename = "salePrice", skip_serializing_if = "Option::is_none")]
     pub sale_price: Option<f32>,
@@ -55,20 +59,24 @@ pub struct GetOrderResponse {
     pub status: String,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
     #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
     pub inventory_item_id: Option<String>,
     #[serde(rename = "listingId", skip_serializing_if = "Option::is_none")]
     pub listing_id: Option<String>,
     #[serde(rename = "platformListingId", skip_serializing_if = "Option::is_none")]
     pub platform_listing_id: Option<String>,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "handlingTimeDays", skip_serializing_if = "Option::is_none")]
     pub handling_time_days: Option<f32>,
     #[serde(rename = "platformOrderId", skip_serializing_if = "Option::is_none")]
     pub platform_order_id: Option<String>,
+    #[serde(rename = "orderNumber", skip_serializing_if = "Option::is_none")]
+    pub order_number: Option<String>,
     #[serde(rename = "reportedByAppId", skip_serializing_if = "Option::is_none")]
     pub reported_by_app_id: Option<String>,
     #[serde(rename = "buyerUsername", skip_serializing_if = "Option::is_none")]
@@ -147,6 +155,8 @@ pub struct GetOrderResponse {
     pub last_status_check_at: Option<String>,
     #[serde(rename = "lastChatCheckAt", skip_serializing_if = "Option::is_none")]
     pub last_chat_check_at: Option<String>,
+    #[serde(rename = "lastTrackingCheckAt", skip_serializing_if = "Option::is_none")]
+    pub last_tracking_check_at: Option<String>,
     #[serde(rename = "isDisputed")]
     pub is_disputed: bool,
     #[serde(rename = "disputeReason", skip_serializing_if = "Option::is_none")]
@@ -197,6 +207,8 @@ impl GetOrderResponse {
             app_share: None,
             carrier_tracking,
             trade: None,
+            buyer_company: None,
+            buyer_address: None,
             sale_price: None,
             platform_fee: None,
             tax_collected: None,
@@ -213,13 +225,15 @@ impl GetOrderResponse {
             platform,
             status,
             notes: None,
+            storefront_id: None,
             source: None,
+            assignee_member_id: None,
             inventory_item_id: None,
             listing_id: None,
             platform_listing_id: None,
-            storefront_id: None,
             handling_time_days: None,
             platform_order_id: None,
+            order_number: None,
             reported_by_app_id: None,
             buyer_username: None,
             pickup_point: None,
@@ -259,6 +273,7 @@ impl GetOrderResponse {
             oversold_by,
             last_status_check_at: None,
             last_chat_check_at: None,
+            last_tracking_check_at: None,
             is_disputed,
             dispute_reason: None,
             dispute_platform_case_id: None,
@@ -287,21 +302,21 @@ impl GetOrderResponse {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum CarrierTracking {
-    #[serde(rename = "platform")]
-    Platform,
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "crossly")]
-    Crossly,
     #[serde(rename = "off")]
     Off,
+    #[serde(rename = "platform")]
+    Platform,
+    #[serde(rename = "crossly")]
+    Crossly,
+    #[serde(rename = "none")]
+    None,
     #[serde(rename = "crossly_label")]
     CrosslyLabel,
 }
 
 impl Default for CarrierTracking {
     fn default() -> CarrierTracking {
-        Self::Platform
+        Self::Off
     }
 }
 

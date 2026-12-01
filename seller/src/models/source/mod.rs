@@ -14,3 +14,7 @@ pub mod list_source_sync_response;
 pub use self::list_source_sync_response::ListSourceSyncResponse;
 pub mod update_source_sync_location_request;
 pub use self::update_source_sync_location_request::UpdateSourceSyncLocationRequest;
+pub mod update_source_sync_request;
+pub use self::update_source_sync_request::UpdateSourceSyncRequest;
+pub mod update_source_sync_request_source_owned_fields_item;
+pub use self::update_source_sync_request_source_owned_fields_item::UpdateSourceSyncRequestSourceOwnedFieldsItem;

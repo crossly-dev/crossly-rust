@@ -1,3 +1,5 @@
+pub mod create_buyer_purchase_fit_request;
+pub use self::create_buyer_purchase_fit_request::CreateBuyerPurchaseFitRequest;
 pub mod get_buyer_purchase_delivery_response;
 pub use self::get_buyer_purchase_delivery_response::GetBuyerPurchaseDeliveryResponse;
 pub mod get_buyer_purchase_delivery_response_data;

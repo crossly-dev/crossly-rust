@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@ pub struct GetWorldExperienceNotificationReportResponseData {
     #[serde(rename = "suppressed")]
     pub suppressed: f32,
     #[serde(rename = "byReason")]
-    pub by_reason: Vec<crate::models::GetWorldExperienceNotificationReportResponseDataByReason>,
+    pub by_reason: Vec<crate::models::CreateListingBulkAutomationResponseDataSkippedWhy>,
     #[serde(rename = "byTemplate")]
     pub by_template: Vec<crate::models::GetWorldExperienceNotificationReportResponseDataByTemplate>,
     #[serde(rename = "optedIn")]
@@ -28,7 +28,7 @@ pub struct GetWorldExperienceNotificationReportResponseData {
 }
 
 impl GetWorldExperienceNotificationReportResponseData {
-    pub fn new(days: f32, sent: f32, suppressed: f32, by_reason: Vec<crate::models::GetWorldExperienceNotificationReportResponseDataByReason>, by_template: Vec<crate::models::GetWorldExperienceNotificationReportResponseDataByTemplate>, opted_in: f32) -> GetWorldExperienceNotificationReportResponseData {
+    pub fn new(days: f32, sent: f32, suppressed: f32, by_reason: Vec<crate::models::CreateListingBulkAutomationResponseDataSkippedWhy>, by_template: Vec<crate::models::GetWorldExperienceNotificationReportResponseDataByTemplate>, opted_in: f32) -> GetWorldExperienceNotificationReportResponseData {
         GetWorldExperienceNotificationReportResponseData {
             days,
             sent,

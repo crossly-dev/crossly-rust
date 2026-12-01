@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**create_magic_auto_item**](MagicApi.md#create_magic_auto_item) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**create_magic_auto_run**](MagicApi.md#create_magic_auto_run) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**create_magic_auto_run_swipe**](MagicApi.md#create_magic_auto_run_swipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**create_magic_scan**](MagicApi.md#create_magic_scan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**create_magic_scan**](MagicApi.md#create_magic_scan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 [**create_magic_scan_synthesize**](MagicApi.md#create_magic_scan_synthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**get_magic_auto_setting**](MagicApi.md#get_magic_auto_setting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**get_magic_draft**](MagicApi.md#get_magic_draft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -48,12 +48,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_magic_auto_item
 
-> crate::models::CreateMagicAutoItemResponse create_magic_auto_item()
+> crate::models::CreateMagicAutoItemResponse create_magic_auto_item(create_magic_auto_item_request)
 Scan one item and match it automatically (drafts only, never publishes).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_magic_auto_item_request** | **CreateMagicAutoItemRequest** |  | [required] |
 
 ### Return type
 
@@ -65,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -73,7 +76,7 @@ This endpoint does not need any parameter.
 
 ## create_magic_auto_run
 
-> crate::models::CreateMagicAutoRunResponse create_magic_auto_run(run_id)
+> crate::models::CreateMagicAutoRunResponse create_magic_auto_run(run_id, create_magic_auto_run_request)
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 
 ### Parameters
@@ -82,6 +85,7 @@ Score a Magic List run automatically; a confident match in auto mode becomes a d
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **run_id** | **String** |  | [required] |
+**create_magic_auto_run_request** | Option<**CreateMagicAutoRunRequest**> |  |  |
 
 ### Return type
 
@@ -93,7 +97,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -101,7 +105,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_magic_auto_run_swipe
 
-> crate::models::CreateMagicAutoRunSwipeResponse create_magic_auto_run_swipe(run_id)
+> crate::models::CreateMagicAutoRunSwipeResponse create_magic_auto_run_swipe(run_id, create_magic_auto_run_swipe_request)
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
 
 ### Parameters
@@ -110,6 +114,7 @@ Record a seller swipe session (kept and rejected match keys) for a Magic List ru
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **run_id** | **String** |  | [required] |
+**create_magic_auto_run_swipe_request** | Option<**CreateMagicAutoRunSwipeRequest**> |  |  |
 
 ### Return type
 
@@ -121,7 +126,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -129,12 +134,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_magic_scan
 
-> crate::models::CreateMagicScanResponse create_magic_scan()
-Run a Magic List image scan.
+> crate::models::CreateMagicScanResponse create_magic_scan(create_magic_scan_request)
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_magic_scan_request** | **CreateMagicScanRequest** |  | [required] |
 
 ### Return type
 
@@ -146,7 +154,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -154,7 +162,7 @@ This endpoint does not need any parameter.
 
 ## create_magic_scan_synthesize
 
-> crate::models::CreateMagicScanSynthesizeResponse create_magic_scan_synthesize(run_id)
+> crate::models::CreateMagicScanSynthesizeResponse create_magic_scan_synthesize(run_id, create_magic_scan_synthesize_request)
 Synthesize a draft from confirmed matches.
 
 ### Parameters
@@ -163,6 +171,7 @@ Synthesize a draft from confirmed matches.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **run_id** | **String** |  | [required] |
+**create_magic_scan_synthesize_request** | **CreateMagicScanSynthesizeRequest** |  | [required] |
 
 ### Return type
 
@@ -174,7 +183,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -290,7 +299,7 @@ This endpoint does not need any parameter.
 
 ## update_magic_auto_setting
 
-> crate::models::GetMagicAutoSettingResponse update_magic_auto_setting(update_magic_auto_setting_request)
+> crate::models::GetMagicAutoSettingResponse update_magic_auto_setting(get_magic_auto_setting_response)
 Set the Magic List automated-matching mode (off | auto | review_all).
 
 ### Parameters
@@ -298,7 +307,7 @@ Set the Magic List automated-matching mode (off | auto | review_all).
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**update_magic_auto_setting_request** | **UpdateMagicAutoSettingRequest** |  | [required] |
+**get_magic_auto_setting_response** | **GetMagicAutoSettingResponse** |  | [required] |
 
 ### Return type
 

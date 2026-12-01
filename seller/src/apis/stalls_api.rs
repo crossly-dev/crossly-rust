@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,59 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_stall_booking_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStallBookingCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_stall_booking_counter`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStallBookingCounterParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_stall_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStallQuoteParams {
+    pub street: String,
+    pub spot: i32,
+    pub unit: Option<String>,
+    /// YYYY-MM-DD (unit=day).
+    pub start: Option<String>,
+    /// How many days (unit=day).
+    pub days: Option<i32>,
+    /// Comma-separated street event ids (unit=event).
+    pub events: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_stall_street_aerial`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStallStreetAerialParams {
+    pub slug: String,
+    pub from: Option<String>,
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_street_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStreetEventsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_street_stalls`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStreetStallsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_stall_booking`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStallBookingParams {
+    pub id: String,
+    pub update_stall_booking_request: Option<crate::models::UpdateStallBookingRequest>
+}
 
 
 /// struct for typed errors of method [`create_stall_book`]
@@ -146,8 +199,11 @@ pub enum UpdateStallBookingError {
 }
 
 
-pub async fn create_stall_book(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateStallBookResponse, Error<CreateStallBookError>> {
+pub async fn create_stall_book(configuration: &configuration::Configuration) -> Result<crate::models::CreateStallBookResponse, Error<CreateStallBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -176,8 +232,12 @@ pub async fn create_stall_book(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_stall_booking_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateStallBookingCancelResponse, Error<CreateStallBookingCancelError>> {
+pub async fn create_stall_booking_cancel(configuration: &configuration::Configuration, params: CreateStallBookingCancelParams) -> Result<crate::models::CreateStallBookingCancelResponse, Error<CreateStallBookingCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -206,8 +266,12 @@ pub async fn create_stall_booking_cancel(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_stall_booking_counter(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetStallBookingCounterResponse, Error<GetStallBookingCounterError>> {
+pub async fn get_stall_booking_counter(configuration: &configuration::Configuration, params: GetStallBookingCounterParams) -> Result<crate::models::GetStallBookingCounterResponse, Error<GetStallBookingCounterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -236,8 +300,17 @@ pub async fn get_stall_booking_counter(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_stall_quote(configuration: &configuration::Configuration, street: &str, spot: i32, unit: Option<&str>, start: Option<&str>, days: Option<i32>, events: Option<&str>) -> Result<crate::models::GetStallQuoteResponse, Error<GetStallQuoteError>> {
+pub async fn get_stall_quote(configuration: &configuration::Configuration, params: GetStallQuoteParams) -> Result<crate::models::GetStallQuoteResponse, Error<GetStallQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let street = params.street;
+    let spot = params.spot;
+    let unit = params.unit;
+    let start = params.start;
+    let days = params.days;
+    let events = params.events;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -280,14 +353,26 @@ pub async fn get_stall_quote(configuration: &configuration::Configuration, stree
     }
 }
 
-pub async fn get_stall_street_aerial(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetStallStreetAerialResponse, Error<GetStallStreetAerialError>> {
+pub async fn get_stall_street_aerial(configuration: &configuration::Configuration, params: GetStallStreetAerialParams) -> Result<crate::models::GetStallStreetAerialResponse, Error<GetStallStreetAerialError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let from = params.from;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/stalls/streets/{slug}/aerial", local_var_configuration.base_path, slug=crate::apis::urlencode(slug));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -310,8 +395,11 @@ pub async fn get_stall_street_aerial(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_stall_listing_search(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStallListingSearchResponse, Error<ListStallListingSearchError>> {
+pub async fn list_stall_listing_search(configuration: &configuration::Configuration) -> Result<crate::models::ListStallListingSearchResponse, Error<ListStallListingSearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -340,8 +428,11 @@ pub async fn list_stall_listing_search(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_stall_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStallMineResponse, Error<ListStallMineError>> {
+pub async fn list_stall_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListStallMineResponse, Error<ListStallMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -370,8 +461,12 @@ pub async fn list_stall_mine(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn list_street_events(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListStreetEventsResponse, Error<ListStreetEventsError>> {
+pub async fn list_street_events(configuration: &configuration::Configuration, params: ListStreetEventsParams) -> Result<crate::models::ListStreetEventsResponse, Error<ListStreetEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -400,8 +495,12 @@ pub async fn list_street_events(configuration: &configuration::Configuration, sl
     }
 }
 
-pub async fn list_street_stalls(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListStreetStallsResponse, Error<ListStreetStallsError>> {
+pub async fn list_street_stalls(configuration: &configuration::Configuration, params: ListStreetStallsParams) -> Result<crate::models::ListStreetStallsResponse, Error<ListStreetStallsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -430,8 +529,13 @@ pub async fn list_street_stalls(configuration: &configuration::Configuration, sl
     }
 }
 
-pub async fn update_stall_booking(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateStallBookResponse, Error<UpdateStallBookingError>> {
+pub async fn update_stall_booking(configuration: &configuration::Configuration, params: UpdateStallBookingParams) -> Result<crate::models::CreateStallBookResponse, Error<UpdateStallBookingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_stall_booking_request = params.update_stall_booking_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -444,6 +548,7 @@ pub async fn update_stall_booking(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_stall_booking_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

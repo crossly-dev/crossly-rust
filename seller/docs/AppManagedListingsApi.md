@@ -54,7 +54,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_listing_command_complete
 
-> crate::models::ListListingCommandsItem create_listing_command_complete(id)
+> crate::models::ListListingCommandsItem create_listing_command_complete(id, create_listing_command_complete_request)
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 
 ### Parameters
@@ -63,6 +63,7 @@ Report a command done on the marketplace. relist: newExternalId when a new id wa
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_listing_command_complete_request** | Option<**CreateListingCommandCompleteRequest**> |  |  |
 
 ### Return type
 
@@ -74,7 +75,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -82,7 +83,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_listing_command_fail
 
-> crate::models::ListListingCommandsItem create_listing_command_fail(id)
+> crate::models::ListListingCommandsItem create_listing_command_fail(id, create_listing_command_fail_request)
 Report a command failed, with a reason the seller will see.
 
 ### Parameters
@@ -91,6 +92,7 @@ Report a command failed, with a reason the seller will see.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_listing_command_fail_request** | **CreateListingCommandFailRequest** |  | [required] |
 
 ### Return type
 
@@ -102,7 +104,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -110,7 +112,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_listing_event
 
-> crate::models::CreateListingEventResponse create_listing_event(id)
+> crate::models::CreateListingEventResponse create_listing_event(id, create_listing_event_request)
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
 Idempotent on `eventId`. State events apply only when `sequence` is higher than the last applied one (else `stale`, ignored). `item.sold` runs Crossly's sale cascade (other channels delist) and is never dropped as stale.
@@ -121,6 +123,7 @@ Idempotent on `eventId`. State events apply only when `sequence` is higher than 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_listing_event_request** | **CreateListingEventRequest** |  | [required] |
 
 ### Return type
 
@@ -132,7 +135,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -140,12 +143,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_listing_event2
 
-> crate::models::CreateListingEvent2Response create_listing_event2()
+> crate::models::CreateListingEvent2Response create_listing_event2(create_listing_event2_request)
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_listing_event2_request** | **CreateListingEvent2Request** |  | [required] |
 
 ### Return type
 
@@ -157,7 +163,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -165,14 +171,17 @@ This endpoint does not need any parameter.
 
 ## create_listing_link
 
-> crate::models::CreateListingLinkResponse create_listing_link()
+> crate::models::CreateListingLinkResponse create_listing_link(create_listing_link_request)
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
 Direct when Crossly holds the seller's own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus `snapshot`. The listing shows \"Managed by <your app>\". Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_listing_link_request** | **CreateListingLinkRequest** |  | [required] |
 
 ### Return type
 
@@ -184,7 +193,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -192,12 +201,15 @@ This endpoint does not need any parameter.
 
 ## create_listing_link_bulk
 
-> crate::models::CreateListingLinkBulkResponse create_listing_link_bulk()
+> crate::models::CreateListingLinkBulkResponse create_listing_link_bulk(create_listing_link_bulk_request)
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_listing_link_bulk_request** | **CreateListingLinkBulkRequest** |  | [required] |
 
 ### Return type
 
@@ -209,7 +221,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -217,7 +229,7 @@ This endpoint does not need any parameter.
 
 ## create_listing_platform_reclone
 
-> crate::models::CreateListingPlatformRecloneResponse create_listing_platform_reclone(id, platform)
+> crate::models::CreateListingPlatformRecloneResponse create_listing_platform_reclone(id, platform, create_listing_platform_reclone_request)
 End this marketplace item and relist it under Crossly. Requires consent: true.
 
 Loses the item's watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
@@ -229,6 +241,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **platform** | **String** |  | [required] |
+**create_listing_platform_reclone_request** | Option<**CreateListingPlatformRecloneRequest**> |  |  |
 
 ### Return type
 
@@ -240,7 +253,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -306,7 +319,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_listing_platform_take_over
 
-> crate::models::CreateListingPlatformTakeOverResponse create_listing_platform_take_over(id, platform)
+> crate::models::CreateListingPlatformTakeOverResponse create_listing_platform_take_over(id, platform, create_order_take_over_request)
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
 
 Verifies the item is on your connected account first. mode 'direct' (default) keeps the app as manager; 'full' also unlinks it (listing.unlinked reason 'taken_over'; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
@@ -318,6 +331,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **platform** | **String** |  | [required] |
+**create_order_take_over_request** | Option<**CreateOrderTakeOverRequest**> |  |  |
 
 ### Return type
 
@@ -329,7 +343,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -365,12 +379,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_event
 
-> crate::models::CreateOrderEventResponse create_order_event()
+> crate::models::CreateOrderEventResponse create_order_event(create_order_event_request)
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_event_request** | **CreateOrderEventRequest** |  | [required] |
 
 ### Return type
 
@@ -382,7 +399,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -390,7 +407,7 @@ This endpoint does not need any parameter.
 
 ## create_order_take_over
 
-> crate::models::CreateOrderTakeOverResponse create_order_take_over(id)
+> crate::models::CreateOrderTakeOverResponse create_order_take_over(id, create_order_take_over_request)
 Take over the app-managed item behind an order; its actions then go through your own connection.
 
 ### Parameters
@@ -399,6 +416,7 @@ Take over the app-managed item behind an order; its actions then go through your
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_take_over_request** | Option<**CreateOrderTakeOverRequest**> |  |  |
 
 ### Return type
 
@@ -410,7 +428,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

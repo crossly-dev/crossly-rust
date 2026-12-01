@@ -113,7 +113,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_collaborator
 
-> crate::models::CreateWorldExperienceCollaboratorResponse create_world_experience_collaborator(experience_id)
+> crate::models::CreateWorldExperienceCollaboratorResponse create_world_experience_collaborator(experience_id, create_world_experience_collaborator_request)
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
 
 ### Parameters
@@ -122,6 +122,7 @@ Invite a Crossly handle with a role. Owner or admin; only the owner makes admins
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_collaborator_request** | Option<**CreateWorldExperienceCollaboratorRequest**> |  |  |
 
 ### Return type
 
@@ -133,7 +134,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -141,7 +142,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_place_collab_op
 
-> crate::models::CreateWorldExperiencePlaceCollabOpResponse create_world_experience_place_collab_op(experience_id, place_id)
+> crate::models::CreateWorldExperiencePlaceCollabOpResponse create_world_experience_place_collab_op(experience_id, place_id, create_world_experience_place_collab_op_request)
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
 
 ### Parameters
@@ -151,6 +152,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
+**create_world_experience_place_collab_op_request** | Option<**CreateWorldExperiencePlaceCollabOpRequest**> |  |  |
 
 ### Return type
 
@@ -162,7 +164,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -199,7 +201,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_place_collab_script_commit
 
-> crate::models::CreateWorldExperiencePlaceCollabScriptCommitResponse create_world_experience_place_collab_script_commit(experience_id, place_id, node_id)
+> crate::models::CreateWorldExperiencePlaceCollabScriptCommitResponse create_world_experience_place_collab_script_commit(experience_id, place_id, node_id, create_world_experience_place_collab_script_commit_request)
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
 
 ### Parameters
@@ -210,6 +212,7 @@ Name | Type | Description  | Required | Notes
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
 **node_id** | **String** |  | [required] |
+**create_world_experience_place_collab_script_commit_request** | Option<**CreateWorldExperiencePlaceCollabScriptCommitRequest**> |  |  |
 
 ### Return type
 
@@ -221,7 +224,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -317,7 +320,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_world_experience_place_collab_op
 
-> crate::models::GetWorldExperiencePlaceCollabOpResponse get_world_experience_place_collab_op(experience_id, place_id)
+> crate::models::GetWorldExperiencePlaceCollabOpResponse get_world_experience_place_collab_op(experience_id, place_id, since)
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
 ### Parameters
@@ -327,6 +330,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
+**since** | **f32** |  | [required] |
 
 ### Return type
 
@@ -427,7 +431,7 @@ This endpoint does not need any parameter.
 
 ## list_world_experience_activity
 
-> crate::models::ListWorldExperienceActivityResponse list_world_experience_activity(experience_id)
+> crate::models::ListWorldExperienceActivityResponse list_world_experience_activity(experience_id, cursor, limit, place_id)
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
 
 ### Parameters
@@ -436,6 +440,9 @@ Activity history, newest first: who changed what, when, from where (studio, api,
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**place_id** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -484,7 +491,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_collaborator
 
-> crate::models::CreateWorldExperienceCollaboratorResponse update_world_experience_collaborator(experience_id, user_id)
+> crate::models::CreateWorldExperienceCollaboratorResponse update_world_experience_collaborator(experience_id, user_id, update_world_experience_collaborator_request)
 Change a collaborator's role.
 
 ### Parameters
@@ -494,6 +501,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **user_id** | **String** |  | [required] |
+**update_world_experience_collaborator_request** | Option<**UpdateWorldExperienceCollaboratorRequest**> |  |  |
 
 ### Return type
 
@@ -505,7 +513,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -513,7 +521,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_place_collab_script
 
-> crate::models::UpdateWorldExperiencePlaceCollabScriptResponse update_world_experience_place_collab_script(experience_id, place_id, node_id)
+> crate::models::UpdateWorldExperiencePlaceCollabScriptResponse update_world_experience_place_collab_script(experience_id, place_id, node_id, update_world_interactive_design_draft_request)
 Save your own draft of a script (needs edit scripts).
 
 ### Parameters
@@ -524,6 +532,7 @@ Name | Type | Description  | Required | Notes
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
 **node_id** | **String** |  | [required] |
+**update_world_interactive_design_draft_request** | Option<**UpdateWorldInteractiveDesignDraftRequest**> |  |  |
 
 ### Return type
 
@@ -535,7 +544,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -543,7 +552,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_split
 
-> crate::models::GetWorldExperienceSplitResponse update_world_experience_split(experience_id)
+> crate::models::GetWorldExperienceSplitResponse update_world_experience_split(experience_id, update_world_experience_split_request)
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
 
 ### Parameters
@@ -552,6 +561,7 @@ Owner only: split the creator share (70% of net) in basis points summing to 1000
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**update_world_experience_split_request** | Option<**UpdateWorldExperienceSplitRequest**> |  |  |
 
 ### Return type
 
@@ -563,7 +573,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,57 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_group_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGroupBuyParams {
+    pub create_group_buy_request: crate::models::CreateGroupBuyRequest
+}
+
+/// struct for passing parameters to the method [`create_group_buy_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGroupBuyCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_group_buy_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGroupBuyCloseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_group_buy_extend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGroupBuyExtendParams {
+    pub id: String,
+    pub create_group_buy_extend_request: Option<crate::models::CreateGroupBuyExtendRequest>
+}
+
+/// struct for passing parameters to the method [`create_group_buy_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGroupBuyMessageParams {
+    pub id: String,
+    pub create_group_buy_message_request: Option<crate::models::CreateGroupBuyMessageRequest>
+}
+
+/// struct for passing parameters to the method [`get_group_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct GetGroupBuyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_group_buy_participants_csv`]
+#[derive(Clone, Debug, Default)]
+pub struct GetGroupBuyParticipantsCsvParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_group_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateGroupBuyParams {
+    pub id: String,
+    pub update_group_buy_request: Option<crate::models::UpdateGroupBuyRequest>
+}
 
 
 /// struct for typed errors of method [`create_group_buy`]
@@ -133,8 +184,12 @@ pub enum UpdateGroupBuyError {
 }
 
 
-pub async fn create_group_buy(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBreakResponse, Error<CreateGroupBuyError>> {
+pub async fn create_group_buy(configuration: &configuration::Configuration, params: CreateGroupBuyParams) -> Result<crate::models::CreateBreakResponse, Error<CreateGroupBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_group_buy_request = params.create_group_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -147,6 +202,7 @@ pub async fn create_group_buy(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_group_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -163,8 +219,12 @@ pub async fn create_group_buy(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn create_group_buy_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateGroupBuyCancelResponse, Error<CreateGroupBuyCancelError>> {
+pub async fn create_group_buy_cancel(configuration: &configuration::Configuration, params: CreateGroupBuyCancelParams) -> Result<crate::models::CreateGroupBuyCancelResponse, Error<CreateGroupBuyCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -193,8 +253,12 @@ pub async fn create_group_buy_cancel(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_group_buy_close(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateGroupBuyCloseResponse, Error<CreateGroupBuyCloseError>> {
+pub async fn create_group_buy_close(configuration: &configuration::Configuration, params: CreateGroupBuyCloseParams) -> Result<crate::models::CreateGroupBuyCloseResponse, Error<CreateGroupBuyCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -223,8 +287,13 @@ pub async fn create_group_buy_close(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_group_buy_extend(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateGroupBuyExtendResponse, Error<CreateGroupBuyExtendError>> {
+pub async fn create_group_buy_extend(configuration: &configuration::Configuration, params: CreateGroupBuyExtendParams) -> Result<crate::models::CreateGroupBuyExtendResponse, Error<CreateGroupBuyExtendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_group_buy_extend_request = params.create_group_buy_extend_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -237,6 +306,7 @@ pub async fn create_group_buy_extend(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_group_buy_extend_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -253,8 +323,13 @@ pub async fn create_group_buy_extend(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_group_buy_message(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateGroupBuyMessageResponse, Error<CreateGroupBuyMessageError>> {
+pub async fn create_group_buy_message(configuration: &configuration::Configuration, params: CreateGroupBuyMessageParams) -> Result<crate::models::CreateGroupBuyMessageResponse, Error<CreateGroupBuyMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_group_buy_message_request = params.create_group_buy_message_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -267,6 +342,7 @@ pub async fn create_group_buy_message(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_group_buy_message_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -283,8 +359,12 @@ pub async fn create_group_buy_message(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_group_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetGroupBuyResponse, Error<GetGroupBuyError>> {
+pub async fn get_group_buy(configuration: &configuration::Configuration, params: GetGroupBuyParams) -> Result<crate::models::GetGroupBuyResponse, Error<GetGroupBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -313,8 +393,12 @@ pub async fn get_group_buy(configuration: &configuration::Configuration, id: &st
     }
 }
 
-pub async fn get_group_buy_participants_csv(configuration: &configuration::Configuration, id: &str) -> Result<String, Error<GetGroupBuyParticipantsCsvError>> {
+pub async fn get_group_buy_participants_csv(configuration: &configuration::Configuration, params: GetGroupBuyParticipantsCsvParams) -> Result<String, Error<GetGroupBuyParticipantsCsvError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -343,8 +427,11 @@ pub async fn get_group_buy_participants_csv(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_group_buys(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGroupBuysResponse, Error<ListGroupBuysError>> {
+pub async fn list_group_buys(configuration: &configuration::Configuration) -> Result<crate::models::ListGroupBuysResponse, Error<ListGroupBuysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -373,8 +460,13 @@ pub async fn list_group_buys(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn update_group_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<UpdateGroupBuyError>> {
+pub async fn update_group_buy(configuration: &configuration::Configuration, params: UpdateGroupBuyParams) -> Result<crate::models::DeleteLiveClipResponse, Error<UpdateGroupBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_group_buy_request = params.update_group_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -387,6 +479,7 @@ pub async fn update_group_buy(configuration: &configuration::Configuration, id: 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_group_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

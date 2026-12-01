@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,30 +15,41 @@
 pub struct ListProductFeedsItem {
     #[serde(rename = "id")]
     pub id: String,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "channel")]
     pub channel: Channel,
     #[serde(rename = "channelLabel")]
     pub channel_label: String,
+    #[serde(rename = "kind")]
+    pub kind: Kind,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "format")]
     pub format: Format,
     #[serde(rename = "formats")]
     pub formats: Vec<crate::models::ListProductFeedsItemFormatsItem>,
+    #[serde(rename = "formatLabels")]
+    pub format_labels: Box<crate::models::ListProductFeedsItemFormatLabels>,
     #[serde(rename = "enabled")]
     pub enabled: bool,
     #[serde(rename = "url")]
     pub url: String,
     #[serde(rename = "urls")]
-    pub urls: Box<crate::models::ListProductFeedsItemUrls>,
+    pub urls: Box<crate::models::ListProductFeedsItemFormatLabels>,
     #[serde(rename = "destination")]
     pub destination: String,
+    #[serde(rename = "recommendedSchedule")]
+    pub recommended_schedule: String,
     #[serde(rename = "filters")]
     pub filters: Box<crate::models::ListProductFeedsItemFilters>,
     #[serde(rename = "settings")]
     pub settings: Box<crate::models::ListProductFeedsItemSettings>,
     #[serde(rename = "tokenRotatedAt", skip_serializing_if = "Option::is_none")]
     pub token_rotated_at: Option<String>,
+    /// While the previous URL still answers (a rotation's grace window), its end.
+    #[serde(rename = "previousUrlExpiresAt", skip_serializing_if = "Option::is_none")]
+    pub previous_url_expires_at: Option<String>,
     #[serde(rename = "lastFetchedAt", skip_serializing_if = "Option::is_none")]
     pub last_fetched_at: Option<String>,
     #[serde(rename = "lastFetchedBy", skip_serializing_if = "Option::is_none")]
@@ -56,21 +67,26 @@ pub struct ListProductFeedsItem {
 }
 
 impl ListProductFeedsItem {
-    pub fn new(id: String, channel: Channel, channel_label: String, name: String, format: Format, formats: Vec<crate::models::ListProductFeedsItemFormatsItem>, enabled: bool, url: String, urls: crate::models::ListProductFeedsItemUrls, destination: String, filters: crate::models::ListProductFeedsItemFilters, settings: crate::models::ListProductFeedsItemSettings, fetch_count: f32, created_at: String, updated_at: String) -> ListProductFeedsItem {
+    pub fn new(id: String, channel: Channel, channel_label: String, kind: Kind, name: String, format: Format, formats: Vec<crate::models::ListProductFeedsItemFormatsItem>, format_labels: crate::models::ListProductFeedsItemFormatLabels, enabled: bool, url: String, urls: crate::models::ListProductFeedsItemFormatLabels, destination: String, recommended_schedule: String, filters: crate::models::ListProductFeedsItemFilters, settings: crate::models::ListProductFeedsItemSettings, fetch_count: f32, created_at: String, updated_at: String) -> ListProductFeedsItem {
         ListProductFeedsItem {
             id,
+            storefront_id: None,
             channel,
             channel_label,
+            kind,
             name,
             format,
             formats,
+            format_labels: Box::new(format_labels),
             enabled,
             url,
             urls: Box::new(urls),
             destination,
+            recommended_schedule,
             filters: Box::new(filters),
             settings: Box::new(settings),
             token_rotated_at: None,
+            previous_url_expires_at: None,
             last_fetched_at: None,
             last_fetched_by: None,
             fetch_count,
@@ -85,33 +101,63 @@ impl ListProductFeedsItem {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Channel {
+    #[serde(rename = "json")]
+    Json,
     #[serde(rename = "google")]
     Google,
-    #[serde(rename = "meta")]
-    Meta,
+    #[serde(rename = "csv")]
+    Csv,
     #[serde(rename = "tiktok")]
     Tiktok,
+    #[serde(rename = "meta")]
+    Meta,
+    #[serde(rename = "pinterest")]
+    Pinterest,
+    #[serde(rename = "bing")]
+    Bing,
+    #[serde(rename = "snapchat")]
+    Snapchat,
+    #[serde(rename = "rss")]
+    Rss,
 }
 
 impl Default for Channel {
     fn default() -> Channel {
-        Self::Google
+        Self::Json
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Kind {
+    #[serde(rename = "marketplace")]
+    Marketplace,
+    #[serde(rename = "generic")]
+    Generic,
+}
+
+impl Default for Kind {
+    fn default() -> Kind {
+        Self::Marketplace
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Format {
+    #[serde(rename = "json")]
+    Json,
+    #[serde(rename = "csv")]
+    Csv,
     #[serde(rename = "xml")]
     Xml,
     #[serde(rename = "tsv")]
     Tsv,
-    #[serde(rename = "csv")]
-    Csv,
+    #[serde(rename = "atom")]
+    Atom,
 }
 
 impl Default for Format {
     fn default() -> Format {
-        Self::Xml
+        Self::Json
     }
 }
 

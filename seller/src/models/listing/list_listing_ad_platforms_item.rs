@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,7 +25,7 @@ pub struct ListListingAdPlatformsItem {
     #[serde(rename = "programs")]
     pub programs: Vec<crate::models::ListListingAdPlatformsItemPrograms>,
     #[serde(rename = "verbs")]
-    pub verbs: Box<crate::models::ListListingAdPlatformsItemVerbs>,
+    pub verbs: Box<crate::models::GetMarketplaceAdCampaignResponseDataVerbs>,
     /// Where the seller manages it on the marketplace itself, shown beside \"coming soon\".
     #[serde(rename = "uxPath", skip_serializing_if = "Option::is_none")]
     pub ux_path: Option<String>,
@@ -34,7 +34,7 @@ pub struct ListListingAdPlatformsItem {
 }
 
 impl ListListingAdPlatformsItem {
-    pub fn new(platform: String, connected: bool, supported: bool, track: Track, programs: Vec<crate::models::ListListingAdPlatformsItemPrograms>, verbs: crate::models::ListListingAdPlatformsItemVerbs) -> ListListingAdPlatformsItem {
+    pub fn new(platform: String, connected: bool, supported: bool, track: Track, programs: Vec<crate::models::ListListingAdPlatformsItemPrograms>, verbs: crate::models::GetMarketplaceAdCampaignResponseDataVerbs) -> ListListingAdPlatformsItem {
         ListListingAdPlatformsItem {
             platform,
             connected,
@@ -51,17 +51,17 @@ impl ListListingAdPlatformsItem {
 /// `native` = Crossly's own engine (/api/sponsored-ads), never the dispatcher.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Track {
-    #[serde(rename = "cookie")]
-    Cookie,
     #[serde(rename = "api")]
     Api,
+    #[serde(rename = "cookie")]
+    Cookie,
     #[serde(rename = "native")]
     Native,
 }
 
 impl Default for Track {
     fn default() -> Track {
-        Self::Cookie
+        Self::Api
     }
 }
 

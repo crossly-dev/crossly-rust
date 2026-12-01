@@ -19,6 +19,8 @@ pub struct GetBuyerSellerLoyaltyResponseDataMemberStanding {
     pub orders: f32,
     #[serde(rename = "points")]
     pub points: f32,
+    #[serde(rename = "balance", skip_serializing_if = "Option::is_none")]
+    pub balance: Option<f32>,
 }
 
 impl GetBuyerSellerLoyaltyResponseDataMemberStanding {
@@ -27,6 +29,7 @@ impl GetBuyerSellerLoyaltyResponseDataMemberStanding {
             spend_cents,
             orders,
             points,
+            balance: None,
         }
     }
 }

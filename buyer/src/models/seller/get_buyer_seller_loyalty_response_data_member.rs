@@ -29,6 +29,8 @@ pub struct GetBuyerSellerLoyaltyResponseDataMember {
     pub perks: Vec<crate::models::GetBuyerSellerLoyaltyResponseDataMemberPerks>,
     #[serde(rename = "history")]
     pub history: Vec<crate::models::GetBuyerSellerLoyaltyResponseDataMemberHistory>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
 }
 
 impl GetBuyerSellerLoyaltyResponseDataMember {
@@ -42,6 +44,7 @@ impl GetBuyerSellerLoyaltyResponseDataMember {
             joined_at,
             perks,
             history,
+            id: None,
         }
     }
 }

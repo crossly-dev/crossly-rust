@@ -1,3 +1,5 @@
+pub mod create_brand_drop_request;
+pub use self::create_brand_drop_request::CreateBrandDropRequest;
 pub mod get_brand_drop_partner_response;
 pub use self::get_brand_drop_partner_response::GetBrandDropPartnerResponse;
 pub mod get_brand_drop_partner_response_data;
@@ -16,3 +18,7 @@ pub mod list_brand_drops_item;
 pub use self::list_brand_drops_item::ListBrandDropsItem;
 pub mod list_brand_drops_response;
 pub use self::list_brand_drops_response::ListBrandDropsResponse;
+pub mod update_brand_drop_listing_request;
+pub use self::update_brand_drop_listing_request::UpdateBrandDropListingRequest;
+pub mod update_brand_drop_request;
+pub use self::update_brand_drop_request::UpdateBrandDropRequest;

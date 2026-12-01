@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,88 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_me_template`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMeTemplateParams {
+    pub create_me_template_request: crate::models::CreateMeTemplateRequest
+}
+
+/// struct for passing parameters to the method [`create_me_template_apply_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMeTemplateApplyBulkParams {
+    pub id: String,
+    pub create_me_template_apply_bulk_request: Option<crate::models::CreateMeTemplateApplyBulkRequest>
+}
+
+/// struct for passing parameters to the method [`create_me_template_render`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMeTemplateRenderParams {
+    pub id: String,
+    pub create_me_template_render_request: Option<crate::models::CreateMeTemplateRenderRequest>
+}
+
+/// struct for passing parameters to the method [`create_me_template_share`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMeTemplateShareParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_me_template`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteMeTemplateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_me_template_share`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteMeTemplateShareParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_me_template`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMeTemplateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_public_template`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPublicTemplateParams {
+    pub token: String
+}
+
+/// struct for passing parameters to the method [`list_me_templates`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMeTemplatesParams {
+    pub scope: Option<String>,
+    pub category: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_me_template`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateMeTemplateParams {
+    pub id: String,
+    pub create_me_template_request: crate::models::CreateMeTemplateRequest
+}
+
 
 /// struct for typed errors of method [`create_me_template`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateMeTemplateError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_me_template_apply_bulk`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMeTemplateApplyBulkError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -159,8 +236,12 @@ pub enum UpdateMeTemplateError {
 }
 
 
-pub async fn create_me_template(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMeTemplatesItem, Error<CreateMeTemplateError>> {
+pub async fn create_me_template(configuration: &configuration::Configuration, params: CreateMeTemplateParams) -> Result<crate::models::ListMeTemplatesItem, Error<CreateMeTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_me_template_request = params.create_me_template_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -173,6 +254,7 @@ pub async fn create_me_template(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_me_template_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -189,9 +271,49 @@ pub async fn create_me_template(configuration: &configuration::Configuration, ) 
     }
 }
 
-/// Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else's export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
-pub async fn create_me_template_import(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateMeTemplateImportResponse, Error<CreateMeTemplateImportError>> {
+/// Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+pub async fn create_me_template_apply_bulk(configuration: &configuration::Configuration, params: CreateMeTemplateApplyBulkParams) -> Result<crate::models::CreateMeTemplateApplyBulkResponse, Error<CreateMeTemplateApplyBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_me_template_apply_bulk_request = params.create_me_template_apply_bulk_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/me/templates/{id}/apply-bulk", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_me_template_apply_bulk_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMeTemplateApplyBulkError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else's export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
+pub async fn create_me_template_import(configuration: &configuration::Configuration) -> Result<crate::models::CreateMeTemplateImportResponse, Error<CreateMeTemplateImportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -220,8 +342,13 @@ pub async fn create_me_template_import(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_me_template_render(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateMeTemplateRenderResponse, Error<CreateMeTemplateRenderError>> {
+pub async fn create_me_template_render(configuration: &configuration::Configuration, params: CreateMeTemplateRenderParams) -> Result<crate::models::CreateMeTemplateRenderResponse, Error<CreateMeTemplateRenderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_me_template_render_request = params.create_me_template_render_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -234,6 +361,7 @@ pub async fn create_me_template_render(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_me_template_render_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -250,8 +378,12 @@ pub async fn create_me_template_render(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_me_template_share(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateMeTemplateShareResponse, Error<CreateMeTemplateShareError>> {
+pub async fn create_me_template_share(configuration: &configuration::Configuration, params: CreateMeTemplateShareParams) -> Result<crate::models::TokenObject, Error<CreateMeTemplateShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -280,8 +412,12 @@ pub async fn create_me_template_share(configuration: &configuration::Configurati
     }
 }
 
-pub async fn delete_me_template(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteMeTemplateError>> {
+pub async fn delete_me_template(configuration: &configuration::Configuration, params: DeleteMeTemplateParams) -> Result<crate::models::OkResponse, Error<DeleteMeTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -311,8 +447,12 @@ pub async fn delete_me_template(configuration: &configuration::Configuration, id
 }
 
 /// Clears the share token, so the public link stops resolving. The template itself is untouched. Sharing again mints a NEW token — the old link is dead for good, which is the point of revoking.
-pub async fn delete_me_template_share(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SuccessResponse, Error<DeleteMeTemplateShareError>> {
+pub async fn delete_me_template_share(configuration: &configuration::Configuration, params: DeleteMeTemplateShareParams) -> Result<crate::models::SuccessResponse, Error<DeleteMeTemplateShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -341,8 +481,12 @@ pub async fn delete_me_template_share(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_me_template(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListMeTemplatesItem, Error<GetMeTemplateError>> {
+pub async fn get_me_template(configuration: &configuration::Configuration, params: GetMeTemplateParams) -> Result<crate::models::ListMeTemplatesItem, Error<GetMeTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -372,8 +516,11 @@ pub async fn get_me_template(configuration: &configuration::Configuration, id: &
 }
 
 /// Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
-pub async fn get_me_template_suggest(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMeTemplateSuggestResponse, Error<GetMeTemplateSuggestError>> {
+pub async fn get_me_template_suggest(configuration: &configuration::Configuration) -> Result<crate::models::GetMeTemplateSuggestResponse, Error<GetMeTemplateSuggestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -402,8 +549,12 @@ pub async fn get_me_template_suggest(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_public_template(configuration: &configuration::Configuration, token: &str) -> Result<crate::models::GetPublicTemplateResponse, Error<GetPublicTemplateError>> {
+pub async fn get_public_template(configuration: &configuration::Configuration, params: GetPublicTemplateParams) -> Result<crate::models::GetPublicTemplateResponse, Error<GetPublicTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let token = params.token;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -429,14 +580,25 @@ pub async fn get_public_template(configuration: &configuration::Configuration, t
     }
 }
 
-pub async fn list_me_templates(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMeTemplatesResponse, Error<ListMeTemplatesError>> {
+pub async fn list_me_templates(configuration: &configuration::Configuration, params: ListMeTemplatesParams) -> Result<crate::models::ListMeTemplatesResponse, Error<ListMeTemplatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scope = params.scope;
+    let category = params.category;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/me/templates", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = scope {
+        local_var_req_builder = local_var_req_builder.query(&[("scope", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -459,8 +621,13 @@ pub async fn list_me_templates(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_me_template(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListMeTemplatesItem, Error<UpdateMeTemplateError>> {
+pub async fn update_me_template(configuration: &configuration::Configuration, params: UpdateMeTemplateParams) -> Result<crate::models::ListMeTemplatesItem, Error<UpdateMeTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_me_template_request = params.create_me_template_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -473,6 +640,7 @@ pub async fn update_me_template(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_me_template_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

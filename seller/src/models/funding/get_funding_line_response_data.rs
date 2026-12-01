@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -39,10 +39,12 @@ pub struct GetFundingLineResponseData {
     pub schedule: Vec<crate::models::GetFundingLineResponseDataSchedule>,
     #[serde(rename = "autorepayPct")]
     pub autorepay_pct: f32,
+    #[serde(rename = "lateRules")]
+    pub late_rules: Box<crate::models::GetFundingLineResponseDataLateRules>,
 }
 
 impl GetFundingLineResponseData {
-    pub fn new(merchant_id: String, outstanding_cents: f32, principal_outstanding_cents: f32, interest_outstanding_cents: f32, accrued_interest_cents: f32, payoff_cents: f32, utilization_bps: f32, schedule: Vec<crate::models::GetFundingLineResponseDataSchedule>, autorepay_pct: f32) -> GetFundingLineResponseData {
+    pub fn new(merchant_id: String, outstanding_cents: f32, principal_outstanding_cents: f32, interest_outstanding_cents: f32, accrued_interest_cents: f32, payoff_cents: f32, utilization_bps: f32, schedule: Vec<crate::models::GetFundingLineResponseDataSchedule>, autorepay_pct: f32, late_rules: crate::models::GetFundingLineResponseDataLateRules) -> GetFundingLineResponseData {
         GetFundingLineResponseData {
             merchant_id,
             line: None,
@@ -56,6 +58,7 @@ impl GetFundingLineResponseData {
             overdue: None,
             schedule,
             autorepay_pct,
+            late_rules: Box::new(late_rules),
         }
     }
 }

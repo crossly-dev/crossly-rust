@@ -74,14 +74,17 @@ Method | HTTP request | Description
 
 ## create_cbx_accrual
 
-> crate::models::CreateCbxAccrualResponse create_cbx_accrual()
+> crate::models::CreateCbxAccrualResponse create_cbx_accrual(create_cbx_accrual_request)
 Record cashback a user earned, in cents.
 
 The accrual is PENDING until its maturation window closes, then converts to CBX at that moment's market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_accrual_request** | **CreateCbxAccrualRequest** |  | [required] |
 
 ### Return type
 
@@ -93,7 +96,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -101,14 +104,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_accrual_purchase
 
-> crate::models::CreateCbxAccrualPurchaseResponse create_cbx_accrual_purchase()
+> crate::models::CreateCbxAccrualPurchaseResponse create_cbx_accrual_purchase(create_cbx_accrual_purchase_request)
 Accrue cashback for an order at the resolved rate.
 
 Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and `boostBudgetExhausted` is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_accrual_purchase_request** | **CreateCbxAccrualPurchaseRequest** |  | [required] |
 
 ### Return type
 
@@ -120,7 +126,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -128,7 +134,7 @@ This endpoint does not need any parameter.
 
 ## create_cbx_accrual_reverse
 
-> crate::models::CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id)
+> crate::models::CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id, reason_request)
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
 Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody's balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
@@ -139,6 +145,7 @@ Only works while the accrual is still pending. Once it has converted, the value 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **accrual_id** | **String** |  | [required] |
+**reason_request** | **ReasonRequest** |  | [required] |
 
 ### Return type
 
@@ -150,7 +157,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -158,14 +165,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_ad_credit_purchase
 
-> crate::models::CreateCbxAdCreditPurchaseResponse create_cbx_ad_credit_purchase()
+> crate::models::CreateCbxAdCreditPurchaseResponse create_cbx_ad_credit_purchase(create_cbx_ad_credit_purchase_request)
 Claim ad credit against a CBX transfer you sent.
 
 Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_ad_credit_purchase_request** | **CreateCbxAdCreditPurchaseRequest** |  | [required] |
 
 ### Return type
 
@@ -177,7 +187,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -185,14 +195,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_ad_credit_quote
 
-> crate::models::CreateCbxAdCreditQuoteResponse create_cbx_ad_credit_quote()
+> crate::models::CreateCbxAdCreditQuoteResponse create_cbx_ad_credit_quote(create_cbx_subject_stake_request)
 What a given number of tokens buys in ad credit.
 
 Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_subject_stake_request** | **CreateCbxSubjectStakeRequest** |  | [required] |
 
 ### Return type
 
@@ -204,7 +217,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -212,14 +225,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_ad_credit_spend
 
-> crate::models::CreateCbxAdCreditSpendResponse create_cbx_ad_credit_spend()
+> crate::models::CreateCbxAdCreditSpendResponse create_cbx_ad_credit_spend(create_cbx_ad_credit_spend_request)
 Consume credit for a billing period.
 
 Spends what the balance covers and reports the rest as `shortfallCents` — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool's share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_ad_credit_spend_request** | **CreateCbxAdCreditSpendRequest** |  | [required] |
 
 ### Return type
 
@@ -231,7 +247,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -239,14 +255,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_boost
 
-> crate::models::CreateCbxBoostResponse create_cbx_boost()
+> crate::models::CreateCbxBoostResponse create_cbx_boost(create_cbx_boost_request)
 Fund elevated cashback on matching items.
 
 Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku > collection > category > all). Kinds: all, category, sku, collection.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_boost_request** | **CreateCbxBoostRequest** |  | [required] |
 
 ### Return type
 
@@ -258,7 +277,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -296,14 +315,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_campaign
 
-> crate::models::CreateCbxCampaignResponse create_cbx_campaign()
+> crate::models::CreateCbxCampaignResponse create_cbx_campaign(create_cbx_campaign_request)
 Create a campaign in draft.
 
 Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. `capPerSubject` is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_campaign_request** | **CreateCbxCampaignRequest** |  | [required] |
 
 ### Return type
 
@@ -315,7 +337,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -351,7 +373,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_campaign_execute_by_campaign_id
 
-> crate::models::CreateCbxCampaignExecuteByCampaignIdResponse create_cbx_campaign_execute_by_campaign_id(campaign_id)
+> crate::models::CreateCbxCampaignExecuteByCampaignIdResponse create_cbx_campaign_execute_by_campaign_id(campaign_id, create_cbx_campaign_execute_by_campaign_id_request)
 Pay an approved campaign.
 
 Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
@@ -362,6 +384,7 @@ Recomputes the list and refuses if the hash no longer matches the approved one. 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **campaign_id** | **String** |  | [required] |
+**create_cbx_campaign_execute_by_campaign_id_request** | **CreateCbxCampaignExecuteByCampaignIdRequest** |  | [required] |
 
 ### Return type
 
@@ -373,7 +396,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -411,14 +434,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_claim
 
-> crate::models::CreateCbxClaimResponse create_cbx_claim()
+> crate::models::CreateCbxClaimResponse create_cbx_claim(create_cbx_claim_request)
 Reserve a claim. Debits the balance and queues the transfer.
 
 The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_claim_request** | **CreateCbxClaimRequest** |  | [required] |
 
 ### Return type
 
@@ -430,7 +456,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -438,14 +464,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_claim_quote
 
-> crate::models::CreateCbxClaimQuoteResponse create_cbx_claim_quote()
+> crate::models::CreateCbxClaimQuoteResponse create_cbx_claim_quote(create_cbx_claim_quote_request)
 What a claim would cost, without committing to it.
 
 Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_claim_quote_request** | **CreateCbxClaimQuoteRequest** |  | [required] |
 
 ### Return type
 
@@ -457,7 +486,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -495,14 +524,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_credit_draw
 
-> crate::models::CreateCbxCreditDrawResponse create_cbx_credit_draw()
+> crate::models::CreateCbxCreditDrawResponse create_cbx_credit_draw(create_cbx_credit_draw_request)
 Draw against a line, receiving grant credit.
 
 The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_credit_draw_request** | **CreateCbxCreditDrawRequest** |  | [required] |
 
 ### Return type
 
@@ -514,7 +546,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -522,14 +554,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_credit_freeze
 
-> crate::models::CreateCbxCreditFreezeResponse create_cbx_credit_freeze()
+> crate::models::CreateCbxCreditFreezeResponse create_cbx_credit_freeze(create_cbx_credit_freeze_request)
 Stop new draws. Leaves the drawn balance on its terms.
 
 The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday's terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_credit_freeze_request** | **CreateCbxCreditFreezeRequest** |  | [required] |
 
 ### Return type
 
@@ -541,7 +576,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -576,14 +611,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_credit_repay
 
-> crate::models::CreateCbxCreditRepayResponse create_cbx_credit_repay()
+> crate::models::CreateCbxCreditRepayResponse create_cbx_credit_repay(create_cbx_credit_repay_request)
 Apply a repayment to a line.
 
 `treasury` scope, which looks backwards next to a draw needing only `spend` and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_credit_repay_request** | **CreateCbxCreditRepayRequest** |  | [required] |
 
 ### Return type
 
@@ -595,7 +633,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -603,14 +641,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_disbursement_rule
 
-> crate::models::CreateCbxDisbursementRuleResponse create_cbx_disbursement_rule()
+> crate::models::CreateCbxDisbursementRuleResponse create_cbx_disbursement_rule(create_cbx_disbursement_rule_request)
 Fire a distribution when the events pool crosses a threshold.
 
 Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. `checkCadenceHours` bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. `distributeBps` is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_disbursement_rule_request** | **CreateCbxDisbursementRuleRequest** |  | [required] |
 
 ### Return type
 
@@ -622,7 +663,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -688,14 +729,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_earn_tier
 
-> crate::models::CreateCbxEarnTierResponse create_cbx_earn_tier()
+> crate::models::CreateCbxEarnTierResponse create_cbx_earn_tier(create_cbx_earn_tier_request)
 Define an earn term.
 
 Setting `isDefault` moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \"what rate did this user get\" depend on row order.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_earn_tier_request** | **CreateCbxEarnTierRequest** |  | [required] |
 
 ### Return type
 
@@ -707,7 +751,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -715,14 +759,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_rate_quote
 
-> crate::models::CreateCbxRateQuoteResponse create_cbx_rate_quote()
+> crate::models::CreateCbxRateQuoteResponse create_cbx_rate_quote(create_cbx_rate_quote_request)
 What would this order earn, and why.
 
 Resolve the rate without accruing anything, so a checkout can show the real number and its reason. `source` tells you whether it came from your base rate, a tier, or a boost; `stakeBoostBps` is the part the user's own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_rate_quote_request** | **CreateCbxRateQuoteRequest** |  | [required] |
 
 ### Return type
 
@@ -734,7 +781,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -742,14 +789,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_redemption
 
-> crate::models::CreateCbxRedemptionResponse create_cbx_redemption()
+> crate::models::CreateCbxRedemptionResponse create_cbx_redemption(create_cbx_redemption_request)
 Pay for a service in CBX.
 
 Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_redemption_request** | **CreateCbxRedemptionRequest** |  | [required] |
 
 ### Return type
 
@@ -761,7 +811,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -769,14 +819,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_redemption_quote
 
-> crate::models::CreateCbxRedemptionQuoteResponse create_cbx_redemption_quote()
+> crate::models::CreateCbxRedemptionQuoteResponse create_cbx_redemption_quote(create_cbx_redemption_quote_request)
 What a service costs in tokens right now.
 
 Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_redemption_quote_request** | **CreateCbxRedemptionQuoteRequest** |  | [required] |
 
 ### Return type
 
@@ -788,7 +841,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -796,12 +849,15 @@ This endpoint does not need any parameter.
 
 ## create_cbx_reserve
 
-> crate::models::CreateCbxReserveResponse create_cbx_reserve()
+> crate::models::CreateCbxReserveResponse create_cbx_reserve(create_cbx_reserve_request)
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_reserve_request** | **CreateCbxReserveRequest** |  | [required] |
 
 ### Return type
 
@@ -813,7 +869,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -821,14 +877,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_revenue_sweep
 
-> crate::models::CreateCbxRevenueSweepResponse create_cbx_revenue_sweep()
+> crate::models::CreateCbxRevenueSweepResponse create_cbx_revenue_sweep(create_cbx_revenue_sweep_request)
 Move accrued revenue from the reserve to your revenue wallet.
 
 Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_revenue_sweep_request** | Option<**CreateCbxRevenueSweepRequest**> |  |  |
 
 ### Return type
 
@@ -840,7 +899,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -848,14 +907,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_spend
 
-> crate::models::CreateCbxSpendResponse create_cbx_spend()
+> crate::models::CreateCbxSpendResponse create_cbx_spend(create_cbx_spend_request)
 Redeem a user's CBX against an order.
 
 Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_spend_request** | **CreateCbxSpendRequest** |  | [required] |
 
 ### Return type
 
@@ -867,7 +929,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -875,7 +937,7 @@ This endpoint does not need any parameter.
 
 ## create_cbx_spend_reverse
 
-> crate::models::CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id)
+> crate::models::CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id, reason_request)
 Refund a spend — give the tokens back and claw the skim back.
 
 Returns the user's tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
@@ -886,6 +948,7 @@ Returns the user's tokens AND reverses the skim out of both the community pool a
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **external_id** | **String** |  | [required] |
+**reason_request** | **ReasonRequest** |  | [required] |
 
 ### Return type
 
@@ -897,7 +960,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -905,14 +968,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_stake_tier
 
-> crate::models::CreateCbxStakeTierResponse create_cbx_stake_tier()
+> crate::models::CreateCbxStakeTierResponse create_cbx_stake_tier(create_cbx_stake_tier_request)
 Define a staking tier.
 
 A user gets the highest tier their amount clears. `cooldownDays` is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_stake_tier_request** | **CreateCbxStakeTierRequest** |  | [required] |
 
 ### Return type
 
@@ -924,7 +990,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -932,14 +998,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_subject
 
-> crate::models::CreateCbxSubjectResponse create_cbx_subject()
+> crate::models::CreateCbxSubjectResponse create_cbx_subject(create_cbx_subject_request)
 Map one of your user ids to a CBX subject.
 
 Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \"1\" without collision.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_subject_request** | **CreateCbxSubjectRequest** |  | [required] |
 
 ### Return type
 
@@ -951,7 +1020,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -959,7 +1028,7 @@ This endpoint does not need any parameter.
 
 ## create_cbx_subject_grant
 
-> crate::models::CreateCbxSubjectGrantResponse create_cbx_subject_grant(subject_id)
+> crate::models::CreateCbxSubjectGrantResponse create_cbx_subject_grant(subject_id, create_cbx_subject_grant_request)
 Issue grant credit — in-platform, non-withdrawable.
 
 Requires a funding `batchId` for every kind except `grant_makegood`. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
@@ -970,6 +1039,7 @@ Requires a funding `batchId` for every kind except `grant_makegood`. Grant credi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **subject_id** | **String** |  | [required] |
+**create_cbx_subject_grant_request** | **CreateCbxSubjectGrantRequest** |  | [required] |
 
 ### Return type
 
@@ -981,7 +1051,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -989,7 +1059,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_subject_spend_plan
 
-> crate::models::CreateCbxSubjectSpendPlanResponse create_cbx_subject_spend_plan(subject_id)
+> crate::models::CreateCbxSubjectSpendPlanResponse create_cbx_subject_spend_plan(subject_id, create_cbx_subject_spend_plan_request)
 Which balances would pay for a spend, and in what order.
 
 The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a `shortfallBaseUnits` rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
@@ -1000,6 +1070,7 @@ The order is granted → earned → connected and you do not get to choose it. G
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **subject_id** | **String** |  | [required] |
+**create_cbx_subject_spend_plan_request** | **CreateCbxSubjectSpendPlanRequest** |  | [required] |
 
 ### Return type
 
@@ -1011,7 +1082,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1019,7 +1090,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_subject_stake
 
-> crate::models::CreateCbxSubjectStakeResponse create_cbx_subject_stake(subject_id)
+> crate::models::CreateCbxSubjectStakeResponse create_cbx_subject_stake(subject_id, create_cbx_subject_stake_request)
 Lock a subject's tokens for a tier.
 
 Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
@@ -1030,6 +1101,7 @@ Refuses an amount that clears no tier — locking tokens for no benefit is never
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **subject_id** | **String** |  | [required] |
+**create_cbx_subject_stake_request** | **CreateCbxSubjectStakeRequest** |  | [required] |
 
 ### Return type
 
@@ -1041,7 +1113,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1079,14 +1151,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_wallet_challenge
 
-> crate::models::CreateCbxWalletChallengeResponse create_cbx_wallet_challenge()
+> crate::models::CreateCbxWalletChallengeResponse create_cbx_wallet_challenge(create_cbx_wallet_challenge_request)
 Start wallet verification. Returns a message for the user to sign.
 
 Present the returned `message` verbatim to the user's wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_wallet_challenge_request** | **CreateCbxWalletChallengeRequest** |  | [required] |
 
 ### Return type
 
@@ -1098,7 +1173,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1106,14 +1181,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_wallet_payment_confirm
 
-> crate::models::CreateCbxWalletPaymentConfirmResponse create_cbx_wallet_payment_confirm()
+> crate::models::CreateCbxWalletPaymentConfirmResponse create_cbx_wallet_payment_confirm(create_cbx_wallet_payment_confirm_request)
 Present the signature. Returns a ship / do-not-ship decision.
 
 Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response `releaseDecision` is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. `release` means ship. `review` means hold — a person needs to look, and that includes the case where no screening provider is configured. `refuse` means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_wallet_payment_confirm_request** | **CreateCbxWalletPaymentConfirmRequest** |  | [required] |
 
 ### Return type
 
@@ -1125,7 +1203,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1133,14 +1211,17 @@ This endpoint does not need any parameter.
 
 ## create_cbx_wallet_payment_quote
 
-> crate::models::CreateCbxWalletPaymentQuoteResponse create_cbx_wallet_payment_quote()
+> crate::models::CreateCbxWalletPaymentQuoteResponse create_cbx_wallet_payment_quote(create_cbx_wallet_payment_quote_request)
 Build a transfer for the buyer to sign themselves.
 
 Returns an unsigned, base64 transaction. The buyer's wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. `lastValidBlockHeight` is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. `payerCanCover` is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \"no\". The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_wallet_payment_quote_request** | **CreateCbxWalletPaymentQuoteRequest** |  | [required] |
 
 ### Return type
 
@@ -1152,7 +1233,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1160,7 +1241,7 @@ This endpoint does not need any parameter.
 
 ## create_cbx_wallet_payment_resolve
 
-> crate::models::CreateCbxWalletPaymentResolveResponse create_cbx_wallet_payment_resolve(payment_id)
+> crate::models::CreateCbxWalletPaymentResolveResponse create_cbx_wallet_payment_resolve(payment_id, create_cbx_wallet_payment_resolve_request)
 A human decides on a held payment.
 
 Only moves a payment OUT of `review`, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
@@ -1171,6 +1252,7 @@ Only moves a payment OUT of `review`, never between the other two. A refusal tha
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **payment_id** | **String** |  | [required] |
+**create_cbx_wallet_payment_resolve_request** | **CreateCbxWalletPaymentResolveRequest** |  | [required] |
 
 ### Return type
 
@@ -1182,7 +1264,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1190,14 +1272,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cbx_wallet_verify
 
-> crate::models::CreateCbxWalletVerifyResponse create_cbx_wallet_verify()
+> crate::models::CreateCbxWalletVerifyResponse create_cbx_wallet_verify(create_cbx_wallet_verify_request)
 Complete wallet verification with the user's signature.
 
 The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cbx_wallet_verify_request** | **CreateCbxWalletVerifyRequest** |  | [required] |
 
 ### Return type
 
@@ -1209,7 +1294,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

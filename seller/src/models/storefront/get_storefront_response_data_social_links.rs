@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,16 +13,16 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetStorefrontResponseDataSocialLinks {
+    #[serde(rename = "facebook", skip_serializing_if = "Option::is_none")]
+    pub facebook: Option<String>,
     #[serde(rename = "website", skip_serializing_if = "Option::is_none")]
     pub website: Option<String>,
     #[serde(rename = "x", skip_serializing_if = "Option::is_none")]
     pub x: Option<String>,
-    #[serde(rename = "facebook", skip_serializing_if = "Option::is_none")]
-    pub facebook: Option<String>,
-    #[serde(rename = "tiktok", skip_serializing_if = "Option::is_none")]
-    pub tiktok: Option<String>,
     #[serde(rename = "instagram", skip_serializing_if = "Option::is_none")]
     pub instagram: Option<String>,
+    #[serde(rename = "tiktok", skip_serializing_if = "Option::is_none")]
+    pub tiktok: Option<String>,
     #[serde(rename = "youtube", skip_serializing_if = "Option::is_none")]
     pub youtube: Option<String>,
     #[serde(rename = "pinterest", skip_serializing_if = "Option::is_none")]
@@ -32,11 +32,11 @@ pub struct GetStorefrontResponseDataSocialLinks {
 impl GetStorefrontResponseDataSocialLinks {
     pub fn new() -> GetStorefrontResponseDataSocialLinks {
         GetStorefrontResponseDataSocialLinks {
+            facebook: None,
             website: None,
             x: None,
-            facebook: None,
-            tiktok: None,
             instagram: None,
+            tiktok: None,
             youtube: None,
             pinterest: None,
         }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,604 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_live_shipment_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveShipmentLabelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_shipment_ship`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveShipmentShipParams {
+    pub id: String,
+    pub create_live_shipment_ship_request: crate::models::CreateLiveShipmentShipRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkCancelParams {
+    pub create_order_bulk_cancel_request: crate::models::CreateOrderBulkCancelRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkDeleteParams {
+    pub create_order_bulk_delete_request: crate::models::CreateOrderBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_export`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkExportParams {
+    pub create_order_bulk_export_request: crate::models::CreateOrderBulkExportRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_mark_completed`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkMarkCompletedParams {
+    pub create_order_bulk_export_request: crate::models::CreateOrderBulkExportRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_mark_delivered`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkMarkDeliveredParams {
+    pub create_order_bulk_export_request: crate::models::CreateOrderBulkExportRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_mark_disputed`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkMarkDisputedParams {
+    pub create_order_bulk_mark_disputed_request: crate::models::CreateOrderBulkMarkDisputedRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_mark_shipped`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkMarkShippedParams {
+    pub create_order_bulk_mark_shipped_request: crate::models::CreateOrderBulkMarkShippedRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkMessageParams {
+    pub create_order_bulk_message_request: crate::models::CreateOrderBulkMessageRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_packing_slip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkPackingSlipParams {
+    pub create_order_bulk_export_request: crate::models::CreateOrderBulkExportRequest
+}
+
+/// struct for passing parameters to the method [`create_order_bulk_reprint_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderBulkReprintLabelParams {
+    pub create_order_bulk_reprint_label_request: crate::models::CreateOrderBulkReprintLabelRequest
+}
+
+/// struct for passing parameters to the method [`create_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderCancelParams {
+    pub id: String,
+    pub create_order_cancel_request: Option<crate::models::CreateOrderCancelRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_cancel_request_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderCancelRequestRespondParams {
+    pub id: String,
+    pub create_order_cancel_request_respond_request: Option<crate::models::CreateOrderCancelRequestRespondRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_correct_tracking`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderCorrectTrackingParams {
+    pub id: String,
+    pub create_order_correct_tracking_request: Option<crate::models::CreateOrderCorrectTrackingRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_dispute`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderDisputeParams {
+    pub id: String,
+    pub create_order_dispute_request: crate::models::CreateOrderDisputeRequest
+}
+
+/// struct for passing parameters to the method [`create_order_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderImportParams {
+    pub create_order_import_request: crate::models::CreateOrderImportRequest
+}
+
+/// struct for passing parameters to the method [`create_order_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderLabelParams {
+    pub id: String,
+    pub create_order_label_request: crate::models::CreateOrderLabelRequest
+}
+
+/// struct for passing parameters to the method [`create_order_label_print`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderLabelPrintParams {
+    pub id: String,
+    pub create_order_label_print_request: Option<crate::models::CreateOrderLabelPrintRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_label_void`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderLabelVoidParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_link_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderLinkListingParams {
+    pub id: String,
+    pub create_order_link_listing_request: crate::models::CreateOrderLinkListingRequest
+}
+
+/// struct for passing parameters to the method [`create_order_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderMessageParams {
+    pub id: String,
+    pub create_order_message_request: crate::models::CreateOrderMessageRequest
+}
+
+/// struct for passing parameters to the method [`create_order_order_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderOrderChatParams {
+    pub id: String,
+    pub create_order_order_chat_request: crate::models::CreateOrderOrderChatRequest
+}
+
+/// struct for passing parameters to the method [`create_order_pack_scan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPackScanParams {
+    pub id: String,
+    pub create_order_pack_scan_request: Option<crate::models::CreateOrderPackScanRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_pickup`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPickupParams {
+    pub create_order_pickup_request: crate::models::CreateOrderPickupRequest
+}
+
+/// struct for passing parameters to the method [`create_order_pickup_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPickupLabelParams {
+    pub id: String,
+    pub create_order_pickup_label_request: Option<crate::models::CreateOrderPickupLabelRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_platform_label_package`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPlatformLabelPackageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_platform_label_package_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPlatformLabelPackageQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_platform_label_pull`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPlatformLabelPullParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_platform_label_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPlatformLabelPurchaseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_platform_label_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPlatformLabelQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_pull_platform_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderPullPlatformLabelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_rate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderRateParams {
+    pub id: String,
+    pub create_order_rate_request: crate::models::CreateOrderRateRequest
+}
+
+/// struct for passing parameters to the method [`create_order_refund`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderRefundParams {
+    pub id: String,
+    pub create_order_refund_request: Option<crate::models::CreateOrderRefundRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_refund_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderRefundByIdParams {
+    pub id: String,
+    pub create_order_refund_by_id_request: Option<crate::models::CreateOrderRefundByIdRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_refund_resolve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderRefundResolveParams {
+    pub id: String,
+    pub refund_id: String,
+    pub create_order_refund_resolve_request: Option<crate::models::CreateOrderRefundResolveRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_scan_form`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderScanFormParams {
+    pub create_order_scan_form_request: Option<crate::models::CreateOrderScanFormRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_ship_group_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderShipGroupLabelParams {
+    /// The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    pub key: String,
+    pub create_order_ship_group_label_request: Option<crate::models::CreateOrderShipGroupLabelRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_tracking`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderTrackingParams {
+    pub id: String,
+    pub create_order_tracking_request: crate::models::CreateOrderTrackingRequest
+}
+
+/// struct for passing parameters to the method [`create_order_whatnot_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderWhatnotLabelParams {
+    pub id: String,
+    pub create_order_whatnot_label_request: Option<crate::models::CreateOrderWhatnotLabelRequest>
+}
+
+/// struct for passing parameters to the method [`create_order_whatnot_package`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderWhatnotPackageParams {
+    pub id: String,
+    pub create_order_whatnot_package_request: crate::models::CreateOrderWhatnotPackageRequest
+}
+
+/// struct for passing parameters to the method [`create_order_whatnot_package_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderWhatnotPackageQuoteParams {
+    pub id: String,
+    pub create_order_whatnot_package_request: crate::models::CreateOrderWhatnotPackageRequest
+}
+
+/// struct for passing parameters to the method [`create_rental_approve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalApproveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalClaimParams {
+    pub id: String,
+    pub create_rental_claim_request: crate::models::CreateRentalClaimRequest
+}
+
+/// struct for passing parameters to the method [`create_rental_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalDeclineParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_delivered`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalDeliveredParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_extension_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalExtensionDecideParams {
+    pub id: String,
+    pub extension_id: String,
+    pub create_rental_extension_decide_request: crate::models::CreateRentalExtensionDecideRequest
+}
+
+/// struct for passing parameters to the method [`create_rental_inspect`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalInspectParams {
+    pub id: String,
+    pub create_rental_inspect_request: Option<crate::models::CreateRentalInspectRequest>
+}
+
+/// struct for passing parameters to the method [`create_rental_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalLabelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_not_returned`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalNotReturnedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_release_deposit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalReleaseDepositParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_returned`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalReturnedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_rental_shipped`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalShippedParams {
+    pub id: String,
+    pub create_rental_shipped_request: Option<crate::models::CreateRentalShippedRequest>
+}
+
+/// struct for passing parameters to the method [`get_device_scale`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeviceScaleParams {
+    pub agent_id: Option<String>,
+    pub timeout_ms: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_order`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_cancel_eligibility`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderCancelEligibilityParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_cancel_request`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderCancelRequestParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_delivery_photo`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderDeliveryPhotoParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_evidence`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderEvidenceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_label_print`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderLabelPrintParams {
+    pub id: String,
+    /// Paper. Default 4x6.
+    pub size: Option<String>,
+    /// Turn the label a half turn.
+    pub flip: Option<String>,
+    /// A specific parcel's label; default the order's primary.
+    pub parcel_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_order_order_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderOrderChatParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_packing_slip`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPackingSlipParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_pick_list`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPickListParams {
+    pub order_ids: Option<String>,
+    pub format: Option<String>,
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_order_platform_label_option`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPlatformLabelOptionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_platform_label_packing_slip`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPlatformLabelPackingSlipParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_platform_label_state`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPlatformLabelStateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_platform_label_url`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderPlatformLabelUrlParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_proof_of_delivery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderProofOfDeliveryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_refund_option`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderRefundOptionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_sales_tax`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderSalesTaxParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_scan_form`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderScanFormParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_ship_group`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderShipGroupParams {
+    /// The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`get_order_shipment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderShipmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_shipping_protection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderShippingProtectionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_suggested_parcel`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderSuggestedParcelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_whatnot_packing_slip`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderWhatnotPackingSlipParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_order_whatnot_shipment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOrderWhatnotShipmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_rental`]
+#[derive(Clone, Debug, Default)]
+pub struct GetRentalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_rental_calendar`]
+#[derive(Clone, Debug, Default)]
+pub struct GetRentalCalendarParams {
+    pub from: String,
+    pub to: String,
+    pub platform_listing_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_rental_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct GetRentalInventoryParams {
+    pub inventory_item_id: String
+}
+
+/// struct for passing parameters to the method [`list_live_shipments`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLiveShipmentsParams {
+    pub stream_id: Option<String>,
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_live_stream_vault_fulfilment`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLiveStreamVaultFulfilmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_order_refunds`]
+#[derive(Clone, Debug, Default)]
+pub struct ListOrderRefundsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_order_units`]
+#[derive(Clone, Debug, Default)]
+pub struct ListOrderUnitsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_orders`]
+#[derive(Clone, Debug, Default)]
+pub struct ListOrdersParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    pub status: Option<String>,
+    pub platform: Option<String>,
+    /// Only orders sold through this business channel (e.g. wholesale).
+    pub channel: Option<String>,
+    /// pending = only orders whose sale details (price, buyer) have not loaded yet.
+    pub details: Option<String>,
+    /// 1 or true = only orders whose sale is not linked to any listing (an orphan sale).
+    pub unlinked: Option<String>,
+    /// Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
+    pub order_number: Option<String>,
+    /// Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
+    pub updated_since: Option<String>,
+    /// Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    pub assignee: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_rental_history`]
+#[derive(Clone, Debug, Default)]
+pub struct ListRentalHistoryParams {
+    pub view: Option<String>,
+    pub status: Option<Vec<String>>,
+    pub q: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub platform_listing_id: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_order`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateOrderParams {
+    pub id: String,
+    pub update_order_request: crate::models::UpdateOrderRequest
+}
+
+/// struct for passing parameters to the method [`update_order_assignee_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateOrderAssigneeByIdParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_live_shipment_label`]
@@ -32,6 +630,19 @@ pub enum CreateLiveShipmentLabelError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateLiveShipmentShipError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_order_bulk_cancel`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderBulkCancelError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -67,6 +678,32 @@ pub enum CreateOrderBulkExportError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_order_bulk_mark_completed`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderBulkMarkCompletedError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_order_bulk_mark_delivered`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderBulkMarkDeliveredError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_order_bulk_mark_disputed`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -93,6 +730,19 @@ pub enum CreateOrderBulkMarkShippedError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_order_bulk_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderBulkMessageError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_order_bulk_packing_slip`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -106,10 +756,36 @@ pub enum CreateOrderBulkPackingSlipError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_order_bulk_reprint_label`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderBulkReprintLabelError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_order_cancel`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateOrderCancelError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_order_cancel_request_respond`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderCancelRequestRespondError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -171,6 +847,19 @@ pub enum CreateOrderLabelError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_order_label_print`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderLabelPrintError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_order_label_void`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -214,6 +903,19 @@ pub enum CreateOrderMessageError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateOrderOrderChatError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_order_pack_scan`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderPackScanError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -383,6 +1085,19 @@ pub enum CreateOrderRefundResolveError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateOrderScanFormError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_order_ship_group_label`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrderShipGroupLabelError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -600,6 +1315,19 @@ pub enum CreateRentalShippedError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_device_scale`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDeviceScaleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_order`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -617,6 +1345,19 @@ pub enum GetOrderError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOrderCancelEligibilityError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_order_cancel_request`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrderCancelRequestError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -695,6 +1436,19 @@ pub enum GetOrderOrderChatError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOrderPackingSlipError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_order_pick_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrderPickListError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -808,10 +1562,49 @@ pub enum GetOrderScanFormError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_order_ship_group`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrderShipGroupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_order_shipment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOrderShipmentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_order_shipping_protection`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrderShippingProtectionError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_order_suggested_parcel`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrderSuggestedParcelError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -873,6 +1666,19 @@ pub enum GetRentalCalendarError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_rental_inventory`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetRentalInventoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_layaways`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -890,6 +1696,32 @@ pub enum ListLayawaysError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListLiveShipmentsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_live_stream_vault_fulfilment`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLiveStreamVaultFulfilmentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_order_cancel_requests`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOrderCancelRequestsError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -942,6 +1774,19 @@ pub enum ListOrderRefundsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListOrderScanFormsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_order_ship_groups`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOrderShipGroupsError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1016,9 +1861,39 @@ pub enum UpdateOrderError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_order_assignee`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateOrderAssigneeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_live_shipment_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLiveShipmentShipResponse, Error<CreateLiveShipmentLabelError>> {
+/// struct for typed errors of method [`update_order_assignee_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateOrderAssigneeByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+pub async fn create_live_shipment_label(configuration: &configuration::Configuration, params: CreateLiveShipmentLabelParams) -> Result<crate::models::CreateLiveShipmentShipResponse, Error<CreateLiveShipmentLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1047,8 +1922,13 @@ pub async fn create_live_shipment_label(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_live_shipment_ship(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLiveShipmentShipResponse, Error<CreateLiveShipmentShipError>> {
+pub async fn create_live_shipment_ship(configuration: &configuration::Configuration, params: CreateLiveShipmentShipParams) -> Result<crate::models::CreateLiveShipmentShipResponse, Error<CreateLiveShipmentShipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_live_shipment_ship_request = params.create_live_shipment_ship_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1061,6 +1941,7 @@ pub async fn create_live_shipment_ship(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_live_shipment_ship_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1077,8 +1958,47 @@ pub async fn create_live_shipment_ship(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_order_bulk_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderBulkDeleteResponse, Error<CreateOrderBulkDeleteError>> {
+pub async fn create_order_bulk_cancel(configuration: &configuration::Configuration, params: CreateOrderBulkCancelParams) -> Result<crate::models::CreateOrderBulkCancelResponse, Error<CreateOrderBulkCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_cancel_request = params.create_order_bulk_cancel_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/bulk-cancel", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_cancel_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderBulkCancelError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_bulk_delete(configuration: &configuration::Configuration, params: CreateOrderBulkDeleteParams) -> Result<crate::models::CreateOrderBulkDeleteResponse, Error<CreateOrderBulkDeleteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_delete_request = params.create_order_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1091,6 +2011,7 @@ pub async fn create_order_bulk_delete(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1107,8 +2028,12 @@ pub async fn create_order_bulk_delete(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_order_bulk_export(configuration: &configuration::Configuration, ) -> Result<String, Error<CreateOrderBulkExportError>> {
+pub async fn create_order_bulk_export(configuration: &configuration::Configuration, params: CreateOrderBulkExportParams) -> Result<String, Error<CreateOrderBulkExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_export_request = params.create_order_bulk_export_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1121,6 +2046,7 @@ pub async fn create_order_bulk_export(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_export_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1137,8 +2063,82 @@ pub async fn create_order_bulk_export(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_order_bulk_mark_disputed(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdatedResponse, Error<CreateOrderBulkMarkDisputedError>> {
+pub async fn create_order_bulk_mark_completed(configuration: &configuration::Configuration, params: CreateOrderBulkMarkCompletedParams) -> Result<crate::models::CreateOrderBulkMarkCompletedResponse, Error<CreateOrderBulkMarkCompletedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_export_request = params.create_order_bulk_export_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/bulk-mark-completed", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_export_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderBulkMarkCompletedError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_bulk_mark_delivered(configuration: &configuration::Configuration, params: CreateOrderBulkMarkDeliveredParams) -> Result<crate::models::CreateOrderBulkMarkCompletedResponse, Error<CreateOrderBulkMarkDeliveredError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_export_request = params.create_order_bulk_export_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/bulk-mark-delivered", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_export_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderBulkMarkDeliveredError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_bulk_mark_disputed(configuration: &configuration::Configuration, params: CreateOrderBulkMarkDisputedParams) -> Result<crate::models::UpdatedResponse, Error<CreateOrderBulkMarkDisputedError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_mark_disputed_request = params.create_order_bulk_mark_disputed_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1151,6 +2151,7 @@ pub async fn create_order_bulk_mark_disputed(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_mark_disputed_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1167,8 +2168,12 @@ pub async fn create_order_bulk_mark_disputed(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_order_bulk_mark_shipped(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderBulkMarkShippedResponse, Error<CreateOrderBulkMarkShippedError>> {
+pub async fn create_order_bulk_mark_shipped(configuration: &configuration::Configuration, params: CreateOrderBulkMarkShippedParams) -> Result<crate::models::CreateOrderBulkMarkShippedResponse, Error<CreateOrderBulkMarkShippedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_mark_shipped_request = params.create_order_bulk_mark_shipped_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1181,6 +2186,7 @@ pub async fn create_order_bulk_mark_shipped(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_mark_shipped_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1197,8 +2203,47 @@ pub async fn create_order_bulk_mark_shipped(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_order_bulk_packing_slip(configuration: &configuration::Configuration, ) -> Result<std::path::PathBuf, Error<CreateOrderBulkPackingSlipError>> {
+pub async fn create_order_bulk_message(configuration: &configuration::Configuration, params: CreateOrderBulkMessageParams) -> Result<crate::models::CreateOrderBulkMessageResponse, Error<CreateOrderBulkMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_message_request = params.create_order_bulk_message_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/bulk-message", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_message_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderBulkMessageError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_bulk_packing_slip(configuration: &configuration::Configuration, params: CreateOrderBulkPackingSlipParams) -> Result<std::path::PathBuf, Error<CreateOrderBulkPackingSlipError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_export_request = params.create_order_bulk_export_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1211,6 +2256,7 @@ pub async fn create_order_bulk_packing_slip(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_export_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1227,8 +2273,48 @@ pub async fn create_order_bulk_packing_slip(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderCancelResponse, Error<CreateOrderCancelError>> {
+pub async fn create_order_bulk_reprint_label(configuration: &configuration::Configuration, params: CreateOrderBulkReprintLabelParams) -> Result<std::path::PathBuf, Error<CreateOrderBulkReprintLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_bulk_reprint_label_request = params.create_order_bulk_reprint_label_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/bulk-reprint-labels", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_bulk_reprint_label_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderBulkReprintLabelError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_cancel(configuration: &configuration::Configuration, params: CreateOrderCancelParams) -> Result<crate::models::CreateOrderCancelResponse, Error<CreateOrderCancelError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_cancel_request = params.create_order_cancel_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1241,6 +2327,7 @@ pub async fn create_order_cancel(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_cancel_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1257,9 +2344,50 @@ pub async fn create_order_cancel(configuration: &configuration::Configuration, i
     }
 }
 
-/// Replaces the order's tracking number with `trackingNumber`, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): `correction` is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
-pub async fn create_order_correct_tracking(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderCorrectTrackingResponse, Error<CreateOrderCorrectTrackingError>> {
+pub async fn create_order_cancel_request_respond(configuration: &configuration::Configuration, params: CreateOrderCancelRequestRespondParams) -> Result<crate::models::CreateOrderCancelRequestRespondResponse, Error<CreateOrderCancelRequestRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_cancel_request_respond_request = params.create_order_cancel_request_respond_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/cancel-request/respond", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_cancel_request_respond_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderCancelRequestRespondError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Replaces the order's tracking number with `trackingNumber`, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): `correction` is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
+pub async fn create_order_correct_tracking(configuration: &configuration::Configuration, params: CreateOrderCorrectTrackingParams) -> Result<crate::models::CreateOrderCorrectTrackingResponse, Error<CreateOrderCorrectTrackingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_correct_tracking_request = params.create_order_correct_tracking_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1272,6 +2400,7 @@ pub async fn create_order_correct_tracking(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_correct_tracking_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1288,8 +2417,13 @@ pub async fn create_order_correct_tracking(configuration: &configuration::Config
     }
 }
 
-pub async fn create_order_dispute(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderDisputeResponse, Error<CreateOrderDisputeError>> {
+pub async fn create_order_dispute(configuration: &configuration::Configuration, params: CreateOrderDisputeParams) -> Result<crate::models::CreateOrderDisputeResponse, Error<CreateOrderDisputeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_dispute_request = params.create_order_dispute_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1302,6 +2436,7 @@ pub async fn create_order_dispute(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_dispute_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1318,8 +2453,12 @@ pub async fn create_order_dispute(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_order_import(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderImportResponse, Error<CreateOrderImportError>> {
+pub async fn create_order_import(configuration: &configuration::Configuration, params: CreateOrderImportParams) -> Result<crate::models::CreateOrderImportResponse, Error<CreateOrderImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_import_request = params.create_order_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1332,6 +2471,7 @@ pub async fn create_order_import(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1348,8 +2488,13 @@ pub async fn create_order_import(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_order_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderLabelResponse, Error<CreateOrderLabelError>> {
+pub async fn create_order_label(configuration: &configuration::Configuration, params: CreateOrderLabelParams) -> Result<crate::models::CreateOrderLabelResponse, Error<CreateOrderLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_label_request = params.create_order_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1362,6 +2507,7 @@ pub async fn create_order_label(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1378,9 +2524,49 @@ pub async fn create_order_label(configuration: &configuration::Configuration, id
     }
 }
 
-/// Voids the order's unused label, owes the wallet charge back in full (markup included) and sets the order back to needs_fulfillment. The refund is held as pending (`refundPendingCents`; `refundedCents` stays 0) and is credited to the shipping wallet when Crossly releases held credits. Only while the carrier has not scanned the parcel and within 30 days of purchase. `tracking.outcome` says what happens to tracking already sent to the marketplace: not_submitted, removal_queued, replace_on_next_label, or update_manually (with `platformOrderUrl`). Repeating the call returns the same result with `alreadyVoided: true` and refunds nothing again.
-pub async fn create_order_label_void(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderLabelVoidResponse, Error<CreateOrderLabelVoidError>> {
+pub async fn create_order_label_print(configuration: &configuration::Configuration, params: CreateOrderLabelPrintParams) -> Result<crate::models::CreateOrderLabelPrintResponse, Error<CreateOrderLabelPrintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_label_print_request = params.create_order_label_print_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/label/print", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_label_print_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderLabelPrintError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Voids the order's unused label, owes the wallet charge back in full (markup included) and sets the order back to needs_fulfillment. The refund is held as pending (`refundPendingCents`; `refundedCents` stays 0) and is credited to the shipping wallet when Crossly releases held credits. Only while the carrier has not scanned the parcel and within 30 days of purchase. `tracking.outcome` says what happens to tracking already sent to the marketplace: not_submitted, removal_queued, replace_on_next_label, or update_manually (with `platformOrderUrl`). Repeating the call returns the same result with `alreadyVoided: true` and refunds nothing again.
+pub async fn create_order_label_void(configuration: &configuration::Configuration, params: CreateOrderLabelVoidParams) -> Result<crate::models::CreateOrderLabelVoidResponse, Error<CreateOrderLabelVoidError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1410,8 +2596,13 @@ pub async fn create_order_label_void(configuration: &configuration::Configuratio
 }
 
 /// For an order whose listing is an auto-created external-sale stub. Body: { listingId, platformListingId? }. Moves the sale onto the listing's row on the order's platform (or moves the stub's row under the listing when it has none), decrements its stock like a detected sale, archives the stub, and delists the item from every other marketplace once no unit is left. 409 when the order is already linked.
-pub async fn create_order_link_listing(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderLinkListingResponse, Error<CreateOrderLinkListingError>> {
+pub async fn create_order_link_listing(configuration: &configuration::Configuration, params: CreateOrderLinkListingParams) -> Result<crate::models::CreateOrderLinkListingResponse, Error<CreateOrderLinkListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_link_listing_request = params.create_order_link_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1424,6 +2615,7 @@ pub async fn create_order_link_listing(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_link_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1440,8 +2632,13 @@ pub async fn create_order_link_listing(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_order_message(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderMessageResponse, Error<CreateOrderMessageError>> {
+pub async fn create_order_message(configuration: &configuration::Configuration, params: CreateOrderMessageParams) -> Result<crate::models::CreateOrderMessageResponse, Error<CreateOrderMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_message_request = params.create_order_message_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1454,6 +2651,7 @@ pub async fn create_order_message(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_message_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1470,8 +2668,13 @@ pub async fn create_order_message(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_order_order_chat(configuration: &configuration::Configuration, id: &str, create_order_order_chat_request: crate::models::CreateOrderOrderChatRequest) -> Result<crate::models::OkResponse, Error<CreateOrderOrderChatError>> {
+pub async fn create_order_order_chat(configuration: &configuration::Configuration, params: CreateOrderOrderChatParams) -> Result<crate::models::OkResponse, Error<CreateOrderOrderChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_order_chat_request = params.create_order_order_chat_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1501,8 +2704,48 @@ pub async fn create_order_order_chat(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_order_pickup(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderPickupResponse, Error<CreateOrderPickupError>> {
+pub async fn create_order_pack_scan(configuration: &configuration::Configuration, params: CreateOrderPackScanParams) -> Result<crate::models::CreateOrderPackScanResponse, Error<CreateOrderPackScanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_pack_scan_request = params.create_order_pack_scan_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/pack-scan", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_pack_scan_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderPackScanError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_pickup(configuration: &configuration::Configuration, params: CreateOrderPickupParams) -> Result<crate::models::CreateOrderPickupResponse, Error<CreateOrderPickupError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_pickup_request = params.create_order_pickup_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1515,6 +2758,7 @@ pub async fn create_order_pickup(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_pickup_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1531,8 +2775,13 @@ pub async fn create_order_pickup(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_order_pickup_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderPickupLabelResponse, Error<CreateOrderPickupLabelError>> {
+pub async fn create_order_pickup_label(configuration: &configuration::Configuration, params: CreateOrderPickupLabelParams) -> Result<crate::models::CreateOrderPickupLabelResponse, Error<CreateOrderPickupLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_pickup_label_request = params.create_order_pickup_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1545,6 +2794,7 @@ pub async fn create_order_pickup_label(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_pickup_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1561,8 +2811,12 @@ pub async fn create_order_pickup_label(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_order_platform_label_package(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<CreateOrderPlatformLabelPackageError>> {
+pub async fn create_order_platform_label_package(configuration: &configuration::Configuration, params: CreateOrderPlatformLabelPackageParams) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<CreateOrderPlatformLabelPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1591,8 +2845,12 @@ pub async fn create_order_platform_label_package(configuration: &configuration::
     }
 }
 
-pub async fn create_order_platform_label_package_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderWhatnotPackageQuoteResponse, Error<CreateOrderPlatformLabelPackageQuoteError>> {
+pub async fn create_order_platform_label_package_quote(configuration: &configuration::Configuration, params: CreateOrderPlatformLabelPackageQuoteParams) -> Result<crate::models::CreateOrderWhatnotPackageQuoteResponse, Error<CreateOrderPlatformLabelPackageQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1621,8 +2879,12 @@ pub async fn create_order_platform_label_package_quote(configuration: &configura
     }
 }
 
-pub async fn create_order_platform_label_pull(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderPlatformLabelPullResponse, Error<CreateOrderPlatformLabelPullError>> {
+pub async fn create_order_platform_label_pull(configuration: &configuration::Configuration, params: CreateOrderPlatformLabelPullParams) -> Result<crate::models::CreateOrderPlatformLabelPullResponse, Error<CreateOrderPlatformLabelPullError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1651,8 +2913,12 @@ pub async fn create_order_platform_label_pull(configuration: &configuration::Con
     }
 }
 
-pub async fn create_order_platform_label_purchase(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderPlatformLabelPurchaseResponse, Error<CreateOrderPlatformLabelPurchaseError>> {
+pub async fn create_order_platform_label_purchase(configuration: &configuration::Configuration, params: CreateOrderPlatformLabelPurchaseParams) -> Result<crate::models::CreateOrderPlatformLabelPurchaseResponse, Error<CreateOrderPlatformLabelPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1681,8 +2947,12 @@ pub async fn create_order_platform_label_purchase(configuration: &configuration:
     }
 }
 
-pub async fn create_order_platform_label_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderPlatformLabelQuoteResponse, Error<CreateOrderPlatformLabelQuoteError>> {
+pub async fn create_order_platform_label_quote(configuration: &configuration::Configuration, params: CreateOrderPlatformLabelQuoteParams) -> Result<crate::models::CreateOrderPlatformLabelQuoteResponse, Error<CreateOrderPlatformLabelQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1711,8 +2981,12 @@ pub async fn create_order_platform_label_quote(configuration: &configuration::Co
     }
 }
 
-pub async fn create_order_pull_platform_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderPullPlatformLabelResponse, Error<CreateOrderPullPlatformLabelError>> {
+pub async fn create_order_pull_platform_label(configuration: &configuration::Configuration, params: CreateOrderPullPlatformLabelParams) -> Result<crate::models::CreateOrderPullPlatformLabelResponse, Error<CreateOrderPullPlatformLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1741,8 +3015,14 @@ pub async fn create_order_pull_platform_label(configuration: &configuration::Con
     }
 }
 
-pub async fn create_order_rate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderRateResponse, Error<CreateOrderRateError>> {
+/// Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
+pub async fn create_order_rate(configuration: &configuration::Configuration, params: CreateOrderRateParams) -> Result<crate::models::CreateOrderRateResponse, Error<CreateOrderRateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_rate_request = params.create_order_rate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1755,6 +3035,7 @@ pub async fn create_order_rate(configuration: &configuration::Configuration, id:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_rate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1771,8 +3052,13 @@ pub async fn create_order_rate(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn create_order_refund(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderRefundResponse, Error<CreateOrderRefundError>> {
+pub async fn create_order_refund(configuration: &configuration::Configuration, params: CreateOrderRefundParams) -> Result<crate::models::CreateOrderRefundResponse, Error<CreateOrderRefundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_refund_request = params.create_order_refund_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1785,6 +3071,7 @@ pub async fn create_order_refund(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_refund_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1801,8 +3088,13 @@ pub async fn create_order_refund(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_order_refund_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderRefundByIdResponse, Error<CreateOrderRefundByIdError>> {
+pub async fn create_order_refund_by_id(configuration: &configuration::Configuration, params: CreateOrderRefundByIdParams) -> Result<crate::models::CreateOrderRefundByIdResponse, Error<CreateOrderRefundByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_refund_by_id_request = params.create_order_refund_by_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1815,6 +3107,7 @@ pub async fn create_order_refund_by_id(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_refund_by_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1831,8 +3124,14 @@ pub async fn create_order_refund_by_id(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_order_refund_resolve(configuration: &configuration::Configuration, id: &str, refund_id: &str) -> Result<crate::models::ListOrderRefundsItem, Error<CreateOrderRefundResolveError>> {
+pub async fn create_order_refund_resolve(configuration: &configuration::Configuration, params: CreateOrderRefundResolveParams) -> Result<crate::models::ListOrderRefundsItem, Error<CreateOrderRefundResolveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let refund_id = params.refund_id;
+    let create_order_refund_resolve_request = params.create_order_refund_resolve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1845,6 +3144,7 @@ pub async fn create_order_refund_resolve(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_refund_resolve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1861,8 +3161,12 @@ pub async fn create_order_refund_resolve(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_order_scan_form(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderScanFormResponse, Error<CreateOrderScanFormError>> {
+pub async fn create_order_scan_form(configuration: &configuration::Configuration, params: CreateOrderScanFormParams) -> Result<crate::models::CreateOrderScanFormResponse, Error<CreateOrderScanFormError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_scan_form_request = params.create_order_scan_form_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1875,6 +3179,7 @@ pub async fn create_order_scan_form(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_scan_form_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1891,8 +3196,49 @@ pub async fn create_order_scan_form(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_order_tracking(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderTrackingResponse, Error<CreateOrderTrackingError>> {
+pub async fn create_order_ship_group_label(configuration: &configuration::Configuration, params: CreateOrderShipGroupLabelParams) -> Result<crate::models::CreateOrderShipGroupLabelResponse, Error<CreateOrderShipGroupLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let key = params.key;
+    let create_order_ship_group_label_request = params.create_order_ship_group_label_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/ship-groups/{key}/label", local_var_configuration.base_path, key=crate::apis::urlencode(key));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_order_ship_group_label_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateOrderShipGroupLabelError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_order_tracking(configuration: &configuration::Configuration, params: CreateOrderTrackingParams) -> Result<crate::models::CreateOrderTrackingResponse, Error<CreateOrderTrackingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_tracking_request = params.create_order_tracking_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1905,6 +3251,7 @@ pub async fn create_order_tracking(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_tracking_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1921,8 +3268,13 @@ pub async fn create_order_tracking(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_order_whatnot_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderWhatnotLabelResponse, Error<CreateOrderWhatnotLabelError>> {
+pub async fn create_order_whatnot_label(configuration: &configuration::Configuration, params: CreateOrderWhatnotLabelParams) -> Result<crate::models::CreateOrderWhatnotLabelResponse, Error<CreateOrderWhatnotLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_whatnot_label_request = params.create_order_whatnot_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1935,6 +3287,7 @@ pub async fn create_order_whatnot_label(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_whatnot_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1951,8 +3304,13 @@ pub async fn create_order_whatnot_label(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_order_whatnot_package(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<CreateOrderWhatnotPackageError>> {
+pub async fn create_order_whatnot_package(configuration: &configuration::Configuration, params: CreateOrderWhatnotPackageParams) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<CreateOrderWhatnotPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_whatnot_package_request = params.create_order_whatnot_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1965,6 +3323,7 @@ pub async fn create_order_whatnot_package(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_whatnot_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1981,8 +3340,13 @@ pub async fn create_order_whatnot_package(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_order_whatnot_package_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderWhatnotPackageQuoteResponse, Error<CreateOrderWhatnotPackageQuoteError>> {
+pub async fn create_order_whatnot_package_quote(configuration: &configuration::Configuration, params: CreateOrderWhatnotPackageQuoteParams) -> Result<crate::models::CreateOrderWhatnotPackageQuoteResponse, Error<CreateOrderWhatnotPackageQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_whatnot_package_request = params.create_order_whatnot_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1995,6 +3359,7 @@ pub async fn create_order_whatnot_package_quote(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_whatnot_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2011,8 +3376,12 @@ pub async fn create_order_whatnot_package_quote(configuration: &configuration::C
     }
 }
 
-pub async fn create_rental_approve(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalApproveError>> {
+pub async fn create_rental_approve(configuration: &configuration::Configuration, params: CreateRentalApproveParams) -> Result<crate::models::RentalResponse, Error<CreateRentalApproveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2041,8 +3410,12 @@ pub async fn create_rental_approve(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_rental_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalCancelError>> {
+pub async fn create_rental_cancel(configuration: &configuration::Configuration, params: CreateRentalCancelParams) -> Result<crate::models::RentalResponse, Error<CreateRentalCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2071,8 +3444,13 @@ pub async fn create_rental_cancel(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_rental_claim(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalClaimError>> {
+pub async fn create_rental_claim(configuration: &configuration::Configuration, params: CreateRentalClaimParams) -> Result<crate::models::RentalResponse, Error<CreateRentalClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_rental_claim_request = params.create_rental_claim_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2085,6 +3463,7 @@ pub async fn create_rental_claim(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_rental_claim_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2101,8 +3480,12 @@ pub async fn create_rental_claim(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_rental_decline(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalDeclineError>> {
+pub async fn create_rental_decline(configuration: &configuration::Configuration, params: CreateRentalDeclineParams) -> Result<crate::models::RentalResponse, Error<CreateRentalDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2131,8 +3514,12 @@ pub async fn create_rental_decline(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_rental_delivered(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalDeliveredError>> {
+pub async fn create_rental_delivered(configuration: &configuration::Configuration, params: CreateRentalDeliveredParams) -> Result<crate::models::RentalResponse, Error<CreateRentalDeliveredError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2161,8 +3548,14 @@ pub async fn create_rental_delivered(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_rental_extension_decide(configuration: &configuration::Configuration, id: &str, extension_id: &str) -> Result<crate::models::CreateRentalExtensionDecideResponse, Error<CreateRentalExtensionDecideError>> {
+pub async fn create_rental_extension_decide(configuration: &configuration::Configuration, params: CreateRentalExtensionDecideParams) -> Result<crate::models::CreateRentalExtensionDecideResponse, Error<CreateRentalExtensionDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let extension_id = params.extension_id;
+    let create_rental_extension_decide_request = params.create_rental_extension_decide_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2175,6 +3568,7 @@ pub async fn create_rental_extension_decide(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_rental_extension_decide_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2191,8 +3585,13 @@ pub async fn create_rental_extension_decide(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_rental_inspect(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalInspectError>> {
+pub async fn create_rental_inspect(configuration: &configuration::Configuration, params: CreateRentalInspectParams) -> Result<crate::models::RentalResponse, Error<CreateRentalInspectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_rental_inspect_request = params.create_rental_inspect_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2205,6 +3604,7 @@ pub async fn create_rental_inspect(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_rental_inspect_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2221,8 +3621,12 @@ pub async fn create_rental_inspect(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_rental_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalLabelError>> {
+pub async fn create_rental_label(configuration: &configuration::Configuration, params: CreateRentalLabelParams) -> Result<crate::models::RentalResponse, Error<CreateRentalLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2251,8 +3655,12 @@ pub async fn create_rental_label(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_rental_not_returned(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalNotReturnedError>> {
+pub async fn create_rental_not_returned(configuration: &configuration::Configuration, params: CreateRentalNotReturnedParams) -> Result<crate::models::RentalResponse, Error<CreateRentalNotReturnedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2281,8 +3689,12 @@ pub async fn create_rental_not_returned(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_rental_release_deposit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalReleaseDepositError>> {
+pub async fn create_rental_release_deposit(configuration: &configuration::Configuration, params: CreateRentalReleaseDepositParams) -> Result<crate::models::RentalResponse, Error<CreateRentalReleaseDepositError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2311,8 +3723,12 @@ pub async fn create_rental_release_deposit(configuration: &configuration::Config
     }
 }
 
-pub async fn create_rental_returned(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalReturnedError>> {
+pub async fn create_rental_returned(configuration: &configuration::Configuration, params: CreateRentalReturnedParams) -> Result<crate::models::RentalResponse, Error<CreateRentalReturnedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2341,8 +3757,13 @@ pub async fn create_rental_returned(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_rental_shipped(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::RentalResponse, Error<CreateRentalShippedError>> {
+pub async fn create_rental_shipped(configuration: &configuration::Configuration, params: CreateRentalShippedParams) -> Result<crate::models::RentalResponse, Error<CreateRentalShippedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_rental_shipped_request = params.create_rental_shipped_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2355,6 +3776,7 @@ pub async fn create_rental_shipped(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_rental_shipped_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2371,9 +3793,54 @@ pub async fn create_rental_shipped(configuration: &configuration::Configuration,
     }
 }
 
-/// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
-pub async fn get_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderResponse, Error<GetOrderError>> {
+pub async fn get_device_scale(configuration: &configuration::Configuration, params: GetDeviceScaleParams) -> Result<crate::models::GetDeviceScaleResponse, Error<GetDeviceScaleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let agent_id = params.agent_id;
+    let timeout_ms = params.timeout_ms;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/devices/scale", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = agent_id {
+        local_var_req_builder = local_var_req_builder.query(&[("agentId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = timeout_ms {
+        local_var_req_builder = local_var_req_builder.query(&[("timeoutMs", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDeviceScaleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+pub async fn get_order(configuration: &configuration::Configuration, params: GetOrderParams) -> Result<crate::models::GetOrderResponse, Error<GetOrderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2402,8 +3869,12 @@ pub async fn get_order(configuration: &configuration::Configuration, id: &str) -
     }
 }
 
-pub async fn get_order_cancel_eligibility(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderCancelEligibilityResponse, Error<GetOrderCancelEligibilityError>> {
+pub async fn get_order_cancel_eligibility(configuration: &configuration::Configuration, params: GetOrderCancelEligibilityParams) -> Result<crate::models::GetOrderCancelEligibilityResponse, Error<GetOrderCancelEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2432,8 +3903,45 @@ pub async fn get_order_cancel_eligibility(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_order_count(configuration: &configuration::Configuration, ) -> Result<::std::collections::HashMap<String, f32>, Error<GetOrderCountError>> {
+pub async fn get_order_cancel_request(configuration: &configuration::Configuration, params: GetOrderCancelRequestParams) -> Result<crate::models::GetOrderCancelRequestResponse, Error<GetOrderCancelRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/cancel-request", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetOrderCancelRequestError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_order_count(configuration: &configuration::Configuration) -> Result<::std::collections::HashMap<String, f32>, Error<GetOrderCountError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2463,8 +3971,12 @@ pub async fn get_order_count(configuration: &configuration::Configuration, ) -> 
 }
 
 /// Crossly pulls the doorstep photo from whoever has it (the carrier API, e.g. UPS; Trackified when its tracking carries one; the marketplace when its payload does) and stores it on the order. state is found | none | not_delivered; source / sourceLabel say where it came from (\"From UPS\", \"Added by you\"); checked lists who was asked when there is none. Carriers often attach the photo hours after delivery.
-pub async fn get_order_delivery_photo(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderDeliveryPhotoResponse, Error<GetOrderDeliveryPhotoError>> {
+pub async fn get_order_delivery_photo(configuration: &configuration::Configuration, params: GetOrderDeliveryPhotoParams) -> Result<crate::models::GetOrderDeliveryPhotoResponse, Error<GetOrderDeliveryPhotoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2494,8 +4006,12 @@ pub async fn get_order_delivery_photo(configuration: &configuration::Configurati
 }
 
 /// Returns the packing capture and its attestation verdict, the seal comparison (dispatch vs arrival), the buyer's arrival-condition state, and the identified units that shipped. Absence is reported as absence — an empty section means nothing was recorded, never that nothing happened.
-pub async fn get_order_evidence(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderEvidenceResponse, Error<GetOrderEvidenceError>> {
+pub async fn get_order_evidence(configuration: &configuration::Configuration, params: GetOrderEvidenceParams) -> Result<crate::models::GetOrderEvidenceResponse, Error<GetOrderEvidenceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2524,8 +4040,15 @@ pub async fn get_order_evidence(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_order_label_print(configuration: &configuration::Configuration, id: &str, size: Option<&str>, flip: Option<&str>, parcel_id: Option<&str>) -> Result<std::path::PathBuf, Error<GetOrderLabelPrintError>> {
+pub async fn get_order_label_print(configuration: &configuration::Configuration, params: GetOrderLabelPrintParams) -> Result<std::path::PathBuf, Error<GetOrderLabelPrintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let size = params.size;
+    let flip = params.flip;
+    let parcel_id = params.parcel_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2563,8 +4086,12 @@ pub async fn get_order_label_print(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_order_order_chat(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderOrderChatResponse, Error<GetOrderOrderChatError>> {
+pub async fn get_order_order_chat(configuration: &configuration::Configuration, params: GetOrderOrderChatParams) -> Result<crate::models::GetOrderOrderChatResponse, Error<GetOrderOrderChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2593,8 +4120,12 @@ pub async fn get_order_order_chat(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_order_packing_slip(configuration: &configuration::Configuration, id: &str) -> Result<std::path::PathBuf, Error<GetOrderPackingSlipError>> {
+pub async fn get_order_packing_slip(configuration: &configuration::Configuration, params: GetOrderPackingSlipParams) -> Result<std::path::PathBuf, Error<GetOrderPackingSlipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2623,8 +4154,57 @@ pub async fn get_order_packing_slip(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_order_platform_label_option(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderPlatformLabelOptionResponse, Error<GetOrderPlatformLabelOptionError>> {
+pub async fn get_order_pick_list(configuration: &configuration::Configuration, params: GetOrderPickListParams) -> Result<crate::models::GetOrderPickListResponse, Error<GetOrderPickListError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_ids = params.order_ids;
+    let format = params.format;
+    let storefront_id = params.storefront_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/pick-list", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = order_ids {
+        local_var_req_builder = local_var_req_builder.query(&[("orderIds", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = format {
+        local_var_req_builder = local_var_req_builder.query(&[("format", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = storefront_id {
+        local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetOrderPickListError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_order_platform_label_option(configuration: &configuration::Configuration, params: GetOrderPlatformLabelOptionParams) -> Result<crate::models::GetOrderPlatformLabelOptionResponse, Error<GetOrderPlatformLabelOptionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2653,8 +4233,12 @@ pub async fn get_order_platform_label_option(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_order_platform_label_packing_slip(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderPlatformLabelPackingSlipError>> {
+pub async fn get_order_platform_label_packing_slip(configuration: &configuration::Configuration, params: GetOrderPlatformLabelPackingSlipParams) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderPlatformLabelPackingSlipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2683,8 +4267,12 @@ pub async fn get_order_platform_label_packing_slip(configuration: &configuration
     }
 }
 
-pub async fn get_order_platform_label_state(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<GetOrderPlatformLabelStateError>> {
+pub async fn get_order_platform_label_state(configuration: &configuration::Configuration, params: GetOrderPlatformLabelStateParams) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<GetOrderPlatformLabelStateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2713,8 +4301,12 @@ pub async fn get_order_platform_label_state(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_order_platform_label_url(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderPlatformLabelUrlError>> {
+pub async fn get_order_platform_label_url(configuration: &configuration::Configuration, params: GetOrderPlatformLabelUrlParams) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderPlatformLabelUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2743,8 +4335,12 @@ pub async fn get_order_platform_label_url(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_order_proof_of_delivery(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderProofOfDeliveryResponse, Error<GetOrderProofOfDeliveryError>> {
+pub async fn get_order_proof_of_delivery(configuration: &configuration::Configuration, params: GetOrderProofOfDeliveryParams) -> Result<crate::models::GetOrderProofOfDeliveryResponse, Error<GetOrderProofOfDeliveryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2773,8 +4369,12 @@ pub async fn get_order_proof_of_delivery(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_order_refund_option(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderRefundOptionResponse, Error<GetOrderRefundOptionError>> {
+pub async fn get_order_refund_option(configuration: &configuration::Configuration, params: GetOrderRefundOptionParams) -> Result<crate::models::GetOrderRefundOptionResponse, Error<GetOrderRefundOptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2803,8 +4403,12 @@ pub async fn get_order_refund_option(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_order_sales_tax(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderSalesTaxResponse, Error<GetOrderSalesTaxError>> {
+pub async fn get_order_sales_tax(configuration: &configuration::Configuration, params: GetOrderSalesTaxParams) -> Result<crate::models::GetOrderSalesTaxResponse, Error<GetOrderSalesTaxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2833,8 +4437,12 @@ pub async fn get_order_sales_tax(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_order_scan_form(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderScanFormResponse, Error<GetOrderScanFormError>> {
+pub async fn get_order_scan_form(configuration: &configuration::Configuration, params: GetOrderScanFormParams) -> Result<crate::models::GetOrderScanFormResponse, Error<GetOrderScanFormError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2863,9 +4471,47 @@ pub async fn get_order_scan_form(configuration: &configuration::Configuration, i
     }
 }
 
-/// An order can ship in more than one box: eBay allows a second label, Poshmark sells up to ten additional ones, and a bundle can need two. The order record carries only the PRIMARY parcel, so this is the only place the rest are visible. totalLabelCostCents sums every non-voided parcel — reading label cost off the order understates a multi-parcel order by a whole label.
-pub async fn get_order_shipment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderShipmentResponse, Error<GetOrderShipmentError>> {
+pub async fn get_order_ship_group(configuration: &configuration::Configuration, params: GetOrderShipGroupParams) -> Result<crate::models::GetOrderShipGroupResponse, Error<GetOrderShipGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let key = params.key;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/ship-groups/{key}", local_var_configuration.base_path, key=crate::apis::urlencode(key));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetOrderShipGroupError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// An order can ship in more than one box: eBay allows a second label, Poshmark sells up to ten additional ones, and a bundle can need two. The order record carries only the PRIMARY parcel, so this is the only place the rest are visible. totalLabelCostCents sums every non-voided parcel — reading label cost off the order understates a multi-parcel order by a whole label.
+pub async fn get_order_shipment(configuration: &configuration::Configuration, params: GetOrderShipmentParams) -> Result<crate::models::GetOrderShipmentResponse, Error<GetOrderShipmentError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2894,8 +4540,81 @@ pub async fn get_order_shipment(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_order_whatnot_packing_slip(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderWhatnotPackingSlipError>> {
+/// The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+pub async fn get_order_shipping_protection(configuration: &configuration::Configuration, params: GetOrderShippingProtectionParams) -> Result<crate::models::GetOrderShippingProtectionResponse, Error<GetOrderShippingProtectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/shipping-protection", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetOrderShippingProtectionError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_order_suggested_parcel(configuration: &configuration::Configuration, params: GetOrderSuggestedParcelParams) -> Result<crate::models::GetOrderSuggestedParcelResponse, Error<GetOrderSuggestedParcelError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/suggested-parcel", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetOrderSuggestedParcelError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_order_whatnot_packing_slip(configuration: &configuration::Configuration, params: GetOrderWhatnotPackingSlipParams) -> Result<crate::models::UrlExpiresInSecondsResponse, Error<GetOrderWhatnotPackingSlipError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2924,8 +4643,12 @@ pub async fn get_order_whatnot_packing_slip(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_order_whatnot_shipment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<GetOrderWhatnotShipmentError>> {
+pub async fn get_order_whatnot_shipment(configuration: &configuration::Configuration, params: GetOrderWhatnotShipmentParams) -> Result<crate::models::GetOrderWhatnotShipmentResponse, Error<GetOrderWhatnotShipmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2954,8 +4677,12 @@ pub async fn get_order_whatnot_shipment(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_rental(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetRentalResponse, Error<GetRentalError>> {
+pub async fn get_rental(configuration: &configuration::Configuration, params: GetRentalParams) -> Result<crate::models::GetRentalResponse, Error<GetRentalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2984,14 +4711,25 @@ pub async fn get_rental(configuration: &configuration::Configuration, id: &str) 
     }
 }
 
-pub async fn get_rental_calendar(configuration: &configuration::Configuration, ) -> Result<crate::models::GetRentalCalendarResponse, Error<GetRentalCalendarError>> {
+pub async fn get_rental_calendar(configuration: &configuration::Configuration, params: GetRentalCalendarParams) -> Result<crate::models::GetRentalCalendarResponse, Error<GetRentalCalendarError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+    let platform_listing_id = params.platform_listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/rentals/calendar", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("from", &from.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("to", &to.to_string())]);
+    if let Some(ref local_var_str) = platform_listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("platformListingId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3014,8 +4752,45 @@ pub async fn get_rental_calendar(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_layaways(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLayawaysResponse, Error<ListLayawaysError>> {
+pub async fn get_rental_inventory(configuration: &configuration::Configuration, params: GetRentalInventoryParams) -> Result<crate::models::GetRentalInventoryResponse, Error<GetRentalInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/rentals/inventory/{inventoryItemId}", local_var_configuration.base_path, inventoryItemId=crate::apis::urlencode(inventory_item_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetRentalInventoryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_layaways(configuration: &configuration::Configuration) -> Result<crate::models::ListLayawaysResponse, Error<ListLayawaysError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3044,14 +4819,25 @@ pub async fn list_layaways(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn list_live_shipments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLiveShipmentsResponse, Error<ListLiveShipmentsError>> {
+pub async fn list_live_shipments(configuration: &configuration::Configuration, params: ListLiveShipmentsParams) -> Result<crate::models::ListLiveShipmentsResponse, Error<ListLiveShipmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let stream_id = params.stream_id;
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/live-shipments", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = stream_id {
+        local_var_req_builder = local_var_req_builder.query(&[("streamId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3074,8 +4860,78 @@ pub async fn list_live_shipments(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_order_pickup_ready(configuration: &configuration::Configuration, ) -> Result<crate::models::ListOrderPickupReadyResponse, Error<ListOrderPickupReadyError>> {
+pub async fn list_live_stream_vault_fulfilment(configuration: &configuration::Configuration, params: ListLiveStreamVaultFulfilmentParams) -> Result<crate::models::ListLiveStreamVaultFulfilmentResponse, Error<ListLiveStreamVaultFulfilmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/vault-fulfilment", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListLiveStreamVaultFulfilmentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_order_cancel_requests(configuration: &configuration::Configuration) -> Result<crate::models::ListOrderCancelRequestsResponse, Error<ListOrderCancelRequestsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/cancel-requests", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListOrderCancelRequestsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_order_pickup_ready(configuration: &configuration::Configuration) -> Result<crate::models::ListOrderPickupReadyResponse, Error<ListOrderPickupReadyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3104,8 +4960,11 @@ pub async fn list_order_pickup_ready(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_order_pickups(configuration: &configuration::Configuration, ) -> Result<crate::models::ListOrderPickupsResponse, Error<ListOrderPickupsError>> {
+pub async fn list_order_pickups(configuration: &configuration::Configuration) -> Result<crate::models::ListOrderPickupsResponse, Error<ListOrderPickupsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3134,8 +4993,12 @@ pub async fn list_order_pickups(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_order_refunds(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListOrderRefundsResponse, Error<ListOrderRefundsError>> {
+pub async fn list_order_refunds(configuration: &configuration::Configuration, params: ListOrderRefundsParams) -> Result<crate::models::ListOrderRefundsResponse, Error<ListOrderRefundsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3164,8 +5027,11 @@ pub async fn list_order_refunds(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn list_order_scan_forms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListOrderScanFormsResponse, Error<ListOrderScanFormsError>> {
+pub async fn list_order_scan_forms(configuration: &configuration::Configuration) -> Result<crate::models::ListOrderScanFormsResponse, Error<ListOrderScanFormsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3194,9 +5060,46 @@ pub async fn list_order_scan_forms(configuration: &configuration::Configuration,
     }
 }
 
-/// The dispute-time read: what physically went out. An empty list means no identity was recorded, which is not the same as the order having no units.
-pub async fn list_order_units(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListOrderUnitsResponse, Error<ListOrderUnitsError>> {
+pub async fn list_order_ship_groups(configuration: &configuration::Configuration) -> Result<crate::models::ListOrderShipGroupsResponse, Error<ListOrderShipGroupsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/ship-groups", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListOrderShipGroupsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// The dispute-time read: what physically went out. An empty list means no identity was recorded, which is not the same as the order having no units.
+pub async fn list_order_units(configuration: &configuration::Configuration, params: ListOrderUnitsParams) -> Result<crate::models::ListOrderUnitsResponse, Error<ListOrderUnitsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3225,9 +5128,22 @@ pub async fn list_order_units(configuration: &configuration::Configuration, id: 
     }
 }
 
-/// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
-pub async fn list_orders(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>, status: Option<&str>, platform: Option<&str>, channel: Option<&str>, details: Option<&str>, unlinked: Option<&str>, updated_since: Option<String>) -> Result<crate::models::ListOrdersResponse, Error<ListOrdersError>> {
+/// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+pub async fn list_orders(configuration: &configuration::Configuration, params: ListOrdersParams) -> Result<crate::models::ListOrdersResponse, Error<ListOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let status = params.status;
+    let platform = params.platform;
+    let channel = params.channel;
+    let details = params.details;
+    let unlinked = params.unlinked;
+    let order_number = params.order_number;
+    let updated_since = params.updated_since;
+    let assignee = params.assignee;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3255,8 +5171,14 @@ pub async fn list_orders(configuration: &configuration::Configuration, page: Opt
     if let Some(ref local_var_str) = unlinked {
         local_var_req_builder = local_var_req_builder.query(&[("unlinked", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = order_number {
+        local_var_req_builder = local_var_req_builder.query(&[("orderNumber", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_str) = updated_since {
         local_var_req_builder = local_var_req_builder.query(&[("updatedSince", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -3280,14 +5202,52 @@ pub async fn list_orders(configuration: &configuration::Configuration, page: Opt
     }
 }
 
-pub async fn list_rental_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListRentalHistoryResponse, Error<ListRentalHistoryError>> {
+pub async fn list_rental_history(configuration: &configuration::Configuration, params: ListRentalHistoryParams) -> Result<crate::models::ListRentalHistoryResponse, Error<ListRentalHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let view = params.view;
+    let status = params.status;
+    let q = params.q;
+    let from = params.from;
+    let to = params.to;
+    let platform_listing_id = params.platform_listing_id;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/rentals/history", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = view {
+        local_var_req_builder = local_var_req_builder.query(&[("view", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = match "multi" {
+            "multi" => local_var_req_builder.query(&local_var_str.into_iter().map(|p| ("status".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => local_var_req_builder.query(&[("status", &local_var_str.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform_listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("platformListingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3310,8 +5270,11 @@ pub async fn list_rental_history(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_rentals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListRentalsResponse, Error<ListRentalsError>> {
+pub async fn list_rentals(configuration: &configuration::Configuration) -> Result<crate::models::ListRentalsResponse, Error<ListRentalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3340,12 +5303,51 @@ pub async fn list_rentals(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn update_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateOrderResponse, Error<UpdateOrderError>> {
+pub async fn update_order(configuration: &configuration::Configuration, params: UpdateOrderParams) -> Result<crate::models::UpdateOrderResponse, Error<UpdateOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_order_request = params.update_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/orders/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_order_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_order_assignee(configuration: &configuration::Configuration) -> Result<crate::models::UpdateOrderAssigneeResponse, Error<UpdateOrderAssigneeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/assignee", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -3364,7 +5366,41 @@ pub async fn update_order(configuration: &configuration::Configuration, id: &str
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<UpdateOrderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<UpdateOrderAssigneeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_order_assignee_by_id(configuration: &configuration::Configuration, params: UpdateOrderAssigneeByIdParams) -> Result<crate::models::UpdateOrderAssigneeByIdResponse, Error<UpdateOrderAssigneeByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/orders/{id}/assignee", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateOrderAssigneeByIdError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

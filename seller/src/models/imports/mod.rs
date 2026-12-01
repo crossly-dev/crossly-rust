@@ -1,3 +1,17 @@
+pub mod create_import_competitor_request;
+pub use self::create_import_competitor_request::CreateImportCompetitorRequest;
+pub mod create_import_competitor_response;
+pub use self::create_import_competitor_response::CreateImportCompetitorResponse;
+pub mod create_import_competitor_response_capacity;
+pub use self::create_import_competitor_response_capacity::CreateImportCompetitorResponseCapacity;
+pub mod create_import_competitor_response_columns;
+pub use self::create_import_competitor_response_columns::CreateImportCompetitorResponseColumns;
+pub mod create_import_competitor_response_counts;
+pub use self::create_import_competitor_response_counts::CreateImportCompetitorResponseCounts;
+pub mod create_import_competitor_response_rows;
+pub use self::create_import_competitor_response_rows::CreateImportCompetitorResponseRows;
+pub mod create_import_request;
+pub use self::create_import_request::CreateImportRequest;
 pub mod create_import_response;
 pub use self::create_import_response::CreateImportResponse;
 pub mod get_import_site_response;

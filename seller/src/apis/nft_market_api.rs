@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,31 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_nft_market_external_resale`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateNftMarketExternalResaleParams {
+    pub create_nft_market_external_resale_request: crate::models::CreateNftMarketExternalResaleRequest
+}
+
+/// struct for passing parameters to the method [`create_nft_market_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateNftMarketListingParams {
+    pub create_nft_market_listing_request: crate::models::CreateNftMarketListingRequest
+}
+
+/// struct for passing parameters to the method [`create_nft_market_listing_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateNftMarketListingCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_nft_market_listing_confirm_sale`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateNftMarketListingConfirmSaleParams {
+    pub id: String,
+    pub create_nft_market_listing_confirm_sale_request: crate::models::CreateNftMarketListingConfirmSaleRequest
+}
 
 
 /// struct for typed errors of method [`create_nft_market_external_resale`]
@@ -81,8 +106,12 @@ pub enum GetNftMarketListingError {
 }
 
 
-pub async fn create_nft_market_external_resale(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateNftMarketExternalResaleResponse, Error<CreateNftMarketExternalResaleError>> {
+pub async fn create_nft_market_external_resale(configuration: &configuration::Configuration, params: CreateNftMarketExternalResaleParams) -> Result<crate::models::CreateNftMarketExternalResaleResponse, Error<CreateNftMarketExternalResaleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_nft_market_external_resale_request = params.create_nft_market_external_resale_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -95,6 +124,7 @@ pub async fn create_nft_market_external_resale(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_nft_market_external_resale_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -111,8 +141,12 @@ pub async fn create_nft_market_external_resale(configuration: &configuration::Co
     }
 }
 
-pub async fn create_nft_market_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateNftMarketListingResponse, Error<CreateNftMarketListingError>> {
+pub async fn create_nft_market_listing(configuration: &configuration::Configuration, params: CreateNftMarketListingParams) -> Result<crate::models::CreateNftMarketListingResponse, Error<CreateNftMarketListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_nft_market_listing_request = params.create_nft_market_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -125,6 +159,7 @@ pub async fn create_nft_market_listing(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_nft_market_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -141,8 +176,12 @@ pub async fn create_nft_market_listing(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_nft_market_listing_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateNftMarketListingCancelError>> {
+pub async fn create_nft_market_listing_cancel(configuration: &configuration::Configuration, params: CreateNftMarketListingCancelParams) -> Result<crate::models::OkResponse, Error<CreateNftMarketListingCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -171,8 +210,13 @@ pub async fn create_nft_market_listing_cancel(configuration: &configuration::Con
     }
 }
 
-pub async fn create_nft_market_listing_confirm_sale(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateNftMarketListingConfirmSaleError>> {
+pub async fn create_nft_market_listing_confirm_sale(configuration: &configuration::Configuration, params: CreateNftMarketListingConfirmSaleParams) -> Result<crate::models::OkResponse, Error<CreateNftMarketListingConfirmSaleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_nft_market_listing_confirm_sale_request = params.create_nft_market_listing_confirm_sale_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -185,6 +229,7 @@ pub async fn create_nft_market_listing_confirm_sale(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_nft_market_listing_confirm_sale_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -201,8 +246,11 @@ pub async fn create_nft_market_listing_confirm_sale(configuration: &configuratio
     }
 }
 
-pub async fn get_nft_market_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::GetNftMarketListingResponse, Error<GetNftMarketListingError>> {
+pub async fn get_nft_market_listing(configuration: &configuration::Configuration) -> Result<crate::models::GetNftMarketListingResponse, Error<GetNftMarketListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

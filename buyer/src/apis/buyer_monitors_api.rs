@@ -14,6 +14,31 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_monitor`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerMonitorParams {
+    pub create_buyer_monitor_request: crate::models::CreateBuyerMonitorRequest
+}
+
+/// struct for passing parameters to the method [`delete_buyer_monitor`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerMonitorParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_monitor_matches`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerMonitorMatchesParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_monitor`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerMonitorParams {
+    pub id: String,
+    pub update_buyer_monitor_request: Option<crate::models::UpdateBuyerMonitorRequest>
+}
+
 
 /// struct for typed errors of method [`create_buyer_monitor`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -82,8 +107,12 @@ pub enum UpdateBuyerMonitorError {
 
 
 /// Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
-pub async fn create_buyer_monitor(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerMonitorsItem, Error<CreateBuyerMonitorError>> {
+pub async fn create_buyer_monitor(configuration: &configuration::Configuration, params: CreateBuyerMonitorParams) -> Result<crate::models::ListBuyerMonitorsItem, Error<CreateBuyerMonitorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_monitor_request = params.create_buyer_monitor_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -96,6 +125,7 @@ pub async fn create_buyer_monitor(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_monitor_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -112,8 +142,12 @@ pub async fn create_buyer_monitor(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn delete_buyer_monitor(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteBuyerMonitorError>> {
+pub async fn delete_buyer_monitor(configuration: &configuration::Configuration, params: DeleteBuyerMonitorParams) -> Result<(), Error<DeleteBuyerMonitorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -143,8 +177,12 @@ pub async fn delete_buyer_monitor(configuration: &configuration::Configuration, 
 }
 
 /// The read side of a `poll` monitor, and an audit trail for a `webhook` one — so a missed delivery does not mean lost data.
-pub async fn list_buyer_monitor_matches(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerMonitorMatchesResponse, Error<ListBuyerMonitorMatchesError>> {
+pub async fn list_buyer_monitor_matches(configuration: &configuration::Configuration, params: ListBuyerMonitorMatchesParams) -> Result<crate::models::ListBuyerMonitorMatchesResponse, Error<ListBuyerMonitorMatchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -173,8 +211,11 @@ pub async fn list_buyer_monitor_matches(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_monitors(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerMonitorsResponse, Error<ListBuyerMonitorsError>> {
+pub async fn list_buyer_monitors(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerMonitorsResponse, Error<ListBuyerMonitorsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -203,8 +244,13 @@ pub async fn list_buyer_monitors(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_buyer_monitor(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerMonitorsItem, Error<UpdateBuyerMonitorError>> {
+pub async fn update_buyer_monitor(configuration: &configuration::Configuration, params: UpdateBuyerMonitorParams) -> Result<crate::models::ListBuyerMonitorsItem, Error<UpdateBuyerMonitorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_buyer_monitor_request = params.update_buyer_monitor_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -217,6 +263,7 @@ pub async fn update_buyer_monitor(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_monitor_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

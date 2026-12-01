@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -69,6 +69,17 @@ pub struct ListBrandingDropsItem {
     pub current_price_cents: Option<f32>,
     #[serde(rename = "href")]
     pub href: String,
+    #[serde(rename = "linkedGroupBuy", skip_serializing_if = "Option::is_none")]
+    pub linked_group_buy: Option<Box<crate::models::ListBrandingDropsItemLinkedGroupBuy>>,
+    /// E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
+    #[serde(rename = "restockListings", skip_serializing_if = "Option::is_none")]
+    pub restock_listings: Option<Vec<crate::models::ListBrandingDropsItemRestockListings>>,
+    /// Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+    #[serde(rename = "releasePlatforms")]
+    pub release_platforms: Vec<String>,
+    /// Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+    #[serde(rename = "releases", skip_serializing_if = "Option::is_none")]
+    pub releases: Option<Vec<crate::models::ListBrandingDropsItemReleases>>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
     #[serde(rename = "updatedAt")]
@@ -76,7 +87,7 @@ pub struct ListBrandingDropsItem {
 }
 
 impl ListBrandingDropsItem {
-    pub fn new(id: String, name: String, status: String, phase: Phase, format: String, placements: Vec<String>, drop_at: String, config: crate::models::ListBrandingDropsItemConfig, waves: Vec<crate::models::ListBrandingDropsItemWaves>, counts: crate::models::ListBrandingDropsItemCounts, href: String, created_at: String, updated_at: String) -> ListBrandingDropsItem {
+    pub fn new(id: String, name: String, status: String, phase: Phase, format: String, placements: Vec<String>, drop_at: String, config: crate::models::ListBrandingDropsItemConfig, waves: Vec<crate::models::ListBrandingDropsItemWaves>, counts: crate::models::ListBrandingDropsItemCounts, href: String, release_platforms: Vec<String>, created_at: String, updated_at: String) -> ListBrandingDropsItem {
         ListBrandingDropsItem {
             id,
             name,
@@ -105,6 +116,10 @@ impl ListBrandingDropsItem {
             units_available: None,
             current_price_cents: None,
             href,
+            linked_group_buy: None,
+            restock_listings: None,
+            release_platforms,
+            releases: None,
             created_at,
             updated_at,
         }
@@ -118,14 +133,14 @@ pub enum Phase {
     Live,
     #[serde(rename = "paused")]
     Paused,
+    #[serde(rename = "over")]
+    Over,
     #[serde(rename = "hidden")]
     Hidden,
     #[serde(rename = "announced")]
     Announced,
     #[serde(rename = "countdown")]
     Countdown,
-    #[serde(rename = "over")]
-    Over,
 }
 
 impl Default for Phase {

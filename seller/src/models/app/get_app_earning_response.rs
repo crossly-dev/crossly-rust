@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,13 +17,20 @@ pub struct GetAppEarningResponse {
     pub summary: Box<crate::models::GetAppEarningResponseSummary>,
     #[serde(rename = "ledger")]
     pub ledger: Vec<crate::models::GetAppEarningResponseLedger>,
+    #[serde(rename = "store", skip_serializing_if = "Option::is_none")]
+    pub store: Option<Box<crate::models::IdName>>,
+    /// True while the app has no store: earnings keep accruing and wait here, never lost.
+    #[serde(rename = "held")]
+    pub held: bool,
 }
 
 impl GetAppEarningResponse {
-    pub fn new(summary: crate::models::GetAppEarningResponseSummary, ledger: Vec<crate::models::GetAppEarningResponseLedger>) -> GetAppEarningResponse {
+    pub fn new(summary: crate::models::GetAppEarningResponseSummary, ledger: Vec<crate::models::GetAppEarningResponseLedger>, held: bool) -> GetAppEarningResponse {
         GetAppEarningResponse {
             summary: Box::new(summary),
             ledger,
+            store: None,
+            held,
         }
     }
 }

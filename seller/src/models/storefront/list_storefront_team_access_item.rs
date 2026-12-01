@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,20 @@ pub struct ListStorefrontTeamAccessItem {
     pub storefront_id: Option<String>,
     #[serde(rename = "memberUserId")]
     pub member_user_id: String,
+    #[serde(rename = "spendingCapCents", skip_serializing_if = "Option::is_none")]
+    pub spending_cap_cents: Option<f32>,
+    #[serde(rename = "updatedByUserId", skip_serializing_if = "Option::is_none")]
+    pub updated_by_user_id: Option<String>,
+    #[serde(rename = "limits")]
+    pub limits: ::std::collections::HashMap<String, serde_json::Value>,
+    #[serde(rename = "roleId", skip_serializing_if = "Option::is_none")]
+    pub role_id: Option<String>,
+    #[serde(rename = "overrides")]
+    pub overrides: Vec<String>,
 }
 
 impl ListStorefrontTeamAccessItem {
-    pub fn new(id: String, created_at: String, scopes: Vec<String>, owner_user_id: String, member_user_id: String) -> ListStorefrontTeamAccessItem {
+    pub fn new(id: String, created_at: String, scopes: Vec<String>, owner_user_id: String, member_user_id: String, limits: ::std::collections::HashMap<String, serde_json::Value>, overrides: Vec<String>) -> ListStorefrontTeamAccessItem {
         ListStorefrontTeamAccessItem {
             id,
             created_at,
@@ -39,6 +49,11 @@ impl ListStorefrontTeamAccessItem {
             owner_user_id,
             storefront_id: None,
             member_user_id,
+            spending_cap_cents: None,
+            updated_by_user_id: None,
+            limits,
+            role_id: None,
+            overrides,
         }
     }
 }

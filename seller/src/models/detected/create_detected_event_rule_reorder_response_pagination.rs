@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,17 +15,18 @@
 pub struct CreateDetectedEventRuleReorderResponsePagination {
     #[serde(rename = "limit")]
     pub limit: f32,
-    #[serde(rename = "nextCursor")]
-    pub next_cursor: Option<serde_json::Value>,
+    /// Pass back as `?cursor=` for the next page; null when this was the last.
+    #[serde(rename = "nextCursor", skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<String>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 impl CreateDetectedEventRuleReorderResponsePagination {
-    pub fn new(limit: f32, next_cursor: Option<serde_json::Value>, has_more: bool) -> CreateDetectedEventRuleReorderResponsePagination {
+    pub fn new(limit: f32, has_more: bool) -> CreateDetectedEventRuleReorderResponsePagination {
         CreateDetectedEventRuleReorderResponsePagination {
             limit,
-            next_cursor,
+            next_cursor: None,
             has_more,
         }
     }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,12 +21,19 @@ pub struct GetTaxScheduleCResponse {
     pub ein: Option<String>,
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
     pub address: Option<String>,
+    /// Line F, the accounting method the books (and so every line) are kept on.
+    #[serde(rename = "accountingMethod")]
+    pub accounting_method: AccountingMethod,
+    /// Line 1: sales, rental income and tips.
     #[serde(rename = "grossReceipts")]
     pub gross_receipts: f32,
     #[serde(rename = "returnsAndAllowances")]
     pub returns_and_allowances: f32,
     #[serde(rename = "netSales")]
     pub net_sales: f32,
+    /// Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
+    #[serde(rename = "otherIncome")]
+    pub other_income: f32,
     #[serde(rename = "expenses")]
     pub expenses: Box<crate::models::GetTaxScheduleCResponseExpenses>,
     /// Line 28. Part II only: cost of goods is line 4, not an expense.
@@ -47,15 +54,17 @@ pub struct GetTaxScheduleCResponse {
 }
 
 impl GetTaxScheduleCResponse {
-    pub fn new(year: f32, gross_receipts: f32, returns_and_allowances: f32, net_sales: f32, expenses: crate::models::GetTaxScheduleCResponseExpenses, total_expenses: f32, net_profit: f32, part_ii: Vec<crate::models::GetTaxScheduleCResponsePartIi>, part_iii: crate::models::GetTaxScheduleCResponsePartIii, cents: crate::models::GetTaxScheduleCResponseCents, counts: crate::models::GetTaxScheduleCResponseCounts) -> GetTaxScheduleCResponse {
+    pub fn new(year: f32, accounting_method: AccountingMethod, gross_receipts: f32, returns_and_allowances: f32, net_sales: f32, other_income: f32, expenses: crate::models::GetTaxScheduleCResponseExpenses, total_expenses: f32, net_profit: f32, part_ii: Vec<crate::models::GetTaxScheduleCResponsePartIi>, part_iii: crate::models::GetTaxScheduleCResponsePartIii, cents: crate::models::GetTaxScheduleCResponseCents, counts: crate::models::GetTaxScheduleCResponseCounts) -> GetTaxScheduleCResponse {
         GetTaxScheduleCResponse {
             year,
             business_name: None,
             ein: None,
             address: None,
+            accounting_method,
             gross_receipts,
             returns_and_allowances,
             net_sales,
+            other_income,
             expenses: Box::new(expenses),
             total_expenses,
             net_profit,
@@ -67,4 +76,18 @@ impl GetTaxScheduleCResponse {
     }
 }
 
+/// Line F, the accounting method the books (and so every line) are kept on.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AccountingMethod {
+    #[serde(rename = "cash")]
+    Cash,
+    #[serde(rename = "accrual")]
+    Accrual,
+}
+
+impl Default for AccountingMethod {
+    fn default() -> AccountingMethod {
+        Self::Cash
+    }
+}
 

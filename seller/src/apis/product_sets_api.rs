@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,53 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_product_set`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductSetParams {
+    pub create_product_set_request: crate::models::CreateProductSetRequest
+}
+
+/// struct for passing parameters to the method [`create_product_set_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductSetBulkParams {
+    pub id: String,
+    pub create_product_set_bulk_request: crate::models::CreateProductSetBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_product_set_member`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductSetMemberParams {
+    pub id: String,
+    pub create_product_set_member_request: crate::models::CreateProductSetMemberRequest
+}
+
+/// struct for passing parameters to the method [`delete_product_set`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteProductSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_product_set`]
+#[derive(Clone, Debug, Default)]
+pub struct GetProductSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_product_set_members`]
+#[derive(Clone, Debug, Default)]
+pub struct ListProductSetMembersParams {
+    pub id: String,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_product_set`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateProductSetParams {
+    pub id: String,
+    pub update_product_set_request: crate::models::UpdateProductSetRequest
+}
 
 
 /// struct for typed errors of method [`create_product_set`]
@@ -120,8 +167,12 @@ pub enum UpdateProductSetError {
 }
 
 
-pub async fn create_product_set(configuration: &configuration::Configuration, ) -> Result<crate::models::ListProductSetsItem, Error<CreateProductSetError>> {
+pub async fn create_product_set(configuration: &configuration::Configuration, params: CreateProductSetParams) -> Result<crate::models::ListProductSetsItem, Error<CreateProductSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_product_set_request = params.create_product_set_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -134,6 +185,7 @@ pub async fn create_product_set(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_product_set_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -150,8 +202,13 @@ pub async fn create_product_set(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_product_set_bulk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateProductSetBulkResponse, Error<CreateProductSetBulkError>> {
+pub async fn create_product_set_bulk(configuration: &configuration::Configuration, params: CreateProductSetBulkParams) -> Result<crate::models::CreateProductSetBulkResponse, Error<CreateProductSetBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_product_set_bulk_request = params.create_product_set_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -164,6 +221,7 @@ pub async fn create_product_set_bulk(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_product_set_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -180,8 +238,13 @@ pub async fn create_product_set_bulk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_product_set_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListProductSetsItem, Error<CreateProductSetMemberError>> {
+pub async fn create_product_set_member(configuration: &configuration::Configuration, params: CreateProductSetMemberParams) -> Result<crate::models::ListProductSetsItem, Error<CreateProductSetMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_product_set_member_request = params.create_product_set_member_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -194,6 +257,7 @@ pub async fn create_product_set_member(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_product_set_member_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -210,8 +274,12 @@ pub async fn create_product_set_member(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_product_set(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteProductSetError>> {
+pub async fn delete_product_set(configuration: &configuration::Configuration, params: DeleteProductSetParams) -> Result<crate::models::OkResponse, Error<DeleteProductSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -240,8 +308,12 @@ pub async fn delete_product_set(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_product_set(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListProductSetsItem, Error<GetProductSetError>> {
+pub async fn get_product_set(configuration: &configuration::Configuration, params: GetProductSetParams) -> Result<crate::models::ListProductSetsItem, Error<GetProductSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -270,8 +342,14 @@ pub async fn get_product_set(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn list_product_set_members(configuration: &configuration::Configuration, id: &str, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListProductSetMembersResponse, Error<ListProductSetMembersError>> {
+pub async fn list_product_set_members(configuration: &configuration::Configuration, params: ListProductSetMembersParams) -> Result<crate::models::ListProductSetMembersResponse, Error<ListProductSetMembersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -306,8 +384,11 @@ pub async fn list_product_set_members(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_product_sets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListProductSetsResponse, Error<ListProductSetsError>> {
+pub async fn list_product_sets(configuration: &configuration::Configuration) -> Result<crate::models::ListProductSetsResponse, Error<ListProductSetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -336,8 +417,13 @@ pub async fn list_product_sets(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_product_set(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListProductSetsItem, Error<UpdateProductSetError>> {
+pub async fn update_product_set(configuration: &configuration::Configuration, params: UpdateProductSetParams) -> Result<crate::models::ListProductSetsItem, Error<UpdateProductSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_product_set_request = params.update_product_set_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -350,6 +436,7 @@ pub async fn update_product_set(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_product_set_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

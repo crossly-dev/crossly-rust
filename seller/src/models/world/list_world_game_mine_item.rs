@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -88,6 +88,8 @@ pub enum Status {
     Draft,
     #[serde(rename = "archived")]
     Archived,
+    #[serde(rename = "private")]
+    Private,
     #[serde(rename = "unlisted")]
     Unlisted,
     #[serde(rename = "public")]
@@ -96,8 +98,6 @@ pub enum Status {
     InReview,
     #[serde(rename = "changes_requested")]
     ChangesRequested,
-    #[serde(rename = "private")]
-    Private,
     #[serde(rename = "friends")]
     Friends,
     #[serde(rename = "deleted")]
@@ -114,10 +114,10 @@ impl Default for Status {
 pub enum Role {
     #[serde(rename = "owner")]
     Owner,
-    #[serde(rename = "admin")]
-    Admin,
     #[serde(rename = "editor")]
     Editor,
+    #[serde(rename = "admin")]
+    Admin,
     #[serde(rename = "scripter")]
     Scripter,
     #[serde(rename = "builder")]

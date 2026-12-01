@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,30 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_comp_watchlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCompWatchlistParams {
+    pub create_comp_watchlist_request: crate::models::CreateCompWatchlistRequest
+}
+
+/// struct for passing parameters to the method [`create_comp_watchlist_scrape`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCompWatchlistScrapeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_comp_watchlist`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCompWatchlistParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_comp_watchlist_recent`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCompWatchlistRecentParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_comp_watchlist`]
@@ -81,8 +105,12 @@ pub enum ListCompWatchlistsError {
 }
 
 
-pub async fn create_comp_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCompWatchlistsItem, Error<CreateCompWatchlistError>> {
+pub async fn create_comp_watchlist(configuration: &configuration::Configuration, params: CreateCompWatchlistParams) -> Result<crate::models::ListCompWatchlistsItem, Error<CreateCompWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_comp_watchlist_request = params.create_comp_watchlist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -95,6 +123,7 @@ pub async fn create_comp_watchlist(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_comp_watchlist_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -111,8 +140,12 @@ pub async fn create_comp_watchlist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_comp_watchlist_scrape(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCompWatchlistScrapeResponse, Error<CreateCompWatchlistScrapeError>> {
+pub async fn create_comp_watchlist_scrape(configuration: &configuration::Configuration, params: CreateCompWatchlistScrapeParams) -> Result<crate::models::CreateCompWatchlistScrapeResponse, Error<CreateCompWatchlistScrapeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -141,8 +174,12 @@ pub async fn create_comp_watchlist_scrape(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_comp_watchlist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteCompWatchlistError>> {
+pub async fn delete_comp_watchlist(configuration: &configuration::Configuration, params: DeleteCompWatchlistParams) -> Result<crate::models::OkResponse, Error<DeleteCompWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -171,8 +208,12 @@ pub async fn delete_comp_watchlist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_comp_watchlist_recent(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListCompWatchlistRecentResponse, Error<ListCompWatchlistRecentError>> {
+pub async fn list_comp_watchlist_recent(configuration: &configuration::Configuration, params: ListCompWatchlistRecentParams) -> Result<crate::models::ListCompWatchlistRecentResponse, Error<ListCompWatchlistRecentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -201,8 +242,11 @@ pub async fn list_comp_watchlist_recent(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_comp_watchlists(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCompWatchlistsResponse, Error<ListCompWatchlistsError>> {
+pub async fn list_comp_watchlists(configuration: &configuration::Configuration) -> Result<crate::models::ListCompWatchlistsResponse, Error<ListCompWatchlistsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

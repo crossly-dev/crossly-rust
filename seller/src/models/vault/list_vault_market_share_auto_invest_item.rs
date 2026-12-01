@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,7 +24,7 @@ pub struct ListVaultMarketShareAutoInvestItem {
     #[serde(rename = "basketId", skip_serializing_if = "Option::is_none")]
     pub basket_id: Option<String>,
     #[serde(rename = "targets")]
-    pub targets: Vec<crate::models::ListVaultMarketShareAutoInvestItemTargets>,
+    pub targets: Vec<crate::models::SeriesIdWeightBps>,
     #[serde(rename = "amountCents")]
     pub amount_cents: f32,
     #[serde(rename = "every")]
@@ -48,7 +48,7 @@ pub struct ListVaultMarketShareAutoInvestItem {
 }
 
 impl ListVaultMarketShareAutoInvestItem {
-    pub fn new(id: String, venue: String, practice: bool, target_kind: TargetKind, targets: Vec<crate::models::ListVaultMarketShareAutoInvestItemTargets>, amount_cents: f32, every: Every, carry_cents: f32, max_premium_bps: f32, rebalance: bool, status: Status, created_at: String, note: String) -> ListVaultMarketShareAutoInvestItem {
+    pub fn new(id: String, venue: String, practice: bool, target_kind: TargetKind, targets: Vec<crate::models::SeriesIdWeightBps>, amount_cents: f32, every: Every, carry_cents: f32, max_premium_bps: f32, rebalance: bool, status: Status, created_at: String, note: String) -> ListVaultMarketShareAutoInvestItem {
         ListVaultMarketShareAutoInvestItem {
             id,
             venue,
@@ -87,15 +87,15 @@ impl Default for TargetKind {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Every {
-    #[serde(rename = "monthly")]
-    Monthly,
     #[serde(rename = "weekly")]
     Weekly,
+    #[serde(rename = "monthly")]
+    Monthly,
 }
 
 impl Default for Every {
     fn default() -> Every {
-        Self::Monthly
+        Self::Weekly
     }
 }
 /// 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,7 +24,7 @@ pub struct CreateCreatorCardSetPublishResponseData {
     #[serde(rename = "publishedAt", skip_serializing_if = "Option::is_none")]
     pub published_at: Option<String>,
     #[serde(rename = "submitted")]
-    pub submitted: Box<crate::models::CreateCreatorCardSetPublishResponseDataSubmitted>,
+    pub submitted: Box<crate::models::CreateCreatorCardGamePublishResponseDataSubmitted>,
     #[serde(rename = "gameId")]
     pub game_id: String,
     #[serde(rename = "setCode")]
@@ -38,7 +38,7 @@ pub struct CreateCreatorCardSetPublishResponseData {
 }
 
 impl CreateCreatorCardSetPublishResponseData {
-    pub fn new(id: String, name: String, updated_at: String, check: crate::models::CreatorCardSetResponseDataCheck, submitted: crate::models::CreateCreatorCardSetPublishResponseDataSubmitted, game_id: String, set_code: String, draft: crate::models::CreatorCardSetResponseDataDraft) -> CreateCreatorCardSetPublishResponseData {
+    pub fn new(id: String, name: String, updated_at: String, check: crate::models::CreatorCardSetResponseDataCheck, submitted: crate::models::CreateCreatorCardGamePublishResponseDataSubmitted, game_id: String, set_code: String, draft: crate::models::CreatorCardSetResponseDataDraft) -> CreateCreatorCardSetPublishResponseData {
         CreateCreatorCardSetPublishResponseData {
             id,
             name,

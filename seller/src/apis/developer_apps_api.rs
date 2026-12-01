@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,192 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_developer_app`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppParams {
+    pub create_developer_app_request: crate::models::CreateDeveloperAppRequest
+}
+
+/// struct for passing parameters to the method [`create_developer_app_certification_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppCertificationSubmitParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_certification_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppCertificationWithdrawParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_client_version`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppClientVersionParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_client_version_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppClientVersionRunParams {
+    pub app_id: String,
+    pub version_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_conformance_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppConformanceRunParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_conformance_run_abort`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppConformanceRunAbortParams {
+    pub app_id: String,
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_verification_check_domain`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppVerificationCheckDomainParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_verification_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppVerificationSubmitParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`create_developer_app_verification_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDeveloperAppVerificationWithdrawParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_certification`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppCertificationParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_client_version`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppClientVersionParams {
+    pub app_id: String,
+    pub version_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_conformance_run`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppConformanceRunParams {
+    pub app_id: String,
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_health`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppHealthParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppProfileParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_review`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppReviewParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`get_developer_app_verification`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDeveloperAppVerificationParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`list_developer_app_client_versions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDeveloperAppClientVersionsParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`list_developer_app_conformance_runs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDeveloperAppConformanceRunsParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`list_developer_apps`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDeveloperAppsParams {
+    pub storefront_id: Option<String>,
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub page: Option<i32>,
+    pub page_size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_developer_app`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppParams {
+    pub app_id: String,
+    pub update_developer_app_request: crate::models::UpdateDeveloperAppRequest
+}
+
+/// struct for passing parameters to the method [`update_developer_app_certification`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppCertificationParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`update_developer_app_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppListingParams {
+    pub app_id: String,
+    pub update_developer_app_listing_request: Option<crate::models::UpdateDeveloperAppListingRequest>
+}
+
+/// struct for passing parameters to the method [`update_developer_app_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppProfileParams {
+    pub app_id: String
+}
+
+/// struct for passing parameters to the method [`update_developer_app_store`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppStoreParams {
+    pub app_id: String,
+    pub update_developer_app_store_request: crate::models::UpdateDeveloperAppStoreRequest
+}
+
+/// struct for passing parameters to the method [`update_developer_app_verification`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDeveloperAppVerificationParams {
+    pub app_id: String
+}
+
+
+/// struct for typed errors of method [`create_developer_app`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDeveloperAppError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`create_developer_app_certification_submit`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -123,6 +309,19 @@ pub enum CreateDeveloperAppVerificationSubmitError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateDeveloperAppVerificationWithdrawError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_developer_app`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDeveloperAppError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -249,6 +448,32 @@ pub enum ListDeveloperAppConformanceRunsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_developer_apps`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDeveloperAppsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_developer_app`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDeveloperAppError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_developer_app_certification`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -288,6 +513,19 @@ pub enum UpdateDeveloperAppProfileError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_developer_app_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDeveloperAppStoreError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_developer_app_verification`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -302,8 +540,47 @@ pub enum UpdateDeveloperAppVerificationError {
 }
 
 
-pub async fn create_developer_app_certification_submit(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppCertificationResponse, Error<CreateDeveloperAppCertificationSubmitError>> {
+pub async fn create_developer_app(configuration: &configuration::Configuration, params: CreateDeveloperAppParams) -> Result<crate::models::CreateDeveloperAppResponse, Error<CreateDeveloperAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_developer_app_request = params.create_developer_app_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/developer/apps", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_developer_app_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDeveloperAppError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_developer_app_certification_submit(configuration: &configuration::Configuration, params: CreateDeveloperAppCertificationSubmitParams) -> Result<crate::models::DeveloperAppCertificationResponse, Error<CreateDeveloperAppCertificationSubmitError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -332,8 +609,12 @@ pub async fn create_developer_app_certification_submit(configuration: &configura
     }
 }
 
-pub async fn create_developer_app_certification_withdraw(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppCertificationResponse, Error<CreateDeveloperAppCertificationWithdrawError>> {
+pub async fn create_developer_app_certification_withdraw(configuration: &configuration::Configuration, params: CreateDeveloperAppCertificationWithdrawParams) -> Result<crate::models::DeveloperAppCertificationResponse, Error<CreateDeveloperAppCertificationWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -362,8 +643,12 @@ pub async fn create_developer_app_certification_withdraw(configuration: &configu
     }
 }
 
-pub async fn create_developer_app_client_version(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::CreateDeveloperAppClientVersionResponse, Error<CreateDeveloperAppClientVersionError>> {
+pub async fn create_developer_app_client_version(configuration: &configuration::Configuration, params: CreateDeveloperAppClientVersionParams) -> Result<crate::models::CreateDeveloperAppClientVersionResponse, Error<CreateDeveloperAppClientVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -392,8 +677,13 @@ pub async fn create_developer_app_client_version(configuration: &configuration::
     }
 }
 
-pub async fn create_developer_app_client_version_run(configuration: &configuration::Configuration, app_id: &str, version_id: &str) -> Result<crate::models::CreateDeveloperAppClientVersionResponse, Error<CreateDeveloperAppClientVersionRunError>> {
+pub async fn create_developer_app_client_version_run(configuration: &configuration::Configuration, params: CreateDeveloperAppClientVersionRunParams) -> Result<crate::models::CreateDeveloperAppClientVersionResponse, Error<CreateDeveloperAppClientVersionRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let version_id = params.version_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -422,8 +712,12 @@ pub async fn create_developer_app_client_version_run(configuration: &configurati
     }
 }
 
-pub async fn create_developer_app_conformance_run(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppConformanceRunResponse, Error<CreateDeveloperAppConformanceRunError>> {
+pub async fn create_developer_app_conformance_run(configuration: &configuration::Configuration, params: CreateDeveloperAppConformanceRunParams) -> Result<crate::models::GetDeveloperAppConformanceRunResponse, Error<CreateDeveloperAppConformanceRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -452,8 +746,13 @@ pub async fn create_developer_app_conformance_run(configuration: &configuration:
     }
 }
 
-pub async fn create_developer_app_conformance_run_abort(configuration: &configuration::Configuration, app_id: &str, run_id: &str) -> Result<crate::models::CreateDeveloperAppConformanceRunAbortResponse, Error<CreateDeveloperAppConformanceRunAbortError>> {
+pub async fn create_developer_app_conformance_run_abort(configuration: &configuration::Configuration, params: CreateDeveloperAppConformanceRunAbortParams) -> Result<crate::models::CreateDeveloperAppConformanceRunAbortResponse, Error<CreateDeveloperAppConformanceRunAbortError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -482,8 +781,12 @@ pub async fn create_developer_app_conformance_run_abort(configuration: &configur
     }
 }
 
-pub async fn create_developer_app_verification_check_domain(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationCheckDomainError>> {
+pub async fn create_developer_app_verification_check_domain(configuration: &configuration::Configuration, params: CreateDeveloperAppVerificationCheckDomainParams) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationCheckDomainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -512,8 +815,12 @@ pub async fn create_developer_app_verification_check_domain(configuration: &conf
     }
 }
 
-pub async fn create_developer_app_verification_submit(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationSubmitError>> {
+pub async fn create_developer_app_verification_submit(configuration: &configuration::Configuration, params: CreateDeveloperAppVerificationSubmitParams) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -542,8 +849,12 @@ pub async fn create_developer_app_verification_submit(configuration: &configurat
     }
 }
 
-pub async fn create_developer_app_verification_withdraw(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationWithdrawError>> {
+pub async fn create_developer_app_verification_withdraw(configuration: &configuration::Configuration, params: CreateDeveloperAppVerificationWithdrawParams) -> Result<crate::models::DeveloperAppVerificationResponse, Error<CreateDeveloperAppVerificationWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -572,8 +883,46 @@ pub async fn create_developer_app_verification_withdraw(configuration: &configur
     }
 }
 
-pub async fn get_developer_app_certification(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppCertificationResponse, Error<GetDeveloperAppCertificationError>> {
+pub async fn get_developer_app(configuration: &configuration::Configuration, params: GetDeveloperAppParams) -> Result<crate::models::GetDeveloperAppResponse, Error<GetDeveloperAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/developer/apps/{appId}", local_var_configuration.base_path, appId=crate::apis::urlencode(app_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDeveloperAppError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_developer_app_certification(configuration: &configuration::Configuration, params: GetDeveloperAppCertificationParams) -> Result<crate::models::GetDeveloperAppCertificationResponse, Error<GetDeveloperAppCertificationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -602,8 +951,13 @@ pub async fn get_developer_app_certification(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_developer_app_client_version(configuration: &configuration::Configuration, app_id: &str, version_id: &str) -> Result<crate::models::GetDeveloperAppClientVersionResponse, Error<GetDeveloperAppClientVersionError>> {
+pub async fn get_developer_app_client_version(configuration: &configuration::Configuration, params: GetDeveloperAppClientVersionParams) -> Result<crate::models::GetDeveloperAppClientVersionResponse, Error<GetDeveloperAppClientVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let version_id = params.version_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -632,8 +986,13 @@ pub async fn get_developer_app_client_version(configuration: &configuration::Con
     }
 }
 
-pub async fn get_developer_app_conformance_run(configuration: &configuration::Configuration, app_id: &str, run_id: &str) -> Result<crate::models::GetDeveloperAppConformanceRunResponse, Error<GetDeveloperAppConformanceRunError>> {
+pub async fn get_developer_app_conformance_run(configuration: &configuration::Configuration, params: GetDeveloperAppConformanceRunParams) -> Result<crate::models::GetDeveloperAppConformanceRunResponse, Error<GetDeveloperAppConformanceRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -662,8 +1021,12 @@ pub async fn get_developer_app_conformance_run(configuration: &configuration::Co
     }
 }
 
-pub async fn get_developer_app_health(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppHealthResponse, Error<GetDeveloperAppHealthError>> {
+pub async fn get_developer_app_health(configuration: &configuration::Configuration, params: GetDeveloperAppHealthParams) -> Result<crate::models::GetDeveloperAppHealthResponse, Error<GetDeveloperAppHealthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -692,8 +1055,12 @@ pub async fn get_developer_app_health(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_developer_app_profile(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppProfileResponse, Error<GetDeveloperAppProfileError>> {
+pub async fn get_developer_app_profile(configuration: &configuration::Configuration, params: GetDeveloperAppProfileParams) -> Result<crate::models::GetDeveloperAppProfileResponse, Error<GetDeveloperAppProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -722,8 +1089,12 @@ pub async fn get_developer_app_profile(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_developer_app_review(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppReviewResponse, Error<GetDeveloperAppReviewError>> {
+pub async fn get_developer_app_review(configuration: &configuration::Configuration, params: GetDeveloperAppReviewParams) -> Result<crate::models::GetDeveloperAppReviewResponse, Error<GetDeveloperAppReviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -752,8 +1123,12 @@ pub async fn get_developer_app_review(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_developer_app_verification(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::GetDeveloperAppVerificationResponse, Error<GetDeveloperAppVerificationError>> {
+pub async fn get_developer_app_verification(configuration: &configuration::Configuration, params: GetDeveloperAppVerificationParams) -> Result<crate::models::GetDeveloperAppVerificationResponse, Error<GetDeveloperAppVerificationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -782,8 +1157,12 @@ pub async fn get_developer_app_verification(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_developer_app_client_versions(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::ListDeveloperAppClientVersionsResponse, Error<ListDeveloperAppClientVersionsError>> {
+pub async fn list_developer_app_client_versions(configuration: &configuration::Configuration, params: ListDeveloperAppClientVersionsParams) -> Result<crate::models::ListDeveloperAppClientVersionsResponse, Error<ListDeveloperAppClientVersionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -812,8 +1191,12 @@ pub async fn list_developer_app_client_versions(configuration: &configuration::C
     }
 }
 
-pub async fn list_developer_app_conformance_runs(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::ListDeveloperAppConformanceRunsResponse, Error<ListDeveloperAppConformanceRunsError>> {
+pub async fn list_developer_app_conformance_runs(configuration: &configuration::Configuration, params: ListDeveloperAppConformanceRunsParams) -> Result<crate::models::ListDeveloperAppConformanceRunsResponse, Error<ListDeveloperAppConformanceRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -842,8 +1225,101 @@ pub async fn list_developer_app_conformance_runs(configuration: &configuration::
     }
 }
 
-pub async fn update_developer_app_certification(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppCertificationResponse, Error<UpdateDeveloperAppCertificationError>> {
+pub async fn list_developer_apps(configuration: &configuration::Configuration, params: ListDeveloperAppsParams) -> Result<crate::models::ListDeveloperAppsResponse, Error<ListDeveloperAppsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let storefront_id = params.storefront_id;
+    let q = params.q;
+    let status = params.status;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/developer/apps", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = storefront_id {
+        local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListDeveloperAppsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_developer_app(configuration: &configuration::Configuration, params: UpdateDeveloperAppParams) -> Result<crate::models::UpdateDeveloperAppResponse, Error<UpdateDeveloperAppError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let update_developer_app_request = params.update_developer_app_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/developer/apps/{appId}", local_var_configuration.base_path, appId=crate::apis::urlencode(app_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_developer_app_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateDeveloperAppError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_developer_app_certification(configuration: &configuration::Configuration, params: UpdateDeveloperAppCertificationParams) -> Result<crate::models::DeveloperAppCertificationResponse, Error<UpdateDeveloperAppCertificationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -872,8 +1348,13 @@ pub async fn update_developer_app_certification(configuration: &configuration::C
     }
 }
 
-pub async fn update_developer_app_listing(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::UpdateDeveloperAppListingResponse, Error<UpdateDeveloperAppListingError>> {
+pub async fn update_developer_app_listing(configuration: &configuration::Configuration, params: UpdateDeveloperAppListingParams) -> Result<crate::models::UpdateDeveloperAppListingResponse, Error<UpdateDeveloperAppListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let update_developer_app_listing_request = params.update_developer_app_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -886,6 +1367,7 @@ pub async fn update_developer_app_listing(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_developer_app_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -902,8 +1384,12 @@ pub async fn update_developer_app_listing(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_developer_app_profile(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::UpdateDeveloperAppProfileResponse, Error<UpdateDeveloperAppProfileError>> {
+pub async fn update_developer_app_profile(configuration: &configuration::Configuration, params: UpdateDeveloperAppProfileParams) -> Result<crate::models::UpdateDeveloperAppProfileResponse, Error<UpdateDeveloperAppProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -932,8 +1418,48 @@ pub async fn update_developer_app_profile(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_developer_app_verification(configuration: &configuration::Configuration, app_id: &str) -> Result<crate::models::DeveloperAppVerificationResponse, Error<UpdateDeveloperAppVerificationError>> {
+pub async fn update_developer_app_store(configuration: &configuration::Configuration, params: UpdateDeveloperAppStoreParams) -> Result<crate::models::UpdateDeveloperAppStoreResponse, Error<UpdateDeveloperAppStoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+    let update_developer_app_store_request = params.update_developer_app_store_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/developer/apps/{appId}/store", local_var_configuration.base_path, appId=crate::apis::urlencode(app_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_developer_app_store_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateDeveloperAppStoreError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_developer_app_verification(configuration: &configuration::Configuration, params: UpdateDeveloperAppVerificationParams) -> Result<crate::models::DeveloperAppVerificationResponse, Error<UpdateDeveloperAppVerificationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 

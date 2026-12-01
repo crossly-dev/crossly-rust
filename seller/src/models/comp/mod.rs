@@ -1,0 +1,12 @@
+pub mod create_comp_watchlist_request;
+pub use self::create_comp_watchlist_request::CreateCompWatchlistRequest;
+pub mod create_comp_watchlist_scrape_response;
+pub use self::create_comp_watchlist_scrape_response::CreateCompWatchlistScrapeResponse;
+pub mod list_comp_watchlist_recent_item;
+pub use self::list_comp_watchlist_recent_item::ListCompWatchlistRecentItem;
+pub mod list_comp_watchlist_recent_response;
+pub use self::list_comp_watchlist_recent_response::ListCompWatchlistRecentResponse;
+pub mod list_comp_watchlists_item;
+pub use self::list_comp_watchlists_item::ListCompWatchlistsItem;
+pub mod list_comp_watchlists_response;
+pub use self::list_comp_watchlists_response::ListCompWatchlistsResponse;

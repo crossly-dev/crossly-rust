@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,12 +43,16 @@ impl ListDetectedEventEventsItemPlan {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Action {
-    #[serde(rename = "ignore")]
-    Ignore,
+    #[serde(rename = "share")]
+    Share,
     #[serde(rename = "relist")]
     Relist,
+    #[serde(rename = "ignore")]
+    Ignore,
     #[serde(rename = "cancel_order")]
     CancelOrder,
+    #[serde(rename = "notify")]
+    Notify,
     #[serde(rename = "ask")]
     Ask,
     #[serde(rename = "record_sale")]
@@ -95,8 +99,6 @@ pub enum Action {
     MarkEnded,
     #[serde(rename = "record_platform_change")]
     RecordPlatformChange,
-    #[serde(rename = "share")]
-    Share,
     #[serde(rename = "apply_order_event")]
     ApplyOrderEvent,
     #[serde(rename = "accept_cancel_request")]
@@ -133,8 +135,6 @@ pub enum Action {
     FireAutomation,
     #[serde(rename = "outbound_webhook")]
     OutboundWebhook,
-    #[serde(rename = "notify")]
-    Notify,
     #[serde(rename = "confirm_job")]
     ConfirmJob,
     #[serde(rename = "log_only")]
@@ -143,18 +143,18 @@ pub enum Action {
 
 impl Default for Action {
     fn default() -> Action {
-        Self::Ignore
+        Self::Share
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Verb {
+    #[serde(rename = "relist")]
+    relist,
     #[serde(rename = "delist")]
     delist,
     #[serde(rename = "update")]
     update,
-    #[serde(rename = "relist")]
-    relist,
     #[serde(rename = "ask")]
     ask,
     #[serde(rename = "end")]
@@ -167,7 +167,7 @@ pub enum Verb {
 
 impl Default for Verb {
     fn default() -> Verb {
-        Self::delist
+        Self::relist
     }
 }
 /// 

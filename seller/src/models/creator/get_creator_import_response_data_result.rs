@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,22 +13,22 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetCreatorImportResponseDataResult {
+    #[serde(rename = "ok")]
+    pub ok: bool,
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<Format>,
     #[serde(rename = "issues")]
     pub issues: Vec<crate::models::GetCreatorImportResponseDataResultIssues>,
-    #[serde(rename = "ok")]
-    pub ok: bool,
     #[serde(rename = "preview")]
     pub preview: Vec<crate::models::GetCreatorImportResponseDataResultPreview>,
 }
 
 impl GetCreatorImportResponseDataResult {
-    pub fn new(issues: Vec<crate::models::GetCreatorImportResponseDataResultIssues>, ok: bool, preview: Vec<crate::models::GetCreatorImportResponseDataResultPreview>) -> GetCreatorImportResponseDataResult {
+    pub fn new(ok: bool, issues: Vec<crate::models::GetCreatorImportResponseDataResultIssues>, preview: Vec<crate::models::GetCreatorImportResponseDataResultPreview>) -> GetCreatorImportResponseDataResult {
         GetCreatorImportResponseDataResult {
+            ok,
             format: None,
             issues,
-            ok,
             preview,
         }
     }
@@ -47,6 +47,8 @@ pub enum Format {
     Decor,
     #[serde(rename = "interactive")]
     Interactive,
+    #[serde(rename = "card_game")]
+    CardGame,
 }
 
 impl Default for Format {

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,37 +13,116 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct ListAuthSessionsItem {
-    #[serde(rename = "isCurrent")]
-    pub is_current: bool,
-    #[serde(rename = "id")]
-    pub id: String,
     #[serde(rename = "userAgent", skip_serializing_if = "Option::is_none")]
     pub user_agent: Option<String>,
-    #[serde(rename = "ipAddress", skip_serializing_if = "Option::is_none")]
-    pub ip_address: Option<String>,
     #[serde(rename = "ipCountry", skip_serializing_if = "Option::is_none")]
     pub ip_country: Option<String>,
-    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    /// = lastActiveAt (the v1 name since before Atlas).
     #[serde(rename = "lastUsedAt", skip_serializing_if = "Option::is_none")]
     pub last_used_at: Option<String>,
+    /// 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+    #[serde(rename = "source")]
+    pub source: Source,
+    #[serde(rename = "status")]
+    pub status: Status,
+    #[serde(rename = "deviceType")]
+    pub device_type: DeviceType,
+    #[serde(rename = "id")]
+    pub id: String,
+    /// \"Chrome on macOS\".
+    #[serde(rename = "device")]
+    pub device: String,
+    #[serde(rename = "ipAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    /// \"New Brunswick, US\".
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(rename = "lastActiveAt", skip_serializing_if = "Option::is_none")]
+    pub last_active_at: Option<String>,
     #[serde(rename = "expiresAt", skip_serializing_if = "Option::is_none")]
     pub expires_at: Option<String>,
+    /// The session making the call (cookie or bearer: Atlas marks exactly one).
+    #[serde(rename = "isCurrent")]
+    pub is_current: bool,
+    /// How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.
+    #[serde(rename = "signedInWith", skip_serializing_if = "Option::is_none")]
+    pub signed_in_with: Option<String>,
+    /// A second step was proven at sign-in (or by a later step-up).
+    #[serde(rename = "twoStep")]
+    pub two_step: bool,
 }
 
 impl ListAuthSessionsItem {
-    pub fn new(is_current: bool, id: String) -> ListAuthSessionsItem {
+    pub fn new(source: Source, status: Status, device_type: DeviceType, id: String, device: String, is_current: bool, two_step: bool) -> ListAuthSessionsItem {
         ListAuthSessionsItem {
-            is_current,
-            id,
             user_agent: None,
-            ip_address: None,
             ip_country: None,
-            created_at: None,
             last_used_at: None,
+            source,
+            status,
+            device_type,
+            id,
+            device,
+            ip_address: None,
+            location: None,
+            created_at: None,
+            last_active_at: None,
             expires_at: None,
+            is_current,
+            signed_in_with: None,
+            two_step,
         }
     }
 }
 
+/// 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Source {
+    #[serde(rename = "atlas")]
+    Atlas,
+    #[serde(rename = "legacy")]
+    Legacy,
+}
+
+impl Default for Source {
+    fn default() -> Source {
+        Self::Atlas
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Status {
+    #[serde(rename = "active")]
+    Active,
+    #[serde(rename = "expired")]
+    Expired,
+}
+
+impl Default for Status {
+    fn default() -> Status {
+        Self::Active
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum DeviceType {
+    #[serde(rename = "desktop")]
+    Desktop,
+    #[serde(rename = "mobile")]
+    Mobile,
+    #[serde(rename = "tablet")]
+    Tablet,
+    #[serde(rename = "app")]
+    App,
+    #[serde(rename = "unknown")]
+    Unknown,
+}
+
+impl Default for DeviceType {
+    fn default() -> DeviceType {
+        Self::Desktop
+    }
+}
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,33 +17,33 @@ pub struct ListVaultMarketProEventsItem {
     pub created_at: String,
     #[serde(rename = "userId")]
     pub user_id: String,
+    #[serde(rename = "kind")]
+    pub kind: String,
     #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<f32>,
     #[serde(rename = "orderId")]
     pub order_id: String,
-    #[serde(rename = "kind")]
-    pub kind: String,
+    #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
+    pub detail: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "priceCents", skip_serializing_if = "Option::is_none")]
     pub price_cents: Option<f32>,
     #[serde(rename = "tradeId", skip_serializing_if = "Option::is_none")]
     pub trade_id: Option<String>,
-    #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
-    pub detail: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "seq")]
     pub seq: f32,
 }
 
 impl ListVaultMarketProEventsItem {
-    pub fn new(created_at: String, user_id: String, order_id: String, kind: String, seq: f32) -> ListVaultMarketProEventsItem {
+    pub fn new(created_at: String, user_id: String, kind: String, order_id: String, seq: f32) -> ListVaultMarketProEventsItem {
         ListVaultMarketProEventsItem {
             created_at,
             user_id,
+            kind,
             quantity: None,
             order_id,
-            kind,
+            detail: None,
             price_cents: None,
             trade_id: None,
-            detail: None,
             seq,
         }
     }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,12 +19,12 @@ pub struct UpdateRentalOfferResponseData {
     pub created_at: String,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "quantity")]
     pub quantity: f32,
     #[serde(rename = "platformListingId")]
     pub platform_listing_id: String,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "options")]
     pub options: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "sellerUserId")]
@@ -57,9 +57,9 @@ impl UpdateRentalOfferResponseData {
             active,
             created_at,
             updated_at,
+            storefront_id: None,
             quantity,
             platform_listing_id,
-            storefront_id: None,
             options,
             seller_user_id,
             deposit_cents,

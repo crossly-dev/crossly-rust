@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,97 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_policy_return_received`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePolicyReturnReceivedParams {
+    pub id: String,
+    pub create_policy_return_received_request: Option<crate::models::CreatePolicyReturnReceivedRequest>
+}
+
+/// struct for passing parameters to the method [`create_return`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReturnParams {
+    pub create_return_request: crate::models::CreateReturnRequest
+}
+
+/// struct for passing parameters to the method [`create_return_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReturnAcceptParams {
+    pub id: String,
+    pub create_return_accept_request: Option<crate::models::CreateReturnAcceptRequest>
+}
+
+/// struct for passing parameters to the method [`create_return_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReturnDeclineParams {
+    pub id: String,
+    pub create_return_decline_request: crate::models::CreateReturnDeclineRequest
+}
+
+/// struct for passing parameters to the method [`create_return_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReturnLabelParams {
+    pub id: String,
+    pub create_return_label_request: Option<crate::models::CreateReturnLabelRequest>
+}
+
+/// struct for passing parameters to the method [`create_return_label_send`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReturnLabelSendParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_return`]
+#[derive(Clone, Debug, Default)]
+pub struct GetReturnParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_return_back_to_selling`]
+#[derive(Clone, Debug, Default)]
+pub struct GetReturnBackToSellingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_return_refund_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetReturnRefundQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_policy_returns`]
+#[derive(Clone, Debug, Default)]
+pub struct ListPolicyReturnsParams {
+    pub order_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_returns`]
+#[derive(Clone, Debug, Default)]
+pub struct ListReturnsParams {
+    /// 'open' (requested … inspected), 'closed' (restocked, damaged, resold, cancelled) or one exact status.
+    pub status: Option<String>,
+    /// 'request': the open buyer return requests from the Crossly marketplace instead of your return records.
+    pub source: Option<String>,
+    pub page: Option<i32>,
+    /// Page size, at most 100.
+    pub limit: Option<i32>,
+    /// Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    pub assignee: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_return`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateReturnParams {
+    pub id: String,
+    pub update_return_request: crate::models::UpdateReturnRequest
+}
+
+/// struct for passing parameters to the method [`update_return_assignee_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateReturnAssigneeByIdParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_policy_return_received`]
@@ -67,10 +158,62 @@ pub enum CreateReturnDeclineError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_return_label`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateReturnLabelError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_return_label_send`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateReturnLabelSendError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_return`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetReturnError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_return_back_to_selling`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetReturnBackToSellingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_return_refund_quote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetReturnRefundQuoteError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -119,9 +262,40 @@ pub enum UpdateReturnError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_return_assignee`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateReturnAssigneeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_policy_return_received(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatePolicyReturnReceivedResponse, Error<CreatePolicyReturnReceivedError>> {
+/// struct for typed errors of method [`update_return_assignee_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateReturnAssigneeByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+pub async fn create_policy_return_received(configuration: &configuration::Configuration, params: CreatePolicyReturnReceivedParams) -> Result<crate::models::CreatePolicyReturnReceivedResponse, Error<CreatePolicyReturnReceivedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_policy_return_received_request = params.create_policy_return_received_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -134,6 +308,7 @@ pub async fn create_policy_return_received(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_policy_return_received_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -150,8 +325,12 @@ pub async fn create_policy_return_received(configuration: &configuration::Config
     }
 }
 
-pub async fn create_return(configuration: &configuration::Configuration, ) -> Result<crate::models::GetReturnResponse, Error<CreateReturnError>> {
+pub async fn create_return(configuration: &configuration::Configuration, params: CreateReturnParams) -> Result<crate::models::GetReturnResponse, Error<CreateReturnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_return_request = params.create_return_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -164,6 +343,7 @@ pub async fn create_return(configuration: &configuration::Configuration, ) -> Re
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_return_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -180,8 +360,13 @@ pub async fn create_return(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn create_return_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateReturnAcceptResponse, Error<CreateReturnAcceptError>> {
+pub async fn create_return_accept(configuration: &configuration::Configuration, params: CreateReturnAcceptParams) -> Result<crate::models::CreateReturnAcceptResponse, Error<CreateReturnAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_return_accept_request = params.create_return_accept_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -194,6 +379,7 @@ pub async fn create_return_accept(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_return_accept_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -210,8 +396,13 @@ pub async fn create_return_accept(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_return_decline(configuration: &configuration::Configuration, id: &str, create_return_decline_request: crate::models::CreateReturnDeclineRequest) -> Result<crate::models::ListReturnsItem, Error<CreateReturnDeclineError>> {
+pub async fn create_return_decline(configuration: &configuration::Configuration, params: CreateReturnDeclineParams) -> Result<crate::models::ListReturnsItem, Error<CreateReturnDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_return_decline_request = params.create_return_decline_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -241,8 +432,82 @@ pub async fn create_return_decline(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_return(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetReturnResponse, Error<GetReturnError>> {
+pub async fn create_return_label(configuration: &configuration::Configuration, params: CreateReturnLabelParams) -> Result<crate::models::CreateReturnLabelResponse, Error<CreateReturnLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_return_label_request = params.create_return_label_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/{id}/label", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_return_label_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateReturnLabelError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_return_label_send(configuration: &configuration::Configuration, params: CreateReturnLabelSendParams) -> Result<crate::models::CreateReturnLabelResponse, Error<CreateReturnLabelSendError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/{id}/label/send", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateReturnLabelSendError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_return(configuration: &configuration::Configuration, params: GetReturnParams) -> Result<crate::models::GetReturnResponse, Error<GetReturnError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -271,14 +536,89 @@ pub async fn get_return(configuration: &configuration::Configuration, id: &str) 
     }
 }
 
-pub async fn list_policy_returns(configuration: &configuration::Configuration, ) -> Result<crate::models::ListPolicyReturnsResponse, Error<ListPolicyReturnsError>> {
+pub async fn get_return_back_to_selling(configuration: &configuration::Configuration, params: GetReturnBackToSellingParams) -> Result<crate::models::GetReturnBackToSellingResponse, Error<GetReturnBackToSellingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/{id}/back-to-selling", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetReturnBackToSellingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_return_refund_quote(configuration: &configuration::Configuration, params: GetReturnRefundQuoteParams) -> Result<crate::models::GetReturnRefundQuoteResponse, Error<GetReturnRefundQuoteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/{id}/refund-quote", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetReturnRefundQuoteError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_policy_returns(configuration: &configuration::Configuration, params: ListPolicyReturnsParams) -> Result<crate::models::ListPolicyReturnsResponse, Error<ListPolicyReturnsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_id = params.order_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/policy-returns", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = order_id {
+        local_var_req_builder = local_var_req_builder.query(&[("orderId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -301,14 +641,37 @@ pub async fn list_policy_returns(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_returns(configuration: &configuration::Configuration, ) -> Result<crate::models::ListReturnsResponse, Error<ListReturnsError>> {
+pub async fn list_returns(configuration: &configuration::Configuration, params: ListReturnsParams) -> Result<crate::models::ListReturnsResponse, Error<ListReturnsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let source = params.source;
+    let page = params.page;
+    let limit = params.limit;
+    let assignee = params.assignee;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/returns", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = source {
+        local_var_req_builder = local_var_req_builder.query(&[("source", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -331,12 +694,51 @@ pub async fn list_returns(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn update_return(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetReturnResponse, Error<UpdateReturnError>> {
+pub async fn update_return(configuration: &configuration::Configuration, params: UpdateReturnParams) -> Result<crate::models::GetReturnResponse, Error<UpdateReturnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_return_request = params.update_return_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/returns/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_return_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateReturnError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_return_assignee(configuration: &configuration::Configuration) -> Result<crate::models::UpdateOrderAssigneeResponse, Error<UpdateReturnAssigneeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/assignee", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -355,7 +757,41 @@ pub async fn update_return(configuration: &configuration::Configuration, id: &st
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<UpdateReturnError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<UpdateReturnAssigneeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_return_assignee_by_id(configuration: &configuration::Configuration, params: UpdateReturnAssigneeByIdParams) -> Result<crate::models::UpdateOrderAssigneeByIdResponse, Error<UpdateReturnAssigneeByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/returns/{id}/assignee", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateReturnAssigneeByIdError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

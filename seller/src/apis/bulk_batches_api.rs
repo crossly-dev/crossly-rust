@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,72 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_bulk_batch_identify`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBulkBatchIdentifyParams {
+    pub id: String,
+    pub create_bulk_batch_identify_request: Option<crate::models::CreateBulkBatchIdentifyRequest>
+}
+
+/// struct for passing parameters to the method [`create_bulk_batch_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBulkBatchItemParams {
+    pub id: String,
+    pub create_bulk_batch_item_request: crate::models::CreateBulkBatchItemRequest
+}
+
+/// struct for passing parameters to the method [`create_bulk_batch_item_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBulkBatchItemBulkParams {
+    pub id: String,
+    pub create_bulk_batch_item_bulk_request: crate::models::CreateBulkBatchItemBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_bulk_batch_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBulkBatchPublishParams {
+    pub id: String,
+    pub create_bulk_batch_publish_request: Option<crate::models::CreateBulkBatchPublishRequest>
+}
+
+/// struct for passing parameters to the method [`delete_bulk_batch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBulkBatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_bulk_batch_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBulkBatchItemParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_bulk_batch`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBulkBatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_bulk_batches`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBulkBatchesParams {
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_bulk_batch`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBulkBatchParams {
+    pub id: String,
+    pub update_bulk_batch_request: crate::models::UpdateBulkBatchRequest
+}
+
+/// struct for passing parameters to the method [`update_bulk_batch_item`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBulkBatchItemParams {
+    pub id: String,
+    pub update_bulk_batch_item_request: crate::models::UpdateBulkBatchItemRequest
+}
 
 
 /// struct for typed errors of method [`create_bulk_batch`]
@@ -159,8 +225,11 @@ pub enum UpdateBulkBatchItemError {
 }
 
 
-pub async fn create_bulk_batch(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBulkBatchesItem, Error<CreateBulkBatchError>> {
+pub async fn create_bulk_batch(configuration: &configuration::Configuration) -> Result<crate::models::ListBulkBatchesItem, Error<CreateBulkBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -189,8 +258,13 @@ pub async fn create_bulk_batch(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_bulk_batch_identify(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBulkBatchIdentifyResponse, Error<CreateBulkBatchIdentifyError>> {
+pub async fn create_bulk_batch_identify(configuration: &configuration::Configuration, params: CreateBulkBatchIdentifyParams) -> Result<crate::models::CreateBulkBatchIdentifyResponse, Error<CreateBulkBatchIdentifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_bulk_batch_identify_request = params.create_bulk_batch_identify_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -203,6 +277,7 @@ pub async fn create_bulk_batch_identify(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_bulk_batch_identify_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -219,8 +294,13 @@ pub async fn create_bulk_batch_identify(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_bulk_batch_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBulkBatchItemResponse, Error<CreateBulkBatchItemError>> {
+pub async fn create_bulk_batch_item(configuration: &configuration::Configuration, params: CreateBulkBatchItemParams) -> Result<crate::models::CreateBulkBatchItemResponse, Error<CreateBulkBatchItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_bulk_batch_item_request = params.create_bulk_batch_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -233,6 +313,7 @@ pub async fn create_bulk_batch_item(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_bulk_batch_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -249,8 +330,13 @@ pub async fn create_bulk_batch_item(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_bulk_batch_item_bulk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdatedResponse, Error<CreateBulkBatchItemBulkError>> {
+pub async fn create_bulk_batch_item_bulk(configuration: &configuration::Configuration, params: CreateBulkBatchItemBulkParams) -> Result<crate::models::UpdatedResponse, Error<CreateBulkBatchItemBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_bulk_batch_item_bulk_request = params.create_bulk_batch_item_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -263,6 +349,7 @@ pub async fn create_bulk_batch_item_bulk(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_bulk_batch_item_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -279,8 +366,13 @@ pub async fn create_bulk_batch_item_bulk(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_bulk_batch_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBulkBatchPublishResponse, Error<CreateBulkBatchPublishError>> {
+pub async fn create_bulk_batch_publish(configuration: &configuration::Configuration, params: CreateBulkBatchPublishParams) -> Result<crate::models::CreateBulkBatchPublishResponse, Error<CreateBulkBatchPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_bulk_batch_publish_request = params.create_bulk_batch_publish_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -293,6 +385,7 @@ pub async fn create_bulk_batch_publish(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_bulk_batch_publish_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -309,8 +402,12 @@ pub async fn create_bulk_batch_publish(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_bulk_batch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteBulkBatchError>> {
+pub async fn delete_bulk_batch(configuration: &configuration::Configuration, params: DeleteBulkBatchParams) -> Result<crate::models::OkResponse, Error<DeleteBulkBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -339,8 +436,12 @@ pub async fn delete_bulk_batch(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn delete_bulk_batch_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteBulkBatchItemError>> {
+pub async fn delete_bulk_batch_item(configuration: &configuration::Configuration, params: DeleteBulkBatchItemParams) -> Result<crate::models::OkResponse, Error<DeleteBulkBatchItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -369,8 +470,12 @@ pub async fn delete_bulk_batch_item(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_bulk_batch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBulkBatchResponse, Error<GetBulkBatchError>> {
+pub async fn get_bulk_batch(configuration: &configuration::Configuration, params: GetBulkBatchParams) -> Result<crate::models::GetBulkBatchResponse, Error<GetBulkBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -399,8 +504,12 @@ pub async fn get_bulk_batch(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn list_bulk_batches(configuration: &configuration::Configuration, limit: Option<i32>) -> Result<crate::models::ListBulkBatchesResponse, Error<ListBulkBatchesError>> {
+pub async fn list_bulk_batches(configuration: &configuration::Configuration, params: ListBulkBatchesParams) -> Result<crate::models::ListBulkBatchesResponse, Error<ListBulkBatchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -432,8 +541,13 @@ pub async fn list_bulk_batches(configuration: &configuration::Configuration, lim
     }
 }
 
-pub async fn update_bulk_batch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBulkBatchesItem, Error<UpdateBulkBatchError>> {
+pub async fn update_bulk_batch(configuration: &configuration::Configuration, params: UpdateBulkBatchParams) -> Result<crate::models::ListBulkBatchesItem, Error<UpdateBulkBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_bulk_batch_request = params.update_bulk_batch_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -446,6 +560,7 @@ pub async fn update_bulk_batch(configuration: &configuration::Configuration, id:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_bulk_batch_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -462,8 +577,13 @@ pub async fn update_bulk_batch(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn update_bulk_batch_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBulkBatchItemResponse, Error<UpdateBulkBatchItemError>> {
+pub async fn update_bulk_batch_item(configuration: &configuration::Configuration, params: UpdateBulkBatchItemParams) -> Result<crate::models::CreateBulkBatchItemResponse, Error<UpdateBulkBatchItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_bulk_batch_item_request = params.update_bulk_batch_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -476,6 +596,7 @@ pub async fn update_bulk_batch_item(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_bulk_batch_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

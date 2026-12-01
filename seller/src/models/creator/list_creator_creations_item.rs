@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,7 +26,7 @@ pub struct ListCreatorCreationsItem {
     #[serde(rename = "status")]
     pub status: Status,
     #[serde(rename = "collection", skip_serializing_if = "Option::is_none")]
-    pub collection: Option<Box<crate::models::NameObject2>>,
+    pub collection: Option<Box<crate::models::NameObject3>>,
     #[serde(rename = "rail", skip_serializing_if = "Option::is_none")]
     pub rail: Option<Rail>,
     #[serde(rename = "priceCents", skip_serializing_if = "Option::is_none")]
@@ -152,15 +152,15 @@ impl Default for Status {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Rail {
-    #[serde(rename = "cosm")]
-    Cosm,
     #[serde(rename = "cash")]
     Cash,
+    #[serde(rename = "cosm")]
+    Cosm,
 }
 
 impl Default for Rail {
     fn default() -> Rail {
-        Self::Cosm
+        Self::Cash
     }
 }
 

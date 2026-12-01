@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,16 +14,16 @@
 pub enum GetShowroomCatalogResponseDataHoldersFitsItem {
     #[serde(rename = "table")]
     Table,
-    #[serde(rename = "case")]
-    Case,
-    #[serde(rename = "wall")]
-    Wall,
-    #[serde(rename = "shelf")]
-    Shelf,
-    #[serde(rename = "rack")]
-    Rack,
     #[serde(rename = "bin")]
     Bin,
+    #[serde(rename = "case")]
+    Case,
+    #[serde(rename = "shelf")]
+    Shelf,
+    #[serde(rename = "wall")]
+    Wall,
+    #[serde(rename = "rack")]
+    Rack,
 
 }
 
@@ -31,11 +31,11 @@ impl ToString for GetShowroomCatalogResponseDataHoldersFitsItem {
     fn to_string(&self) -> String {
         match self {
             Self::Table => String::from("table"),
-            Self::Case => String::from("case"),
-            Self::Wall => String::from("wall"),
-            Self::Shelf => String::from("shelf"),
-            Self::Rack => String::from("rack"),
             Self::Bin => String::from("bin"),
+            Self::Case => String::from("case"),
+            Self::Shelf => String::from("shelf"),
+            Self::Wall => String::from("wall"),
+            Self::Rack => String::from("rack"),
         }
     }
 }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,147 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_inbox_ai_suggest`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxAiSuggestParams {
+    pub create_inbox_ai_suggest_request: crate::models::CreateInboxAiSuggestRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_canned_response`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxCannedResponseParams {
+    pub create_inbox_canned_response_request: crate::models::CreateInboxCannedResponseRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_conversation_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxConversationBulkParams {
+    pub create_inbox_conversation_bulk_request: crate::models::CreateInboxConversationBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_conversation_bulk_ai_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxConversationBulkAiRespondParams {
+    pub create_inbox_conversation_bulk_ai_respond_request: crate::models::CreateInboxConversationBulkAiRespondRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_conversation_offer_action`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxConversationOfferActionParams {
+    pub id: String,
+    pub create_inbox_conversation_offer_action_request: crate::models::CreateInboxConversationOfferActionRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_message_triage`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxMessageTriageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_inbox_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxOfferParams {
+    pub id: String,
+    pub create_inbox_offer_request: crate::models::CreateInboxOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_reply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxReplyParams {
+    pub id: String,
+    pub body_request: crate::models::BodyRequest
+}
+
+/// struct for passing parameters to the method [`create_inbox_send_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateInboxSendOfferParams {
+    pub id: String,
+    pub create_inbox_send_offer_request: crate::models::CreateInboxSendOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_video_request_answer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVideoRequestAnswerParams {
+    pub id: String,
+    pub create_video_request_answer_request: crate::models::CreateVideoRequestAnswerRequest
+}
+
+/// struct for passing parameters to the method [`create_video_request_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVideoRequestDeclineParams {
+    pub id: String,
+    pub create_video_request_decline_request: Option<crate::models::CreateVideoRequestDeclineRequest>
+}
+
+/// struct for passing parameters to the method [`create_video_request_upload_url`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVideoRequestUploadUrlParams {
+    pub create_funding_invoice_file_request: crate::models::CreateFundingInvoiceFileRequest
+}
+
+/// struct for passing parameters to the method [`delete_inbox_canned_response`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteInboxCannedResponseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inbox`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInboxParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_inbox_conversation_message`]
+#[derive(Clone, Debug, Default)]
+pub struct GetInboxConversationMessageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_inbox`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInboxParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    /// unread | needs_reply (services/inbox/attention.ts). Omit for all.
+    pub filter: Option<String>,
+    /// me (the caller) | none (unassigned) | a user id.
+    pub assignee: Option<String>,
+    /// true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
+    pub snoozed: Option<bool>
+}
+
+/// struct for passing parameters to the method [`list_video_requests`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVideoRequestsParams {
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_inbox_canned_response`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInboxCannedResponseParams {
+    pub id: String,
+    pub update_inbox_canned_response_request: crate::models::UpdateInboxCannedResponseRequest
+}
+
+/// struct for passing parameters to the method [`update_inbox_canned_response_order`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInboxCannedResponseOrderParams {
+    pub update_inbox_canned_response_order_request: crate::models::UpdateInboxCannedResponseOrderRequest
+}
+
+/// struct for passing parameters to the method [`update_inbox_conversation`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInboxConversationParams {
+    pub id: String,
+    pub update_inbox_conversation_request: crate::models::UpdateInboxConversationRequest
+}
+
+/// struct for passing parameters to the method [`update_inbox_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateInboxSettingParams {
+    pub update_inbox_setting_request: crate::models::UpdateInboxSettingRequest
+}
 
 
 /// struct for typed errors of method [`create_inbox_ai_suggest`]
@@ -197,6 +338,19 @@ pub enum GetInboxError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_inbox_assignee`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInboxAssigneeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_inbox_canned_response`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -240,6 +394,19 @@ pub enum GetInboxConversationUnreadCountError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetInboxCountError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_inbox_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetInboxSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -314,9 +481,26 @@ pub enum UpdateInboxConversationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_inbox_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInboxSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_inbox_ai_suggest(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInboxAiSuggestResponse, Error<CreateInboxAiSuggestError>> {
+
+pub async fn create_inbox_ai_suggest(configuration: &configuration::Configuration, params: CreateInboxAiSuggestParams) -> Result<crate::models::CreateInboxAiSuggestResponse, Error<CreateInboxAiSuggestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inbox_ai_suggest_request = params.create_inbox_ai_suggest_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -329,6 +513,7 @@ pub async fn create_inbox_ai_suggest(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_ai_suggest_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -345,8 +530,12 @@ pub async fn create_inbox_ai_suggest(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_inbox_canned_response(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInboxCannedResponseResponse, Error<CreateInboxCannedResponseError>> {
+pub async fn create_inbox_canned_response(configuration: &configuration::Configuration, params: CreateInboxCannedResponseParams) -> Result<crate::models::CreateInboxCannedResponseResponse, Error<CreateInboxCannedResponseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inbox_canned_response_request = params.create_inbox_canned_response_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -359,6 +548,7 @@ pub async fn create_inbox_canned_response(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_canned_response_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -375,8 +565,12 @@ pub async fn create_inbox_canned_response(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_inbox_conversation_bulk(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInboxConversationBulkResponse, Error<CreateInboxConversationBulkError>> {
+pub async fn create_inbox_conversation_bulk(configuration: &configuration::Configuration, params: CreateInboxConversationBulkParams) -> Result<crate::models::CreateInboxConversationBulkResponse, Error<CreateInboxConversationBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inbox_conversation_bulk_request = params.create_inbox_conversation_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -389,6 +583,7 @@ pub async fn create_inbox_conversation_bulk(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_conversation_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -405,8 +600,12 @@ pub async fn create_inbox_conversation_bulk(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_inbox_conversation_bulk_ai_respond(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInboxConversationBulkAiRespondResponse, Error<CreateInboxConversationBulkAiRespondError>> {
+pub async fn create_inbox_conversation_bulk_ai_respond(configuration: &configuration::Configuration, params: CreateInboxConversationBulkAiRespondParams) -> Result<crate::models::CreateInboxConversationBulkAiRespondResponse, Error<CreateInboxConversationBulkAiRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_inbox_conversation_bulk_ai_respond_request = params.create_inbox_conversation_bulk_ai_respond_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -419,6 +618,7 @@ pub async fn create_inbox_conversation_bulk_ai_respond(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_conversation_bulk_ai_respond_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -435,8 +635,13 @@ pub async fn create_inbox_conversation_bulk_ai_respond(configuration: &configura
     }
 }
 
-pub async fn create_inbox_conversation_offer_action(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateInboxConversationResponse, Error<CreateInboxConversationOfferActionError>> {
+pub async fn create_inbox_conversation_offer_action(configuration: &configuration::Configuration, params: CreateInboxConversationOfferActionParams) -> Result<crate::models::UpdateInboxConversationResponse, Error<CreateInboxConversationOfferActionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inbox_conversation_offer_action_request = params.create_inbox_conversation_offer_action_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -449,6 +654,7 @@ pub async fn create_inbox_conversation_offer_action(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_conversation_offer_action_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -465,8 +671,12 @@ pub async fn create_inbox_conversation_offer_action(configuration: &configuratio
     }
 }
 
-pub async fn create_inbox_message_triage(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInboxMessageTriageResponse, Error<CreateInboxMessageTriageError>> {
+pub async fn create_inbox_message_triage(configuration: &configuration::Configuration, params: CreateInboxMessageTriageParams) -> Result<crate::models::CreateInboxMessageTriageResponse, Error<CreateInboxMessageTriageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -495,8 +705,13 @@ pub async fn create_inbox_message_triage(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_inbox_offer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInboxOfferResponse, Error<CreateInboxOfferError>> {
+pub async fn create_inbox_offer(configuration: &configuration::Configuration, params: CreateInboxOfferParams) -> Result<crate::models::CreateInboxOfferResponse, Error<CreateInboxOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inbox_offer_request = params.create_inbox_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -509,6 +724,7 @@ pub async fn create_inbox_offer(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_inbox_offer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -525,8 +741,13 @@ pub async fn create_inbox_offer(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn create_inbox_reply(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInboxReplyResponse, Error<CreateInboxReplyError>> {
+pub async fn create_inbox_reply(configuration: &configuration::Configuration, params: CreateInboxReplyParams) -> Result<crate::models::CreateInboxReplyResponse, Error<CreateInboxReplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let body_request = params.body_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -539,6 +760,7 @@ pub async fn create_inbox_reply(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&body_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -555,8 +777,13 @@ pub async fn create_inbox_reply(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn create_inbox_send_offer(configuration: &configuration::Configuration, id: &str, create_inbox_send_offer_request: crate::models::CreateInboxSendOfferRequest) -> Result<crate::models::CreateInboxSendOfferResponse, Error<CreateInboxSendOfferError>> {
+pub async fn create_inbox_send_offer(configuration: &configuration::Configuration, params: CreateInboxSendOfferParams) -> Result<crate::models::CreateInboxSendOfferResponse, Error<CreateInboxSendOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inbox_send_offer_request = params.create_inbox_send_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -586,8 +813,13 @@ pub async fn create_inbox_send_offer(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_video_request_answer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVideoRequestAnswerResponse, Error<CreateVideoRequestAnswerError>> {
+pub async fn create_video_request_answer(configuration: &configuration::Configuration, params: CreateVideoRequestAnswerParams) -> Result<crate::models::CreateVideoRequestAnswerResponse, Error<CreateVideoRequestAnswerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_video_request_answer_request = params.create_video_request_answer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -600,6 +832,7 @@ pub async fn create_video_request_answer(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_video_request_answer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -616,8 +849,13 @@ pub async fn create_video_request_answer(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_video_request_decline(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVideoRequestAnswerResponse, Error<CreateVideoRequestDeclineError>> {
+pub async fn create_video_request_decline(configuration: &configuration::Configuration, params: CreateVideoRequestDeclineParams) -> Result<crate::models::CreateVideoRequestAnswerResponse, Error<CreateVideoRequestDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_video_request_decline_request = params.create_video_request_decline_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -630,6 +868,7 @@ pub async fn create_video_request_decline(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_video_request_decline_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -646,8 +885,12 @@ pub async fn create_video_request_decline(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_video_request_upload_url(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVideoRequestUploadUrlResponse, Error<CreateVideoRequestUploadUrlError>> {
+pub async fn create_video_request_upload_url(configuration: &configuration::Configuration, params: CreateVideoRequestUploadUrlParams) -> Result<crate::models::CreateVideoRequestUploadUrlResponse, Error<CreateVideoRequestUploadUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_invoice_file_request = params.create_funding_invoice_file_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -660,6 +903,7 @@ pub async fn create_video_request_upload_url(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_invoice_file_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -676,8 +920,12 @@ pub async fn create_video_request_upload_url(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_inbox_canned_response(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteInboxCannedResponseError>> {
+pub async fn delete_inbox_canned_response(configuration: &configuration::Configuration, params: DeleteInboxCannedResponseParams) -> Result<(), Error<DeleteInboxCannedResponseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -706,8 +954,12 @@ pub async fn delete_inbox_canned_response(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_inbox(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetInboxResponse, Error<GetInboxError>> {
+pub async fn get_inbox(configuration: &configuration::Configuration, params: GetInboxParams) -> Result<crate::models::GetInboxResponse, Error<GetInboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -736,8 +988,44 @@ pub async fn get_inbox(configuration: &configuration::Configuration, id: &str) -
     }
 }
 
-pub async fn get_inbox_canned_response(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInboxCannedResponseResponse, Error<GetInboxCannedResponseError>> {
+pub async fn get_inbox_assignee(configuration: &configuration::Configuration) -> Result<crate::models::GetInboxAssigneeResponse, Error<GetInboxAssigneeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inbox/assignees", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInboxAssigneeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_inbox_canned_response(configuration: &configuration::Configuration) -> Result<crate::models::GetInboxCannedResponseResponse, Error<GetInboxCannedResponseError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -766,8 +1054,12 @@ pub async fn get_inbox_canned_response(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_inbox_conversation_message(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetInboxConversationMessageResponse, Error<GetInboxConversationMessageError>> {
+pub async fn get_inbox_conversation_message(configuration: &configuration::Configuration, params: GetInboxConversationMessageParams) -> Result<crate::models::GetInboxConversationMessageResponse, Error<GetInboxConversationMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -796,8 +1088,11 @@ pub async fn get_inbox_conversation_message(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_inbox_conversation_unread_count(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3LaunchArtResponse, Error<GetInboxConversationUnreadCountError>> {
+pub async fn get_inbox_conversation_unread_count(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3LaunchArtResponse, Error<GetInboxConversationUnreadCountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -826,8 +1121,11 @@ pub async fn get_inbox_conversation_unread_count(configuration: &configuration::
     }
 }
 
-pub async fn get_inbox_count(configuration: &configuration::Configuration, ) -> Result<crate::models::GetInboxCountResponse, Error<GetInboxCountError>> {
+pub async fn get_inbox_count(configuration: &configuration::Configuration) -> Result<crate::models::GetInboxCountResponse, Error<GetInboxCountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -856,8 +1154,49 @@ pub async fn get_inbox_count(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn list_inbox(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>, filter: Option<&str>) -> Result<crate::models::ListInboxResponse, Error<ListInboxError>> {
+pub async fn get_inbox_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetInboxSettingResponse, Error<GetInboxSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inbox/settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetInboxSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_inbox(configuration: &configuration::Configuration, params: ListInboxParams) -> Result<crate::models::ListInboxResponse, Error<ListInboxError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let filter = params.filter;
+    let assignee = params.assignee;
+    let snoozed = params.snoozed;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -872,6 +1211,12 @@ pub async fn list_inbox(configuration: &configuration::Configuration, page: Opti
     }
     if let Some(ref local_var_str) = filter {
         local_var_req_builder = local_var_req_builder.query(&[("filter", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = snoozed {
+        local_var_req_builder = local_var_req_builder.query(&[("snoozed", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -895,14 +1240,21 @@ pub async fn list_inbox(configuration: &configuration::Configuration, page: Opti
     }
 }
 
-pub async fn list_video_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVideoRequestsResponse, Error<ListVideoRequestsError>> {
+pub async fn list_video_requests(configuration: &configuration::Configuration, params: ListVideoRequestsParams) -> Result<crate::models::ListVideoRequestsResponse, Error<ListVideoRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/video-requests", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -925,8 +1277,13 @@ pub async fn list_video_requests(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_inbox_canned_response(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateInboxCannedResponseResponse, Error<UpdateInboxCannedResponseError>> {
+pub async fn update_inbox_canned_response(configuration: &configuration::Configuration, params: UpdateInboxCannedResponseParams) -> Result<crate::models::CreateInboxCannedResponseResponse, Error<UpdateInboxCannedResponseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_inbox_canned_response_request = params.update_inbox_canned_response_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -939,6 +1296,7 @@ pub async fn update_inbox_canned_response(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_inbox_canned_response_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -956,8 +1314,12 @@ pub async fn update_inbox_canned_response(configuration: &configuration::Configu
 }
 
 /// Pass EVERY canned response id in the new order (first = top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
-pub async fn update_inbox_canned_response_order(configuration: &configuration::Configuration, update_inbox_canned_response_order_request: crate::models::UpdateInboxCannedResponseOrderRequest) -> Result<crate::models::GetInboxCannedResponseResponse, Error<UpdateInboxCannedResponseOrderError>> {
+pub async fn update_inbox_canned_response_order(configuration: &configuration::Configuration, params: UpdateInboxCannedResponseOrderParams) -> Result<crate::models::GetInboxCannedResponseResponse, Error<UpdateInboxCannedResponseOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_inbox_canned_response_order_request = params.update_inbox_canned_response_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -987,8 +1349,13 @@ pub async fn update_inbox_canned_response_order(configuration: &configuration::C
     }
 }
 
-pub async fn update_inbox_conversation(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateInboxConversationResponse, Error<UpdateInboxConversationError>> {
+pub async fn update_inbox_conversation(configuration: &configuration::Configuration, params: UpdateInboxConversationParams) -> Result<crate::models::UpdateInboxConversationResponse, Error<UpdateInboxConversationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_inbox_conversation_request = params.update_inbox_conversation_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1001,6 +1368,7 @@ pub async fn update_inbox_conversation(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_inbox_conversation_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1012,6 +1380,41 @@ pub async fn update_inbox_conversation(configuration: &configuration::Configurat
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateInboxConversationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_inbox_setting(configuration: &configuration::Configuration, params: UpdateInboxSettingParams) -> Result<crate::models::GetInboxSettingResponse, Error<UpdateInboxSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_inbox_setting_request = params.update_inbox_setting_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/inbox/settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_inbox_setting_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateInboxSettingError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

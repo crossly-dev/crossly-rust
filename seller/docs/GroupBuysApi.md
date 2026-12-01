@@ -18,12 +18,15 @@ Method | HTTP request | Description
 
 ## create_group_buy
 
-> crate::models::CreateBreakResponse create_group_buy()
+> crate::models::CreateBreakResponse create_group_buy(create_group_buy_request)
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_group_buy_request** | **CreateGroupBuyRequest** |  | [required] |
 
 ### Return type
 
@@ -35,7 +38,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -99,7 +102,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_group_buy_extend
 
-> crate::models::CreateGroupBuyExtendResponse create_group_buy_extend(id)
+> crate::models::CreateGroupBuyExtendResponse create_group_buy_extend(id, create_group_buy_extend_request)
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
 
 ### Parameters
@@ -108,6 +111,7 @@ Move the deadline later by N days (authorize-now pools run at most 6 days, pay-n
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_group_buy_extend_request** | Option<**CreateGroupBuyExtendRequest**> |  |  |
 
 ### Return type
 
@@ -119,7 +123,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -127,7 +131,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_group_buy_message
 
-> crate::models::CreateGroupBuyMessageResponse create_group_buy_message(id)
+> crate::models::CreateGroupBuyMessageResponse create_group_buy_message(id, create_group_buy_message_request)
 Send a notification to every buyer committed to the group buy.
 
 ### Parameters
@@ -136,6 +140,7 @@ Send a notification to every buyer committed to the group buy.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_group_buy_message_request** | Option<**CreateGroupBuyMessageRequest**> |  |  |
 
 ### Return type
 
@@ -147,7 +152,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -236,7 +241,7 @@ This endpoint does not need any parameter.
 
 ## update_group_buy
 
-> crate::models::UpdateGroupBuyResponse update_group_buy(id)
+> crate::models::DeleteLiveClipResponse update_group_buy(id, update_group_buy_request)
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
 ### Parameters
@@ -245,10 +250,11 @@ Edit a group buy. Copy, visibility, placement and the per-buyer max change any t
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_group_buy_request** | Option<**UpdateGroupBuyRequest**> |  |  |
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -256,7 +262,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

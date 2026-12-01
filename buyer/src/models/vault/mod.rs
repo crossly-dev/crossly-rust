@@ -1,7 +1,11 @@
+pub mod create_buyer_vault_list_request;
+pub use self::create_buyer_vault_list_request::CreateBuyerVaultListRequest;
 pub mod create_buyer_vault_list_response;
 pub use self::create_buyer_vault_list_response::CreateBuyerVaultListResponse;
 pub mod create_buyer_vault_list_response_data;
 pub use self::create_buyer_vault_list_response_data::CreateBuyerVaultListResponseData;
+pub mod create_buyer_vault_withdraw_request;
+pub use self::create_buyer_vault_withdraw_request::CreateBuyerVaultWithdrawRequest;
 pub mod create_buyer_vault_withdraw_response;
 pub use self::create_buyer_vault_withdraw_response::CreateBuyerVaultWithdrawResponse;
 pub mod create_buyer_vault_withdraw_response_data;

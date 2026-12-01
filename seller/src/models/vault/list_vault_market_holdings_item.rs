@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -68,6 +68,9 @@ pub struct ListVaultMarketHoldingsItem {
     pub updated_at: String,
     #[serde(rename = "deposit", skip_serializing_if = "Option::is_none")]
     pub deposit: Option<Box<crate::models::ListVaultMarketHoldingsItemDeposit>>,
+    /// The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.
+    #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
+    pub inventory_item_id: Option<String>,
     #[serde(rename = "actions")]
     pub actions: Box<crate::models::ListVaultMarketHoldingsItemActions>,
 }
@@ -102,6 +105,7 @@ impl ListVaultMarketHoldingsItem {
             created_at,
             updated_at,
             deposit: None,
+            inventory_item_id: None,
             actions: Box::new(actions),
         }
     }

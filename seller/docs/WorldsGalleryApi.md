@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## create_world_experience_gallery
 
-> crate::models::WorldExperienceGalleryResponse create_world_experience_gallery(experience_id)
+> crate::models::WorldExperienceGalleryResponse create_world_experience_gallery(experience_id, create_world_experience_gallery_request)
 Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
 
 ### Parameters
@@ -26,6 +26,7 @@ Add an uploaded screenshot or video (your own upload's publicUrl; a video may ca
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_gallery_request** | Option<**CreateWorldExperienceGalleryRequest**> |  |  |
 
 ### Return type
 
@@ -37,7 +38,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -45,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_gallery_upload_url
 
-> crate::models::CreateWorldExperienceGalleryUploadUrlResponse create_world_experience_gallery_upload_url(experience_id)
+> crate::models::CreateWorldExperienceGalleryUploadUrlResponse create_world_experience_gallery_upload_url(experience_id, create_world_experience_gallery_upload_url_request)
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
 
 ### Parameters
@@ -54,6 +55,7 @@ A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or vi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_gallery_upload_url_request** | Option<**CreateWorldExperienceGalleryUploadUrlRequest**> |  |  |
 
 ### Return type
 
@@ -65,7 +67,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -130,7 +132,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_gallery
 
-> crate::models::WorldExperienceGalleryResponse update_world_experience_gallery(experience_id, media_id)
+> crate::models::WorldExperienceGalleryResponse update_world_experience_gallery(experience_id, media_id, update_world_experience_gallery_request)
 Change an item's caption (filtered; an approved item with a new caption goes back to review).
 
 ### Parameters
@@ -140,6 +142,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **media_id** | **String** |  | [required] |
+**update_world_experience_gallery_request** | Option<**UpdateWorldExperienceGalleryRequest**> |  |  |
 
 ### Return type
 
@@ -151,7 +154,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -159,7 +162,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_gallery_order
 
-> crate::models::UpdateWorldExperienceGalleryRoleResponse update_world_experience_gallery_order(experience_id)
+> crate::models::UpdateWorldExperienceGalleryRoleResponse update_world_experience_gallery_order(experience_id, create_sale_bulk_delete_request)
 Set the order on the game's page: the ids you list first, the rest after in their current order.
 
 ### Parameters
@@ -168,6 +171,7 @@ Set the order on the game's page: the ids you list first, the rest after in thei
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_sale_bulk_delete_request** | Option<**CreateSaleBulkDeleteRequest**> |  |  |
 
 ### Return type
 
@@ -179,7 +183,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -187,7 +191,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_gallery_role
 
-> crate::models::UpdateWorldExperienceGalleryRoleResponse update_world_experience_gallery_role(experience_id, media_id)
+> crate::models::UpdateWorldExperienceGalleryRoleResponse update_world_experience_gallery_role(experience_id, media_id, update_world_experience_gallery_role_request)
 Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
 
 ### Parameters
@@ -197,6 +201,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **media_id** | **String** |  | [required] |
+**update_world_experience_gallery_role_request** | Option<**UpdateWorldExperienceGalleryRoleRequest**> |  |  |
 
 ### Return type
 
@@ -208,7 +213,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -216,7 +221,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_gallery_trailer_url
 
-> crate::models::WorldExperienceGalleryResponse update_world_experience_gallery_trailer_url(experience_id)
+> crate::models::WorldExperienceGalleryResponse update_world_experience_gallery_trailer_url(experience_id, update_world_experience_gallery_trailer_url_request)
 Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
 
 ### Parameters
@@ -225,6 +230,7 @@ Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, you
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**update_world_experience_gallery_trailer_url_request** | Option<**UpdateWorldExperienceGalleryTrailerUrlRequest**> |  |  |
 
 ### Return type
 
@@ -236,7 +242,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

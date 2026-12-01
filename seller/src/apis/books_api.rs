@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,157 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_book_expense`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBookExpenseParams {
+    pub create_book_expense_request: crate::models::CreateBookExpenseRequest
+}
+
+/// struct for passing parameters to the method [`create_book_receipt_inbox_receipt_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBookReceiptInboxReceiptAcceptParams {
+    /// The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_book_receipt_inbox_receipt_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBookReceiptInboxReceiptDismissParams {
+    /// The receipt id (from GET /v1/books/receipt-inbox/receipts).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_book_expense`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBookExpenseParams {
+    /// The expense id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBookParams {
+    /// Tax year. Default the current year.
+    pub year: Option<i32>,
+    /// fy = full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone.
+    pub period: Option<String>,
+    /// IANA zone; default your tax profile zone.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_book1099k`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBook1099kParams {
+    /// Tax year. Default the current year.
+    pub year: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_book_expense`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBookExpenseParams {
+    /// Tax year. Default the current year.
+    pub year: Option<i32>,
+    /// fy = full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone.
+    pub period: Option<String>,
+    /// An expense category id, e.g. supplies, postage, software_subscriptions.
+    pub category: Option<String>,
+    /// 1-indexed page. Default 1.
+    pub page: Option<i32>,
+    /// Rows per page, at most 100. Default 25.
+    pub size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_book_receipt_inbox_receipt`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBookReceiptInboxReceiptParams {
+    pub status: Option<String>,
+    pub page: Option<i32>,
+    pub size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_book_transaction`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBookTransactionParams {
+    /// Tax year. Default the current year.
+    pub year: Option<i32>,
+    /// fy = full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone.
+    pub period: Option<String>,
+    /// IANA zone; default your tax profile zone.
+    pub tz: Option<String>,
+    /// One platform id.
+    pub platform: Option<String>,
+    /// completed = counted in income; pending = details not in yet (no money); default all.
+    pub status: Option<String>,
+    /// 1-indexed page. Default 1.
+    pub page: Option<i32>,
+    /// Rows per page, at most 100. Default 50.
+    pub size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_book1099k`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBook1099kParams {
+    pub update_book1099k_request: crate::models::UpdateBook1099kRequest
+}
+
+/// struct for passing parameters to the method [`update_book_expense`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBookExpenseParams {
+    /// The expense id.
+    pub id: String,
+    pub update_book_expense_request: crate::models::UpdateBookExpenseRequest
+}
+
+/// struct for passing parameters to the method [`update_book_tax_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBookTaxProfileParams {
+    pub update_book_tax_profile_request: crate::models::UpdateBookTaxProfileRequest
+}
+
 
 /// struct for typed errors of method [`create_book_expense`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateBookExpenseError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_book_expense_import`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateBookExpenseImportError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_book_receipt_inbox_receipt_accept`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateBookReceiptInboxReceiptAcceptError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_book_receipt_inbox_receipt_dismiss`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateBookReceiptInboxReceiptDismissError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -71,6 +217,45 @@ pub enum GetBook1099kError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetBookExpenseError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_book_nexus`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBookNexusError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_book_receipt_inbox`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBookReceiptInboxError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_book_receipt_inbox_receipt`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBookReceiptInboxReceiptError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -146,12 +331,50 @@ pub enum UpdateBookTaxProfileError {
 }
 
 
-pub async fn create_book_expense(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBookExpenseResponse, Error<CreateBookExpenseError>> {
+pub async fn create_book_expense(configuration: &configuration::Configuration, params: CreateBookExpenseParams) -> Result<crate::models::CreateBookExpenseResponse, Error<CreateBookExpenseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_book_expense_request = params.create_book_expense_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/books/expenses", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_book_expense_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateBookExpenseError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_book_expense_import(configuration: &configuration::Configuration) -> Result<crate::models::CreateBookExpenseImportResponse, Error<CreateBookExpenseImportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/expenses/import", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -170,14 +393,86 @@ pub async fn create_book_expense(configuration: &configuration::Configuration, )
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateBookExpenseError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateBookExpenseImportError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn delete_book_expense(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteStoryResponse, Error<DeleteBookExpenseError>> {
+pub async fn create_book_receipt_inbox_receipt_accept(configuration: &configuration::Configuration, params: CreateBookReceiptInboxReceiptAcceptParams) -> Result<crate::models::CreateBookReceiptInboxReceiptAcceptResponse, Error<CreateBookReceiptInboxReceiptAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/receipt-inbox/receipts/{id}/accept", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateBookReceiptInboxReceiptAcceptError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_book_receipt_inbox_receipt_dismiss(configuration: &configuration::Configuration, params: CreateBookReceiptInboxReceiptDismissParams) -> Result<crate::models::CreateBookReceiptInboxReceiptDismissResponse, Error<CreateBookReceiptInboxReceiptDismissError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/receipt-inbox/receipts/{id}/dismiss", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateBookReceiptInboxReceiptDismissError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_book_expense(configuration: &configuration::Configuration, params: DeleteBookExpenseParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteBookExpenseError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -206,8 +501,14 @@ pub async fn delete_book_expense(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_book(configuration: &configuration::Configuration, year: Option<i32>, period: Option<&str>, tz: Option<&str>) -> Result<crate::models::GetBookResponse, Error<GetBookError>> {
+pub async fn get_book(configuration: &configuration::Configuration, params: GetBookParams) -> Result<crate::models::GetBookResponse, Error<GetBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+    let period = params.period;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -245,8 +546,12 @@ pub async fn get_book(configuration: &configuration::Configuration, year: Option
     }
 }
 
-pub async fn get_book1099k(configuration: &configuration::Configuration, year: Option<i32>) -> Result<crate::models::GetBook1099kResponse, Error<GetBook1099kError>> {
+pub async fn get_book1099k(configuration: &configuration::Configuration, params: GetBook1099kParams) -> Result<crate::models::GetBook1099kResponse, Error<GetBook1099kError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -278,8 +583,16 @@ pub async fn get_book1099k(configuration: &configuration::Configuration, year: O
     }
 }
 
-pub async fn get_book_expense(configuration: &configuration::Configuration, year: Option<i32>, period: Option<&str>, category: Option<&str>, page: Option<i32>, size: Option<i32>) -> Result<crate::models::GetBookExpenseResponse, Error<GetBookExpenseError>> {
+pub async fn get_book_expense(configuration: &configuration::Configuration, params: GetBookExpenseParams) -> Result<crate::models::GetBookExpenseResponse, Error<GetBookExpenseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+    let period = params.period;
+    let category = params.category;
+    let page = params.page;
+    let size = params.size;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -323,8 +636,122 @@ pub async fn get_book_expense(configuration: &configuration::Configuration, year
     }
 }
 
-pub async fn get_book_tax_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBookTaxProfileResponse, Error<GetBookTaxProfileError>> {
+pub async fn get_book_nexus(configuration: &configuration::Configuration) -> Result<crate::models::GetBookNexusResponse, Error<GetBookNexusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/nexus", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBookNexusError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_book_receipt_inbox(configuration: &configuration::Configuration) -> Result<crate::models::GetBookReceiptInboxResponse, Error<GetBookReceiptInboxError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/receipt-inbox", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBookReceiptInboxError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_book_receipt_inbox_receipt(configuration: &configuration::Configuration, params: GetBookReceiptInboxReceiptParams) -> Result<crate::models::GetBookReceiptInboxReceiptResponse, Error<GetBookReceiptInboxReceiptError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let page = params.page;
+    let size = params.size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/books/receipt-inbox/receipts", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = size {
+        local_var_req_builder = local_var_req_builder.query(&[("size", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBookReceiptInboxReceiptError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_book_tax_profile(configuration: &configuration::Configuration) -> Result<crate::models::GetBookTaxProfileResponse, Error<GetBookTaxProfileError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -353,8 +780,18 @@ pub async fn get_book_tax_profile(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_book_transaction(configuration: &configuration::Configuration, year: Option<i32>, period: Option<&str>, tz: Option<&str>, platform: Option<&str>, status: Option<&str>, page: Option<i32>, size: Option<i32>) -> Result<crate::models::GetBookTransactionResponse, Error<GetBookTransactionError>> {
+pub async fn get_book_transaction(configuration: &configuration::Configuration, params: GetBookTransactionParams) -> Result<crate::models::GetBookTransactionResponse, Error<GetBookTransactionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+    let period = params.period;
+    let tz = params.tz;
+    let platform = params.platform;
+    let status = params.status;
+    let page = params.page;
+    let size = params.size;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -404,8 +841,12 @@ pub async fn get_book_transaction(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_book1099k(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBook1099kResponse, Error<UpdateBook1099kError>> {
+pub async fn update_book1099k(configuration: &configuration::Configuration, params: UpdateBook1099kParams) -> Result<crate::models::GetBook1099kResponse, Error<UpdateBook1099kError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_book1099k_request = params.update_book1099k_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -418,6 +859,7 @@ pub async fn update_book1099k(configuration: &configuration::Configuration, ) ->
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_book1099k_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -434,8 +876,13 @@ pub async fn update_book1099k(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn update_book_expense(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBookExpenseResponse, Error<UpdateBookExpenseError>> {
+pub async fn update_book_expense(configuration: &configuration::Configuration, params: UpdateBookExpenseParams) -> Result<crate::models::CreateBookExpenseResponse, Error<UpdateBookExpenseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_book_expense_request = params.update_book_expense_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -448,6 +895,7 @@ pub async fn update_book_expense(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_book_expense_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -464,8 +912,12 @@ pub async fn update_book_expense(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn update_book_tax_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBookTaxProfileResponse, Error<UpdateBookTaxProfileError>> {
+pub async fn update_book_tax_profile(configuration: &configuration::Configuration, params: UpdateBookTaxProfileParams) -> Result<crate::models::GetBookTaxProfileResponse, Error<UpdateBookTaxProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_book_tax_profile_request = params.update_book_tax_profile_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -478,6 +930,7 @@ pub async fn update_book_tax_profile(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_book_tax_profile_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

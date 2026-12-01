@@ -58,7 +58,7 @@ This endpoint does not need any parameter.
 
 ## create_world_experience_drop_table
 
-> crate::models::CreateWorldExperienceDropTableResponse create_world_experience_drop_table(experience_id)
+> crate::models::CreateWorldExperienceDropTableResponse create_world_experience_drop_table(experience_id, create_world_experience_drop_table_request)
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
 
 ### Parameters
@@ -67,6 +67,7 @@ Declare a drop table for a paid random item: cosmetic or in-experience outcomes 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_drop_table_request** | Option<**CreateWorldExperienceDropTableRequest**> |  |  |
 
 ### Return type
 
@@ -78,7 +79,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -86,7 +87,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_product
 
-> crate::models::WorldExperienceProductResponse create_world_experience_product(experience_id)
+> crate::models::WorldExperienceProductResponse create_world_experience_product(experience_id, create_world_experience_product_request)
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
 
 ### Parameters
@@ -95,6 +96,7 @@ Create a product: price 50-100,000 cents (a private server may be free), optiona
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_product_request** | Option<**CreateWorldExperienceProductRequest**> |  |  |
 
 ### Return type
 
@@ -106,7 +108,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -143,7 +145,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_purchase
 
-> crate::models::CreateWorldExperiencePurchaseResponse create_world_experience_purchase(experience_id)
+> crate::models::CreateWorldExperiencePurchaseResponse create_world_experience_purchase(experience_id, create_world_experience_purchase_request)
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
 
 ### Parameters
@@ -152,6 +154,7 @@ Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPa
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_purchase_request** | Option<**CreateWorldExperiencePurchaseRequest**> |  |  |
 
 ### Return type
 
@@ -163,7 +166,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -496,12 +499,16 @@ This endpoint does not need any parameter.
 
 ## list_world_earning_ledger
 
-> crate::models::ListWorldEarningLedgerResponse list_world_earning_ledger()
+> crate::models::ListWorldEarningLedgerResponse list_world_earning_ledger(cursor, limit)
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -602,7 +609,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_experience_receipts
 
-> crate::models::ListWorldExperienceReceiptsResponse list_world_experience_receipts(experience_id)
+> crate::models::ListWorldExperienceReceiptsResponse list_world_experience_receipts(experience_id, cursor, limit, since)
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
 
 ### Parameters
@@ -611,6 +618,9 @@ Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**since** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -655,7 +665,7 @@ This endpoint does not need any parameter.
 
 ## update_world_experience_product
 
-> crate::models::WorldExperienceProductResponse update_world_experience_product(experience_id, product_id)
+> crate::models::WorldExperienceProductResponse update_world_experience_product(experience_id, product_id, update_world_experience_product_request)
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
 
 ### Parameters
@@ -665,6 +675,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **product_id** | **String** |  | [required] |
+**update_world_experience_product_request** | Option<**UpdateWorldExperienceProductRequest**> |  |  |
 
 ### Return type
 
@@ -676,7 +687,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

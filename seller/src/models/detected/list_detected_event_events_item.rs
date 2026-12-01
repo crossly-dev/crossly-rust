@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -37,6 +37,18 @@ pub struct ListDetectedEventEventsItem {
     pub candidate_titles: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+    /// A legacy event_policy_decisions row shown in History (read-only, no actions).
+    #[serde(rename = "legacy", skip_serializing_if = "Option::is_none")]
+    pub legacy: Option<bool>,
+    /// Dismiss on an ask (status dismissed).
+    #[serde(rename = "dismissedAt", skip_serializing_if = "Option::is_none")]
+    pub dismissed_at: Option<String>,
+    /// orders.id the event is about (1460).
+    #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
+    pub order_id: Option<String>,
+    /// listings.id (the master listing, not the platform row) the event is about: the event page links to it.
+    #[serde(rename = "listingId", skip_serializing_if = "Option::is_none")]
+    pub listing_id: Option<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
 }
@@ -56,6 +68,10 @@ impl ListDetectedEventEventsItem {
             can_undo,
             candidate_titles: None,
             title: None,
+            legacy: None,
+            dismissed_at: None,
+            order_id: None,
+            listing_id: None,
             created_at,
         }
     }
@@ -66,6 +82,8 @@ impl ListDetectedEventEventsItem {
 pub enum Status {
     #[serde(rename = "confirmed")]
     Confirmed,
+    #[serde(rename = "dismissed")]
+    Dismissed,
     #[serde(rename = "failed")]
     Failed,
     #[serde(rename = "acted")]

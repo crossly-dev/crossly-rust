@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,33 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_world_experience_ad`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceAdParams {
+    pub experience_id: String,
+    pub slots: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_ad_report`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceAdReportParams {
+    pub experience_id: String,
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_ad_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceAdSettingParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_ad_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceAdSettingParams {
+    pub experience_id: String,
+    pub enabled_request: Option<crate::models::EnabledRequest>
+}
 
 
 /// struct for typed errors of method [`get_world_experience_ad`]
@@ -68,14 +95,22 @@ pub enum UpdateWorldExperienceAdSettingError {
 }
 
 
-pub async fn get_world_experience_ad(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceAdResponse, Error<GetWorldExperienceAdError>> {
+pub async fn get_world_experience_ad(configuration: &configuration::Configuration, params: GetWorldExperienceAdParams) -> Result<crate::models::GetWorldExperienceAdResponse, Error<GetWorldExperienceAdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let slots = params.slots;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/ads", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = slots {
+        local_var_req_builder = local_var_req_builder.query(&[("slots", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -98,14 +133,22 @@ pub async fn get_world_experience_ad(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_world_experience_ad_report(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceAdReportResponse, Error<GetWorldExperienceAdReportError>> {
+pub async fn get_world_experience_ad_report(configuration: &configuration::Configuration, params: GetWorldExperienceAdReportParams) -> Result<crate::models::GetWorldExperienceAdReportResponse, Error<GetWorldExperienceAdReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/ads/report", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -128,8 +171,12 @@ pub async fn get_world_experience_ad_report(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_world_experience_ad_setting(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceAdSettingResponse, Error<GetWorldExperienceAdSettingError>> {
+pub async fn get_world_experience_ad_setting(configuration: &configuration::Configuration, params: GetWorldExperienceAdSettingParams) -> Result<crate::models::GetWorldExperienceAdSettingResponse, Error<GetWorldExperienceAdSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -158,8 +205,13 @@ pub async fn get_world_experience_ad_setting(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_world_experience_ad_setting(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceAdSettingResponse, Error<UpdateWorldExperienceAdSettingError>> {
+pub async fn update_world_experience_ad_setting(configuration: &configuration::Configuration, params: UpdateWorldExperienceAdSettingParams) -> Result<crate::models::GetWorldExperienceAdSettingResponse, Error<UpdateWorldExperienceAdSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let enabled_request = params.enabled_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -172,6 +224,7 @@ pub async fn update_world_experience_ad_setting(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&enabled_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

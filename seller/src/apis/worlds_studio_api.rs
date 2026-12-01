@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,177 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_asset_mesh`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceAssetMeshParams {
+    pub experience_id: String,
+    pub create_world_experience_asset_mesh_request: Option<crate::models::CreateWorldExperienceAssetMeshRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_asset_mesh_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceAssetMeshCheckParams {
+    pub experience_id: String,
+    pub create_world_experience_asset_mesh_check_request: Option<crate::models::CreateWorldExperienceAssetMeshCheckRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_assistant`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceAssistantParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_assistant_request: Option<crate::models::CreateWorldExperiencePlaceAssistantRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_assistant_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceAssistantApplyParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_assistant_apply_request: Option<crate::models::CreateWorldExperiencePlaceAssistantApplyRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_edit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioEditParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_studio_edit_request: Option<crate::models::CreateWorldExperiencePlaceStudioEditRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_insert_asset`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioInsertAssetParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_studio_insert_asset_request: Option<crate::models::CreateWorldExperiencePlaceStudioInsertAssetRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_playtest`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioPlaytestParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_playtest_stop`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioPlaytestStopParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioPublishParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_studio_publish_request: Option<crate::models::CreateWorldExperiencePlaceStudioPublishRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_studio_script_commit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceStudioScriptCommitParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_studio_script_commit_request: Option<crate::models::CreateWorldExperiencePlaceStudioScriptCommitRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_place_studio_script`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperiencePlaceStudioScriptParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_path: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_find`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioFindParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub name: Option<String>,
+    pub class: Option<String>,
+    pub tag: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_instance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioInstanceParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_path: Option<String>,
+    pub id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_output`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioOutputParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub since: Option<f32>,
+    pub server_id: Option<String>,
+    pub level: Option<String>,
+    pub scope: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_problem`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioProblemParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_script`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioScriptParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_path: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_snapshot`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioSnapshotParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_path: Option<String>,
+    pub view: Option<String>,
+    pub labels: Option<bool>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_studio_tree`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceStudioTreeParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_path: Option<String>,
+    pub depth: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_studio_class`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStudioClassParams {
+    pub name: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_experience_assets`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceAssetsParams {
+    pub experience_id: String,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_place_studio_script`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperiencePlaceStudioScriptParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub update_world_experience_place_studio_script_request: Option<crate::models::UpdateWorldExperiencePlaceStudioScriptRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_experience_asset_mesh`]
@@ -302,8 +473,13 @@ pub enum UpdateWorldExperiencePlaceStudioScriptError {
 }
 
 
-pub async fn create_world_experience_asset_mesh(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceAssetMeshResponse, Error<CreateWorldExperienceAssetMeshError>> {
+pub async fn create_world_experience_asset_mesh(configuration: &configuration::Configuration, params: CreateWorldExperienceAssetMeshParams) -> Result<crate::models::CreateWorldExperienceAssetMeshResponse, Error<CreateWorldExperienceAssetMeshError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_asset_mesh_request = params.create_world_experience_asset_mesh_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -316,6 +492,7 @@ pub async fn create_world_experience_asset_mesh(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_asset_mesh_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -332,8 +509,13 @@ pub async fn create_world_experience_asset_mesh(configuration: &configuration::C
     }
 }
 
-pub async fn create_world_experience_asset_mesh_check(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceAssetMeshCheckResponse, Error<CreateWorldExperienceAssetMeshCheckError>> {
+pub async fn create_world_experience_asset_mesh_check(configuration: &configuration::Configuration, params: CreateWorldExperienceAssetMeshCheckParams) -> Result<crate::models::CreateWorldExperienceAssetMeshCheckResponse, Error<CreateWorldExperienceAssetMeshCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_asset_mesh_check_request = params.create_world_experience_asset_mesh_check_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -346,6 +528,7 @@ pub async fn create_world_experience_asset_mesh_check(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_asset_mesh_check_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -362,8 +545,14 @@ pub async fn create_world_experience_asset_mesh_check(configuration: &configurat
     }
 }
 
-pub async fn create_world_experience_place_assistant(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceAssistantResponse, Error<CreateWorldExperiencePlaceAssistantError>> {
+pub async fn create_world_experience_place_assistant(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceAssistantParams) -> Result<crate::models::CreateWorldExperiencePlaceAssistantResponse, Error<CreateWorldExperiencePlaceAssistantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_assistant_request = params.create_world_experience_place_assistant_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -376,6 +565,7 @@ pub async fn create_world_experience_place_assistant(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_assistant_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -392,8 +582,14 @@ pub async fn create_world_experience_place_assistant(configuration: &configurati
     }
 }
 
-pub async fn create_world_experience_place_assistant_apply(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceAssistantApplyResponse, Error<CreateWorldExperiencePlaceAssistantApplyError>> {
+pub async fn create_world_experience_place_assistant_apply(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceAssistantApplyParams) -> Result<crate::models::CreateWorldExperiencePlaceAssistantApplyResponse, Error<CreateWorldExperiencePlaceAssistantApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_assistant_apply_request = params.create_world_experience_place_assistant_apply_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -406,6 +602,7 @@ pub async fn create_world_experience_place_assistant_apply(configuration: &confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_assistant_apply_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -422,8 +619,14 @@ pub async fn create_world_experience_place_assistant_apply(configuration: &confi
     }
 }
 
-pub async fn create_world_experience_place_studio_edit(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioEditResponse, Error<CreateWorldExperiencePlaceStudioEditError>> {
+pub async fn create_world_experience_place_studio_edit(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioEditParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioEditResponse, Error<CreateWorldExperiencePlaceStudioEditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_studio_edit_request = params.create_world_experience_place_studio_edit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -436,6 +639,7 @@ pub async fn create_world_experience_place_studio_edit(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_studio_edit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -452,8 +656,14 @@ pub async fn create_world_experience_place_studio_edit(configuration: &configura
     }
 }
 
-pub async fn create_world_experience_place_studio_insert_asset(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioInsertAssetResponse, Error<CreateWorldExperiencePlaceStudioInsertAssetError>> {
+pub async fn create_world_experience_place_studio_insert_asset(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioInsertAssetParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioInsertAssetResponse, Error<CreateWorldExperiencePlaceStudioInsertAssetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_studio_insert_asset_request = params.create_world_experience_place_studio_insert_asset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -466,6 +676,7 @@ pub async fn create_world_experience_place_studio_insert_asset(configuration: &c
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_studio_insert_asset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -482,8 +693,13 @@ pub async fn create_world_experience_place_studio_insert_asset(configuration: &c
     }
 }
 
-pub async fn create_world_experience_place_studio_playtest(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioPlaytestResponse, Error<CreateWorldExperiencePlaceStudioPlaytestError>> {
+pub async fn create_world_experience_place_studio_playtest(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioPlaytestParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioPlaytestResponse, Error<CreateWorldExperiencePlaceStudioPlaytestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -512,8 +728,13 @@ pub async fn create_world_experience_place_studio_playtest(configuration: &confi
     }
 }
 
-pub async fn create_world_experience_place_studio_playtest_stop(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioPlaytestStopResponse, Error<CreateWorldExperiencePlaceStudioPlaytestStopError>> {
+pub async fn create_world_experience_place_studio_playtest_stop(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioPlaytestStopParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioPlaytestStopResponse, Error<CreateWorldExperiencePlaceStudioPlaytestStopError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -542,8 +763,14 @@ pub async fn create_world_experience_place_studio_playtest_stop(configuration: &
     }
 }
 
-pub async fn create_world_experience_place_studio_publish(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioPublishResponse, Error<CreateWorldExperiencePlaceStudioPublishError>> {
+pub async fn create_world_experience_place_studio_publish(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioPublishParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioPublishResponse, Error<CreateWorldExperiencePlaceStudioPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_studio_publish_request = params.create_world_experience_place_studio_publish_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -556,6 +783,7 @@ pub async fn create_world_experience_place_studio_publish(configuration: &config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_studio_publish_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -572,8 +800,14 @@ pub async fn create_world_experience_place_studio_publish(configuration: &config
     }
 }
 
-pub async fn create_world_experience_place_studio_script_commit(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceStudioScriptCommitResponse, Error<CreateWorldExperiencePlaceStudioScriptCommitError>> {
+pub async fn create_world_experience_place_studio_script_commit(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceStudioScriptCommitParams) -> Result<crate::models::CreateWorldExperiencePlaceStudioScriptCommitResponse, Error<CreateWorldExperiencePlaceStudioScriptCommitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_studio_script_commit_request = params.create_world_experience_place_studio_script_commit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -586,6 +820,7 @@ pub async fn create_world_experience_place_studio_script_commit(configuration: &
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_studio_script_commit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -602,14 +837,21 @@ pub async fn create_world_experience_place_studio_script_commit(configuration: &
     }
 }
 
-pub async fn delete_world_experience_place_studio_script(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::DeleteWorldExperiencePlaceCollabScriptResponse, Error<DeleteWorldExperiencePlaceStudioScriptError>> {
+pub async fn delete_world_experience_place_studio_script(configuration: &configuration::Configuration, params: DeleteWorldExperiencePlaceStudioScriptParams) -> Result<crate::models::DeleteWorldExperiencePlaceCollabScriptResponse, Error<DeleteWorldExperiencePlaceStudioScriptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_path = params.node_path;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("nodePath", &node_path.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -632,8 +874,11 @@ pub async fn delete_world_experience_place_studio_script(configuration: &configu
     }
 }
 
-pub async fn get_world_assistant_status(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAssistantStatusResponse, Error<GetWorldAssistantStatusError>> {
+pub async fn get_world_assistant_status(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAssistantStatusResponse, Error<GetWorldAssistantStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -662,14 +907,35 @@ pub async fn get_world_assistant_status(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_experience_place_studio_find(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioFindResponse, Error<GetWorldExperiencePlaceStudioFindError>> {
+pub async fn get_world_experience_place_studio_find(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioFindParams) -> Result<crate::models::GetWorldExperiencePlaceStudioFindResponse, Error<GetWorldExperiencePlaceStudioFindError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let name = params.name;
+    let class = params.class;
+    let tag = params.tag;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/find", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = name {
+        local_var_req_builder = local_var_req_builder.query(&[("name", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = class {
+        local_var_req_builder = local_var_req_builder.query(&[("class", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tag {
+        local_var_req_builder = local_var_req_builder.query(&[("tag", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -692,14 +958,27 @@ pub async fn get_world_experience_place_studio_find(configuration: &configuratio
     }
 }
 
-pub async fn get_world_experience_place_studio_instance(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioInstanceResponse, Error<GetWorldExperiencePlaceStudioInstanceError>> {
+pub async fn get_world_experience_place_studio_instance(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioInstanceParams) -> Result<crate::models::GetWorldExperiencePlaceStudioInstanceResponse, Error<GetWorldExperiencePlaceStudioInstanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_path = params.node_path;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/instance", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = node_path {
+        local_var_req_builder = local_var_req_builder.query(&[("nodePath", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = id {
+        local_var_req_builder = local_var_req_builder.query(&[("id", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -722,14 +1001,39 @@ pub async fn get_world_experience_place_studio_instance(configuration: &configur
     }
 }
 
-pub async fn get_world_experience_place_studio_output(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioOutputResponse, Error<GetWorldExperiencePlaceStudioOutputError>> {
+pub async fn get_world_experience_place_studio_output(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioOutputParams) -> Result<crate::models::GetWorldExperiencePlaceStudioOutputResponse, Error<GetWorldExperiencePlaceStudioOutputError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let since = params.since;
+    let server_id = params.server_id;
+    let level = params.level;
+    let scope = params.scope;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/output", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = since {
+        local_var_req_builder = local_var_req_builder.query(&[("since", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = server_id {
+        local_var_req_builder = local_var_req_builder.query(&[("serverId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = level {
+        local_var_req_builder = local_var_req_builder.query(&[("level", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = scope {
+        local_var_req_builder = local_var_req_builder.query(&[("scope", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -752,8 +1056,13 @@ pub async fn get_world_experience_place_studio_output(configuration: &configurat
     }
 }
 
-pub async fn get_world_experience_place_studio_problem(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioProblemResponse, Error<GetWorldExperiencePlaceStudioProblemError>> {
+pub async fn get_world_experience_place_studio_problem(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioProblemParams) -> Result<crate::models::GetWorldExperiencePlaceStudioProblemResponse, Error<GetWorldExperiencePlaceStudioProblemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -782,14 +1091,21 @@ pub async fn get_world_experience_place_studio_problem(configuration: &configura
     }
 }
 
-pub async fn get_world_experience_place_studio_script(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioScriptResponse, Error<GetWorldExperiencePlaceStudioScriptError>> {
+pub async fn get_world_experience_place_studio_script(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioScriptParams) -> Result<crate::models::GetWorldExperiencePlaceStudioScriptResponse, Error<GetWorldExperiencePlaceStudioScriptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_path = params.node_path;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("nodePath", &node_path.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -812,14 +1128,31 @@ pub async fn get_world_experience_place_studio_script(configuration: &configurat
     }
 }
 
-pub async fn get_world_experience_place_studio_snapshot(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioSnapshotResponse, Error<GetWorldExperiencePlaceStudioSnapshotError>> {
+pub async fn get_world_experience_place_studio_snapshot(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioSnapshotParams) -> Result<crate::models::GetWorldExperiencePlaceStudioSnapshotResponse, Error<GetWorldExperiencePlaceStudioSnapshotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_path = params.node_path;
+    let view = params.view;
+    let labels = params.labels;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/snapshot", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = node_path {
+        local_var_req_builder = local_var_req_builder.query(&[("nodePath", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = view {
+        local_var_req_builder = local_var_req_builder.query(&[("view", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = labels {
+        local_var_req_builder = local_var_req_builder.query(&[("labels", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -842,14 +1175,27 @@ pub async fn get_world_experience_place_studio_snapshot(configuration: &configur
     }
 }
 
-pub async fn get_world_experience_place_studio_tree(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceStudioTreeResponse, Error<GetWorldExperiencePlaceStudioTreeError>> {
+pub async fn get_world_experience_place_studio_tree(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceStudioTreeParams) -> Result<crate::models::GetWorldExperiencePlaceStudioTreeResponse, Error<GetWorldExperiencePlaceStudioTreeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_path = params.node_path;
+    let depth = params.depth;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/tree", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = node_path {
+        local_var_req_builder = local_var_req_builder.query(&[("nodePath", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = depth {
+        local_var_req_builder = local_var_req_builder.query(&[("depth", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -872,14 +1218,21 @@ pub async fn get_world_experience_place_studio_tree(configuration: &configuratio
     }
 }
 
-pub async fn get_world_studio_class(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldStudioClassResponse, Error<GetWorldStudioClassError>> {
+pub async fn get_world_studio_class(configuration: &configuration::Configuration, params: GetWorldStudioClassParams) -> Result<crate::models::GetWorldStudioClassResponse, Error<GetWorldStudioClassError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let name = params.name;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/studio/classes", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = name {
+        local_var_req_builder = local_var_req_builder.query(&[("name", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -902,14 +1255,22 @@ pub async fn get_world_studio_class(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_world_experience_assets(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceAssetsResponse, Error<ListWorldExperienceAssetsError>> {
+pub async fn list_world_experience_assets(configuration: &configuration::Configuration, params: ListWorldExperienceAssetsParams) -> Result<crate::models::ListWorldExperienceAssetsResponse, Error<ListWorldExperienceAssetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/assets", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -932,8 +1293,14 @@ pub async fn list_world_experience_assets(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_experience_place_studio_script(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::UpdateWorldExperiencePlaceStudioScriptResponse, Error<UpdateWorldExperiencePlaceStudioScriptError>> {
+pub async fn update_world_experience_place_studio_script(configuration: &configuration::Configuration, params: UpdateWorldExperiencePlaceStudioScriptParams) -> Result<crate::models::UpdateWorldExperiencePlaceStudioScriptResponse, Error<UpdateWorldExperiencePlaceStudioScriptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let update_world_experience_place_studio_script_request = params.update_world_experience_place_studio_script_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -946,6 +1313,7 @@ pub async fn update_world_experience_place_studio_script(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_place_studio_script_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

@@ -16,12 +16,15 @@ Method | HTTP request | Description
 
 ## create_field_rule
 
-> crate::models::ListFieldRulesItem create_field_rule()
+> crate::models::ListFieldRulesItem create_field_rule(create_field_rule_request)
 Create a per-channel field rule.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_field_rule_request** | **CreateFieldRuleRequest** |  | [required] |
 
 ### Return type
 
@@ -33,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -41,12 +44,15 @@ This endpoint does not need any parameter.
 
 ## create_field_rule_preview
 
-> crate::models::CreateFieldRulePreviewResponse create_field_rule_preview()
+> crate::models::CreateFieldRulePreviewResponse create_field_rule_preview(create_field_rule_preview_request)
 Preview field-rule output for a listing on one channel.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_field_rule_preview_request** | **CreateFieldRulePreviewRequest** |  | [required] |
 
 ### Return type
 
@@ -58,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -66,12 +72,15 @@ This endpoint does not need any parameter.
 
 ## create_field_rule_reorder
 
-> crate::models::OkResponse create_field_rule_reorder()
+> crate::models::OkResponse create_field_rule_reorder(create_field_rule_reorder_request)
 Set the run order of several field rules.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_field_rule_reorder_request** | **CreateFieldRuleReorderRequest** |  | [required] |
 
 ### Return type
 
@@ -83,7 +92,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -175,7 +184,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_field_rule
 
-> crate::models::ListFieldRulesItem update_field_rule(id)
+> crate::models::ListFieldRulesItem update_field_rule(id, update_field_rule_request)
 Update a field rule.
 
 ### Parameters
@@ -184,6 +193,7 @@ Update a field rule.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_field_rule_request** | **UpdateFieldRuleRequest** |  | [required] |
 
 ### Return type
 
@@ -195,7 +205,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

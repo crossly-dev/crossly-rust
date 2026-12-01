@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,48 +15,54 @@
 pub struct ListWebhookDeliveriesItem {
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "createdAt")]
-    pub created_at: String,
-    #[serde(rename = "userId")]
-    pub user_id: String,
-    #[serde(rename = "status")]
-    pub status: String,
-    #[serde(rename = "lastError", skip_serializing_if = "Option::is_none")]
-    pub last_error: Option<String>,
-    #[serde(rename = "deliveredAt", skip_serializing_if = "Option::is_none")]
-    pub delivered_at: Option<String>,
-    #[serde(rename = "attempts")]
-    pub attempts: f32,
-    #[serde(rename = "lastAttemptAt", skip_serializing_if = "Option::is_none")]
-    pub last_attempt_at: Option<String>,
-    #[serde(rename = "eventId")]
-    pub event_id: String,
     #[serde(rename = "webhookId")]
     pub webhook_id: String,
+    #[serde(rename = "userId")]
+    pub user_id: String,
     #[serde(rename = "eventName")]
     pub event_name: String,
+    #[serde(rename = "eventId")]
+    pub event_id: String,
+    /// pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).
+    #[serde(rename = "status")]
+    pub status: String,
+    #[serde(rename = "attempts")]
+    pub attempts: f32,
     #[serde(rename = "lastStatusCode", skip_serializing_if = "Option::is_none")]
     pub last_status_code: Option<f32>,
+    #[serde(rename = "lastError", skip_serializing_if = "Option::is_none")]
+    pub last_error: Option<String>,
+    /// How long the last attempt took, request to answer or timeout (migration 1616).
+    #[serde(rename = "durationMs", skip_serializing_if = "Option::is_none")]
+    pub duration_ms: Option<f32>,
+    /// The delivery this one re-sends, when it is a redelivery.
     #[serde(rename = "redeliveryOf", skip_serializing_if = "Option::is_none")]
     pub redelivery_of: Option<String>,
+    #[serde(rename = "createdAt")]
+    pub created_at: String,
+    #[serde(rename = "lastAttemptAt", skip_serializing_if = "Option::is_none")]
+    pub last_attempt_at: Option<String>,
+    #[serde(rename = "deliveredAt", skip_serializing_if = "Option::is_none")]
+    pub delivered_at: Option<String>,
 }
 
 impl ListWebhookDeliveriesItem {
-    pub fn new(id: String, created_at: String, user_id: String, status: String, attempts: f32, event_id: String, webhook_id: String, event_name: String) -> ListWebhookDeliveriesItem {
+    pub fn new(id: String, webhook_id: String, user_id: String, event_name: String, event_id: String, status: String, attempts: f32, created_at: String) -> ListWebhookDeliveriesItem {
         ListWebhookDeliveriesItem {
             id,
-            created_at,
-            user_id,
-            status,
-            last_error: None,
-            delivered_at: None,
-            attempts,
-            last_attempt_at: None,
-            event_id,
             webhook_id,
+            user_id,
             event_name,
+            event_id,
+            status,
+            attempts,
             last_status_code: None,
+            last_error: None,
+            duration_ms: None,
             redelivery_of: None,
+            created_at,
+            last_attempt_at: None,
+            delivered_at: None,
         }
     }
 }

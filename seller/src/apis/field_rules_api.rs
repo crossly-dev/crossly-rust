@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,49 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_field_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFieldRuleParams {
+    pub create_field_rule_request: crate::models::CreateFieldRuleRequest
+}
+
+/// struct for passing parameters to the method [`create_field_rule_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFieldRulePreviewParams {
+    pub create_field_rule_preview_request: crate::models::CreateFieldRulePreviewRequest
+}
+
+/// struct for passing parameters to the method [`create_field_rule_reorder`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFieldRuleReorderParams {
+    pub create_field_rule_reorder_request: crate::models::CreateFieldRuleReorderRequest
+}
+
+/// struct for passing parameters to the method [`delete_field_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteFieldRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_field_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetFieldRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_field_rules`]
+#[derive(Clone, Debug, Default)]
+pub struct ListFieldRulesParams {
+    pub platform: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_field_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateFieldRuleParams {
+    pub id: String,
+    pub update_field_rule_request: crate::models::UpdateFieldRuleRequest
+}
 
 
 /// struct for typed errors of method [`create_field_rule`]
@@ -107,8 +150,12 @@ pub enum UpdateFieldRuleError {
 }
 
 
-pub async fn create_field_rule(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFieldRulesItem, Error<CreateFieldRuleError>> {
+pub async fn create_field_rule(configuration: &configuration::Configuration, params: CreateFieldRuleParams) -> Result<crate::models::ListFieldRulesItem, Error<CreateFieldRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_field_rule_request = params.create_field_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -121,6 +168,7 @@ pub async fn create_field_rule(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_field_rule_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -137,8 +185,12 @@ pub async fn create_field_rule(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_field_rule_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFieldRulePreviewResponse, Error<CreateFieldRulePreviewError>> {
+pub async fn create_field_rule_preview(configuration: &configuration::Configuration, params: CreateFieldRulePreviewParams) -> Result<crate::models::CreateFieldRulePreviewResponse, Error<CreateFieldRulePreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_field_rule_preview_request = params.create_field_rule_preview_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -151,6 +203,7 @@ pub async fn create_field_rule_preview(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_field_rule_preview_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -167,8 +220,12 @@ pub async fn create_field_rule_preview(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_field_rule_reorder(configuration: &configuration::Configuration, ) -> Result<crate::models::OkResponse, Error<CreateFieldRuleReorderError>> {
+pub async fn create_field_rule_reorder(configuration: &configuration::Configuration, params: CreateFieldRuleReorderParams) -> Result<crate::models::OkResponse, Error<CreateFieldRuleReorderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_field_rule_reorder_request = params.create_field_rule_reorder_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -181,6 +238,7 @@ pub async fn create_field_rule_reorder(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_field_rule_reorder_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -197,8 +255,12 @@ pub async fn create_field_rule_reorder(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_field_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteFieldRuleError>> {
+pub async fn delete_field_rule(configuration: &configuration::Configuration, params: DeleteFieldRuleParams) -> Result<crate::models::OkResponse, Error<DeleteFieldRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -227,8 +289,12 @@ pub async fn delete_field_rule(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn get_field_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListFieldRulesItem, Error<GetFieldRuleError>> {
+pub async fn get_field_rule(configuration: &configuration::Configuration, params: GetFieldRuleParams) -> Result<crate::models::ListFieldRulesItem, Error<GetFieldRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -257,8 +323,12 @@ pub async fn get_field_rule(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn list_field_rules(configuration: &configuration::Configuration, platform: Option<&str>) -> Result<crate::models::ListFieldRulesResponse, Error<ListFieldRulesError>> {
+pub async fn list_field_rules(configuration: &configuration::Configuration, params: ListFieldRulesParams) -> Result<crate::models::ListFieldRulesResponse, Error<ListFieldRulesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -290,8 +360,13 @@ pub async fn list_field_rules(configuration: &configuration::Configuration, plat
     }
 }
 
-pub async fn update_field_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListFieldRulesItem, Error<UpdateFieldRuleError>> {
+pub async fn update_field_rule(configuration: &configuration::Configuration, params: UpdateFieldRuleParams) -> Result<crate::models::ListFieldRulesItem, Error<UpdateFieldRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_field_rule_request = params.update_field_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -304,6 +379,7 @@ pub async fn update_field_rule(configuration: &configuration::Configuration, id:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_field_rule_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

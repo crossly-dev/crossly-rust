@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,9 @@ pub struct CreateRentalExtensionDecideResponseData {
     pub days: f32,
     #[serde(rename = "cents")]
     pub cents: f32,
+    /// Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.
+    #[serde(rename = "freeDays", skip_serializing_if = "Option::is_none")]
+    pub free_days: Option<f32>,
     /// 'requested' (waiting on the seller) | 'approved' (waiting on payment) | 'paid' | 'declined' | 'expired'.
     #[serde(rename = "status")]
     pub status: String,
@@ -39,6 +42,7 @@ impl CreateRentalExtensionDecideResponseData {
             rental_id,
             days,
             cents,
+            free_days: None,
             status,
             stripe_payment_intent_id: None,
             created_at,

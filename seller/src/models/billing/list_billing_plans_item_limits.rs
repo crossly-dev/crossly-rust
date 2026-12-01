@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,11 +28,17 @@ pub struct ListBillingPlansItemLimits {
     pub bulk_actions: bool,
     #[serde(rename = "teamMode")]
     pub team_mode: bool,
+    /// Magic List photo identifications a month.
+    #[serde(rename = "visionCallsPerMonth", skip_serializing_if = "Option::is_none")]
+    pub vision_calls_per_month: Option<f32>,
+    /// Connection addresses (region slots) included before the extra-account add-on.
+    #[serde(rename = "includedAccounts")]
+    pub included_accounts: f32,
 }
 
 impl ListBillingPlansItemLimits {
     /// PLAN_LIMITS with Infinity as null (JSON has no Infinity).
-    pub fn new(email_sale_detection: bool, bulk_actions: bool, team_mode: bool) -> ListBillingPlansItemLimits {
+    pub fn new(email_sale_detection: bool, bulk_actions: bool, team_mode: bool, included_accounts: f32) -> ListBillingPlansItemLimits {
         ListBillingPlansItemLimits {
             items_per_month: None,
             crossposts_per_month: None,
@@ -41,6 +47,8 @@ impl ListBillingPlansItemLimits {
             ai_enhancements: None,
             bulk_actions,
             team_mode,
+            vision_calls_per_month: None,
+            included_accounts,
         }
     }
 }

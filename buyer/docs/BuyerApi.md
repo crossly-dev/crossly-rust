@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**create_buyer_listing_split**](BuyerApi.md#create_buyer_listing_split) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**create_buyer_listing_subscribe**](BuyerApi.md#create_buyer_listing_subscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe & save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**create_buyer_listing_try_on**](BuyerApi.md#create_buyer_listing_try_on) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**create_buyer_loyalty_reward_redeem**](BuyerApi.md#create_buyer_loyalty_reward_redeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**create_buyer_market_bid**](BuyerApi.md#create_buyer_market_bid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**create_buyer_market_watch**](BuyerApi.md#create_buyer_market_watch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**create_buyer_offer**](BuyerApi.md#create_buyer_offer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**get_buyer_case**](BuyerApi.md#get_buyer_case) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**get_buyer_catalog_listing_my_size**](BuyerApi.md#get_buyer_catalog_listing_my_size) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**get_buyer_catalog_listing_price**](BuyerApi.md#get_buyer_catalog_listing_price) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (`priceMatch` says where from), and `lowestAnywhere` lists the marketplaces it is guaranteed not to be cheaper on. `priceCheck` rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**get_buyer_catalog_listing_rental**](BuyerApi.md#get_buyer_catalog_listing_rental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**get_buyer_catalog_listing_rental**](BuyerApi.md#get_buyer_catalog_listing_rental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**get_buyer_checkout_usdc**](BuyerApi.md#get_buyer_checkout_usdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**get_buyer_collection_offer**](BuyerApi.md#get_buyer_collection_offer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**get_buyer_collection_set**](BuyerApi.md#get_buyer_collection_set) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**get_buyer_event**](BuyerApi.md#get_buyer_event) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**get_buyer_fit_vocabulary**](BuyerApi.md#get_buyer_fit_vocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**get_buyer_gift_finder_option**](BuyerApi.md#get_buyer_gift_finder_option) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**get_buyer_group_buy_share_link**](BuyerApi.md#get_buyer_group_buy_share_link) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**get_buyer_home**](BuyerApi.md#get_buyer_home) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**get_buyer_home_pet**](BuyerApi.md#get_buyer_home_pet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**get_buyer_home_placeable**](BuyerApi.md#get_buyer_home_placeable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**get_buyer_impact**](BuyerApi.md#get_buyer_impact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**get_buyer_layaway**](BuyerApi.md#get_buyer_layaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**get_buyer_listing_subscribe_offer**](BuyerApi.md#get_buyer_listing_subscribe_offer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe & save discount and intervals on a listing; null when the seller has none.
 [**get_buyer_listing_try_on**](BuyerApi.md#get_buyer_listing_try_on) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**get_buyer_live_stream_auction**](BuyerApi.md#get_buyer_live_stream_auction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its `slug` at POST /v1/buyer/auctions/:slug/bids.
+[**get_buyer_loyalty_reward**](BuyerApi.md#get_buyer_loyalty_reward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**get_buyer_market_purchase_option**](BuyerApi.md#get_buyer_market_purchase_option) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**get_buyer_order_eligibility**](BuyerApi.md#get_buyer_order_eligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**get_buyer_order_export**](BuyerApi.md#get_buyer_order_export) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**list_buyer_live_shipments**](BuyerApi.md#list_buyer_live_shipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**list_buyer_live_stream_lineup**](BuyerApi.md#list_buyer_live_stream_lineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**list_buyer_loyalty**](BuyerApi.md#list_buyer_loyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**list_buyer_loyalty_points**](BuyerApi.md#list_buyer_loyalty_points) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**list_buyer_market_bids**](BuyerApi.md#list_buyer_market_bids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**list_buyer_market_watches**](BuyerApi.md#list_buyer_market_watches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**list_buyer_offers**](BuyerApi.md#list_buyer_offers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -266,6 +271,7 @@ Method | HTTP request | Description
 [**list_buyer_size_memory_prompts**](BuyerApi.md#list_buyer_size_memory_prompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**list_buyer_size_memory_sizes**](BuyerApi.md#list_buyer_size_memory_sizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**list_buyer_splits**](BuyerApi.md#list_buyer_splits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**list_buyer_store_credit**](BuyerApi.md#list_buyer_store_credit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**list_buyer_store_listings**](BuyerApi.md#list_buyer_store_listings) | **GET** /v1/buyer/stores/{slug}/listings | A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**list_buyer_subscriptions**](BuyerApi.md#list_buyer_subscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe & save standing orders.
 [**list_buyer_together**](BuyerApi.md#list_buyer_together) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -312,6 +318,7 @@ Method | HTTP request | Description
 [**update_buyer_home**](BuyerApi.md#update_buyer_home) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**update_buyer_home_builder**](BuyerApi.md#update_buyer_home_builder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**update_buyer_home_layout**](BuyerApi.md#update_buyer_home_layout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**update_buyer_home_pet_active**](BuyerApi.md#update_buyer_home_pet_active) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**update_buyer_hunt**](BuyerApi.md#update_buyer_hunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**update_buyer_payment_method_default**](BuyerApi.md#update_buyer_payment_method_default) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**update_buyer_purchase_story**](BuyerApi.md#update_buyer_purchase_story) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -448,12 +455,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_board
 
-> crate::models::CreateBuyerBoardResponse create_buyer_board()
+> crate::models::CreateBuyerBoardResponse create_buyer_board(create_buyer_board_request)
 Create an outfit board.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_board_request** | **CreateBuyerBoardRequest** |  | [required] |
 
 ### Return type
 
@@ -465,7 +475,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -473,7 +483,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_board_item
 
-> crate::models::BuyerResponse create_buyer_board_item(id)
+> crate::models::BuyerResponse create_buyer_board_item(id, create_buyer_board_item_request)
 Add a listing (by slug) to a board, at the next free spot.
 
 ### Parameters
@@ -482,6 +492,7 @@ Add a listing (by slug) to a board, at the next free spot.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_board_item_request** | **CreateBuyerBoardItemRequest** |  | [required] |
 
 ### Return type
 
@@ -493,7 +504,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -616,12 +627,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_cart_optimizer
 
-> crate::models::CreateBuyerCartOptimizerResponse create_buyer_cart_optimizer()
+> crate::models::CreateBuyerCartOptimizerResponse create_buyer_cart_optimizer(create_buyer_cart_optimizer_request)
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_cart_optimizer_request** | **CreateBuyerCartOptimizerRequest** |  | [required] |
 
 ### Return type
 
@@ -633,7 +647,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -641,14 +655,17 @@ This endpoint does not need any parameter.
 
 ## create_buyer_cart_quote
 
-> crate::models::CreateBuyerCartQuoteResponse create_buyer_cart_quote()
+> crate::models::CreateBuyerCartQuoteResponse create_buyer_cart_quote(create_buyer_cart_quote_request)
 Price the cart, delivered — item, shipping, tax, total.
 
 Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. `taxComplete: false` means there is no saved delivery address, so the total is a floor rather than a final figure. `shippingOptions` lists each seller’s shipping services; send `shippingServiceBySeller` to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: `{ \"shippingServiceBySeller\": { \"<sellerUserId>\": \"<serviceId>\" } }` — omitted sellers get the cheapest service; `registryToken` prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_cart_quote_request** | Option<**CreateBuyerCartQuoteRequest**> |  |  |
 
 ### Return type
 
@@ -660,7 +677,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -849,7 +866,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_catalog_listing_rental
 
-> crate::models::CreateBuyerCatalogListingRentalResponse create_buyer_catalog_listing_rental(slug)
+> crate::models::CreateBuyerCatalogListingRentalResponse create_buyer_catalog_listing_rental(slug, create_buyer_catalog_listing_rental_request)
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
 
 ### Parameters
@@ -858,6 +875,7 @@ Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_catalog_listing_rental_request** | **CreateBuyerCatalogListingRentalRequest** |  | [required] |
 
 ### Return type
 
@@ -869,7 +887,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -877,7 +895,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_catalog_listing_rental_quote
 
-> crate::models::CreateBuyerCatalogListingRentalQuoteResponse create_buyer_catalog_listing_rental_quote(slug)
+> crate::models::CreateBuyerCatalogListingRentalQuoteResponse create_buyer_catalog_listing_rental_quote(slug, create_buyer_catalog_listing_rental_request)
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
 
 ### Parameters
@@ -886,6 +904,7 @@ Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_catalog_listing_rental_request** | **CreateBuyerCatalogListingRentalRequest** |  | [required] |
 
 ### Return type
 
@@ -897,7 +916,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -905,7 +924,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_catalog_listing_video_request
 
-> crate::models::CreateBuyerCatalogListingVideoRequestResponse create_buyer_catalog_listing_video_request(slug)
+> crate::models::CreateBuyerCatalogListingVideoRequestResponse create_buyer_catalog_listing_video_request(slug, create_buyer_catalog_listing_video_request_request)
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
 
 ### Parameters
@@ -914,6 +933,7 @@ Ask the seller for a video of an item (one open request per item). The seller is
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_catalog_listing_video_request_request** | Option<**CreateBuyerCatalogListingVideoRequestRequest**> |  |  |
 
 ### Return type
 
@@ -925,7 +945,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1092,7 +1112,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_event_rsvp
 
-> crate::models::CreateBuyerEventRsvpResponse create_buyer_event_rsvp(slug)
+> crate::models::CreateBuyerEventRsvpResponse create_buyer_event_rsvp(slug, create_buyer_event_rsvp_request)
 RSVP to an event: going (counts against its capacity) or interested.
 
 ### Parameters
@@ -1101,6 +1121,7 @@ RSVP to an event: going (counts against its capacity) or interested.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_event_rsvp_request** | Option<**CreateBuyerEventRsvpRequest**> |  |  |
 
 ### Return type
 
@@ -1112,7 +1133,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1400,7 +1421,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_layaway_pay
 
-> crate::models::BuyerLayawayResponse create_buyer_layaway_pay(id)
+> crate::models::BuyerLayawayResponse create_buyer_layaway_pay(id, create_buyer_layaway_pay_request)
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
 
 ### Parameters
@@ -1409,6 +1430,7 @@ Pay some (at least $1) or all of what is left now, on the saved card. Paid in fu
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_layaway_pay_request** | Option<**CreateBuyerLayawayPayRequest**> |  |  |
 
 ### Return type
 
@@ -1420,7 +1442,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1512,7 +1534,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_listing_try_on
 
-> crate::models::CreateBuyerListingTryOnResponse create_buyer_listing_try_on(slug)
+> crate::models::CreateBuyerListingTryOnResponse create_buyer_listing_try_on(slug, create_buyer_listing_try_on_request)
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
 
 ### Parameters
@@ -1521,10 +1543,40 @@ Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_listing_try_on_request** | **CreateBuyerListingTryOnRequest** |  | [required] |
 
 ### Return type
 
 **crate::models::CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_buyer_loyalty_reward_redeem
+
+> crate::models::CreateBuyerLoyaltyRewardRedeemResponse create_buyer_loyalty_reward_redeem(club_id, reward_id)
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**club_id** | **String** |  | [required] |
+**reward_id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -1770,12 +1822,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_pack_fairness_rotate
 
-> crate::models::GetBuyerPackFairnessResponse create_buyer_pack_fairness_rotate()
+> crate::models::GetBuyerPackFairnessResponse create_buyer_pack_fairness_rotate(create_buyer_pack_fairness_rotate_request)
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_pack_fairness_rotate_request** | Option<**CreateBuyerPackFairnessRotateRequest**> |  |  |
 
 ### Return type
 
@@ -1787,7 +1842,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1795,7 +1850,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_pack_open
 
-> crate::models::CreateBuyerPackOpenResponse create_buyer_pack_open(slug)
+> crate::models::CreateBuyerPackOpenResponse create_buyer_pack_open(slug, create_buyer_pack_open_request)
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
 
 ### Parameters
@@ -1804,6 +1859,7 @@ Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_buyer_pack_open_request** | **CreateBuyerPackOpenRequest** |  | [required] |
 
 ### Return type
 
@@ -1815,7 +1871,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1851,7 +1907,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_passport_claim
 
-> crate::models::GetBuyerPassportResponse create_buyer_passport_claim(code)
+> crate::models::GetBuyerPassportResponse create_buyer_passport_claim(code, create_buyer_passport_claim_request)
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
 
 ### Parameters
@@ -1860,6 +1916,7 @@ Claim a passport as the item’s current owner — the buyer of its latest Cross
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **code** | **String** |  | [required] |
+**create_buyer_passport_claim_request** | Option<**CreateBuyerPassportClaimRequest**> |  |  |
 
 ### Return type
 
@@ -1871,7 +1928,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1907,7 +1964,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_purchase_fit
 
-> crate::models::BuyerResponse create_buyer_purchase_fit(id)
+> crate::models::BuyerResponse create_buyer_purchase_fit(id, create_buyer_purchase_fit_request)
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
 
 ### Parameters
@@ -1916,6 +1973,7 @@ Say how a delivered purchase fit: true_to_size, small or large. It teaches your 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_purchase_fit_request** | **CreateBuyerPurchaseFitRequest** |  | [required] |
 
 ### Return type
 
@@ -1927,7 +1985,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1963,12 +2021,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_registry
 
-> crate::models::CreateBuyerRegistryResponse create_buyer_registry()
+> crate::models::CreateBuyerRegistryResponse create_buyer_registry(create_buyer_registry_request)
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_registry_request** | Option<**CreateBuyerRegistryRequest**> |  |  |
 
 ### Return type
 
@@ -1980,7 +2041,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1988,7 +2049,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_registry_gift_thanked
 
-> crate::models::CreateBuyerRegistryGiftThankedResponse create_buyer_registry_gift_thanked(id, gift_id)
+> crate::models::CreateBuyerRegistryGiftThankedResponse create_buyer_registry_gift_thanked(id, gift_id, create_buyer_registry_gift_thanked_request)
 Tick a gift as thanked (or untick it).
 
 ### Parameters
@@ -1998,6 +2059,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **gift_id** | **String** |  | [required] |
+**create_buyer_registry_gift_thanked_request** | **CreateBuyerRegistryGiftThankedRequest** |  | [required] |
 
 ### Return type
 
@@ -2009,7 +2071,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2017,7 +2079,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_rental_arrival_photo
 
-> crate::models::BuyerRentalResponse create_buyer_rental_arrival_photo(id)
+> crate::models::BuyerRentalResponse create_buyer_rental_arrival_photo(id, create_buyer_rental_arrival_photo_request)
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
 ### Parameters
@@ -2026,6 +2088,7 @@ Photograph a rental on arrival (URLs you uploaded): your side of the condition r
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_rental_arrival_photo_request** | **CreateBuyerRentalArrivalPhotoRequest** |  | [required] |
 
 ### Return type
 
@@ -2037,7 +2100,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2101,7 +2164,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_rental_claim_response
 
-> crate::models::BuyerResponse create_buyer_rental_claim_response(id)
+> crate::models::BuyerResponse create_buyer_rental_claim_response(id, create_buyer_rental_claim_response_request)
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
 
 ### Parameters
@@ -2110,6 +2173,7 @@ Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_rental_claim_response_request** | **CreateBuyerRentalClaimResponseRequest** |  | [required] |
 
 ### Return type
 
@@ -2121,7 +2185,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2157,7 +2221,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_rental_extension
 
-> crate::models::CreateBuyerRentalExtensionResponse create_buyer_rental_extension(id)
+> crate::models::CreateBuyerRentalExtensionResponse create_buyer_rental_extension(id, create_buyer_rental_extension_request)
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
 
 ### Parameters
@@ -2166,6 +2230,7 @@ Ask for more days. Auto-approved extensions return a clientSecret to pay with St
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_rental_extension_request** | **CreateBuyerRentalExtensionRequest** |  | [required] |
 
 ### Return type
 
@@ -2177,7 +2242,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2239,7 +2304,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_rental_return_shipped
 
-> crate::models::BuyerRentalResponse create_buyer_rental_return_shipped(id)
+> crate::models::BuyerRentalResponse create_buyer_rental_return_shipped(id, create_buyer_rental_return_shipped_request)
 Say you sent your rental back (optionally with photos).
 
 ### Parameters
@@ -2248,6 +2313,7 @@ Say you sent your rental back (optionally with photos).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_rental_return_shipped_request** | Option<**CreateBuyerRentalReturnShippedRequest**> |  |  |
 
 ### Return type
 
@@ -2259,7 +2325,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2665,7 +2731,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_vault_list
 
-> crate::models::CreateBuyerVaultListResponse create_buyer_vault_list(id)
+> crate::models::CreateBuyerVaultListResponse create_buyer_vault_list(id, create_buyer_vault_list_request)
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
 
 ### Parameters
@@ -2674,6 +2740,7 @@ Sell a vault item on the market at your price. It is already authenticated, so w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_vault_list_request** | **CreateBuyerVaultListRequest** |  | [required] |
 
 ### Return type
 
@@ -2685,7 +2752,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2721,7 +2788,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_vault_withdraw
 
-> crate::models::CreateBuyerVaultWithdrawResponse create_buyer_vault_withdraw(id)
+> crate::models::CreateBuyerVaultWithdrawResponse create_buyer_vault_withdraw(id, create_buyer_vault_withdraw_request)
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
 
 ### Parameters
@@ -2730,6 +2797,7 @@ Ship a vault item home, standard or expedited. The shipping, any storage it owes
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_vault_withdraw_request** | Option<**CreateBuyerVaultWithdrawRequest**> |  |  |
 
 ### Return type
 
@@ -2741,7 +2809,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4064,7 +4132,7 @@ Name | Type | Description  | Required | Notes
 ## get_buyer_catalog_listing_rental
 
 > crate::models::GetBuyerCatalogListingRentalResponse get_buyer_catalog_listing_rental(slug)
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Parameters
 
@@ -4332,6 +4400,34 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_buyer_group_buy_share_link
+
+> crate::models::GetBuyerGroupBuyShareLinkResponse get_buyer_group_buy_share_link(id)
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_buyer_home
 
 > crate::models::BuyerHomeResponse get_buyer_home()
@@ -4344,6 +4440,31 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_buyer_home_pet
+
+> crate::models::GetBuyerHomePetResponse get_buyer_home_pet()
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -4743,14 +4864,46 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_buyer_loyalty_reward
+
+> crate::models::GetBuyerLoyaltyRewardResponse get_buyer_loyalty_reward(club_id)
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**club_id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_buyer_market_purchase_option
 
-> crate::models::GetBuyerMarketPurchaseOptionResponse get_buyer_market_purchase_option()
+> crate::models::GetBuyerMarketPurchaseOptionResponse get_buyer_market_purchase_option(variant_id, condition)
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**variant_id** | **String** |  | [required] |
+**condition** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -4940,7 +5093,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_buyer_passport
 
-> crate::models::GetBuyerPassportResponse get_buyer_passport(code)
+> crate::models::GetBuyerPassportResponse get_buyer_passport(code, uid)
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
 ### Parameters
@@ -4949,6 +5102,7 @@ What a product passport tag opens: the item, the verify verdict (registered, tag
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **code** | **String** |  | [required] |
+**uid** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -6818,12 +6972,16 @@ This endpoint does not need any parameter.
 
 ## list_buyer_hotspots
 
-> crate::models::ListBuyerHotspotsResponse list_buyer_hotspots()
+> crate::models::ListBuyerHotspotsResponse list_buyer_hotspots(target_type, target_id)
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_type** | **String** |  | [required] |
+**target_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -7037,6 +7195,34 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_buyer_loyalty_points
+
+> crate::models::ListBuyerLoyaltyPointsResponse list_buyer_loyalty_points(club_id)
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**club_id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -7394,12 +7580,15 @@ Name | Type | Description  | Required | Notes
 
 ## list_buyer_registry_search
 
-> crate::models::ListBuyerRegistrySearchResponse list_buyer_registry_search()
+> crate::models::ListBuyerRegistrySearchResponse list_buyer_registry_search(q)
 Find a registry by its name or the registrant’s name. Current and recent registries only.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -7517,9 +7706,34 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## list_buyer_store_credit
+
+> crate::models::ListBuyerStoreCreditResponse list_buyer_store_credit()
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::ListBuyerStoreCreditResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## list_buyer_store_listings
 
-> crate::models::ListBuyerStoreListingsResponse list_buyer_store_listings(slug)
+> crate::models::ListBuyerStoreListingsResponse list_buyer_store_listings(slug, tag, category, sub, q, sort, f, limit, offset)
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 
 ### Parameters
@@ -7528,6 +7742,14 @@ A store's live listings, filtered by tag, category, text and program chips (f: o
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**tag** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**sub** | Option<**String**> |  |  |
+**q** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**f** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**offset** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -8405,7 +8627,7 @@ This endpoint does not need any parameter.
 
 ## update_buyer_board
 
-> crate::models::BuyerResponse update_buyer_board(id)
+> crate::models::BuyerResponse update_buyer_board(id, update_buyer_board_request)
 Rename a board, change its description, or make it public / private.
 
 ### Parameters
@@ -8414,6 +8636,7 @@ Rename a board, change its description, or make it public / private.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_buyer_board_request** | **UpdateBuyerBoardRequest** |  | [required] |
 
 ### Return type
 
@@ -8425,7 +8648,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8433,7 +8656,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_buyer_board_layout
 
-> crate::models::BuyerBoardResponse update_buyer_board_layout(id)
+> crate::models::BuyerBoardResponse update_buyer_board_layout(id, update_buyer_board_layout_request)
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
 
 ### Parameters
@@ -8442,6 +8665,7 @@ Replace a board’s layout: items by platform listing id or slug, with x, y, w (
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_buyer_board_layout_request** | **UpdateBuyerBoardLayoutRequest** |  | [required] |
 
 ### Return type
 
@@ -8453,7 +8677,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8461,12 +8685,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_buyer_collection_set_leaderboard
 
-> crate::models::UpdateBuyerCollectionSetLeaderboardResponse update_buyer_collection_set_leaderboard()
+> crate::models::UpdateBuyerCollectionSetLeaderboardResponse update_buyer_collection_set_leaderboard(update_buyer_collection_set_leaderboard_request)
 Show or hide yourself (by your public handle) on set leaderboards.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_buyer_collection_set_leaderboard_request** | **UpdateBuyerCollectionSetLeaderboardRequest** |  | [required] |
 
 ### Return type
 
@@ -8478,7 +8705,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8627,12 +8854,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_buyer_home
 
-> crate::models::BuyerHomeResponse update_buyer_home()
+> crate::models::BuyerHomeResponse update_buyer_home(update_buyer_home_request)
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_buyer_home_request** | Option<**UpdateBuyerHomeRequest**> |  |  |
 
 ### Return type
 
@@ -8644,7 +8874,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8652,12 +8882,15 @@ This endpoint does not need any parameter.
 
 ## update_buyer_home_builder
 
-> crate::models::ListBuyerHomeBuildersResponse update_buyer_home_builder()
+> crate::models::ListBuyerHomeBuildersResponse update_buyer_home_builder(update_buyer_home_builder_request)
 Set your co-builders (friends only, at most 4).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_buyer_home_builder_request** | Option<**UpdateBuyerHomeBuilderRequest**> |  |  |
 
 ### Return type
 
@@ -8669,7 +8902,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8677,12 +8910,15 @@ This endpoint does not need any parameter.
 
 ## update_buyer_home_layout
 
-> crate::models::BuyerHomeResponse update_buyer_home_layout()
+> crate::models::BuyerHomeResponse update_buyer_home_layout(update_buyer_home_layout_request)
 Arrange your home: the whole layout, checked against what you own.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_buyer_home_layout_request** | Option<**UpdateBuyerHomeLayoutRequest**> |  |  |
 
 ### Return type
 
@@ -8694,7 +8930,35 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_buyer_home_pet_active
+
+> crate::models::UpdateBuyerHomePetActiveResponse update_buyer_home_pet_active(update_buyer_home_pet_active_request)
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_buyer_home_pet_active_request** | Option<**UpdateBuyerHomePetActiveRequest**> |  |  |
+
+### Return type
+
+**crate::models::UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8788,7 +9052,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_buyer_registry
 
-> crate::models::BuyerRegistryResponse update_buyer_registry(id)
+> crate::models::BuyerRegistryResponse update_buyer_registry(id, create_buyer_registry_request)
 Edit a registry: title, kind, date, message, ship-to address.
 
 ### Parameters
@@ -8797,6 +9061,7 @@ Edit a registry: title, kind, date, message, ship-to address.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_registry_request** | Option<**CreateBuyerRegistryRequest**> |  |  |
 
 ### Return type
 
@@ -8808,7 +9073,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8816,7 +9081,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_buyer_registry_item
 
-> crate::models::UpdateBuyerRegistryItemResponse update_buyer_registry_item(id, platform_listing_id)
+> crate::models::UpdateBuyerRegistryItemResponse update_buyer_registry_item(id, platform_listing_id, update_buyer_registry_item_request)
 How many of an item you want (1–50).
 
 ### Parameters
@@ -8826,6 +9091,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **platform_listing_id** | **String** |  | [required] |
+**update_buyer_registry_item_request** | **UpdateBuyerRegistryItemRequest** |  | [required] |
 
 ### Return type
 
@@ -8837,7 +9103,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

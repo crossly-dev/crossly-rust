@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,7 +19,13 @@ pub struct ErrorError {
     /// Human-readable. May change.
     #[serde(rename = "message")]
     pub message: String,
-    /// Optional structured context.
+    /// Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.
+    #[serde(rename = "retryable", skip_serializing_if = "Option::is_none")]
+    pub retryable: Option<bool>,
+    /// Where this error code is documented.
+    #[serde(rename = "docsUrl", skip_serializing_if = "Option::is_none")]
+    pub docs_url: Option<String>,
+    /// Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
     #[serde(rename = "details", skip_serializing_if = "Option::is_none")]
     pub details: Option<serde_json::Value>,
 }
@@ -29,6 +35,8 @@ impl ErrorError {
         ErrorError {
             code,
             message,
+            retryable: None,
+            docs_url: None,
             details: None,
         }
     }

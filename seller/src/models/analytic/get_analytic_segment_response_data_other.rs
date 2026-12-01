@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -39,8 +39,12 @@ pub struct GetAnalyticSegmentResponseDataOther {
     pub asp_cents: Option<f32>,
     #[serde(rename = "avgDiscountFromAskRate", skip_serializing_if = "Option::is_none")]
     pub avg_discount_from_ask_rate: Option<f32>,
+    /// Average seller shipping cost per completed sale (the label), null with no sales.
+    #[serde(rename = "avgShippingCostCents", skip_serializing_if = "Option::is_none")]
+    pub avg_shipping_cost_cents: Option<f32>,
     #[serde(rename = "share")]
     pub share: f32,
+    /// n < minN: shown greyed, excluded from \"best\" insights. n = the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort).
     #[serde(rename = "lowSample")]
     pub low_sample: bool,
 }
@@ -61,6 +65,7 @@ impl GetAnalyticSegmentResponseDataOther {
             roi: None,
             asp_cents: None,
             avg_discount_from_ask_rate: None,
+            avg_shipping_cost_cents: None,
             share,
             low_sample,
         }

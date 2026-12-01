@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -101,6 +101,8 @@ pub struct GetRentalSettingResponseDataDefaults {
     pub photos_arrival: Option<bool>,
     #[serde(rename = "photosReturn", skip_serializing_if = "Option::is_none")]
     pub photos_return: Option<bool>,
+    #[serde(rename = "photosBack", skip_serializing_if = "Option::is_none")]
+    pub photos_back: Option<Box<crate::models::GetRentalSettingResponseDataDefaultsPhotosBack>>,
     /// A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
     #[serde(rename = "checklist", skip_serializing_if = "Option::is_none")]
     pub checklist: Option<Vec<String>>,
@@ -156,6 +158,7 @@ impl GetRentalSettingResponseDataDefaults {
             photos_out: None,
             photos_arrival: None,
             photos_return: None,
+            photos_back: None,
             checklist: None,
             extensions: None,
             buyout: None,
@@ -213,15 +216,15 @@ impl Default for ShippingPaidBy {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Approval {
-    #[serde(rename = "approval")]
-    Approval,
     #[serde(rename = "instant")]
     Instant,
+    #[serde(rename = "approval")]
+    Approval,
 }
 
 impl Default for Approval {
     fn default() -> Approval {
-        Self::Approval
+        Self::Instant
     }
 }
 

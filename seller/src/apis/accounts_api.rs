@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,224 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_account`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAccountParams {
+    pub create_account_request: crate::models::CreateAccountRequest
+}
+
+/// struct for passing parameters to the method [`create_connection_cardnexus_api_key`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionCardnexusApiKeyParams {
+    pub update_web3_marketplace_key_request: crate::models::UpdateWeb3MarketplaceKeyRequest
+}
+
+/// struct for passing parameters to the method [`create_connection_email_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionEmailCheckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_connection_email_imap`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionEmailImapParams {
+    pub create_connection_email_imap_request: crate::models::CreateConnectionEmailImapRequest
+}
+
+/// struct for passing parameters to the method [`create_connection_email_imap_test`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionEmailImapTestParams {
+    pub create_connection_email_imap_test_request: crate::models::CreateConnectionEmailImapTestRequest
+}
+
+/// struct for passing parameters to the method [`create_connection_lightspeed_x_token`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionLightspeedXTokenParams {
+    pub create_connection_lightspeed_x_token_request: crate::models::CreateConnectionLightspeedXTokenRequest
+}
+
+/// struct for passing parameters to the method [`create_connection_setting_action`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionSettingActionParams {
+    /// A marketplace account id (browser-session account or OAuth / key connection).
+    pub account_id: String,
+    /// The settings panel; which ones an account has depends on its marketplace.
+    pub panel_id: String,
+    pub action_id: String
+}
+
+/// struct for passing parameters to the method [`create_connection_store_attach`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionStoreAttachParams {
+    pub create_connection_store_attach_request: Option<crate::models::CreateConnectionStoreAttachRequest>
+}
+
+/// struct for passing parameters to the method [`create_connection_store_copy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionStoreCopyParams {
+    pub create_connection_store_copy_request: Option<crate::models::CreateConnectionStoreCopyRequest>
+}
+
+/// struct for passing parameters to the method [`create_connection_store_detach`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConnectionStoreDetachParams {
+    pub create_connection_store_attach_request: Option<crate::models::CreateConnectionStoreAttachRequest>
+}
+
+/// struct for passing parameters to the method [`create_platform_account_connect`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePlatformAccountConnectParams {
+    pub platform: String,
+    pub create_platform_account_connect_request: Option<crate::models::CreatePlatformAccountConnectRequest>
+}
+
+/// struct for passing parameters to the method [`create_platform_account_disconnect`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePlatformAccountDisconnectParams {
+    pub platform: String
+}
+
+/// struct for passing parameters to the method [`create_platform_account_history_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePlatformAccountHistoryImportParams {
+    pub platform: String,
+    pub create_platform_account_history_import_request: crate::models::CreatePlatformAccountHistoryImportRequest
+}
+
+/// struct for passing parameters to the method [`delete_account`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAccountParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_connection_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteConnectionByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_connection_email`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteConnectionEmailParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_connection_email_imap`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteConnectionEmailImapParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_connection_own_app`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteConnectionOwnAppParams {
+    pub platform: String
+}
+
+/// struct for passing parameters to the method [`get_channel_account_history_import`]
+#[derive(Clone, Debug, Default)]
+pub struct GetChannelAccountHistoryImportParams {
+    pub account_id: String
+}
+
+/// struct for passing parameters to the method [`get_connection_email`]
+#[derive(Clone, Debug, Default)]
+pub struct GetConnectionEmailParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_connection_policy_management_option`]
+#[derive(Clone, Debug, Default)]
+pub struct GetConnectionPolicyManagementOptionParams {
+    pub connection_id: String,
+    pub source: String
+}
+
+/// struct for passing parameters to the method [`get_connection_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetConnectionSettingParams {
+    /// A marketplace account id (browser-session account or OAuth / key connection).
+    pub account_id: String,
+    /// The settings panel; which ones an account has depends on its marketplace.
+    pub panel_id: String
+}
+
+/// struct for passing parameters to the method [`get_oauth_init`]
+#[derive(Clone, Debug, Default)]
+pub struct GetOauthInitParams {
+    pub platform: String,
+    pub shop: Option<String>,
+    pub region: Option<String>,
+    pub site_url: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_connection_email_emails`]
+#[derive(Clone, Debug, Default)]
+pub struct ListConnectionEmailEmailsParams {
+    pub id: String,
+    pub q: Option<String>,
+    pub platform: Option<String>,
+    pub _type: Option<String>,
+    pub _match: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub cursor: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_channel_account_history_import`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateChannelAccountHistoryImportParams {
+    pub account_id: String,
+    pub update_channel_account_history_import_request: crate::models::UpdateChannelAccountHistoryImportRequest
+}
+
+/// struct for passing parameters to the method [`update_connection_email`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateConnectionEmailParams {
+    pub id: String,
+    pub update_connection_email_imap_request: crate::models::UpdateConnectionEmailImapRequest
+}
+
+/// struct for passing parameters to the method [`update_connection_email_imap`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateConnectionEmailImapParams {
+    pub id: String,
+    pub update_connection_email_imap_request: crate::models::UpdateConnectionEmailImapRequest
+}
+
+/// struct for passing parameters to the method [`update_connection_own_app`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateConnectionOwnAppParams {
+    pub platform: String,
+    pub update_connection_own_app_request: crate::models::UpdateConnectionOwnAppRequest
+}
+
+/// struct for passing parameters to the method [`update_connection_policy_management`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateConnectionPolicyManagementParams {
+    pub connection_id: String,
+    pub update_connection_policy_management_request: crate::models::UpdateConnectionPolicyManagementRequest
+}
+
+/// struct for passing parameters to the method [`update_connection_setting`]
+#[derive(Clone, Debug)]
+pub struct UpdateConnectionSettingParams {
+    /// A marketplace account id (browser-session account or OAuth / key connection).
+    pub account_id: String,
+    /// The settings panel; which ones an account has depends on its marketplace.
+    pub panel_id: String,
+    pub request_body: ::std::collections::HashMap<String, serde_json::Value>
+}
+
+/// struct for passing parameters to the method [`update_platform_preference`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePlatformPreferenceParams {
+    pub platform: String,
+    pub update_platform_preference_request: crate::models::UpdatePlatformPreferenceRequest,
+    pub connection_id: Option<String>
+}
 
 
 /// struct for typed errors of method [`create_account`]
@@ -32,6 +250,19 @@ pub enum CreateAccountError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateConnectionCardnexusApiKeyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_connection_email_check`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateConnectionEmailCheckError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -80,10 +311,49 @@ pub enum CreateConnectionLightspeedXTokenError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`create_connection_request`]
+/// struct for typed errors of method [`create_connection_setting_action`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum CreateConnectionRequestError {
+pub enum CreateConnectionSettingActionError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_connection_store_attach`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateConnectionStoreAttachError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_connection_store_copy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateConnectionStoreCopyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_connection_store_detach`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateConnectionStoreDetachError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -171,10 +441,49 @@ pub enum DeleteConnectionByIdError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_connection_email`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteConnectionEmailError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_connection_email_imap`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteConnectionEmailImapError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_connection_own_app`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteConnectionOwnAppError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_channel_account_history_import`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetChannelAccountHistoryImportError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -223,6 +532,32 @@ pub enum GetConnectionPolicyManagementOptionError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_connection_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetConnectionSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_connection_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetConnectionStoreError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_oauth_init`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -262,6 +597,58 @@ pub enum ListAccountsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_connection_email`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListConnectionEmailError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_connection_email_emails`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListConnectionEmailEmailsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_connection_health`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListConnectionHealthError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_connection_own_apps`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListConnectionOwnAppsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_connection_policy_management`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -288,6 +675,45 @@ pub enum ListConnectionsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_platforms`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListPlatformsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_channel_account_history_import`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateChannelAccountHistoryImportError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_connection_email`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateConnectionEmailError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_connection_email_imap`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -301,10 +727,36 @@ pub enum UpdateConnectionEmailImapError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_connection_own_app`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateConnectionOwnAppError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_connection_policy_management`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateConnectionPolicyManagementError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_connection_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateConnectionSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -328,8 +780,12 @@ pub enum UpdatePlatformPreferenceError {
 }
 
 
-pub async fn create_account(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAccountResponse, Error<CreateAccountError>> {
+pub async fn create_account(configuration: &configuration::Configuration, params: CreateAccountParams) -> Result<crate::models::CreateAccountResponse, Error<CreateAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_account_request = params.create_account_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -342,6 +798,7 @@ pub async fn create_account(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_account_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -358,8 +815,12 @@ pub async fn create_account(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn create_connection_cardnexus_api_key(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateConnectionCardnexusApiKeyResponse, Error<CreateConnectionCardnexusApiKeyError>> {
+pub async fn create_connection_cardnexus_api_key(configuration: &configuration::Configuration, params: CreateConnectionCardnexusApiKeyParams) -> Result<crate::models::CreateConnectionCardnexusApiKeyResponse, Error<CreateConnectionCardnexusApiKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_web3_marketplace_key_request = params.update_web3_marketplace_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -372,6 +833,7 @@ pub async fn create_connection_cardnexus_api_key(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_web3_marketplace_key_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -388,8 +850,46 @@ pub async fn create_connection_cardnexus_api_key(configuration: &configuration::
     }
 }
 
-pub async fn create_connection_email_imap(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateConnectionEmailImapResponse, Error<CreateConnectionEmailImapError>> {
+pub async fn create_connection_email_check(configuration: &configuration::Configuration, params: CreateConnectionEmailCheckParams) -> Result<crate::models::CreateConnectionEmailCheckResponse, Error<CreateConnectionEmailCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email/{id}/check", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateConnectionEmailCheckError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_connection_email_imap(configuration: &configuration::Configuration, params: CreateConnectionEmailImapParams) -> Result<crate::models::CreateConnectionEmailImapResponse, Error<CreateConnectionEmailImapError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_email_imap_request = params.create_connection_email_imap_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -402,6 +902,7 @@ pub async fn create_connection_email_imap(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_connection_email_imap_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -418,8 +919,12 @@ pub async fn create_connection_email_imap(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_connection_email_imap_test(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateConnectionEmailImapTestResponse, Error<CreateConnectionEmailImapTestError>> {
+pub async fn create_connection_email_imap_test(configuration: &configuration::Configuration, params: CreateConnectionEmailImapTestParams) -> Result<crate::models::CreateConnectionEmailImapTestResponse, Error<CreateConnectionEmailImapTestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_email_imap_test_request = params.create_connection_email_imap_test_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -432,6 +937,7 @@ pub async fn create_connection_email_imap_test(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_connection_email_imap_test_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -448,8 +954,12 @@ pub async fn create_connection_email_imap_test(configuration: &configuration::Co
     }
 }
 
-pub async fn create_connection_lightspeed_x_token(configuration: &configuration::Configuration, create_connection_lightspeed_x_token_request: crate::models::CreateConnectionLightspeedXTokenRequest) -> Result<crate::models::CreateConnectionLightspeedXTokenResponse, Error<CreateConnectionLightspeedXTokenError>> {
+pub async fn create_connection_lightspeed_x_token(configuration: &configuration::Configuration, params: CreateConnectionLightspeedXTokenParams) -> Result<crate::models::CreateConnectionLightspeedXTokenResponse, Error<CreateConnectionLightspeedXTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_lightspeed_x_token_request = params.create_connection_lightspeed_x_token_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -479,12 +989,18 @@ pub async fn create_connection_lightspeed_x_token(configuration: &configuration:
     }
 }
 
-pub async fn create_connection_request(configuration: &configuration::Configuration, platform: &str) -> Result<crate::models::OkResponse, Error<CreateConnectionRequestError>> {
+pub async fn create_connection_setting_action(configuration: &configuration::Configuration, params: CreateConnectionSettingActionParams) -> Result<crate::models::CreateConnectionSettingActionResponse, Error<CreateConnectionSettingActionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+    let panel_id = params.panel_id;
+    let action_id = params.action_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/connections/{platform}/request", local_var_configuration.base_path, platform=crate::apis::urlencode(platform));
+    let local_var_uri_str = format!("{}/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id), panelId=crate::apis::urlencode(panel_id), actionId=crate::apis::urlencode(action_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -503,14 +1019,124 @@ pub async fn create_connection_request(configuration: &configuration::Configurat
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateConnectionRequestError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateConnectionSettingActionError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_platform_account_connect(configuration: &configuration::Configuration, platform: &str) -> Result<crate::models::CreatePlatformAccountConnectResponse, Error<CreatePlatformAccountConnectError>> {
+pub async fn create_connection_store_attach(configuration: &configuration::Configuration, params: CreateConnectionStoreAttachParams) -> Result<crate::models::CreateConnectionStoreAttachResponse, Error<CreateConnectionStoreAttachError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_store_attach_request = params.create_connection_store_attach_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/stores/attach", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_connection_store_attach_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateConnectionStoreAttachError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_connection_store_copy(configuration: &configuration::Configuration, params: CreateConnectionStoreCopyParams) -> Result<crate::models::CreateConnectionStoreCopyResponse, Error<CreateConnectionStoreCopyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_store_copy_request = params.create_connection_store_copy_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/stores/copy", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_connection_store_copy_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateConnectionStoreCopyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_connection_store_detach(configuration: &configuration::Configuration, params: CreateConnectionStoreDetachParams) -> Result<crate::models::CreateConnectionStoreDetachResponse, Error<CreateConnectionStoreDetachError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_connection_store_attach_request = params.create_connection_store_attach_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/stores/detach", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_connection_store_attach_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateConnectionStoreDetachError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_platform_account_connect(configuration: &configuration::Configuration, params: CreatePlatformAccountConnectParams) -> Result<crate::models::CreatePlatformAccountConnectResponse, Error<CreatePlatformAccountConnectError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let create_platform_account_connect_request = params.create_platform_account_connect_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -523,6 +1149,7 @@ pub async fn create_platform_account_connect(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_platform_account_connect_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -539,8 +1166,12 @@ pub async fn create_platform_account_connect(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_platform_account_disconnect(configuration: &configuration::Configuration, platform: &str) -> Result<crate::models::CreatePlatformAccountDisconnectResponse, Error<CreatePlatformAccountDisconnectError>> {
+pub async fn create_platform_account_disconnect(configuration: &configuration::Configuration, params: CreatePlatformAccountDisconnectParams) -> Result<crate::models::CreatePlatformAccountDisconnectResponse, Error<CreatePlatformAccountDisconnectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -569,8 +1200,13 @@ pub async fn create_platform_account_disconnect(configuration: &configuration::C
     }
 }
 
-pub async fn create_platform_account_history_import(configuration: &configuration::Configuration, platform: &str, create_platform_account_history_import_request: crate::models::CreatePlatformAccountHistoryImportRequest) -> Result<crate::models::CreatePlatformAccountHistoryImportResponse, Error<CreatePlatformAccountHistoryImportError>> {
+pub async fn create_platform_account_history_import(configuration: &configuration::Configuration, params: CreatePlatformAccountHistoryImportParams) -> Result<crate::models::CreatePlatformAccountHistoryImportResponse, Error<CreatePlatformAccountHistoryImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let create_platform_account_history_import_request = params.create_platform_account_history_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -600,8 +1236,11 @@ pub async fn create_platform_account_history_import(configuration: &configuratio
     }
 }
 
-pub async fn create_platform_account_refresh_status(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatePlatformAccountRefreshStatusResponse, Error<CreatePlatformAccountRefreshStatusError>> {
+pub async fn create_platform_account_refresh_status(configuration: &configuration::Configuration) -> Result<crate::models::CreatePlatformAccountRefreshStatusResponse, Error<CreatePlatformAccountRefreshStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -630,8 +1269,12 @@ pub async fn create_platform_account_refresh_status(configuration: &configuratio
     }
 }
 
-pub async fn delete_account(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteAccountError>> {
+pub async fn delete_account(configuration: &configuration::Configuration, params: DeleteAccountParams) -> Result<crate::models::OkResponse, Error<DeleteAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -660,8 +1303,12 @@ pub async fn delete_account(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn delete_connection_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SuccessResponse, Error<DeleteConnectionByIdError>> {
+pub async fn delete_connection_by_id(configuration: &configuration::Configuration, params: DeleteConnectionByIdParams) -> Result<crate::models::SuccessResponse, Error<DeleteConnectionByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -690,8 +1337,46 @@ pub async fn delete_connection_by_id(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_connection_email_imap(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SuccessResponse, Error<DeleteConnectionEmailImapError>> {
+pub async fn delete_connection_email(configuration: &configuration::Configuration, params: DeleteConnectionEmailParams) -> Result<crate::models::DeleteConnectionEmailResponse, Error<DeleteConnectionEmailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteConnectionEmailError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_connection_email_imap(configuration: &configuration::Configuration, params: DeleteConnectionEmailImapParams) -> Result<crate::models::DeleteConnectionEmailResponse, Error<DeleteConnectionEmailImapError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -720,12 +1405,84 @@ pub async fn delete_connection_email_imap(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_connection_email(configuration: &configuration::Configuration, ) -> Result<crate::models::GetConnectionEmailResponse, Error<GetConnectionEmailError>> {
+pub async fn delete_connection_own_app(configuration: &configuration::Configuration, params: DeleteConnectionOwnAppParams) -> Result<crate::models::DeleteConnectionOwnAppResponse, Error<DeleteConnectionOwnAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/connections/email", local_var_configuration.base_path);
+    let local_var_uri_str = format!("{}/v1/connections/own-apps/{platform}", local_var_configuration.base_path, platform=crate::apis::urlencode(platform));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteConnectionOwnAppError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_channel_account_history_import(configuration: &configuration::Configuration, params: GetChannelAccountHistoryImportParams) -> Result<crate::models::GetChannelAccountHistoryImportResponse, Error<GetChannelAccountHistoryImportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/{accountId}/history-import", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetChannelAccountHistoryImportError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_connection_email(configuration: &configuration::Configuration, params: GetConnectionEmailParams) -> Result<crate::models::GetConnectionEmailResponse, Error<GetConnectionEmailError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -750,8 +1507,11 @@ pub async fn get_connection_email(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_connection_extension_online(configuration: &configuration::Configuration, ) -> Result<crate::models::GetConnectionExtensionOnlineResponse, Error<GetConnectionExtensionOnlineError>> {
+pub async fn get_connection_extension_online(configuration: &configuration::Configuration) -> Result<crate::models::GetConnectionExtensionOnlineResponse, Error<GetConnectionExtensionOnlineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -781,8 +1541,13 @@ pub async fn get_connection_extension_online(configuration: &configuration::Conf
 }
 
 /// For one of your managed connections, the choices a preset's `platformFields` picker offers, from the marketplace (`source` is the field's `optionsSource`, e.g. `delivery-methods`). An unknown connection or source is a 404.
-pub async fn get_connection_policy_management_option(configuration: &configuration::Configuration, connection_id: &str, source: &str) -> Result<crate::models::GetConnectionPolicyManagementOptionResponse, Error<GetConnectionPolicyManagementOptionError>> {
+pub async fn get_connection_policy_management_option(configuration: &configuration::Configuration, params: GetConnectionPolicyManagementOptionParams) -> Result<crate::models::GetConnectionPolicyManagementOptionResponse, Error<GetConnectionPolicyManagementOptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let connection_id = params.connection_id;
+    let source = params.source;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -811,9 +1576,84 @@ pub async fn get_connection_policy_management_option(configuration: &configurati
     }
 }
 
-/// Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
-pub async fn get_oauth_init(configuration: &configuration::Configuration, platform: &str, shop: Option<&str>, region: Option<&str>, site_url: Option<&str>) -> Result<crate::models::GetOauthInitResponse, Error<GetOauthInitError>> {
+pub async fn get_connection_setting(configuration: &configuration::Configuration, params: GetConnectionSettingParams) -> Result<crate::models::GetConnectionSettingResponse, Error<GetConnectionSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+    let panel_id = params.panel_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/{accountId}/settings/{panelId}", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id), panelId=crate::apis::urlencode(panel_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetConnectionSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_connection_store(configuration: &configuration::Configuration) -> Result<crate::models::GetConnectionStoreResponse, Error<GetConnectionStoreError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/stores", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetConnectionStoreError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart (and CardNexus before its approval link) returns `{ status: \"own_credentials\", connectWith, docsUrl, message }`: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
+pub async fn get_oauth_init(configuration: &configuration::Configuration, params: GetOauthInitParams) -> Result<crate::models::GetOauthInitResponse, Error<GetOauthInitError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let shop = params.shop;
+    let region = params.region;
+    let site_url = params.site_url;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -851,8 +1691,11 @@ pub async fn get_oauth_init(configuration: &configuration::Configuration, platfo
     }
 }
 
-pub async fn get_platform_limit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPlatformLimitResponse, Error<GetPlatformLimitError>> {
+pub async fn get_platform_limit(configuration: &configuration::Configuration) -> Result<crate::models::GetPlatformLimitResponse, Error<GetPlatformLimitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -881,8 +1724,11 @@ pub async fn get_platform_limit(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_accounts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListAccountsResponse, Error<ListAccountsError>> {
+pub async fn list_accounts(configuration: &configuration::Configuration) -> Result<crate::models::ListAccountsResponse, Error<ListAccountsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -911,9 +1757,177 @@ pub async fn list_accounts(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-/// One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
-pub async fn list_connection_policy_management(configuration: &configuration::Configuration, ) -> Result<crate::models::ListConnectionPolicyManagementResponse, Error<ListConnectionPolicyManagementError>> {
+pub async fn list_connection_email(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectionEmailResponse, Error<ListConnectionEmailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListConnectionEmailError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_connection_email_emails(configuration: &configuration::Configuration, params: ListConnectionEmailEmailsParams) -> Result<crate::models::ListConnectionEmailEmailsResponse, Error<ListConnectionEmailEmailsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let q = params.q;
+    let platform = params.platform;
+    let _type = params._type;
+    let _match = params._match;
+    let from = params.from;
+    let to = params.to;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email/{id}/emails", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = _type {
+        local_var_req_builder = local_var_req_builder.query(&[("type", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = _match {
+        local_var_req_builder = local_var_req_builder.query(&[("match", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListConnectionEmailEmailsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_connection_health(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectionHealthResponse, Error<ListConnectionHealthError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/health", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListConnectionHealthError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_connection_own_apps(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectionOwnAppsResponse, Error<ListConnectionOwnAppsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/own-apps", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListConnectionOwnAppsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
+pub async fn list_connection_policy_management(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectionPolicyManagementResponse, Error<ListConnectionPolicyManagementError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -942,8 +1956,11 @@ pub async fn list_connection_policy_management(configuration: &configuration::Co
     }
 }
 
-pub async fn list_connections(configuration: &configuration::Configuration, ) -> Result<crate::models::ListConnectionsResponse, Error<ListConnectionsError>> {
+pub async fn list_connections(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectionsResponse, Error<ListConnectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -972,8 +1989,118 @@ pub async fn list_connections(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn update_connection_email_imap(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SuccessResponse, Error<UpdateConnectionEmailImapError>> {
+pub async fn list_platforms(configuration: &configuration::Configuration) -> Result<crate::models::ListPlatformsResponse, Error<ListPlatformsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/platforms", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListPlatformsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_channel_account_history_import(configuration: &configuration::Configuration, params: UpdateChannelAccountHistoryImportParams) -> Result<crate::models::UpdateChannelAccountHistoryImportResponse, Error<UpdateChannelAccountHistoryImportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+    let update_channel_account_history_import_request = params.update_channel_account_history_import_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/{accountId}/history-import", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_channel_account_history_import_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateChannelAccountHistoryImportError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_connection_email(configuration: &configuration::Configuration, params: UpdateConnectionEmailParams) -> Result<crate::models::UpdateConnectionEmailResponse, Error<UpdateConnectionEmailError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_connection_email_imap_request = params.update_connection_email_imap_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/email/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_connection_email_imap_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateConnectionEmailError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_connection_email_imap(configuration: &configuration::Configuration, params: UpdateConnectionEmailImapParams) -> Result<crate::models::UpdateConnectionEmailResponse, Error<UpdateConnectionEmailImapError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_connection_email_imap_request = params.update_connection_email_imap_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -986,6 +2113,7 @@ pub async fn update_connection_email_imap(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_connection_email_imap_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1002,9 +2130,50 @@ pub async fn update_connection_email_imap(configuration: &configuration::Configu
     }
 }
 
-/// Body `{ managed: boolean }`. On: Crossly may overwrite that account's own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
-pub async fn update_connection_policy_management(configuration: &configuration::Configuration, connection_id: &str) -> Result<crate::models::ListConnectionPolicyManagementItem, Error<UpdateConnectionPolicyManagementError>> {
+pub async fn update_connection_own_app(configuration: &configuration::Configuration, params: UpdateConnectionOwnAppParams) -> Result<crate::models::UpdateConnectionOwnAppResponse, Error<UpdateConnectionOwnAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let update_connection_own_app_request = params.update_connection_own_app_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/own-apps/{platform}", local_var_configuration.base_path, platform=crate::apis::urlencode(platform));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_connection_own_app_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateConnectionOwnAppError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ managed: boolean }`. On: Crossly may overwrite that account's own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
+pub async fn update_connection_policy_management(configuration: &configuration::Configuration, params: UpdateConnectionPolicyManagementParams) -> Result<crate::models::ListConnectionPolicyManagementItem, Error<UpdateConnectionPolicyManagementError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let connection_id = params.connection_id;
+    let update_connection_policy_management_request = params.update_connection_policy_management_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1017,6 +2186,7 @@ pub async fn update_connection_policy_management(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_connection_policy_management_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1033,8 +2203,51 @@ pub async fn update_connection_policy_management(configuration: &configuration::
     }
 }
 
-pub async fn update_platform_preference(configuration: &configuration::Configuration, platform: &str, connection_id: Option<&str>) -> Result<crate::models::UpdatePlatformPreferenceResponse, Error<UpdatePlatformPreferenceError>> {
+pub async fn update_connection_setting(configuration: &configuration::Configuration, params: UpdateConnectionSettingParams) -> Result<crate::models::GetConnectionSettingResponse, Error<UpdateConnectionSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+    let panel_id = params.panel_id;
+    let request_body = params.request_body;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/connections/{accountId}/settings/{panelId}", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id), panelId=crate::apis::urlencode(panel_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&request_body);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateConnectionSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_platform_preference(configuration: &configuration::Configuration, params: UpdatePlatformPreferenceParams) -> Result<crate::models::UpdatePlatformPreferenceResponse, Error<UpdatePlatformPreferenceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let update_platform_preference_request = params.update_platform_preference_request;
+    let connection_id = params.connection_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1050,6 +2263,7 @@ pub async fn update_platform_preference(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_platform_preference_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

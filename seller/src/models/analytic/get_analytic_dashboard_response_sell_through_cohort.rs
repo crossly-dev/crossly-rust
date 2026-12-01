@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,7 +14,7 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetAnalyticDashboardResponseSellThroughCohort {
     #[serde(rename = "window")]
-    pub window: Box<crate::models::FromTo2>,
+    pub window: Box<crate::models::CreateListingTagRenameRequest>,
     #[serde(rename = "maturityDays")]
     pub maturity_days: f32,
     #[serde(rename = "rate", skip_serializing_if = "Option::is_none")]
@@ -28,11 +28,11 @@ pub struct GetAnalyticDashboardResponseSellThroughCohort {
     #[serde(rename = "prev", skip_serializing_if = "Option::is_none")]
     pub prev: Option<Box<crate::models::GetAnalyticDashboardResponseSellThroughCohortPrev>>,
     #[serde(rename = "delta")]
-    pub delta: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSalesDelta>,
+    pub delta: Box<crate::models::GetAnalyticOfferResponseDataKpisOffersDelta>,
 }
 
 impl GetAnalyticDashboardResponseSellThroughCohort {
-    pub fn new(window: crate::models::FromTo2, maturity_days: f32, sold: f32, n: f32, immature: f32, delta: crate::models::GetAnalyticOverviewResponseDataKpisNetSalesDelta) -> GetAnalyticDashboardResponseSellThroughCohort {
+    pub fn new(window: crate::models::CreateListingTagRenameRequest, maturity_days: f32, sold: f32, n: f32, immature: f32, delta: crate::models::GetAnalyticOfferResponseDataKpisOffersDelta) -> GetAnalyticDashboardResponseSellThroughCohort {
         GetAnalyticDashboardResponseSellThroughCohort {
             window: Box::new(window),
             maturity_days,

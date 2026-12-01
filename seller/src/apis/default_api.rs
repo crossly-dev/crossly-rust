@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,108 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_cosm_designer_chain_auto_unlock`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerChainAutoUnlockParams {
+    pub create_cosm_designer_chain_auto_unlock_request: crate::models::CreateCosmDesignerChainAutoUnlockRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_chain_unlock`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerChainUnlockParams {
+    pub create_cosm_designer_chain_unlock_request: crate::models::CreateCosmDesignerChainUnlockRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_materialise`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerMaterialiseParams {
+    pub create_cosm_designer_materialise_request: crate::models::CreateCosmDesignerMaterialiseRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_materialise_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerMaterialiseConfirmParams {
+    pub create_cosm_designer_materialise_confirm_request: crate::models::CreateCosmDesignerMaterialiseConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_materialise_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerMaterialiseReleaseParams {
+    pub create_cosm_designer_materialise_release_request: crate::models::CreateCosmDesignerMaterialiseReleaseRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_submit_for_review`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerSubmitForReviewParams {
+    pub create_cosm_designer_chain_unlock_request: crate::models::CreateCosmDesignerChainUnlockRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_designer_term`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmDesignerTermParams {
+    pub create_cosm_designer_term_request: crate::models::CreateCosmDesignerTermRequest
+}
+
+/// struct for passing parameters to the method [`get_cosm_designer_copy_state`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmDesignerCopyStateParams {
+    pub ownership_id: String
+}
+
+/// struct for passing parameters to the method [`get_cosm_designer_earning`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmDesignerEarningParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cosm_designer_term`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmDesignerTermParams {
+    pub cosmetic_id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_variation_group`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingVariationGroupParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_market_product`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMarketProductParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_market_product_related`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMarketProductRelatedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_market_variant_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMarketVariantBookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_variation_group`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVariationGroupParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_variation_group_publish_plan`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVariationGroupPublishPlanParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_market_variant_tiers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMarketVariantTiersParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_cosm_designer_chain_auto_unlock`]
@@ -329,8 +431,12 @@ pub enum ListVariationGroupsError {
 
 
 /// Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-pub async fn create_cosm_designer_chain_auto_unlock(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerChainAutoUnlockResponse, Error<CreateCosmDesignerChainAutoUnlockError>> {
+pub async fn create_cosm_designer_chain_auto_unlock(configuration: &configuration::Configuration, params: CreateCosmDesignerChainAutoUnlockParams) -> Result<crate::models::CreateCosmDesignerChainAutoUnlockResponse, Error<CreateCosmDesignerChainAutoUnlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_chain_auto_unlock_request = params.create_cosm_designer_chain_auto_unlock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -343,7 +449,7 @@ pub async fn create_cosm_designer_chain_auto_unlock(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_chain_auto_unlock_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -361,8 +467,12 @@ pub async fn create_cosm_designer_chain_auto_unlock(configuration: &configuratio
 }
 
 /// Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-pub async fn create_cosm_designer_chain_unlock(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerChainUnlockResponse, Error<CreateCosmDesignerChainUnlockError>> {
+pub async fn create_cosm_designer_chain_unlock(configuration: &configuration::Configuration, params: CreateCosmDesignerChainUnlockParams) -> Result<crate::models::CreateCosmDesignerChainUnlockResponse, Error<CreateCosmDesignerChainUnlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_chain_unlock_request = params.create_cosm_designer_chain_unlock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -375,7 +485,7 @@ pub async fn create_cosm_designer_chain_unlock(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_chain_unlock_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -393,8 +503,12 @@ pub async fn create_cosm_designer_chain_unlock(configuration: &configuration::Co
 }
 
 /// Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-pub async fn create_cosm_designer_materialise(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerMaterialiseResponse, Error<CreateCosmDesignerMaterialiseError>> {
+pub async fn create_cosm_designer_materialise(configuration: &configuration::Configuration, params: CreateCosmDesignerMaterialiseParams) -> Result<crate::models::CreateCosmDesignerMaterialiseResponse, Error<CreateCosmDesignerMaterialiseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_materialise_request = params.create_cosm_designer_materialise_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -407,7 +521,7 @@ pub async fn create_cosm_designer_materialise(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_materialise_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -425,8 +539,12 @@ pub async fn create_cosm_designer_materialise(configuration: &configuration::Con
 }
 
 /// Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-pub async fn create_cosm_designer_materialise_confirm(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerMaterialiseConfirmResponse, Error<CreateCosmDesignerMaterialiseConfirmError>> {
+pub async fn create_cosm_designer_materialise_confirm(configuration: &configuration::Configuration, params: CreateCosmDesignerMaterialiseConfirmParams) -> Result<crate::models::CreateCosmDesignerMaterialiseConfirmResponse, Error<CreateCosmDesignerMaterialiseConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_materialise_confirm_request = params.create_cosm_designer_materialise_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -439,7 +557,7 @@ pub async fn create_cosm_designer_materialise_confirm(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_materialise_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -457,8 +575,12 @@ pub async fn create_cosm_designer_materialise_confirm(configuration: &configurat
 }
 
 /// Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-pub async fn create_cosm_designer_materialise_release(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateWorldJobShiftReleaseResponse, Error<CreateCosmDesignerMaterialiseReleaseError>> {
+pub async fn create_cosm_designer_materialise_release(configuration: &configuration::Configuration, params: CreateCosmDesignerMaterialiseReleaseParams) -> Result<crate::models::CreateWorldJobShiftReleaseResponse, Error<CreateCosmDesignerMaterialiseReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_materialise_release_request = params.create_cosm_designer_materialise_release_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -471,7 +593,7 @@ pub async fn create_cosm_designer_materialise_release(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_materialise_release_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -489,8 +611,12 @@ pub async fn create_cosm_designer_materialise_release(configuration: &configurat
 }
 
 /// Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-pub async fn create_cosm_designer_submit_for_review(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerSubmitForReviewResponse, Error<CreateCosmDesignerSubmitForReviewError>> {
+pub async fn create_cosm_designer_submit_for_review(configuration: &configuration::Configuration, params: CreateCosmDesignerSubmitForReviewParams) -> Result<crate::models::CreateCosmDesignerSubmitForReviewResponse, Error<CreateCosmDesignerSubmitForReviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_chain_unlock_request = params.create_cosm_designer_chain_unlock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -503,7 +629,7 @@ pub async fn create_cosm_designer_submit_for_review(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_chain_unlock_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -521,8 +647,12 @@ pub async fn create_cosm_designer_submit_for_review(configuration: &configuratio
 }
 
 /// Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-pub async fn create_cosm_designer_term(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateCosmDesignerTermResponse, Error<CreateCosmDesignerTermError>> {
+pub async fn create_cosm_designer_term(configuration: &configuration::Configuration, params: CreateCosmDesignerTermParams) -> Result<crate::models::CreateCosmDesignerTermResponse, Error<CreateCosmDesignerTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_designer_term_request = params.create_cosm_designer_term_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -535,7 +665,7 @@ pub async fn create_cosm_designer_term(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_designer_term_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -553,8 +683,12 @@ pub async fn create_cosm_designer_term(configuration: &configuration::Configurat
 }
 
 /// Where a copy currently is: held (in-world, wearable, listable for COSM), minting (locked while a mint is in flight) or materialised (an NFT in the holder wallet). A copy is in exactly one of these, never two.
-pub async fn get_cosm_designer_copy_state(configuration: &configuration::Configuration, ownership_id: &str) -> Result<crate::models::GetCosmDesignerCopyStateResponse, Error<GetCosmDesignerCopyStateError>> {
+pub async fn get_cosm_designer_copy_state(configuration: &configuration::Configuration, params: GetCosmDesignerCopyStateParams) -> Result<crate::models::GetCosmDesignerCopyStateResponse, Error<GetCosmDesignerCopyStateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let ownership_id = params.ownership_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -585,8 +719,12 @@ pub async fn get_cosm_designer_copy_state(configuration: &configuration::Configu
 }
 
 /// What a designer has earned, in both denominations. COSM royalties come from COSM-priced sales; cash earnings come from cash-priced sales and are funded by the buyer payment itself. The two are never converted into one another, and COSM is never cashed out.
-pub async fn get_cosm_designer_earning(configuration: &configuration::Configuration, subject_id: &str) -> Result<crate::models::GetCosmDesignerEarningResponse, Error<GetCosmDesignerEarningError>> {
+pub async fn get_cosm_designer_earning(configuration: &configuration::Configuration, params: GetCosmDesignerEarningParams) -> Result<crate::models::GetCosmDesignerEarningResponse, Error<GetCosmDesignerEarningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -617,8 +755,12 @@ pub async fn get_cosm_designer_earning(configuration: &configuration::Configurat
 }
 
 /// The published terms for a design: resale, price window, secondary royalty and collaborator splits. Also reports the platform rates a designer does not control, and whether the terms are enforceable on chain — inside Crossly every rule is enforced, but a third-party marketplace honours a royalty voluntarily at best.
-pub async fn get_cosm_designer_term(configuration: &configuration::Configuration, cosmetic_id: &str) -> Result<crate::models::GetCosmDesignerTermResponse, Error<GetCosmDesignerTermError>> {
+pub async fn get_cosm_designer_term(configuration: &configuration::Configuration, params: GetCosmDesignerTermParams) -> Result<crate::models::GetCosmDesignerTermResponse, Error<GetCosmDesignerTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -648,8 +790,12 @@ pub async fn get_cosm_designer_term(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_listing_variation_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetListingVariationGroupResponse, Error<GetListingVariationGroupError>> {
+pub async fn get_listing_variation_group(configuration: &configuration::Configuration, params: GetListingVariationGroupParams) -> Result<crate::models::GetListingVariationGroupResponse, Error<GetListingVariationGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -678,8 +824,11 @@ pub async fn get_listing_variation_group(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_market_metal_spot_history(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMarketMetalSpotHistoryResponse, Error<GetMarketMetalSpotHistoryError>> {
+pub async fn get_market_metal_spot_history(configuration: &configuration::Configuration) -> Result<crate::models::GetMarketMetalSpotHistoryResponse, Error<GetMarketMetalSpotHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -708,8 +857,12 @@ pub async fn get_market_metal_spot_history(configuration: &configuration::Config
     }
 }
 
-pub async fn get_market_product(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetMarketProductResponse, Error<GetMarketProductError>> {
+pub async fn get_market_product(configuration: &configuration::Configuration, params: GetMarketProductParams) -> Result<crate::models::GetMarketProductResponse, Error<GetMarketProductError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -738,8 +891,12 @@ pub async fn get_market_product(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_market_product_related(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetMarketProductRelatedResponse, Error<GetMarketProductRelatedError>> {
+pub async fn get_market_product_related(configuration: &configuration::Configuration, params: GetMarketProductRelatedParams) -> Result<crate::models::GetMarketProductRelatedResponse, Error<GetMarketProductRelatedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -768,8 +925,11 @@ pub async fn get_market_product_related(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_market_scrap_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMarketScrapQuoteResponse, Error<GetMarketScrapQuoteError>> {
+pub async fn get_market_scrap_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetMarketScrapQuoteResponse, Error<GetMarketScrapQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -798,8 +958,12 @@ pub async fn get_market_scrap_quote(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_market_variant_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetMarketVariantBookResponse, Error<GetMarketVariantBookError>> {
+pub async fn get_market_variant_book(configuration: &configuration::Configuration, params: GetMarketVariantBookParams) -> Result<crate::models::GetMarketVariantBookResponse, Error<GetMarketVariantBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -828,8 +992,12 @@ pub async fn get_market_variant_book(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_variation_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVariationGroupsItem, Error<GetVariationGroupError>> {
+pub async fn get_variation_group(configuration: &configuration::Configuration, params: GetVariationGroupParams) -> Result<crate::models::ListVariationGroupsItem, Error<GetVariationGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -858,8 +1026,12 @@ pub async fn get_variation_group(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_variation_group_publish_plan(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVariationGroupPublishPlanResponse, Error<GetVariationGroupPublishPlanError>> {
+pub async fn get_variation_group_publish_plan(configuration: &configuration::Configuration, params: GetVariationGroupPublishPlanParams) -> Result<crate::models::GetVariationGroupPublishPlanResponse, Error<GetVariationGroupPublishPlanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -888,8 +1060,11 @@ pub async fn get_variation_group_publish_plan(configuration: &configuration::Con
     }
 }
 
-pub async fn list_market_bullion(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMarketBullionResponse, Error<ListMarketBullionError>> {
+pub async fn list_market_bullion(configuration: &configuration::Configuration) -> Result<crate::models::ListMarketBullionResponse, Error<ListMarketBullionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -918,8 +1093,11 @@ pub async fn list_market_bullion(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_market_graders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMarketGradersResponse, Error<ListMarketGradersError>> {
+pub async fn list_market_graders(configuration: &configuration::Configuration) -> Result<crate::models::ListMarketGradersResponse, Error<ListMarketGradersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -948,8 +1126,11 @@ pub async fn list_market_graders(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_market_metal_spot(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMarketMetalSpotResponse, Error<ListMarketMetalSpotError>> {
+pub async fn list_market_metal_spot(configuration: &configuration::Configuration) -> Result<crate::models::ListMarketMetalSpotResponse, Error<ListMarketMetalSpotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -978,8 +1159,11 @@ pub async fn list_market_metal_spot(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_market_products(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMarketProductsResponse, Error<ListMarketProductsError>> {
+pub async fn list_market_products(configuration: &configuration::Configuration) -> Result<crate::models::ListMarketProductsResponse, Error<ListMarketProductsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1008,8 +1192,12 @@ pub async fn list_market_products(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_market_variant_tiers(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListMarketVariantTiersResponse, Error<ListMarketVariantTiersError>> {
+pub async fn list_market_variant_tiers(configuration: &configuration::Configuration, params: ListMarketVariantTiersParams) -> Result<crate::models::ListMarketVariantTiersResponse, Error<ListMarketVariantTiersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1038,8 +1226,11 @@ pub async fn list_market_variant_tiers(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_variation_groups(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVariationGroupsResponse, Error<ListVariationGroupsError>> {
+pub async fn list_variation_groups(configuration: &configuration::Configuration) -> Result<crate::models::ListVariationGroupsResponse, Error<ListVariationGroupsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

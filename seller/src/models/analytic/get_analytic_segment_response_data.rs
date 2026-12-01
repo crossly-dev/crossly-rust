@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -45,6 +45,8 @@ impl GetAnalyticSegmentResponseData {
 pub enum Dim {
     #[serde(rename = "brand")]
     Brand,
+    #[serde(rename = "label")]
+    Label,
     #[serde(rename = "category")]
     Category,
     #[serde(rename = "source")]
@@ -61,6 +63,10 @@ pub enum Dim {
     PriceBand,
     #[serde(rename = "ageBand")]
     AgeBand,
+    #[serde(rename = "tag")]
+    Tag,
+    #[serde(rename = "buyer_region")]
+    BuyerRegion,
 }
 
 impl Default for Dim {

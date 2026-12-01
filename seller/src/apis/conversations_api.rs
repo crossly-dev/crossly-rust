@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,35 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_conversation_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateConversationMessageParams {
+    pub id: String,
+    pub create_conversation_message_request: crate::models::CreateConversationMessageRequest
+}
+
+/// struct for passing parameters to the method [`list_conversation_messages`]
+#[derive(Clone, Debug, Default)]
+pub struct ListConversationMessagesParams {
+    pub id: String,
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    pub since: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_conversations`]
+#[derive(Clone, Debug, Default)]
+pub struct ListConversationsParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    pub order_id: Option<String>,
+    pub listing_id: Option<String>,
+    pub platform: Option<String>,
+    pub updated_since: Option<String>,
+    /// Contains-match (case-insensitive) on the buyer username or the thread subject.
+    pub search: Option<String>
+}
 
 
 /// struct for typed errors of method [`create_conversation_message`]
@@ -55,8 +84,13 @@ pub enum ListConversationsError {
 }
 
 
-pub async fn create_conversation_message(configuration: &configuration::Configuration, id: &str, create_conversation_message_request: crate::models::CreateConversationMessageRequest) -> Result<crate::models::CreateConversationMessageResponse, Error<CreateConversationMessageError>> {
+pub async fn create_conversation_message(configuration: &configuration::Configuration, params: CreateConversationMessageParams) -> Result<crate::models::CreateConversationMessageResponse, Error<CreateConversationMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_conversation_message_request = params.create_conversation_message_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -86,8 +120,15 @@ pub async fn create_conversation_message(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_conversation_messages(configuration: &configuration::Configuration, id: &str, page: Option<i32>, limit: Option<i32>, since: Option<String>) -> Result<crate::models::ListConversationMessagesResponse, Error<ListConversationMessagesError>> {
+pub async fn list_conversation_messages(configuration: &configuration::Configuration, params: ListConversationMessagesParams) -> Result<crate::models::ListConversationMessagesResponse, Error<ListConversationMessagesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let page = params.page;
+    let limit = params.limit;
+    let since = params.since;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -125,8 +166,18 @@ pub async fn list_conversation_messages(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_conversations(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>, order_id: Option<&str>, listing_id: Option<&str>, platform: Option<&str>, updated_since: Option<String>, search: Option<&str>) -> Result<crate::models::ListConversationsResponse, Error<ListConversationsError>> {
+pub async fn list_conversations(configuration: &configuration::Configuration, params: ListConversationsParams) -> Result<crate::models::ListConversationsResponse, Error<ListConversationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let order_id = params.order_id;
+    let listing_id = params.listing_id;
+    let platform = params.platform;
+    let updated_since = params.updated_since;
+    let search = params.search;
+
 
     let local_var_client = &local_var_configuration.client;
 

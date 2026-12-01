@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,67 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_trade_block_evolution_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockEvolutionClaimParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_trade_block_evolution_recipe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockEvolutionRecipeParams {
+    pub create_trade_block_evolution_recipe_request: crate::models::CreateTradeBlockEvolutionRecipeRequest
+}
+
+/// struct for passing parameters to the method [`create_trade_block_offer_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockOfferRespondParams {
+    pub id: String,
+    pub create_trade_block_offer_respond_request: crate::models::CreateTradeBlockOfferRespondRequest
+}
+
+/// struct for passing parameters to the method [`create_trade_block_post_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockPostCloseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_trade_block_post_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockPostOfferParams {
+    pub id: String,
+    pub create_trade_block_post_offer_request: crate::models::CreateTradeBlockPostOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_trade_block_set_recipe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTradeBlockSetRecipeParams {
+    pub create_trade_block_set_recipe_request: crate::models::CreateTradeBlockSetRecipeRequest
+}
+
+/// struct for passing parameters to the method [`get_trade_block_post`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTradeBlockPostParams {
+    /// Filter to wants or offers.
+    pub kind: Option<String>,
+    /// Filter to a market category.
+    pub category_slug: Option<String>,
+    /// Filter to posts with a product of this brand (case-insensitive).
+    pub brand: Option<String>,
+    /// Filter to posts with a product of this catalogue model (case-insensitive).
+    pub model: Option<String>,
+    /// Search title + want text.
+    pub q: Option<String>,
+    pub limit: Option<i32>,
+    pub offset: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_trade_block_post_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTradeBlockPostByIdParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_trade_block_evolution_claim`]
@@ -146,8 +207,12 @@ pub enum GetTradeBlockTradeError {
 }
 
 
-pub async fn create_trade_block_evolution_claim(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateTradeBlockEvolutionClaimResponse, Error<CreateTradeBlockEvolutionClaimError>> {
+pub async fn create_trade_block_evolution_claim(configuration: &configuration::Configuration, params: CreateTradeBlockEvolutionClaimParams) -> Result<crate::models::CreateTradeBlockEvolutionClaimResponse, Error<CreateTradeBlockEvolutionClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -176,8 +241,12 @@ pub async fn create_trade_block_evolution_claim(configuration: &configuration::C
     }
 }
 
-pub async fn create_trade_block_evolution_recipe(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateTradeBlockEvolutionRecipeResponse, Error<CreateTradeBlockEvolutionRecipeError>> {
+pub async fn create_trade_block_evolution_recipe(configuration: &configuration::Configuration, params: CreateTradeBlockEvolutionRecipeParams) -> Result<crate::models::CreateTradeBlockEvolutionRecipeResponse, Error<CreateTradeBlockEvolutionRecipeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_trade_block_evolution_recipe_request = params.create_trade_block_evolution_recipe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -190,6 +259,7 @@ pub async fn create_trade_block_evolution_recipe(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_trade_block_evolution_recipe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -206,8 +276,13 @@ pub async fn create_trade_block_evolution_recipe(configuration: &configuration::
     }
 }
 
-pub async fn create_trade_block_offer_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateTradeBlockOfferRespondResponse, Error<CreateTradeBlockOfferRespondError>> {
+pub async fn create_trade_block_offer_respond(configuration: &configuration::Configuration, params: CreateTradeBlockOfferRespondParams) -> Result<crate::models::CreateTradeBlockOfferRespondResponse, Error<CreateTradeBlockOfferRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_trade_block_offer_respond_request = params.create_trade_block_offer_respond_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -220,6 +295,7 @@ pub async fn create_trade_block_offer_respond(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_trade_block_offer_respond_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -236,8 +312,12 @@ pub async fn create_trade_block_offer_respond(configuration: &configuration::Con
     }
 }
 
-pub async fn create_trade_block_post_close(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateTradeBlockPostCloseError>> {
+pub async fn create_trade_block_post_close(configuration: &configuration::Configuration, params: CreateTradeBlockPostCloseParams) -> Result<crate::models::OkResponse, Error<CreateTradeBlockPostCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -266,8 +346,13 @@ pub async fn create_trade_block_post_close(configuration: &configuration::Config
     }
 }
 
-pub async fn create_trade_block_post_offer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdResponse, Error<CreateTradeBlockPostOfferError>> {
+pub async fn create_trade_block_post_offer(configuration: &configuration::Configuration, params: CreateTradeBlockPostOfferParams) -> Result<crate::models::IdResponse, Error<CreateTradeBlockPostOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_trade_block_post_offer_request = params.create_trade_block_post_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -280,6 +365,7 @@ pub async fn create_trade_block_post_offer(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_trade_block_post_offer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -296,8 +382,12 @@ pub async fn create_trade_block_post_offer(configuration: &configuration::Config
     }
 }
 
-pub async fn create_trade_block_set_recipe(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateTradeBlockSetRecipeResponse, Error<CreateTradeBlockSetRecipeError>> {
+pub async fn create_trade_block_set_recipe(configuration: &configuration::Configuration, params: CreateTradeBlockSetRecipeParams) -> Result<crate::models::CreateTradeBlockSetRecipeResponse, Error<CreateTradeBlockSetRecipeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_trade_block_set_recipe_request = params.create_trade_block_set_recipe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -310,6 +400,7 @@ pub async fn create_trade_block_set_recipe(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_trade_block_set_recipe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -326,8 +417,11 @@ pub async fn create_trade_block_set_recipe(configuration: &configuration::Config
     }
 }
 
-pub async fn get_trade_block_evolution(configuration: &configuration::Configuration, ) -> Result<crate::models::GetTradeBlockEvolutionResponse, Error<GetTradeBlockEvolutionError>> {
+pub async fn get_trade_block_evolution(configuration: &configuration::Configuration) -> Result<crate::models::GetTradeBlockEvolutionResponse, Error<GetTradeBlockEvolutionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -356,8 +450,18 @@ pub async fn get_trade_block_evolution(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_trade_block_post(configuration: &configuration::Configuration, kind: Option<&str>, category_slug: Option<&str>, brand: Option<&str>, model: Option<&str>, q: Option<&str>, limit: Option<i32>, offset: Option<i32>) -> Result<crate::models::GetTradeBlockPostResponse, Error<GetTradeBlockPostError>> {
+pub async fn get_trade_block_post(configuration: &configuration::Configuration, params: GetTradeBlockPostParams) -> Result<crate::models::GetTradeBlockPostResponse, Error<GetTradeBlockPostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let category_slug = params.category_slug;
+    let brand = params.brand;
+    let model = params.model;
+    let q = params.q;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -407,8 +511,12 @@ pub async fn get_trade_block_post(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_trade_block_post_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetTradeBlockPostByIdResponse, Error<GetTradeBlockPostByIdError>> {
+pub async fn get_trade_block_post_by_id(configuration: &configuration::Configuration, params: GetTradeBlockPostByIdParams) -> Result<crate::models::GetTradeBlockPostByIdResponse, Error<GetTradeBlockPostByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -437,8 +545,11 @@ pub async fn get_trade_block_post_by_id(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_trade_block_trade(configuration: &configuration::Configuration, ) -> Result<crate::models::GetTradeBlockTradeResponse, Error<GetTradeBlockTradeError>> {
+pub async fn get_trade_block_trade(configuration: &configuration::Configuration) -> Result<crate::models::GetTradeBlockTradeResponse, Error<GetTradeBlockTradeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -114,24 +114,24 @@ impl Default for Type {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Cycle {
-    #[serde(rename = "monthly")]
-    Monthly,
     #[serde(rename = "weekly")]
     Weekly,
+    #[serde(rename = "monthly")]
+    Monthly,
 }
 
 impl Default for Cycle {
     fn default() -> Cycle {
-        Self::Monthly
+        Self::Weekly
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
-    #[serde(rename = "open")]
-    Open,
     #[serde(rename = "expired")]
     Expired,
+    #[serde(rename = "open")]
+    Open,
     #[serde(rename = "delisted")]
     Delisted,
     #[serde(rename = "settled")]
@@ -142,7 +142,7 @@ pub enum Status {
 
 impl Default for Status {
     fn default() -> Status {
-        Self::Open
+        Self::Expired
     }
 }
 /// 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,16 +17,18 @@ pub struct GetVaultMarketPositionResponseAuctionsItem {
     pub id: String,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "kind")]
+    pub kind: Kind,
     #[serde(rename = "endsAt")]
     pub ends_at: String,
     #[serde(rename = "reason")]
     pub reason: String,
     #[serde(rename = "startedAt")]
     pub started_at: String,
-    #[serde(rename = "kind")]
-    pub kind: Kind,
     #[serde(rename = "priceCents")]
     pub price_cents: Option<serde_json::Value>,
+    #[serde(rename = "checkedAt", skip_serializing_if = "Option::is_none")]
+    pub checked_at: Option<String>,
     #[serde(rename = "tradeId", skip_serializing_if = "Option::is_none")]
     pub trade_id: Option<String>,
     #[serde(rename = "bidId", skip_serializing_if = "Option::is_none")]
@@ -41,20 +43,19 @@ pub struct GetVaultMarketPositionResponseAuctionsItem {
     pub mark_cents: Option<serde_json::Value>,
     #[serde(rename = "settledAt", skip_serializing_if = "Option::is_none")]
     pub settled_at: Option<String>,
-    #[serde(rename = "checkedAt", skip_serializing_if = "Option::is_none")]
-    pub checked_at: Option<String>,
 }
 
 impl GetVaultMarketPositionResponseAuctionsItem {
-    pub fn new(id: String, status: String, ends_at: String, reason: String, started_at: String, kind: Kind, price_cents: Option<serde_json::Value>, position_id: String, mark_cents: Option<serde_json::Value>) -> GetVaultMarketPositionResponseAuctionsItem {
+    pub fn new(id: String, status: String, kind: Kind, ends_at: String, reason: String, started_at: String, price_cents: Option<serde_json::Value>, position_id: String, mark_cents: Option<serde_json::Value>) -> GetVaultMarketPositionResponseAuctionsItem {
         GetVaultMarketPositionResponseAuctionsItem {
             id,
             status,
+            kind,
             ends_at,
             reason,
             started_at,
-            kind,
             price_cents,
+            checked_at: None,
             trade_id: None,
             bid_id: None,
             ask_id: None,
@@ -62,7 +63,6 @@ impl GetVaultMarketPositionResponseAuctionsItem {
             position_id,
             mark_cents,
             settled_at: None,
-            checked_at: None,
         }
     }
 }

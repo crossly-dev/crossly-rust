@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,8 @@ pub struct GetOrderShipmentResponseData {
     pub user_id: String,
     #[serde(rename = "source")]
     pub source: String,
+    #[serde(rename = "weightOz", skip_serializing_if = "Option::is_none")]
+    pub weight_oz: Option<String>,
     #[serde(rename = "carrier", skip_serializing_if = "Option::is_none")]
     pub carrier: Option<String>,
     #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
@@ -29,18 +31,30 @@ pub struct GetOrderShipmentResponseData {
     pub tracking_number: Option<String>,
     #[serde(rename = "orderId")]
     pub order_id: String,
-    #[serde(rename = "labelCostCents", skip_serializing_if = "Option::is_none")]
-    pub label_cost_cents: Option<f32>,
+    #[serde(rename = "lengthIn", skip_serializing_if = "Option::is_none")]
+    pub length_in: Option<String>,
+    #[serde(rename = "widthIn", skip_serializing_if = "Option::is_none")]
+    pub width_in: Option<String>,
+    #[serde(rename = "heightIn", skip_serializing_if = "Option::is_none")]
+    pub height_in: Option<String>,
     #[serde(rename = "labelUrl", skip_serializing_if = "Option::is_none")]
     pub label_url: Option<String>,
     #[serde(rename = "labelQrUrl", skip_serializing_if = "Option::is_none")]
     pub label_qr_url: Option<String>,
+    #[serde(rename = "labelCostCents", skip_serializing_if = "Option::is_none")]
+    pub label_cost_cents: Option<f32>,
     #[serde(rename = "shippoShipmentId", skip_serializing_if = "Option::is_none")]
     pub shippo_shipment_id: Option<String>,
     #[serde(rename = "trackingRegisteredAt", skip_serializing_if = "Option::is_none")]
     pub tracking_registered_at: Option<String>,
     #[serde(rename = "voidedAt", skip_serializing_if = "Option::is_none")]
     pub voided_at: Option<String>,
+    #[serde(rename = "presetId", skip_serializing_if = "Option::is_none")]
+    pub preset_id: Option<String>,
+    #[serde(rename = "labelPrintedAt", skip_serializing_if = "Option::is_none")]
+    pub label_printed_at: Option<String>,
+    #[serde(rename = "labelPrintJobId", skip_serializing_if = "Option::is_none")]
+    pub label_print_job_id: Option<String>,
 }
 
 impl GetOrderShipmentResponseData {
@@ -50,16 +64,23 @@ impl GetOrderShipmentResponseData {
             created_at,
             user_id,
             source,
+            weight_oz: None,
             carrier: None,
             service: None,
             tracking_number: None,
             order_id,
-            label_cost_cents: None,
+            length_in: None,
+            width_in: None,
+            height_in: None,
             label_url: None,
             label_qr_url: None,
+            label_cost_cents: None,
             shippo_shipment_id: None,
             tracking_registered_at: None,
             voided_at: None,
+            preset_id: None,
+            label_printed_at: None,
+            label_print_job_id: None,
         }
     }
 }

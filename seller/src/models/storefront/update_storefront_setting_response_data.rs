@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,10 +35,10 @@ pub struct UpdateStorefrontSettingResponseData {
     pub theme: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
-    #[serde(rename = "published")]
-    pub published: bool,
     #[serde(rename = "storefrontId")]
     pub storefront_id: String,
+    #[serde(rename = "published")]
+    pub published: bool,
     #[serde(rename = "publishedAt", skip_serializing_if = "Option::is_none")]
     pub published_at: Option<String>,
     #[serde(rename = "bio", skip_serializing_if = "Option::is_none")]
@@ -49,26 +49,20 @@ pub struct UpdateStorefrontSettingResponseData {
     pub banner_image_url: Option<String>,
     #[serde(rename = "bundleDiscountBps")]
     pub bundle_discount_bps: f32,
-    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
-    pub return_preset_id: Option<String>,
-    #[serde(rename = "shippingPresetId", skip_serializing_if = "Option::is_none")]
-    pub shipping_preset_id: Option<String>,
-    #[serde(rename = "paymentPresetId", skip_serializing_if = "Option::is_none")]
-    pub payment_preset_id: Option<String>,
-    #[serde(rename = "customDomain", skip_serializing_if = "Option::is_none")]
-    pub custom_domain: Option<String>,
+    #[serde(rename = "shipFromZip", skip_serializing_if = "Option::is_none")]
+    pub ship_from_zip: Option<String>,
     #[serde(rename = "featuredListingIds", skip_serializing_if = "Option::is_none")]
     pub featured_listing_ids: Option<Vec<String>>,
     #[serde(rename = "shipFromCity", skip_serializing_if = "Option::is_none")]
     pub ship_from_city: Option<String>,
     #[serde(rename = "shipFromState", skip_serializing_if = "Option::is_none")]
     pub ship_from_state: Option<String>,
-    #[serde(rename = "shipFromZip", skip_serializing_if = "Option::is_none")]
-    pub ship_from_zip: Option<String>,
     #[serde(rename = "shipFromCountry", skip_serializing_if = "Option::is_none")]
     pub ship_from_country: Option<String>,
     #[serde(rename = "acceptsCustomOrders")]
     pub accepts_custom_orders: bool,
+    #[serde(rename = "customDomain", skip_serializing_if = "Option::is_none")]
+    pub custom_domain: Option<String>,
     #[serde(rename = "customDomainVerifiedAt", skip_serializing_if = "Option::is_none")]
     pub custom_domain_verified_at: Option<String>,
     #[serde(rename = "logoImageUrl", skip_serializing_if = "Option::is_none")]
@@ -101,6 +95,12 @@ pub struct UpdateStorefrontSettingResponseData {
     pub return_address_id: Option<String>,
     #[serde(rename = "matchOwnPrices")]
     pub match_own_prices: bool,
+    #[serde(rename = "shippingPresetId", skip_serializing_if = "Option::is_none")]
+    pub shipping_preset_id: Option<String>,
+    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
+    pub return_preset_id: Option<String>,
+    #[serde(rename = "paymentPresetId", skip_serializing_if = "Option::is_none")]
+    pub payment_preset_id: Option<String>,
     #[serde(rename = "sitePublishedAt", skip_serializing_if = "Option::is_none")]
     pub site_published_at: Option<String>,
     #[serde(rename = "siteDraftUpdatedAt", skip_serializing_if = "Option::is_none")]
@@ -126,7 +126,7 @@ pub struct UpdateStorefrontSettingResponseData {
 }
 
 impl UpdateStorefrontSettingResponseData {
-    pub fn new(store_policies: crate::models::UpdateStorefrontSettingResponseDataStorePolicies, updated_at: String, published: bool, storefront_id: String, bundle_discount_bps: f32, accepts_custom_orders: bool, match_own_prices: bool, site_enabled: bool, branding_defaults: ::std::collections::HashMap<String, serde_json::Value>, trade_site_enabled: bool, trade_site_gating: TradeSiteGating, policy_summary: crate::models::UpdateStorefrontSettingResponseDataPolicySummary, policy_source: crate::models::UpdateStorefrontSettingResponseDataPolicySource, uses_own_policy: bool) -> UpdateStorefrontSettingResponseData {
+    pub fn new(store_policies: crate::models::UpdateStorefrontSettingResponseDataStorePolicies, updated_at: String, storefront_id: String, published: bool, bundle_discount_bps: f32, accepts_custom_orders: bool, match_own_prices: bool, site_enabled: bool, branding_defaults: ::std::collections::HashMap<String, serde_json::Value>, trade_site_enabled: bool, trade_site_gating: TradeSiteGating, policy_summary: crate::models::UpdateStorefrontSettingResponseDataPolicySummary, policy_source: crate::models::UpdateStorefrontSettingResponseDataPolicySource, uses_own_policy: bool) -> UpdateStorefrontSettingResponseData {
         UpdateStorefrontSettingResponseData {
             store_policies: Box::new(store_policies),
             offers_free_shipping: None,
@@ -139,23 +139,20 @@ impl UpdateStorefrontSettingResponseData {
             arrival_condition_window_hours: None,
             theme: None,
             updated_at,
-            published,
             storefront_id,
+            published,
             published_at: None,
             bio: None,
             tagline: None,
             banner_image_url: None,
             bundle_discount_bps,
-            return_preset_id: None,
-            shipping_preset_id: None,
-            payment_preset_id: None,
-            custom_domain: None,
+            ship_from_zip: None,
             featured_listing_ids: None,
             ship_from_city: None,
             ship_from_state: None,
-            ship_from_zip: None,
             ship_from_country: None,
             accepts_custom_orders,
+            custom_domain: None,
             custom_domain_verified_at: None,
             logo_image_url: None,
             seo_title: None,
@@ -172,6 +169,9 @@ impl UpdateStorefrontSettingResponseData {
             ship_from_address_id: None,
             return_address_id: None,
             match_own_prices,
+            shipping_preset_id: None,
+            return_preset_id: None,
+            payment_preset_id: None,
             site_published_at: None,
             site_draft_updated_at: None,
             site_enabled,

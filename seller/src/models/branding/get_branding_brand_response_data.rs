@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,14 +24,14 @@ pub struct GetBrandingBrandResponseData {
     #[serde(rename = "story", skip_serializing_if = "Option::is_none")]
     pub story: Option<String>,
     #[serde(rename = "links")]
-    pub links: Vec<crate::models::ListAppsItemDocsLinks>,
+    pub links: Vec<crate::models::LabelUrl>,
     /// The verified badge: set by Crossly staff in the admin portal.
     #[serde(rename = "verifiedAt", skip_serializing_if = "Option::is_none")]
     pub verified_at: Option<String>,
 }
 
 impl GetBrandingBrandResponseData {
-    pub fn new(brand_name: String, links: Vec<crate::models::ListAppsItemDocsLinks>) -> GetBrandingBrandResponseData {
+    pub fn new(brand_name: String, links: Vec<crate::models::LabelUrl>) -> GetBrandingBrandResponseData {
         GetBrandingBrandResponseData {
             brand_name,
             brand_slug: None,

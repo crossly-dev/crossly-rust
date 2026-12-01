@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,20 +23,20 @@ pub struct CreateWeb3OrderResponseOrder {
     pub user_id: Option<String>,
     #[serde(rename = "status")]
     pub status: Status,
-    #[serde(rename = "quantity")]
-    pub quantity: f32,
-    #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
-    pub inventory_item_id: Option<String>,
     #[serde(rename = "currency")]
     pub currency: String,
-    #[serde(rename = "bundle", skip_serializing_if = "Option::is_none")]
-    pub bundle: Option<Vec<crate::models::CreateWeb3OrderResponseOrderBundle>>,
-    #[serde(rename = "lastCheckedAt", skip_serializing_if = "Option::is_none")]
-    pub last_checked_at: Option<String>,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
     #[serde(rename = "kind")]
     pub kind: Kind,
+    #[serde(rename = "quantity")]
+    pub quantity: f32,
+    #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
+    pub inventory_item_id: Option<String>,
+    #[serde(rename = "bundle", skip_serializing_if = "Option::is_none")]
+    pub bundle: Option<Vec<crate::models::CreateWeb3OrderResponseOrderBundle>>,
+    #[serde(rename = "lastCheckedAt", skip_serializing_if = "Option::is_none")]
+    pub last_checked_at: Option<String>,
     #[serde(rename = "marketplace")]
     pub marketplace: String,
     #[serde(rename = "tokenId", skip_serializing_if = "Option::is_none")]
@@ -84,20 +84,20 @@ pub struct CreateWeb3OrderResponseOrder {
 }
 
 impl CreateWeb3OrderResponseOrder {
-    pub fn new(id: String, created_at: String, updated_at: String, status: Status, quantity: f32, currency: String, kind: Kind, marketplace: String, chain: String, contract: String, order_hash: String, maker: String, price_wei: String, start_time: String, end_time: String, signature: String) -> CreateWeb3OrderResponseOrder {
+    pub fn new(id: String, created_at: String, updated_at: String, status: Status, currency: String, kind: Kind, quantity: f32, marketplace: String, chain: String, contract: String, order_hash: String, maker: String, price_wei: String, start_time: String, end_time: String, signature: String) -> CreateWeb3OrderResponseOrder {
         CreateWeb3OrderResponseOrder {
             id,
             created_at,
             updated_at,
             user_id: None,
             status,
-            quantity,
-            inventory_item_id: None,
             currency,
-            bundle: None,
-            last_checked_at: None,
             storefront_id: None,
             kind,
+            quantity,
+            inventory_item_id: None,
+            bundle: None,
+            last_checked_at: None,
             marketplace,
             token_id: None,
             external_url: None,
@@ -127,12 +127,12 @@ impl CreateWeb3OrderResponseOrder {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
+    #[serde(rename = "expired")]
+    Expired,
     #[serde(rename = "cancelled")]
     Cancelled,
     #[serde(rename = "open")]
     Open,
-    #[serde(rename = "expired")]
-    Expired,
     #[serde(rename = "filled")]
     Filled,
     #[serde(rename = "invalid")]
@@ -141,18 +141,18 @@ pub enum Status {
 
 impl Default for Status {
     fn default() -> Status {
-        Self::Cancelled
+        Self::Expired
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Kind {
+    #[serde(rename = "listing")]
+    Listing,
     #[serde(rename = "bundle")]
     Bundle,
     #[serde(rename = "offer")]
     Offer,
-    #[serde(rename = "listing")]
-    Listing,
     #[serde(rename = "private_listing")]
     PrivateListing,
     #[serde(rename = "collection_offer")]
@@ -163,7 +163,7 @@ pub enum Kind {
 
 impl Default for Kind {
     fn default() -> Kind {
-        Self::Bundle
+        Self::Listing
     }
 }
 

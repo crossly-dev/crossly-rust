@@ -21,14 +21,14 @@ pub struct CreateBuyerWholesaleFreightRequestResponseData {
     pub updated_at: String,
     #[serde(rename = "status")]
     pub status: String,
-    #[serde(rename = "buyerUserId")]
-    pub buyer_user_id: String,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
     #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
     #[serde(rename = "lines")]
     pub lines: Vec<crate::models::CreateBuyerWholesaleFreightRequestResponseDataLines>,
+    #[serde(rename = "buyerUserId")]
+    pub buyer_user_id: String,
     #[serde(rename = "shipTo", skip_serializing_if = "Option::is_none")]
     pub ship_to: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "sellerNote", skip_serializing_if = "Option::is_none")]
@@ -40,16 +40,16 @@ pub struct CreateBuyerWholesaleFreightRequestResponseData {
 }
 
 impl CreateBuyerWholesaleFreightRequestResponseData {
-    pub fn new(id: String, created_at: String, updated_at: String, status: String, buyer_user_id: String, seller_user_id: String, lines: Vec<crate::models::CreateBuyerWholesaleFreightRequestResponseDataLines>) -> CreateBuyerWholesaleFreightRequestResponseData {
+    pub fn new(id: String, created_at: String, updated_at: String, status: String, seller_user_id: String, lines: Vec<crate::models::CreateBuyerWholesaleFreightRequestResponseDataLines>, buyer_user_id: String) -> CreateBuyerWholesaleFreightRequestResponseData {
         CreateBuyerWholesaleFreightRequestResponseData {
             id,
             created_at,
             updated_at,
             status,
-            buyer_user_id,
-            seller_user_id,
             note: None,
+            seller_user_id,
             lines,
+            buyer_user_id,
             ship_to: None,
             seller_note: None,
             quoted_cents: None,

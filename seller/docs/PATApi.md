@@ -7,18 +7,21 @@ Method | HTTP request | Description
 [**create_pat**](PATApi.md#create_pat) | **POST** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**delete_pat**](PATApi.md#delete_pat) | **DELETE** /v1/pat/{id} | Revoke a PAT by id.
 [**get_pat_scope**](PATApi.md#get_pat_scope) | **GET** /v1/pat/scopes | List the canonical scope catalog.
-[**list_pat**](PATApi.md#list_pat) | **GET** /v1/pat | List the caller's PATs (preview only).
+[**list_pat**](PATApi.md#list_pat) | **GET** /v1/pat | List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 
 ## create_pat
 
-> crate::models::CreatePatResponse create_pat()
+> crate::models::CreatePatResponse create_pat(create_pat_request)
 Mint a new PAT. Full token returned ONCE — store it on the client.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_pat_request** | **CreatePatRequest** |  | [required] |
 
 ### Return type
 
@@ -30,7 +33,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -92,7 +95,7 @@ This endpoint does not need any parameter.
 ## list_pat
 
 > crate::models::ListPatResponse list_pat()
-List the caller's PATs (preview only).
+List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Parameters
 

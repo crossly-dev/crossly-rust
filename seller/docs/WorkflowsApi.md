@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**create_approval_decide**](WorkflowsApi.md#create_approval_decide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**create_workflow**](WorkflowsApi.md#create_workflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**create_workflow_activate**](WorkflowsApi.md#create_workflow_activate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**create_workflow_approval_decide**](WorkflowsApi.md#create_workflow_approval_decide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -11,6 +12,7 @@ Method | HTTP request | Description
 [**create_workflow_chain_run_now**](WorkflowsApi.md#create_workflow_chain_run_now) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**create_workflow_chain_toggle**](WorkflowsApi.md#create_workflow_chain_toggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**create_workflow_deactivate**](WorkflowsApi.md#create_workflow_deactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**create_workflow_draft_from_prompt**](WorkflowsApi.md#create_workflow_draft_from_prompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**create_workflow_duplicate**](WorkflowsApi.md#create_workflow_duplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**create_workflow_expression_preview**](WorkflowsApi.md#create_workflow_expression_preview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\"{{ $json.priceCents * 0.9 }}\") with the engine's evaluator against an item, the trigger item, earlier nodes' items or a stored run. A bad expression is an answer (ok=false with the message), not an HTTP error. Changes nothing.
 [**create_workflow_import**](WorkflowsApi.md#create_workflow_import) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -29,9 +31,10 @@ Method | HTTP request | Description
 [**get_workflow**](WorkflowsApi.md#get_workflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**get_workflow_catalog**](WorkflowsApi.md#get_workflow_catalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**get_workflow_chain**](WorkflowsApi.md#get_workflow_chain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**get_workflow_export**](WorkflowsApi.md#get_workflow_export) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+[**get_workflow_export**](WorkflowsApi.md#get_workflow_export) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 [**get_workflow_run**](WorkflowsApi.md#get_workflow_run) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**get_workflow_run_node**](WorkflowsApi.md#get_workflow_run_node) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated=true when cut). Data older than the retention window, or not kept by settings.saveSuccessData=false, is pruned: that execution has input/output null and pruned=true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**list_approvals**](WorkflowsApi.md#list_approvals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**list_workflow_approvals**](WorkflowsApi.md#list_workflow_approvals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**list_workflow_chains**](WorkflowsApi.md#list_workflow_chains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**list_workflow_runs**](WorkflowsApi.md#list_workflow_runs) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -43,6 +46,36 @@ Method | HTTP request | Description
 [**update_workflow**](WorkflowsApi.md#update_workflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**update_workflow_chain**](WorkflowsApi.md#update_workflow_chain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+
+## create_approval_decide
+
+> crate::models::CreateApprovalDecideResponse create_approval_decide(kind, id, create_approval_decide_request)
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | **String** | The item kind from GET /v1/approvals. | [required] |
+**id** | **String** | The item id from GET /v1/approvals. | [required] |
+**create_approval_decide_request** | **CreateApprovalDecideRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateApprovalDecideResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
 ## create_workflow
@@ -132,14 +165,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_workflow_chain
 
-> crate::models::IdResponse create_workflow_chain()
+> crate::models::IdResponse create_workflow_chain(create_workflow_chain_request)
 Create a multi-step workflow chain.
 
 Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_workflow_chain_request** | **CreateWorkflowChainRequest** |  | [required] |
 
 ### Return type
 
@@ -151,7 +187,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -245,6 +281,34 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## create_workflow_draft_from_prompt
+
+> crate::models::CreateWorkflowDraftFromPromptResponse create_workflow_draft_from_prompt(create_workflow_draft_from_prompt_request)
+Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_workflow_draft_from_prompt_request** | **CreateWorkflowDraftFromPromptRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## create_workflow_duplicate
 
 > crate::models::CreateWorkflowDuplicateResponse create_workflow_duplicate(id, create_workflow_duplicate_request)
@@ -304,7 +368,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_workflow_import
 
-> crate::models::CreateWorkflowImportResponse create_workflow_import(request_body)
+> crate::models::CreateWorkflowImportResponse create_workflow_import(create_workflow_import_request)
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 
 ### Parameters
@@ -312,7 +376,7 @@ Import a crossly.workflow export document (or { document, name }) as a new, paus
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_workflow_import_request** | Option<**CreateWorkflowImportRequest**> |  |  |
 
 ### Return type
 
@@ -445,7 +509,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_workflow_sale_end
 
-> crate::models::CreateWorkflowSaleEndResponse create_workflow_sale_end(sale_event_id)
+> crate::models::CreateDiscountSaleEndResponse create_workflow_sale_end(sale_event_id)
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
 
 ### Parameters
@@ -457,7 +521,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-**crate::models::CreateWorkflowSaleEndResponse**
+**crate::models::CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -559,7 +623,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_workflow_version_restore
 
-> crate::models::WorkflowResponse create_workflow_version_restore(id, v)
+> crate::models::WorkflowResponse create_workflow_version_restore(id, v, create_workflow_version_restore_request)
 Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
 
 ### Parameters
@@ -569,6 +633,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** | Workflow id. | [required] |
 **v** | **i32** | The version number to restore. | [required] |
+**create_workflow_version_restore_request** | Option<**CreateWorkflowVersionRestoreRequest**> |  |  |
 
 ### Return type
 
@@ -580,7 +645,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -760,7 +825,7 @@ Name | Type | Description  | Required | Notes
 ## get_workflow_export
 
 > crate::models::GetWorkflowExportResponse get_workflow_export(id, pinned_data)
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 
 ### Parameters
 
@@ -830,6 +895,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 **crate::models::GetWorkflowRunNodeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_approvals
+
+> crate::models::ListApprovalsResponse list_approvals(kinds, state, page, limit)
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kinds** | Option<**String**> | Comma-separated: workflow, reprice, detected_event. Default all. |  |
+**state** | Option<**String**> | Waiting or decided. |  |[default to pending]
+**page** | Option<**i32**> | 1-indexed page. |  |[default to 1]
+**limit** | Option<**i32**> | Rows per page (1-100). |  |[default to 25]
+
+### Return type
+
+**crate::models::ListApprovalsResponse**
 
 ### Authorization
 
@@ -1053,7 +1149,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_workflows
 
-> crate::models::ListWorkflowsResponse list_workflows(active, tag, trigger, q, legacy_ref)
+> crate::models::ListWorkflowsResponse list_workflows(active, tag, trigger, trigger_family, q, legacy_ref)
 List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
 
 ### Parameters
@@ -1064,6 +1160,7 @@ Name | Type | Description  | Required | Notes
 **active** | Option<**String**> | Only active (true) or paused (false) workflows. |  |
 **tag** | Option<**String**> | Only workflows carrying this tag. |  |
 **trigger** | Option<**String**> | Only workflows started by this trigger node type, e.g. on.listing.sold. |  |
+**trigger_family** | Option<**String**> | Only workflows started by any trigger of this group: inbox = a buyer message or offer. |  |
 **q** | Option<**String**> | Name contains (case-insensitive). |  |
 **legacy_ref** | Option<**String**> | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>. |  |
 
@@ -1114,7 +1211,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_workflow_chain
 
-> crate::models::OkResponse update_workflow_chain(id)
+> crate::models::OkResponse update_workflow_chain(id, create_workflow_chain_request)
 Replace a workflow chain wholesale.
 
 Deprecated: workflow chains are workflows now. Use /v1/workflows.
@@ -1125,6 +1222,7 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_workflow_chain_request** | **CreateWorkflowChainRequest** |  | [required] |
 
 ### Return type
 
@@ -1136,7 +1234,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

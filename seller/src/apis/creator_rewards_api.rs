@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,19 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_creator_reward_me`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCreatorRewardMeParams {
+    pub month: String
+}
+
+/// struct for passing parameters to the method [`get_public_creator_reward_reconciliation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPublicCreatorRewardReconciliationParams {
+    /// Months to return, newest first (default 24).
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`get_creator_reward_formula`]
@@ -81,8 +94,11 @@ pub enum ListCreatorRewardMonthsError {
 }
 
 
-pub async fn get_creator_reward_formula(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCreatorRewardFormulaResponse, Error<GetCreatorRewardFormulaError>> {
+pub async fn get_creator_reward_formula(configuration: &configuration::Configuration) -> Result<crate::models::GetCreatorRewardFormulaResponse, Error<GetCreatorRewardFormulaError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -111,8 +127,12 @@ pub async fn get_creator_reward_formula(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_creator_reward_me(configuration: &configuration::Configuration, month: &str) -> Result<crate::models::GetCreatorRewardMeResponse, Error<GetCreatorRewardMeError>> {
+pub async fn get_creator_reward_me(configuration: &configuration::Configuration, params: GetCreatorRewardMeParams) -> Result<crate::models::GetCreatorRewardMeResponse, Error<GetCreatorRewardMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let month = params.month;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -141,8 +161,12 @@ pub async fn get_creator_reward_me(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_public_creator_reward_reconciliation(configuration: &configuration::Configuration, limit: Option<i32>) -> Result<crate::models::GetPublicCreatorRewardReconciliationResponse, Error<GetPublicCreatorRewardReconciliationError>> {
+pub async fn get_public_creator_reward_reconciliation(configuration: &configuration::Configuration, params: GetPublicCreatorRewardReconciliationParams) -> Result<crate::models::GetPublicCreatorRewardReconciliationResponse, Error<GetPublicCreatorRewardReconciliationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -171,8 +195,11 @@ pub async fn get_public_creator_reward_reconciliation(configuration: &configurat
     }
 }
 
-pub async fn list_creator_reward_me(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorRewardMeResponse, Error<ListCreatorRewardMeError>> {
+pub async fn list_creator_reward_me(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorRewardMeResponse, Error<ListCreatorRewardMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -201,8 +228,11 @@ pub async fn list_creator_reward_me(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_creator_reward_months(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCreatorRewardMonthsResponse, Error<ListCreatorRewardMonthsError>> {
+pub async fn list_creator_reward_months(configuration: &configuration::Configuration) -> Result<crate::models::ListCreatorRewardMonthsResponse, Error<ListCreatorRewardMonthsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

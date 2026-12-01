@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,10 +23,10 @@ pub struct GetWorldContestMineResponseDataPrizes {
     pub user_id: String,
     #[serde(rename = "status")]
     pub status: Status,
-    #[serde(rename = "amount")]
-    pub amount: f32,
     #[serde(rename = "kind")]
     pub kind: String,
+    #[serde(rename = "amount")]
+    pub amount: f32,
     #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
     #[serde(rename = "place")]
@@ -36,15 +36,15 @@ pub struct GetWorldContestMineResponseDataPrizes {
 }
 
 impl GetWorldContestMineResponseDataPrizes {
-    pub fn new(id: String, created_at: String, user_id: String, status: Status, amount: f32, kind: String, place: f32, contest_id: String) -> GetWorldContestMineResponseDataPrizes {
+    pub fn new(id: String, created_at: String, user_id: String, status: Status, kind: String, amount: f32, place: f32, contest_id: String) -> GetWorldContestMineResponseDataPrizes {
         GetWorldContestMineResponseDataPrizes {
             id,
             _ref: None,
             created_at,
             user_id,
             status,
-            amount,
             kind,
+            amount,
             note: None,
             place,
             contest_id,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,63 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_gallery`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceGalleryParams {
+    pub experience_id: String,
+    pub create_world_experience_gallery_request: Option<crate::models::CreateWorldExperienceGalleryRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_gallery_upload_url`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceGalleryUploadUrlParams {
+    pub experience_id: String,
+    pub create_world_experience_gallery_upload_url_request: Option<crate::models::CreateWorldExperienceGalleryUploadUrlRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_gallery`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceGalleryParams {
+    pub experience_id: String,
+    pub media_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_gallery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceGalleryParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_gallery`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceGalleryParams {
+    pub experience_id: String,
+    pub media_id: String,
+    pub update_world_experience_gallery_request: Option<crate::models::UpdateWorldExperienceGalleryRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_gallery_order`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceGalleryOrderParams {
+    pub experience_id: String,
+    pub create_sale_bulk_delete_request: Option<crate::models::CreateSaleBulkDeleteRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_gallery_role`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceGalleryRoleParams {
+    pub experience_id: String,
+    pub media_id: String,
+    pub update_world_experience_gallery_role_request: Option<crate::models::UpdateWorldExperienceGalleryRoleRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_gallery_trailer_url`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceGalleryTrailerUrlParams {
+    pub experience_id: String,
+    pub update_world_experience_gallery_trailer_url_request: Option<crate::models::UpdateWorldExperienceGalleryTrailerUrlRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_experience_gallery`]
@@ -120,8 +177,13 @@ pub enum UpdateWorldExperienceGalleryTrailerUrlError {
 }
 
 
-pub async fn create_world_experience_gallery(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::WorldExperienceGalleryResponse, Error<CreateWorldExperienceGalleryError>> {
+pub async fn create_world_experience_gallery(configuration: &configuration::Configuration, params: CreateWorldExperienceGalleryParams) -> Result<crate::models::WorldExperienceGalleryResponse, Error<CreateWorldExperienceGalleryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_gallery_request = params.create_world_experience_gallery_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -134,6 +196,7 @@ pub async fn create_world_experience_gallery(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_gallery_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -150,8 +213,13 @@ pub async fn create_world_experience_gallery(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_world_experience_gallery_upload_url(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceGalleryUploadUrlResponse, Error<CreateWorldExperienceGalleryUploadUrlError>> {
+pub async fn create_world_experience_gallery_upload_url(configuration: &configuration::Configuration, params: CreateWorldExperienceGalleryUploadUrlParams) -> Result<crate::models::CreateWorldExperienceGalleryUploadUrlResponse, Error<CreateWorldExperienceGalleryUploadUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_gallery_upload_url_request = params.create_world_experience_gallery_upload_url_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -164,6 +232,7 @@ pub async fn create_world_experience_gallery_upload_url(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_gallery_upload_url_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -180,8 +249,13 @@ pub async fn create_world_experience_gallery_upload_url(configuration: &configur
     }
 }
 
-pub async fn delete_world_experience_gallery(configuration: &configuration::Configuration, experience_id: &str, media_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceGalleryError>> {
+pub async fn delete_world_experience_gallery(configuration: &configuration::Configuration, params: DeleteWorldExperienceGalleryParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceGalleryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let media_id = params.media_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -210,8 +284,12 @@ pub async fn delete_world_experience_gallery(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_world_experience_gallery(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceGalleryResponse, Error<GetWorldExperienceGalleryError>> {
+pub async fn get_world_experience_gallery(configuration: &configuration::Configuration, params: GetWorldExperienceGalleryParams) -> Result<crate::models::GetWorldExperienceGalleryResponse, Error<GetWorldExperienceGalleryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -240,8 +318,14 @@ pub async fn get_world_experience_gallery(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_experience_gallery(configuration: &configuration::Configuration, experience_id: &str, media_id: &str) -> Result<crate::models::WorldExperienceGalleryResponse, Error<UpdateWorldExperienceGalleryError>> {
+pub async fn update_world_experience_gallery(configuration: &configuration::Configuration, params: UpdateWorldExperienceGalleryParams) -> Result<crate::models::WorldExperienceGalleryResponse, Error<UpdateWorldExperienceGalleryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let media_id = params.media_id;
+    let update_world_experience_gallery_request = params.update_world_experience_gallery_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -254,6 +338,7 @@ pub async fn update_world_experience_gallery(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_gallery_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -270,8 +355,13 @@ pub async fn update_world_experience_gallery(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_world_experience_gallery_order(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::UpdateWorldExperienceGalleryRoleResponse, Error<UpdateWorldExperienceGalleryOrderError>> {
+pub async fn update_world_experience_gallery_order(configuration: &configuration::Configuration, params: UpdateWorldExperienceGalleryOrderParams) -> Result<crate::models::UpdateWorldExperienceGalleryRoleResponse, Error<UpdateWorldExperienceGalleryOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_sale_bulk_delete_request = params.create_sale_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -284,6 +374,7 @@ pub async fn update_world_experience_gallery_order(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sale_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -300,8 +391,14 @@ pub async fn update_world_experience_gallery_order(configuration: &configuration
     }
 }
 
-pub async fn update_world_experience_gallery_role(configuration: &configuration::Configuration, experience_id: &str, media_id: &str) -> Result<crate::models::UpdateWorldExperienceGalleryRoleResponse, Error<UpdateWorldExperienceGalleryRoleError>> {
+pub async fn update_world_experience_gallery_role(configuration: &configuration::Configuration, params: UpdateWorldExperienceGalleryRoleParams) -> Result<crate::models::UpdateWorldExperienceGalleryRoleResponse, Error<UpdateWorldExperienceGalleryRoleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let media_id = params.media_id;
+    let update_world_experience_gallery_role_request = params.update_world_experience_gallery_role_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -314,6 +411,7 @@ pub async fn update_world_experience_gallery_role(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_gallery_role_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -330,8 +428,13 @@ pub async fn update_world_experience_gallery_role(configuration: &configuration:
     }
 }
 
-pub async fn update_world_experience_gallery_trailer_url(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::WorldExperienceGalleryResponse, Error<UpdateWorldExperienceGalleryTrailerUrlError>> {
+pub async fn update_world_experience_gallery_trailer_url(configuration: &configuration::Configuration, params: UpdateWorldExperienceGalleryTrailerUrlParams) -> Result<crate::models::WorldExperienceGalleryResponse, Error<UpdateWorldExperienceGalleryTrailerUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let update_world_experience_gallery_trailer_url_request = params.update_world_experience_gallery_trailer_url_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -344,6 +447,7 @@ pub async fn update_world_experience_gallery_trailer_url(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_gallery_trailer_url_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

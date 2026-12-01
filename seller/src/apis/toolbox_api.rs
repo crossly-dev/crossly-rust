@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,102 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_toolbox_asset`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxAssetParams {
+    pub create_toolbox_asset_request: Option<crate::models::CreateToolboxAssetRequest>
+}
+
+/// struct for passing parameters to the method [`create_toolbox_asset_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxAssetPurchaseParams {
+    pub asset_id: String
+}
+
+/// struct for passing parameters to the method [`create_toolbox_asset_retire`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxAssetRetireParams {
+    pub asset_id: String
+}
+
+/// struct for passing parameters to the method [`create_toolbox_asset_use`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxAssetUseParams {
+    pub asset_id: String,
+    pub create_toolbox_asset_use_request: Option<crate::models::CreateToolboxAssetUseRequest>
+}
+
+/// struct for passing parameters to the method [`create_toolbox_asset_version`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxAssetVersionParams {
+    pub asset_id: String,
+    pub create_toolbox_asset_version_request: Option<crate::models::CreateToolboxAssetVersionRequest>
+}
+
+/// struct for passing parameters to the method [`create_toolbox_purchase_refund`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateToolboxPurchaseRefundParams {
+    pub purchase_id: String,
+    pub reason_request2: Option<crate::models::ReasonRequest2>
+}
+
+/// struct for passing parameters to the method [`delete_toolbox_asset_rating_mine`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteToolboxAssetRatingMineParams {
+    pub asset_id: String
+}
+
+/// struct for passing parameters to the method [`get_toolbox_asset`]
+#[derive(Clone, Debug, Default)]
+pub struct GetToolboxAssetParams {
+    pub asset_id: String
+}
+
+/// struct for passing parameters to the method [`get_toolbox_asset_rating`]
+#[derive(Clone, Debug, Default)]
+pub struct GetToolboxAssetRatingParams {
+    pub asset_id: String
+}
+
+/// struct for passing parameters to the method [`get_toolbox_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct GetToolboxPurchaseParams {
+    pub purchase_id: String
+}
+
+/// struct for passing parameters to the method [`list_toolbox_assets`]
+#[derive(Clone, Debug, Default)]
+pub struct ListToolboxAssetsParams {
+    pub q: Option<String>,
+    pub kind: Option<String>,
+    pub price: Option<String>,
+    pub sort: Option<String>,
+    pub min_rating: Option<f32>,
+    pub cursor: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_toolbox_sales`]
+#[derive(Clone, Debug, Default)]
+pub struct ListToolboxSalesParams {
+    pub cursor: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_toolbox_asset`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateToolboxAssetParams {
+    pub asset_id: String,
+    pub update_toolbox_asset_request: Option<crate::models::UpdateToolboxAssetRequest>
+}
+
+/// struct for passing parameters to the method [`update_toolbox_asset_rating_mine`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateToolboxAssetRatingMineParams {
+    pub asset_id: String,
+    pub update_toolbox_asset_rating_mine_request: Option<crate::models::UpdateToolboxAssetRatingMineRequest>
+}
 
 
 /// struct for typed errors of method [`create_toolbox_asset`]
@@ -224,8 +320,12 @@ pub enum UpdateToolboxAssetRatingMineError {
 }
 
 
-pub async fn create_toolbox_asset(configuration: &configuration::Configuration, ) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetError>> {
+pub async fn create_toolbox_asset(configuration: &configuration::Configuration, params: CreateToolboxAssetParams) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_toolbox_asset_request = params.create_toolbox_asset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -238,6 +338,7 @@ pub async fn create_toolbox_asset(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_toolbox_asset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -254,8 +355,12 @@ pub async fn create_toolbox_asset(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_toolbox_asset_purchase(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::GetToolboxPurchaseResponse, Error<CreateToolboxAssetPurchaseError>> {
+pub async fn create_toolbox_asset_purchase(configuration: &configuration::Configuration, params: CreateToolboxAssetPurchaseParams) -> Result<crate::models::GetToolboxPurchaseResponse, Error<CreateToolboxAssetPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -284,8 +389,12 @@ pub async fn create_toolbox_asset_purchase(configuration: &configuration::Config
     }
 }
 
-pub async fn create_toolbox_asset_retire(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetRetireError>> {
+pub async fn create_toolbox_asset_retire(configuration: &configuration::Configuration, params: CreateToolboxAssetRetireParams) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetRetireError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -314,8 +423,13 @@ pub async fn create_toolbox_asset_retire(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_toolbox_asset_use(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::CreateToolboxAssetUseResponse, Error<CreateToolboxAssetUseError>> {
+pub async fn create_toolbox_asset_use(configuration: &configuration::Configuration, params: CreateToolboxAssetUseParams) -> Result<crate::models::CreateToolboxAssetUseResponse, Error<CreateToolboxAssetUseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+    let create_toolbox_asset_use_request = params.create_toolbox_asset_use_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -328,6 +442,7 @@ pub async fn create_toolbox_asset_use(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_toolbox_asset_use_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -344,8 +459,13 @@ pub async fn create_toolbox_asset_use(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_toolbox_asset_version(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetVersionError>> {
+pub async fn create_toolbox_asset_version(configuration: &configuration::Configuration, params: CreateToolboxAssetVersionParams) -> Result<crate::models::ToolboxAssetResponse, Error<CreateToolboxAssetVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+    let create_toolbox_asset_version_request = params.create_toolbox_asset_version_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -358,6 +478,7 @@ pub async fn create_toolbox_asset_version(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_toolbox_asset_version_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -374,8 +495,13 @@ pub async fn create_toolbox_asset_version(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_toolbox_purchase_refund(configuration: &configuration::Configuration, purchase_id: &str) -> Result<crate::models::CreateWorldMeReceiptRefundResponse, Error<CreateToolboxPurchaseRefundError>> {
+pub async fn create_toolbox_purchase_refund(configuration: &configuration::Configuration, params: CreateToolboxPurchaseRefundParams) -> Result<crate::models::CreateWorldMeReceiptRefundResponse, Error<CreateToolboxPurchaseRefundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let purchase_id = params.purchase_id;
+    let reason_request2 = params.reason_request2;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -388,6 +514,7 @@ pub async fn create_toolbox_purchase_refund(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request2);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -404,8 +531,12 @@ pub async fn create_toolbox_purchase_refund(configuration: &configuration::Confi
     }
 }
 
-pub async fn delete_toolbox_asset_rating_mine(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteToolboxAssetRatingMineError>> {
+pub async fn delete_toolbox_asset_rating_mine(configuration: &configuration::Configuration, params: DeleteToolboxAssetRatingMineParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteToolboxAssetRatingMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -434,8 +565,12 @@ pub async fn delete_toolbox_asset_rating_mine(configuration: &configuration::Con
     }
 }
 
-pub async fn get_toolbox_asset(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::GetToolboxAssetResponse, Error<GetToolboxAssetError>> {
+pub async fn get_toolbox_asset(configuration: &configuration::Configuration, params: GetToolboxAssetParams) -> Result<crate::models::GetToolboxAssetResponse, Error<GetToolboxAssetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -464,8 +599,12 @@ pub async fn get_toolbox_asset(configuration: &configuration::Configuration, ass
     }
 }
 
-pub async fn get_toolbox_asset_rating(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::GetToolboxAssetRatingResponse, Error<GetToolboxAssetRatingError>> {
+pub async fn get_toolbox_asset_rating(configuration: &configuration::Configuration, params: GetToolboxAssetRatingParams) -> Result<crate::models::GetToolboxAssetRatingResponse, Error<GetToolboxAssetRatingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -494,8 +633,12 @@ pub async fn get_toolbox_asset_rating(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_toolbox_purchase(configuration: &configuration::Configuration, purchase_id: &str) -> Result<crate::models::GetToolboxPurchaseResponse, Error<GetToolboxPurchaseError>> {
+pub async fn get_toolbox_purchase(configuration: &configuration::Configuration, params: GetToolboxPurchaseParams) -> Result<crate::models::GetToolboxPurchaseResponse, Error<GetToolboxPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let purchase_id = params.purchase_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -524,14 +667,45 @@ pub async fn get_toolbox_purchase(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_toolbox_assets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListToolboxAssetsResponse, Error<ListToolboxAssetsError>> {
+pub async fn list_toolbox_assets(configuration: &configuration::Configuration, params: ListToolboxAssetsParams) -> Result<crate::models::ListToolboxAssetsResponse, Error<ListToolboxAssetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let kind = params.kind;
+    let price = params.price;
+    let sort = params.sort;
+    let min_rating = params.min_rating;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/toolbox/assets", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = price {
+        local_var_req_builder = local_var_req_builder.query(&[("price", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_rating {
+        local_var_req_builder = local_var_req_builder.query(&[("minRating", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -554,8 +728,11 @@ pub async fn list_toolbox_assets(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_toolbox_library(configuration: &configuration::Configuration, ) -> Result<crate::models::ListToolboxLibraryResponse, Error<ListToolboxLibraryError>> {
+pub async fn list_toolbox_library(configuration: &configuration::Configuration) -> Result<crate::models::ListToolboxLibraryResponse, Error<ListToolboxLibraryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -584,8 +761,11 @@ pub async fn list_toolbox_library(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_toolbox_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListToolboxMineResponse, Error<ListToolboxMineError>> {
+pub async fn list_toolbox_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListToolboxMineResponse, Error<ListToolboxMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -614,14 +794,25 @@ pub async fn list_toolbox_mine(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_toolbox_sales(configuration: &configuration::Configuration, ) -> Result<crate::models::ListToolboxSalesResponse, Error<ListToolboxSalesError>> {
+pub async fn list_toolbox_sales(configuration: &configuration::Configuration, params: ListToolboxSalesParams) -> Result<crate::models::ListToolboxSalesResponse, Error<ListToolboxSalesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/toolbox/sales", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -644,8 +835,13 @@ pub async fn list_toolbox_sales(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn update_toolbox_asset(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::ToolboxAssetResponse, Error<UpdateToolboxAssetError>> {
+pub async fn update_toolbox_asset(configuration: &configuration::Configuration, params: UpdateToolboxAssetParams) -> Result<crate::models::ToolboxAssetResponse, Error<UpdateToolboxAssetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+    let update_toolbox_asset_request = params.update_toolbox_asset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -658,6 +854,7 @@ pub async fn update_toolbox_asset(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_toolbox_asset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -674,8 +871,13 @@ pub async fn update_toolbox_asset(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_toolbox_asset_rating_mine(configuration: &configuration::Configuration, asset_id: &str) -> Result<crate::models::UpdateToolboxAssetRatingMineResponse, Error<UpdateToolboxAssetRatingMineError>> {
+pub async fn update_toolbox_asset_rating_mine(configuration: &configuration::Configuration, params: UpdateToolboxAssetRatingMineParams) -> Result<crate::models::UpdateToolboxAssetRatingMineResponse, Error<UpdateToolboxAssetRatingMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let asset_id = params.asset_id;
+    let update_toolbox_asset_rating_mine_request = params.update_toolbox_asset_rating_mine_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -688,6 +890,7 @@ pub async fn update_toolbox_asset_rating_mine(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_toolbox_asset_rating_mine_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

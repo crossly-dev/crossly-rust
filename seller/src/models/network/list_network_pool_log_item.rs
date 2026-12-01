@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,10 +19,10 @@ pub struct ListNetworkPoolLogItem {
     pub platform: String,
     #[serde(rename = "actionType")]
     pub action_type: String,
-    #[serde(rename = "targetUserId")]
-    pub target_user_id: String,
     #[serde(rename = "ruleId", skip_serializing_if = "Option::is_none")]
     pub rule_id: Option<String>,
+    #[serde(rename = "targetUserId")]
+    pub target_user_id: String,
     #[serde(rename = "engagerUserId")]
     pub engager_user_id: String,
     #[serde(rename = "targetListingId", skip_serializing_if = "Option::is_none")]
@@ -39,8 +39,8 @@ impl ListNetworkPoolLogItem {
             id,
             platform,
             action_type,
-            target_user_id,
             rule_id: None,
+            target_user_id,
             engager_user_id,
             target_listing_id: None,
             target_platform_listing_id: None,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,10 +19,10 @@ pub struct CreateProductionDesignSpecResponsePrefs {
     pub created_at: String,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
-    #[serde(rename = "cosmeticId")]
-    pub cosmetic_id: String,
     #[serde(rename = "merchantId")]
     pub merchant_id: String,
+    #[serde(rename = "cosmeticId")]
+    pub cosmetic_id: String,
     #[serde(rename = "creatorSubjectId")]
     pub creator_subject_id: String,
     #[serde(rename = "spec", skip_serializing_if = "Option::is_none")]
@@ -36,13 +36,13 @@ pub struct CreateProductionDesignSpecResponsePrefs {
 }
 
 impl CreateProductionDesignSpecResponsePrefs {
-    pub fn new(id: String, created_at: String, updated_at: String, cosmetic_id: String, merchant_id: String, creator_subject_id: String, physical_opt_out: bool) -> CreateProductionDesignSpecResponsePrefs {
+    pub fn new(id: String, created_at: String, updated_at: String, merchant_id: String, cosmetic_id: String, creator_subject_id: String, physical_opt_out: bool) -> CreateProductionDesignSpecResponsePrefs {
         CreateProductionDesignSpecResponsePrefs {
             id,
             created_at,
             updated_at,
-            cosmetic_id,
             merchant_id,
+            cosmetic_id,
             creator_subject_id,
             spec: None,
             physical_opt_out,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,62 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_geo_location_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGeoLocationCheckParams {
+    pub create_geo_location_check_request: crate::models::CreateGeoLocationCheckRequest
+}
+
+/// struct for passing parameters to the method [`create_policy_preset`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePolicyPresetParams {
+    pub create_policy_preset_request: crate::models::CreatePolicyPresetRequest
+}
+
+/// struct for passing parameters to the method [`create_policy_preset_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePolicyPresetDuplicateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_policy_preset`]
+#[derive(Clone, Debug, Default)]
+pub struct DeletePolicyPresetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_policy_preset`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPolicyPresetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_policy_presets`]
+#[derive(Clone, Debug, Default)]
+pub struct ListPolicyPresetsParams {
+    pub kind: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_policy_general`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePolicyGeneralParams {
+    pub update_policy_general_request: crate::models::UpdatePolicyGeneralRequest
+}
+
+/// struct for passing parameters to the method [`update_policy_preset`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePolicyPresetParams {
+    pub id: String,
+    pub update_policy_preset_request: crate::models::UpdatePolicyPresetRequest
+}
+
+/// struct for passing parameters to the method [`update_policy_preset_application`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePolicyPresetApplicationParams {
+    pub id: String,
+    pub update_policy_preset_application_request: crate::models::UpdatePolicyPresetApplicationRequest
+}
 
 
 /// struct for typed errors of method [`create_geo_location_check`]
@@ -32,6 +88,19 @@ pub enum CreateGeoLocationCheckError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreatePolicyPresetError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_policy_preset_duplicate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePolicyPresetDuplicateError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -67,10 +136,62 @@ pub enum GetPolicyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_policy_general`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPolicyGeneralError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_policy_preset`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPolicyPresetError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_policy_preset_accounts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListPolicyPresetAccountsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_policy_presets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListPolicyPresetsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_policy_general`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdatePolicyGeneralError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -93,10 +214,27 @@ pub enum UpdatePolicyPresetError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_policy_preset_application`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdatePolicyPresetApplicationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 
 /// Pass an unsaved `policy` draft or a `presetId` (neither = your default shipping policy), an `address`, and optionally `consolidateVia` (a ship-together hub). Returns `ships`, and when it does not: `reason`, `stage` (buyer | hub), `message` and the deciding `rule`. `partial` means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
-pub async fn create_geo_location_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateGeoLocationCheckResponse, Error<CreateGeoLocationCheckError>> {
+pub async fn create_geo_location_check(configuration: &configuration::Configuration, params: CreateGeoLocationCheckParams) -> Result<crate::models::CreateGeoLocationCheckResponse, Error<CreateGeoLocationCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_geo_location_check_request = params.create_geo_location_check_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -109,6 +247,7 @@ pub async fn create_geo_location_check(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_geo_location_check_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -125,12 +264,51 @@ pub async fn create_geo_location_check(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_policy_preset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatePolicyPresetResponse, Error<CreatePolicyPresetError>> {
+pub async fn create_policy_preset(configuration: &configuration::Configuration, params: CreatePolicyPresetParams) -> Result<crate::models::CreatePolicyPresetResponse, Error<CreatePolicyPresetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_policy_preset_request = params.create_policy_preset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/policy-presets", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_policy_preset_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreatePolicyPresetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_policy_preset_duplicate(configuration: &configuration::Configuration, params: CreatePolicyPresetDuplicateParams) -> Result<crate::models::ListPolicyPresetsItem, Error<CreatePolicyPresetDuplicateError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policy-presets/{id}/duplicate", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -149,14 +327,18 @@ pub async fn create_policy_preset(configuration: &configuration::Configuration, 
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreatePolicyPresetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreatePolicyPresetDuplicateError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn delete_policy_preset(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeletePolicyPresetResponse, Error<DeletePolicyPresetError>> {
+pub async fn delete_policy_preset(configuration: &configuration::Configuration, params: DeletePolicyPresetParams) -> Result<crate::models::DeletePolicyPresetResponse, Error<DeletePolicyPresetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -186,8 +368,11 @@ pub async fn delete_policy_preset(configuration: &configuration::Configuration, 
 }
 
 /// Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.
-pub async fn get_policy(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPolicyResponse, Error<GetPolicyError>> {
+pub async fn get_policy(configuration: &configuration::Configuration) -> Result<crate::models::GetPolicyResponse, Error<GetPolicyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -216,8 +401,112 @@ pub async fn get_policy(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn list_policy_presets(configuration: &configuration::Configuration, kind: Option<&str>) -> Result<crate::models::ListPolicyPresetsResponse, Error<ListPolicyPresetsError>> {
+pub async fn get_policy_general(configuration: &configuration::Configuration) -> Result<crate::models::GetPolicyGeneralResponse, Error<GetPolicyGeneralError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policies/general", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetPolicyGeneralError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_policy_preset(configuration: &configuration::Configuration, params: GetPolicyPresetParams) -> Result<crate::models::GetPolicyPresetResponse, Error<GetPolicyPresetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policy-presets/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetPolicyPresetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_policy_preset_accounts(configuration: &configuration::Configuration) -> Result<crate::models::ListPolicyPresetAccountsResponse, Error<ListPolicyPresetAccountsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policy-presets/accounts", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListPolicyPresetAccountsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_policy_presets(configuration: &configuration::Configuration, params: ListPolicyPresetsParams) -> Result<crate::models::ListPolicyPresetsResponse, Error<ListPolicyPresetsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -249,8 +538,48 @@ pub async fn list_policy_presets(configuration: &configuration::Configuration, k
     }
 }
 
-pub async fn update_policy_preset(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatePolicyPresetResponse, Error<UpdatePolicyPresetError>> {
+pub async fn update_policy_general(configuration: &configuration::Configuration, params: UpdatePolicyGeneralParams) -> Result<crate::models::UpdatePolicyGeneralResponse, Error<UpdatePolicyGeneralError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_policy_general_request = params.update_policy_general_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policies/general", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_policy_general_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdatePolicyGeneralError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_policy_preset(configuration: &configuration::Configuration, params: UpdatePolicyPresetParams) -> Result<crate::models::CreatePolicyPresetResponse, Error<UpdatePolicyPresetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_policy_preset_request = params.update_policy_preset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -263,6 +592,7 @@ pub async fn update_policy_preset(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_policy_preset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -274,6 +604,42 @@ pub async fn update_policy_preset(configuration: &configuration::Configuration, 
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdatePolicyPresetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_policy_preset_application(configuration: &configuration::Configuration, params: UpdatePolicyPresetApplicationParams) -> Result<crate::models::UpdatePolicyPresetApplicationResponse, Error<UpdatePolicyPresetApplicationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_policy_preset_application_request = params.update_policy_preset_application_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/policy-presets/{id}/applications", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_policy_preset_application_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdatePolicyPresetApplicationError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

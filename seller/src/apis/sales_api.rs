@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,19 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_sale_bulk_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSaleBulkDeleteParams {
+    pub create_sale_bulk_delete_request: crate::models::CreateSaleBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`list_sales`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSalesParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`create_sale_bulk_delete`]
@@ -42,8 +55,12 @@ pub enum ListSalesError {
 }
 
 
-pub async fn create_sale_bulk_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSaleBulkDeleteResponse, Error<CreateSaleBulkDeleteError>> {
+pub async fn create_sale_bulk_delete(configuration: &configuration::Configuration, params: CreateSaleBulkDeleteParams) -> Result<crate::models::CreateSaleBulkDeleteResponse, Error<CreateSaleBulkDeleteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sale_bulk_delete_request = params.create_sale_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -56,6 +73,7 @@ pub async fn create_sale_bulk_delete(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sale_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -72,14 +90,25 @@ pub async fn create_sale_bulk_delete(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_sales(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSalesResponse, Error<ListSalesError>> {
+pub async fn list_sales(configuration: &configuration::Configuration, params: ListSalesParams) -> Result<crate::models::ListSalesResponse, Error<ListSalesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sales", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }

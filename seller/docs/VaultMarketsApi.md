@@ -524,6 +524,7 @@ Method | HTTP request | Description
 [**list_vault_market_grade_to_vault**](VaultMarketsApi.md#list_vault_market_grade_to_vault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
 [**list_vault_market_grading**](VaultMarketsApi.md#list_vault_market_grading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**list_vault_market_hall_lenders**](VaultMarketsApi.md#list_vault_market_hall_lenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week's Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \"a collector\"), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**list_vault_market_holding_sell_sources**](VaultMarketsApi.md#list_vault_market_holding_sell_sources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
 [**list_vault_market_holdings**](VaultMarketsApi.md#list_vault_market_holdings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**list_vault_market_index_committee_minutes**](VaultMarketsApi.md#list_vault_market_index_committee_minutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**list_vault_market_index_complaints**](VaultMarketsApi.md#list_vault_market_index_complaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -1048,12 +1049,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_block
 
-> crate::models::ListVaultMarketBlocksItem create_vault_market_block()
+> crate::models::ListVaultMarketBlocksItem create_vault_market_block(create_vault_market_block_request)
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_block_request** | **CreateVaultMarketBlockRequest** |  | [required] |
 
 ### Return type
 
@@ -1065,7 +1069,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1257,12 +1261,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_dcm_link
 
-> crate::models::CreateVaultMarketDcmLinkResponse create_vault_market_dcm_link()
+> crate::models::CreateVaultMarketDcmLinkResponse create_vault_market_dcm_link(create_vault_market_dcm_link_request)
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_dcm_link_request** | **CreateVaultMarketDcmLinkRequest** |  | [required] |
 
 ### Return type
 
@@ -1274,7 +1281,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1282,12 +1289,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_dcm_unlink
 
-> crate::models::CreateVaultMarketDcmUnlinkResponse create_vault_market_dcm_unlink()
+> crate::models::CreateVaultMarketDcmUnlinkResponse create_vault_market_dcm_unlink(create_vault_market_dcm_unlink_request)
 Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_dcm_unlink_request** | Option<**CreateVaultMarketDcmUnlinkRequest**> |  |  |
 
 ### Return type
 
@@ -1299,7 +1309,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1485,12 +1495,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_entity
 
-> crate::models::CreateVaultMarketEntityResponse create_vault_market_entity()
+> crate::models::CreateVaultMarketEntityResponse create_vault_market_entity(create_vault_market_entity_request)
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_entity_request** | **CreateVaultMarketEntityRequest** |  | [required] |
 
 ### Return type
 
@@ -1502,7 +1515,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1538,7 +1551,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_entity_halt
 
-> crate::models::CreateVaultMarketEntityHaltResponse create_vault_market_entity_halt(id)
+> crate::models::CreateVaultMarketEntityHaltResponse create_vault_market_entity_halt(id, create_vault_market_entity_halt_request)
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
 ### Parameters
@@ -1547,6 +1560,7 @@ Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_entity_halt_request** | **CreateVaultMarketEntityHaltRequest** |  | [required] |
 
 ### Return type
 
@@ -1558,7 +1572,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1595,7 +1609,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_entity_invitation
 
-> crate::models::GetVaultMarketEntityResponse create_vault_market_entity_invitation(id)
+> crate::models::GetVaultMarketEntityResponse create_vault_market_entity_invitation(id, create_world_space_request_by_user_id_request)
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
 
 ### Parameters
@@ -1604,6 +1618,7 @@ Accept or decline an invitation (`accept`). Trading, admin and risk roles need a
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_space_request_by_user_id_request** | **CreateWorldSpaceRequestByUserIdRequest** |  | [required] |
 
 ### Return type
 
@@ -1615,7 +1630,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1651,7 +1666,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_entity_member
 
-> crate::models::GetVaultMarketEntityByIdResponse create_vault_market_entity_member(id)
+> crate::models::GetVaultMarketEntityByIdResponse create_vault_market_entity_member(id, create_vault_market_entity_member_request)
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
 ### Parameters
@@ -1660,6 +1675,7 @@ Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a v
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_entity_member_request** | **CreateVaultMarketEntityMemberRequest** |  | [required] |
 
 ### Return type
 
@@ -1671,7 +1687,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1679,7 +1695,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_entity_subaccount
 
-> crate::models::GetVaultMarketEntityByIdResponse create_vault_market_entity_subaccount(id)
+> crate::models::GetVaultMarketEntityByIdResponse create_vault_market_entity_subaccount(id, create_vault_market_entity_subaccount_request)
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
 
 ### Parameters
@@ -1688,6 +1704,7 @@ Admin: open a sub-account once the custodian approved the entity; its limits are
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_entity_subaccount_request** | **CreateVaultMarketEntitySubaccountRequest** |  | [required] |
 
 ### Return type
 
@@ -1699,7 +1716,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1870,12 +1887,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_grade_to_vault
 
-> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault()
+> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault(create_vault_market_grade_to_vault_request)
 Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_grade_to_vault_request** | Option<**CreateVaultMarketGradeToVaultRequest**> |  |  |
 
 ### Return type
 
@@ -1887,7 +1907,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1895,7 +1915,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_grade_to_vault_book
 
-> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_book(id)
+> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_book(id, create_vault_market_grade_to_vault_book_request)
 Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
 
 ### Parameters
@@ -1904,6 +1924,7 @@ Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 na
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_grade_to_vault_book_request** | Option<**CreateVaultMarketGradeToVaultBookRequest**> |  |  |
 
 ### Return type
 
@@ -1915,7 +1936,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1979,7 +2000,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_grade_to_vault_list
 
-> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_list(id)
+> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_list(id, create_vault_market_grade_to_vault_list_request)
 Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
 ### Parameters
@@ -1988,6 +2009,7 @@ Confirm the price for the grade the unit came back with (`confirm: true`, `grade
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_grade_to_vault_list_request** | Option<**CreateVaultMarketGradeToVaultListRequest**> |  |  |
 
 ### Return type
 
@@ -1999,7 +2021,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2007,7 +2029,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_grade_to_vault_shipped
 
-> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_shipped(id)
+> crate::models::ListVaultMarketGradeToVaultItem create_vault_market_grade_to_vault_shipped(id, create_grading_submission_shipped_request)
 You mailed the card to the grading hub (an inventory card, once its run locked).
 
 ### Parameters
@@ -2016,6 +2038,7 @@ You mailed the card to the grading hub (an inventory card, once its run locked).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_grading_submission_shipped_request** | Option<**CreateGradingSubmissionShippedRequest**> |  |  |
 
 ### Return type
 
@@ -2027,7 +2050,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3115,12 +3138,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_option_combo
 
-> crate::models::CreateVaultMarketOptionComboResponse create_vault_market_option_combo()
+> crate::models::CreateVaultMarketOptionComboResponse create_vault_market_option_combo(create_vault_market_option_combo_request)
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_option_combo_request** | **CreateVaultMarketOptionComboRequest** |  | [required] |
 
 ### Return type
 
@@ -3132,7 +3158,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3305,12 +3331,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_option_covered_call
 
-> crate::models::CreateVaultMarketOptionCoveredCallResponse create_vault_market_option_covered_call()
+> crate::models::CreateVaultMarketOptionCoveredCallResponse create_vault_market_option_covered_call(create_vault_market_option_covered_call_request)
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_option_covered_call_request** | **CreateVaultMarketOptionCoveredCallRequest** |  | [required] |
 
 ### Return type
 
@@ -3322,7 +3351,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3433,12 +3462,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_option_order
 
-> crate::models::CreateVaultMarketOptionOrderResponse create_vault_market_option_order()
+> crate::models::CreateVaultMarketOptionOrderResponse create_vault_market_option_order(create_vault_market_option_order_request)
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_option_order_request** | **CreateVaultMarketOptionOrderRequest** |  | [required] |
 
 ### Return type
 
@@ -3450,7 +3482,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3589,12 +3621,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_option_quote
 
-> crate::models::CreateVaultMarketOptionQuoteResponse create_vault_market_option_quote()
+> crate::models::CreateVaultMarketOptionQuoteResponse create_vault_market_option_quote(create_vault_market_option_quote_request)
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_option_quote_request** | **CreateVaultMarketOptionQuoteRequest** |  | [required] |
 
 ### Return type
 
@@ -3606,7 +3641,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3751,12 +3786,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_option_roll
 
-> crate::models::CreateVaultMarketOptionRollResponse create_vault_market_option_roll()
+> crate::models::CreateVaultMarketOptionRollResponse create_vault_market_option_roll(create_vault_market_option_roll_request)
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_option_roll_request** | **CreateVaultMarketOptionRollRequest** |  | [required] |
 
 ### Return type
 
@@ -3768,7 +3806,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3857,7 +3895,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_p2p_loan_refi_auction
 
-> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_refi_auction(id)
+> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_refi_auction(id, create_vault_market_p2p_loan_refi_auction_request)
 Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
 
 ### Parameters
@@ -3866,6 +3904,7 @@ Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-7
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_p2p_loan_refi_auction_request** | Option<**CreateVaultMarketP2pLoanRefiAuctionRequest**> |  |  |
 
 ### Return type
 
@@ -3877,7 +3916,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3913,7 +3952,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_p2p_loan_refinance
 
-> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_refinance(id)
+> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_refinance(id, create_vault_market_p2p_loan_refinance_request)
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
 
 ### Parameters
@@ -3922,6 +3961,7 @@ Take over a loan in a refinancing auction (a lender call or a borrower search fo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_p2p_loan_refinance_request** | Option<**CreateVaultMarketP2pLoanRefinanceRequest**> |  |  |
 
 ### Return type
 
@@ -3933,7 +3973,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3941,7 +3981,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_p2p_loan_repay
 
-> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_repay(id)
+> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_loan_repay(id, create_vault_market_p2p_loan_repay_request)
 Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
 
 ### Parameters
@@ -3950,6 +3990,7 @@ Borrower: repay from your custodian account to the lender. Without `amountCents`
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_p2p_loan_repay_request** | Option<**CreateVaultMarketP2pLoanRepayRequest**> |  |  |
 
 ### Return type
 
@@ -3961,7 +4002,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3969,12 +4010,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_p2p_offer
 
-> crate::models::ListVaultMarketP2pOffersItem create_vault_market_p2p_offer()
+> crate::models::ListVaultMarketP2pOffersItem create_vault_market_p2p_offer(create_vault_market_p2p_offer_request)
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_p2p_offer_request** | **CreateVaultMarketP2pOfferRequest** |  | [required] |
 
 ### Return type
 
@@ -3986,7 +4030,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4022,7 +4066,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_p2p_offer_take
 
-> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_offer_take(id)
+> crate::models::GetVaultMarketP2pLoanResponse create_vault_market_p2p_offer_take(id, create_vault_market_p2p_offer_take_request)
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
 
 ### Parameters
@@ -4031,6 +4075,7 @@ Borrow: take an offer against one of your stored vault units (`vaultItemId`). Th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_p2p_offer_take_request** | **CreateVaultMarketP2pOfferTakeRequest** |  | [required] |
 
 ### Return type
 
@@ -4042,7 +4087,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4256,12 +4301,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_portfolio_margin_enroll
 
-> crate::models::CreateVaultMarketPortfolioMarginEnrollResponse create_vault_market_portfolio_margin_enroll()
+> crate::models::CreateVaultMarketPortfolioMarginEnrollResponse create_vault_market_portfolio_margin_enroll(create_vault_market_portfolio_margin_leave_request)
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_portfolio_margin_leave_request** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | [required] |
 
 ### Return type
 
@@ -4273,7 +4321,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4281,12 +4329,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_portfolio_margin_leave
 
-> crate::models::CreateVaultMarketPortfolioMarginLeaveResponse create_vault_market_portfolio_margin_leave()
+> crate::models::CreateVaultMarketPortfolioMarginLeaveResponse create_vault_market_portfolio_margin_leave(create_vault_market_portfolio_margin_leave_request)
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_portfolio_margin_leave_request** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | [required] |
 
 ### Return type
 
@@ -4298,7 +4349,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5298,12 +5349,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_pro_order
 
-> crate::models::CreateVaultMarketProOrderResponse create_vault_market_pro_order()
+> crate::models::CreateVaultMarketProOrderResponse create_vault_market_pro_order(create_vault_market_pro_order_request)
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_pro_order_request** | **CreateVaultMarketProOrderRequest** |  | [required] |
 
 ### Return type
 
@@ -5315,7 +5369,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5351,12 +5405,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_pro_order_cancel_all
 
-> crate::models::CreateVaultMarketProOrderCancelAllResponse create_vault_market_pro_order_cancel_all()
+> crate::models::CreateVaultMarketProOrderCancelAllResponse create_vault_market_pro_order_cancel_all(create_vault_market_pro_order_cancel_all_request)
 Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_pro_order_cancel_all_request** | Option<**CreateVaultMarketProOrderCancelAllRequest**> |  |  |
 
 ### Return type
 
@@ -5368,7 +5425,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5750,12 +5807,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_auto_invest
 
-> crate::models::ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest()
+> crate::models::ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest(create_vault_market_share_auto_invest_request)
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_share_auto_invest_request** | **CreateVaultMarketShareAutoInvestRequest** |  | [required] |
 
 ### Return type
 
@@ -5767,7 +5827,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5803,7 +5863,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_auto_invest_update
 
-> crate::models::ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest_update(id)
+> crate::models::ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest_update(id, create_vault_market_share_auto_invest_update_request)
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
 
 ### Parameters
@@ -5812,6 +5872,7 @@ Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `s
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_auto_invest_update_request** | **CreateVaultMarketShareAutoInvestUpdateRequest** |  | [required] |
 
 ### Return type
 
@@ -5823,7 +5884,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5831,7 +5892,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_basket_buy
 
-> crate::models::CreateVaultMarketShareBasketBuyResponse create_vault_market_share_basket_buy(id)
+> crate::models::CreateVaultMarketShareBasketBuyResponse create_vault_market_share_basket_buy(id, create_vault_market_share_basket_buy_request)
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
 
 ### Parameters
@@ -5840,6 +5901,7 @@ Buy a basket once: `amountCents` split by its live weights into whole shares of 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_basket_buy_request** | **CreateVaultMarketShareBasketBuyRequest** |  | [required] |
 
 ### Return type
 
@@ -5851,7 +5913,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5887,7 +5949,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_buyout_vote
 
-> crate::models::CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_buyout_vote(id)
+> crate::models::CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_buyout_vote(id, create_vault_market_share_buyout_vote_request)
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
 ### Parameters
@@ -5896,6 +5958,7 @@ Vote `yes` or `no` on a buyout with the shares you held when the vote opened. Yo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_buyout_vote_request** | **CreateVaultMarketShareBuyoutVoteRequest** |  | [required] |
 
 ### Return type
 
@@ -5907,7 +5970,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6052,12 +6115,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_investor
 
-> crate::models::GetVaultMarketShareInvestorResponse create_vault_market_share_investor()
+> crate::models::GetVaultMarketShareInvestorResponse create_vault_market_share_investor(create_vault_market_share_investor_request)
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_share_investor_request** | **CreateVaultMarketShareInvestorRequest** |  | [required] |
 
 ### Return type
 
@@ -6069,7 +6135,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6158,7 +6224,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_share_paper_sery_order
 
-> crate::models::CreateVaultMarketSharePaperSeryOrderResponse create_vault_market_share_paper_sery_order(id)
+> crate::models::CreateVaultMarketSharePaperSeryOrderResponse create_vault_market_share_paper_sery_order(id, create_vault_market_share_sery_order_request)
 Place a practice order (play money) with the same rules as the real share book.
 
 ### Parameters
@@ -6167,6 +6233,7 @@ Place a practice order (play money) with the same rules as the real share book.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_order_request** | **CreateVaultMarketShareSeryOrderRequest** |  | [required] |
 
 ### Return type
 
@@ -6178,7 +6245,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6186,7 +6253,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_paper_sery_subscribe
 
-> crate::models::GetVaultMarketSharePaperResponse create_vault_market_share_paper_sery_subscribe(id)
+> crate::models::GetVaultMarketSharePaperResponse create_vault_market_share_paper_sery_subscribe(id, create_vault_market_share_paper_sery_subscribe_request)
 Subscribe with play money to a practice series’ offering.
 
 ### Parameters
@@ -6195,6 +6262,7 @@ Subscribe with play money to a practice series’ offering.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_paper_sery_subscribe_request** | **CreateVaultMarketSharePaperSerySubscribeRequest** |  | [required] |
 
 ### Return type
 
@@ -6206,7 +6274,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6214,7 +6282,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_room_hide
 
-> crate::models::CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id)
+> crate::models::CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id, reason_request)
 Take down one of your own holder-room posts (`reason`).
 
 ### Parameters
@@ -6223,6 +6291,7 @@ Take down one of your own holder-room posts (`reason`).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**reason_request** | **ReasonRequest** |  | [required] |
 
 ### Return type
 
@@ -6234,7 +6303,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6242,12 +6311,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery
 
-> crate::models::ListVaultMarketShareSeriesItem create_vault_market_share_sery()
+> crate::models::ListVaultMarketShareSeriesItem create_vault_market_share_sery(create_vault_market_share_sery_request)
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_share_sery_request** | **CreateVaultMarketShareSeryRequest** |  | [required] |
 
 ### Return type
 
@@ -6259,7 +6331,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6267,7 +6339,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_share_sery_buyout
 
-> crate::models::CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_sery_buyout(id)
+> crate::models::CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_sery_buyout(id, create_vault_market_share_sery_buyout_request)
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
 ### Parameters
@@ -6276,6 +6348,7 @@ Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escr
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_buyout_request** | **CreateVaultMarketShareSeryBuyoutRequest** |  | [required] |
 
 ### Return type
 
@@ -6287,7 +6360,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6295,7 +6368,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_gift
 
-> crate::models::ListVaultMarketShareGiftsItem create_vault_market_share_sery_gift(id)
+> crate::models::ListVaultMarketShareGiftsItem create_vault_market_share_sery_gift(id, create_vault_market_share_sery_gift_request)
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
 ### Parameters
@@ -6304,6 +6377,7 @@ Give whole `shares` of a series to someone (`to`: their @handle, email or user i
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_gift_request** | **CreateVaultMarketShareSeryGiftRequest** |  | [required] |
 
 ### Return type
 
@@ -6315,7 +6389,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6323,7 +6397,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_order
 
-> crate::models::ListVaultMarketShareOrdersItem create_vault_market_share_sery_order(id)
+> crate::models::ListVaultMarketShareOrdersItem create_vault_market_share_sery_order(id, create_vault_market_share_sery_order_request)
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
 
 ### Parameters
@@ -6332,6 +6406,7 @@ Place an order on a series’ share book: `side`, `type` limit or market (immedi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_order_request** | **CreateVaultMarketShareSeryOrderRequest** |  | [required] |
 
 ### Return type
 
@@ -6343,7 +6418,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6351,7 +6426,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_recombine
 
-> crate::models::CreateVaultMarketShareSeryRecombineResponse create_vault_market_share_sery_recombine(id)
+> crate::models::CreateVaultMarketShareSeryRecombineResponse create_vault_market_share_sery_recombine(id, create_vault_market_share_sery_recombine_request)
 You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
 
 ### Parameters
@@ -6360,6 +6435,7 @@ You hold every share: take the item back whole. With `withdraw`, it ships home a
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_recombine_request** | Option<**CreateVaultMarketShareSeryRecombineRequest**> |  |  |
 
 ### Return type
 
@@ -6371,7 +6447,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6379,7 +6455,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_room
 
-> crate::models::CreateVaultMarketShareSeryRoomResponse create_vault_market_share_sery_room(id)
+> crate::models::CreateVaultMarketShareSeryRoomResponse create_vault_market_share_sery_room(id, body_request)
 Post in the holder room (shareholders only), up to 1,000 characters.
 
 ### Parameters
@@ -6388,6 +6464,7 @@ Post in the holder room (shareholders only), up to 1,000 characters.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**body_request** | **BodyRequest** |  | [required] |
 
 ### Return type
 
@@ -6399,7 +6476,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6407,7 +6484,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_subscribe
 
-> crate::models::ListVaultMarketShareSubscriptionsItem create_vault_market_share_sery_subscribe(id)
+> crate::models::ListVaultMarketShareSubscriptionsItem create_vault_market_share_sery_subscribe(id, create_vault_market_share_sery_subscribe_request)
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
 
 ### Parameters
@@ -6416,6 +6493,7 @@ Subscribe for whole `shares` in an open offering at its fixed price. The money g
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_subscribe_request** | **CreateVaultMarketShareSerySubscribeRequest** |  | [required] |
 
 ### Return type
 
@@ -6427,7 +6505,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6435,7 +6513,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_unwatch
 
-> crate::models::CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_unwatch(id)
+> crate::models::CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_unwatch(id, create_vault_market_share_sery_unwatch_request)
 Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
 
 ### Parameters
@@ -6444,6 +6522,7 @@ Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitl
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_unwatch_request** | Option<**CreateVaultMarketShareSeryUnwatchRequest**> |  |  |
 
 ### Return type
 
@@ -6455,7 +6534,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6463,7 +6542,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_update
 
-> crate::models::IdResponse create_vault_market_share_sery_update(id)
+> crate::models::IdResponse create_vault_market_share_sery_update(id, create_vault_market_share_sery_update_request)
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
 
 ### Parameters
@@ -6472,6 +6551,7 @@ Post an update on your own item’s series (you are its originator): `kind` stor
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_update_request** | **CreateVaultMarketShareSeryUpdateRequest** |  | [required] |
 
 ### Return type
 
@@ -6483,7 +6563,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6491,7 +6571,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_sery_watch
 
-> crate::models::CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_watch(id)
+> crate::models::CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_watch(id, create_vault_market_share_sery_watch_request)
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
 
 ### Parameters
@@ -6500,6 +6580,7 @@ Ask to be told about a drop (`kind` notify: when your early access opens and whe
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_sery_watch_request** | **CreateVaultMarketShareSeryWatchRequest** |  | [required] |
 
 ### Return type
 
@@ -6511,7 +6592,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6575,7 +6656,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_share_viewing_book
 
-> crate::models::CreateVaultMarketShareViewingBookResponse create_vault_market_share_viewing_book(id)
+> crate::models::CreateVaultMarketShareViewingBookResponse create_vault_market_share_viewing_book(id, create_vault_market_share_viewing_book_request)
 Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
 
 ### Parameters
@@ -6584,6 +6665,7 @@ Book a place on a viewing day (shareholders only), with up to the day’s `guest
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_share_viewing_book_request** | Option<**CreateVaultMarketShareViewingBookRequest**> |  |  |
 
 ### Return type
 
@@ -6595,7 +6677,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6656,7 +6738,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_supply_batch_label
 
-> crate::models::GetVaultMarketSupplyBatchResponse create_vault_market_supply_batch_label(id)
+> crate::models::GetVaultMarketSupplyBatchResponse create_vault_market_supply_batch_label(id, create_vault_market_supply_batch_label_request)
 Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
 ### Parameters
@@ -6665,6 +6747,7 @@ Buy a box's prepaid label again after it failed (for example once a ship-from ad
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_market_supply_batch_label_request** | Option<**CreateVaultMarketSupplyBatchLabelRequest**> |  |  |
 
 ### Return type
 
@@ -6676,7 +6759,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6712,12 +6795,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_supply_send
 
-> crate::models::CreateVaultMarketSupplySendResponse create_vault_market_supply_send()
+> crate::models::CreateVaultMarketSupplySendResponse create_vault_market_supply_send(create_vault_market_supply_send_request)
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_supply_send_request** | **CreateVaultMarketSupplySendRequest** |  | [required] |
 
 ### Return type
 
@@ -6729,7 +6815,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6737,12 +6823,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_supply_send_in
 
-> crate::models::CreateVaultMarketSupplySendInResponse create_vault_market_supply_send_in()
+> crate::models::CreateVaultMarketSupplySendInResponse create_vault_market_supply_send_in(create_vault_market_supply_send_in_request)
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_supply_send_in_request** | **CreateVaultMarketSupplySendInRequest** |  | [required] |
 
 ### Return type
 
@@ -6754,7 +6843,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7005,12 +7094,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_market_valuation_statement
 
-> crate::models::CreateVaultMarketValuationStatementResponse create_vault_market_valuation_statement()
+> crate::models::CreateVaultMarketValuationStatementResponse create_vault_market_valuation_statement(create_vault_market_valuation_statement_request)
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_valuation_statement_request** | **CreateVaultMarketValuationStatementRequest** |  | [required] |
 
 ### Return type
 
@@ -7022,7 +7114,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7055,12 +7147,15 @@ This endpoint does not need any parameter.
 
 ## create_vault_market_widget_token
 
-> crate::models::CreateVaultMarketWidgetTokenResponse create_vault_market_widget_token()
+> crate::models::CreateVaultMarketWidgetTokenResponse create_vault_market_widget_token(create_vault_market_widget_token_request)
 Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_market_widget_token_request** | Option<**CreateVaultMarketWidgetTokenRequest**> |  |  |
 
 ### Return type
 
@@ -7072,7 +7167,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7080,7 +7175,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_receipt_token_confirm
 
-> crate::models::CreateVaultReceiptTokenConfirmResponse create_vault_receipt_token_confirm(id)
+> crate::models::CreateVaultReceiptTokenConfirmResponse create_vault_receipt_token_confirm(id, create_vault_receipt_token_confirm_request)
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
 
 ### Parameters
@@ -7089,6 +7184,7 @@ After your wallet sent the export: read the chain and mark the token live once i
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_receipt_token_confirm_request** | Option<**CreateVaultReceiptTokenConfirmRequest**> |  |  |
 
 ### Return type
 
@@ -7100,7 +7196,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7108,12 +7204,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_receipt_token_export
 
-> crate::models::CreateVaultReceiptTokenExportResponse create_vault_receipt_token_export()
+> crate::models::CreateVaultReceiptTokenExportResponse create_vault_receipt_token_export(create_vault_receipt_token_export_request)
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_receipt_token_export_request** | **CreateVaultReceiptTokenExportRequest** |  | [required] |
 
 ### Return type
 
@@ -7125,7 +7224,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7133,7 +7232,7 @@ This endpoint does not need any parameter.
 
 ## create_vault_receipt_token_redeem
 
-> crate::models::CreateVaultReceiptTokenRedeemResponse create_vault_receipt_token_redeem(id)
+> crate::models::CreateVaultReceiptTokenRedeemResponse create_vault_receipt_token_redeem(id, create_vault_receipt_token_redeem_request)
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
 ### Parameters
@@ -7142,6 +7241,7 @@ Redeem a receipt token held in one of your verified Solana wallets (`wallet`): r
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_receipt_token_redeem_request** | **CreateVaultReceiptTokenRedeemRequest** |  | [required] |
 
 ### Return type
 
@@ -7153,7 +7253,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7161,7 +7261,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_receipt_token_redeem_confirm
 
-> crate::models::CreateVaultReceiptTokenRedeemConfirmResponse create_vault_receipt_token_redeem_confirm(id)
+> crate::models::CreateVaultReceiptTokenRedeemConfirmResponse create_vault_receipt_token_redeem_confirm(id, create_vault_receipt_token_confirm_request)
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
 
 ### Parameters
@@ -7170,6 +7270,7 @@ After your wallet sent the redeem: read the chain; once the token is burned the 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_vault_receipt_token_confirm_request** | Option<**CreateVaultReceiptTokenConfirmRequest**> |  |  |
 
 ### Return type
 
@@ -7181,7 +7282,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -7189,12 +7290,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_vault_receipt_token_wallet_allow
 
-> crate::models::CreateVaultReceiptTokenWalletAllowResponse create_vault_receipt_token_wallet_allow()
+> crate::models::CreateVaultReceiptTokenWalletAllowResponse create_vault_receipt_token_wallet_allow(create_vault_receipt_token_redeem_request)
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_vault_receipt_token_redeem_request** | **CreateVaultReceiptTokenRedeemRequest** |  | [required] |
 
 ### Return type
 
@@ -7206,7 +7310,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9371,7 +9475,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_vault_market_index_feed_funding
 
-> crate::models::GetVaultMarketIndexFeedFundingResponse get_vault_market_index_feed_funding(slug)
+> crate::models::GetVaultMarketIndexFeedFundingResponse get_vault_market_index_feed_funding(slug, premium_bps, interest_bps)
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
 ### Parameters
@@ -9380,6 +9484,8 @@ Reference funding for a perpetual-style future on the index: your premium `premi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**premium_bps** | **f32** |  | [required] |
+**interest_bps** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -9399,7 +9505,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_vault_market_index_feed_settlement
 
-> crate::models::GetVaultMarketIndexFeedSettlementResponse get_vault_market_index_feed_settlement(slug)
+> crate::models::GetVaultMarketIndexFeedSettlementResponse get_vault_market_index_feed_settlement(slug, days)
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
 
 ### Parameters
@@ -9408,6 +9514,7 @@ The frozen 7-day TWAP settlement series for a licensed index (written once a day
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -11555,12 +11662,15 @@ This endpoint does not need any parameter.
 
 ## get_vault_market_prediction_stream
 
-> String get_vault_market_prediction_stream()
+> String get_vault_market_prediction_stream(markets)
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**markets** | **String** |  | [required] |
 
 ### Return type
 
@@ -11786,12 +11896,15 @@ This endpoint does not need any parameter.
 
 ## get_vault_market_pro_stream
 
-> String get_vault_market_pro_stream()
+> String get_vault_market_pro_stream(book_key)
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**book_key** | **String** |  | [required] |
 
 ### Return type
 
@@ -14370,12 +14483,15 @@ This endpoint does not need any parameter.
 
 ## list_vault_market_grade_to_vault
 
-> crate::models::ListVaultMarketGradeToVaultResponse list_vault_market_grade_to_vault()
+> crate::models::ListVaultMarketGradeToVaultResponse list_vault_market_grade_to_vault(live)
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**live** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -14430,6 +14546,31 @@ This endpoint does not need any parameter.
 ### Return type
 
 **crate::models::ListVaultMarketHallLendersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_vault_market_holding_sell_sources
+
+> crate::models::ListVaultMarketHoldingSellSourcesResponse list_vault_market_holding_sell_sources()
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::ListVaultMarketHoldingSellSourcesResponse**
 
 ### Authorization
 
@@ -15716,12 +15857,16 @@ This endpoint does not need any parameter.
 
 ## list_vault_market_partner_finder
 
-> crate::models::ListVaultMarketPartnerFinderResponse list_vault_market_partner_finder()
+> crate::models::ListVaultMarketPartnerFinderResponse list_vault_market_partner_finder(postal_code, service)
 Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**postal_code** | Option<**String**> |  |  |
+**service** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -17015,12 +17160,15 @@ This endpoint does not need any parameter.
 
 ## list_vault_market_supply_declared_values
 
-> crate::models::ListVaultMarketSupplyDeclaredValuesResponse list_vault_market_supply_declared_values()
+> crate::models::ListVaultMarketSupplyDeclaredValuesResponse list_vault_market_supply_declared_values(inventory_item_ids)
 What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**inventory_item_ids** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -17040,12 +17188,15 @@ This endpoint does not need any parameter.
 
 ## list_vault_market_supply_deposits
 
-> crate::models::ListVaultMarketSupplyDepositsResponse list_vault_market_supply_deposits()
+> crate::models::ListVaultMarketSupplyDepositsResponse list_vault_market_supply_deposits(inventory_item_ids)
 Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**inventory_item_ids** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -17065,12 +17216,16 @@ This endpoint does not need any parameter.
 
 ## list_vault_market_supply_eligibility
 
-> crate::models::ListVaultMarketSupplyEligibilityResponse list_vault_market_supply_eligibility()
+> crate::models::ListVaultMarketSupplyEligibilityResponse list_vault_market_supply_eligibility(inventory_item_ids, listing_id)
 Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**inventory_item_ids** | Option<**String**> |  |  |
+**listing_id** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -17440,12 +17595,15 @@ This endpoint does not need any parameter.
 
 ## update_vault_market_auto_buy
 
-> crate::models::UpdateVaultMarketAutoBuyResponse update_vault_market_auto_buy()
+> crate::models::UpdateVaultMarketAutoBuyResponse update_vault_market_auto_buy(update_vault_market_auto_buy_request)
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_vault_market_auto_buy_request** | **UpdateVaultMarketAutoBuyRequest** |  | [required] |
 
 ### Return type
 
@@ -17457,7 +17615,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17465,7 +17623,7 @@ This endpoint does not need any parameter.
 
 ## update_vault_market_block_allocation
 
-> crate::models::ListVaultMarketBlocksItem update_vault_market_block_allocation(order_id)
+> crate::models::ListVaultMarketBlocksItem update_vault_market_block_allocation(order_id, update_vault_market_block_allocation_request)
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
 
 ### Parameters
@@ -17474,6 +17632,7 @@ Post-trade allocation: set or replace the plan for a buy you placed for one of t
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **order_id** | **String** |  | [required] |
+**update_vault_market_block_allocation_request** | **UpdateVaultMarketBlockAllocationRequest** |  | [required] |
 
 ### Return type
 
@@ -17485,7 +17644,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17571,7 +17730,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_entity_member
 
-> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_member(id, member_id)
+> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_member(id, member_id, update_vault_market_entity_member_request)
 Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
 
 ### Parameters
@@ -17581,6 +17740,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **member_id** | **String** |  | [required] |
+**update_vault_market_entity_member_request** | Option<**UpdateVaultMarketEntityMemberRequest**> |  |  |
 
 ### Return type
 
@@ -17592,7 +17752,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17600,7 +17760,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_entity_subaccount_limit
 
-> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_subaccount_limit(id, sub_id)
+> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_subaccount_limit(id, sub_id, update_vault_market_entity_subaccount_limit_request)
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
 
 ### Parameters
@@ -17610,6 +17770,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **sub_id** | **String** |  | [required] |
+**update_vault_market_entity_subaccount_limit_request** | **UpdateVaultMarketEntitySubaccountLimitRequest** |  | [required] |
 
 ### Return type
 
@@ -17621,7 +17782,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17629,7 +17790,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_entity_usd_election
 
-> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_usd_election(id)
+> crate::models::GetVaultMarketEntityByIdResponse update_vault_market_entity_usd_election(id, update_vault_market_entity_usd_election_request)
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
 ### Parameters
@@ -17638,6 +17799,7 @@ Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collater
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_vault_market_entity_usd_election_request** | **UpdateVaultMarketEntityUsdElectionRequest** |  | [required] |
 
 ### Return type
 
@@ -17649,7 +17811,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17763,7 +17925,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_item_sell_from
 
-> crate::models::GetVaultMarketItemLocationResponse update_vault_market_item_sell_from(inventory_item_id)
+> crate::models::GetVaultMarketItemLocationResponse update_vault_market_item_sell_from(inventory_item_id, update_vault_market_item_sell_from_request)
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
 
 ### Parameters
@@ -17772,6 +17934,7 @@ Set which unit a sale of this item ships first: `vault_first`, `warehouse_first`
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **inventory_item_id** | **String** |  | [required] |
+**update_vault_market_item_sell_from_request** | **UpdateVaultMarketItemSellFromRequest** |  | [required] |
 
 ### Return type
 
@@ -17783,7 +17946,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -17941,12 +18104,15 @@ This endpoint does not need any parameter.
 
 ## update_vault_market_partner_me
 
-> crate::models::UpdateVaultMarketPartnerMeResponse update_vault_market_partner_me()
+> crate::models::UpdateVaultMarketPartnerMeResponse update_vault_market_partner_me(update_vault_market_partner_me_request)
 Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_vault_market_partner_me_request** | Option<**UpdateVaultMarketPartnerMeRequest**> |  |  |
 
 ### Return type
 
@@ -17958,7 +18124,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -18181,12 +18347,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_setting
 
-> crate::models::GetVaultMarketSettingResponse update_vault_market_setting()
+> crate::models::GetVaultMarketSettingResponse update_vault_market_setting(update_vault_market_setting_request)
 Change your vault defaults; send only the fields you change.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_vault_market_setting_request** | Option<**UpdateVaultMarketSettingRequest**> |  |  |
 
 ### Return type
 
@@ -18198,7 +18367,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -18234,7 +18403,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_vault_market_supply_deposit
 
-> crate::models::UpdateVaultMarketSupplyDepositResponse update_vault_market_supply_deposit(id)
+> crate::models::UpdateVaultMarketSupplyDepositResponse update_vault_market_supply_deposit(id, update_vault_market_supply_deposit_request)
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
 
 ### Parameters
@@ -18243,6 +18412,7 @@ Change a deposit's toggles: `autoListBps` (list at that share of the mark once s
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_vault_market_supply_deposit_request** | **UpdateVaultMarketSupplyDepositRequest** |  | [required] |
 
 ### Return type
 
@@ -18254,7 +18424,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,6 +17,8 @@ pub struct GetVaultMarketPositionResponseLoans {
     pub id: String,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "aprBps")]
+    pub apr_bps: f32,
     #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
     pub closed_at: Option<String>,
     #[serde(rename = "openedAt")]
@@ -35,8 +37,6 @@ pub struct GetVaultMarketPositionResponseLoans {
     pub late_penalty_paid_cents: f32,
     #[serde(rename = "lenderUserId")]
     pub lender_user_id: String,
-    #[serde(rename = "aprBps")]
-    pub apr_bps: f32,
     #[serde(rename = "markCentsAtOpen")]
     pub mark_cents_at_open: f32,
     #[serde(rename = "feesAccruedCents")]
@@ -54,10 +54,11 @@ pub struct GetVaultMarketPositionResponseLoans {
 }
 
 impl GetVaultMarketPositionResponseLoans {
-    pub fn new(id: String, status: String, opened_at: String, vault_item_id: String, position_id: String, book_key: String, fees_paid_cents: f32, late_penalty_paid_cents: f32, lender_user_id: String, apr_bps: f32, mark_cents_at_open: f32, fees_accrued_cents: String, lender_storage_cents: f32, late_penalty_accrued_cents: String) -> GetVaultMarketPositionResponseLoans {
+    pub fn new(id: String, status: String, apr_bps: f32, opened_at: String, vault_item_id: String, position_id: String, book_key: String, fees_paid_cents: f32, late_penalty_paid_cents: f32, lender_user_id: String, mark_cents_at_open: f32, fees_accrued_cents: String, lender_storage_cents: f32, late_penalty_accrued_cents: String) -> GetVaultMarketPositionResponseLoans {
         GetVaultMarketPositionResponseLoans {
             id,
             status,
+            apr_bps,
             closed_at: None,
             opened_at,
             vault_item_id,
@@ -67,7 +68,6 @@ impl GetVaultMarketPositionResponseLoans {
             fees_paid_cents,
             late_penalty_paid_cents,
             lender_user_id,
-            apr_bps,
             mark_cents_at_open,
             fees_accrued_cents,
             lender_storage_cents,

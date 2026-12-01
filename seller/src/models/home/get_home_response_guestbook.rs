@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -16,7 +16,7 @@ pub struct GetHomeResponseGuestbook {
     #[serde(rename = "id")]
     pub id: String,
     #[serde(rename = "author")]
-    pub author: Box<crate::models::GetHomeResponseGuestbookAuthor>,
+    pub author: Box<crate::models::NameObject>,
     #[serde(rename = "body")]
     pub body: String,
     #[serde(rename = "createdAt")]
@@ -30,7 +30,7 @@ pub struct GetHomeResponseGuestbook {
 }
 
 impl GetHomeResponseGuestbook {
-    pub fn new(id: String, author: crate::models::GetHomeResponseGuestbookAuthor, body: String, created_at: String, mine: bool) -> GetHomeResponseGuestbook {
+    pub fn new(id: String, author: crate::models::NameObject, body: String, created_at: String, mine: bool) -> GetHomeResponseGuestbook {
         GetHomeResponseGuestbook {
             id,
             author: Box::new(author),

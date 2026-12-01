@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,216 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_customer_bulk_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCustomerBulkDeleteParams {
+    pub create_customer_bulk_delete_request: crate::models::CreateCustomerBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_customer_bulk_export`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCustomerBulkExportParams {
+    pub create_customer_bulk_delete_request: crate::models::CreateCustomerBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_customer_refresh_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCustomerRefreshProfileParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`create_customer_send_coupon`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCustomerSendCouponParams {
+    pub handle: String,
+    pub create_customer_send_coupon_request: crate::models::CreateCustomerSendCouponRequest
+}
+
+/// struct for passing parameters to the method [`create_loyalty_airdrop_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyAirdropCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_loyalty_airdrop_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyAirdropCheckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_loyalty_airdrop_prepare`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyAirdropPrepareParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_loyalty_airdrop_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyAirdropSubmitParams {
+    pub id: String,
+    pub create_loyalty_airdrop_submit_request: crate::models::CreateLoyaltyAirdropSubmitRequest
+}
+
+/// struct for passing parameters to the method [`create_loyalty_program_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyProgramInviteParams {
+    pub create_loyalty_program_invite_request: crate::models::CreateLoyaltyProgramInviteRequest
+}
+
+/// struct for passing parameters to the method [`create_loyalty_program_member_override`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyProgramMemberOverrideParams {
+    pub id: String,
+    pub create_loyalty_program_member_override_request: crate::models::CreateLoyaltyProgramMemberOverrideRequest
+}
+
+/// struct for passing parameters to the method [`create_loyalty_program_member_point`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLoyaltyProgramMemberPointParams {
+    pub id: String,
+    pub create_loyalty_program_member_point_request: crate::models::CreateLoyaltyProgramMemberPointRequest
+}
+
+/// struct for passing parameters to the method [`create_store_credit_account_adjust`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStoreCreditAccountAdjustParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_loyalty_reward`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLoyaltyRewardParams {
+    pub reward_id: String
+}
+
+/// struct for passing parameters to the method [`delete_loyalty_tier`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLoyaltyTierParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_customer`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCustomerParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`get_customer_note`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCustomerNoteParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`get_customer_resolve`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCustomerResolveParams {
+    pub handle: String,
+    /// The platform the buyer is on in this thread / order.
+    pub platform: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_loyalty_airdrop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLoyaltyAirdropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_loyalty_program_member`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLoyaltyProgramMemberParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_store_credit_account`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStoreCreditAccountParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_store_credit_customer`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStoreCreditCustomerParams {
+    pub buyer_id: String
+}
+
+/// struct for passing parameters to the method [`get_store_credit_customer_by_handle`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStoreCreditCustomerByHandleParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`list_customers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCustomersParams {
+    /// Match on the buyer handle.
+    pub search: Option<String>,
+    pub page: Option<i32>,
+    /// Page size; values above 100 are clamped to 100.
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_loyalty_airdrops`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLoyaltyAirdropsParams {
+    pub status: Option<String>,
+    pub limit: Option<f32>,
+    pub q: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_loyalty_program_member_points`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLoyaltyProgramMemberPointsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_store_credit`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStoreCreditParams {
+    pub q: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_customer_flag`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCustomerFlagParams {
+    pub handle: String,
+    pub update_customer_flag_request: crate::models::UpdateCustomerFlagRequest
+}
+
+/// struct for passing parameters to the method [`update_customer_note`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCustomerNoteParams {
+    pub handle: String,
+    pub update_customer_note_request: crate::models::UpdateCustomerNoteRequest
+}
+
+/// struct for passing parameters to the method [`update_loyalty_club`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLoyaltyClubParams {
+    pub update_loyalty_club_request: crate::models::UpdateLoyaltyClubRequest
+}
+
+/// struct for passing parameters to the method [`update_loyalty_reward`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLoyaltyRewardParams {
+    pub update_loyalty_reward_request: crate::models::UpdateLoyaltyRewardRequest
+}
+
+/// struct for passing parameters to the method [`update_loyalty_reward_by_reward_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLoyaltyRewardByRewardIdParams {
+    pub reward_id: String
+}
+
+/// struct for passing parameters to the method [`update_loyalty_tier`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLoyaltyTierParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_customer_bulk_delete`]
@@ -45,6 +255,19 @@ pub enum CreateCustomerBulkExportError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateCustomerRefreshProfileError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_customer_send_coupon`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateCustomerSendCouponError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -132,10 +355,62 @@ pub enum CreateLoyaltyProgramMemberOverrideError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_loyalty_program_member_point`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLoyaltyProgramMemberPointError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_loyalty_tier`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateLoyaltyTierError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_store_credit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateStoreCreditError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_store_credit_account_adjust`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateStoreCreditAccountAdjustError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_loyalty_reward`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteLoyaltyRewardError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -175,6 +450,19 @@ pub enum GetCustomerError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetCustomerNoteError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_customer_resolve`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetCustomerResolveError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -236,6 +524,58 @@ pub enum GetLoyaltyProgramMemberError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_store_credit_account`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStoreCreditAccountError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_store_credit_customer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStoreCreditCustomerError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_store_credit_customer_by_handle`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStoreCreditCustomerByHandleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_store_credit_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStoreCreditPolicyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_customers`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -288,10 +628,62 @@ pub enum ListLoyaltyProgramInviteCandidatesError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_loyalty_program_member_points`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLoyaltyProgramMemberPointsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_loyalty_program_members`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListLoyaltyProgramMembersError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_loyalty_rewards`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLoyaltyRewardsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_store_credit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListStoreCreditError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_customer_flag`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateCustomerFlagError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -340,6 +732,32 @@ pub enum UpdateLoyaltyProgramError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_loyalty_reward`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLoyaltyRewardError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_loyalty_reward_by_reward_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLoyaltyRewardByRewardIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_loyalty_tier`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -353,9 +771,26 @@ pub enum UpdateLoyaltyTierError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_store_credit_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateStoreCreditPolicyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_customer_bulk_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCustomerBulkDeleteResponse, Error<CreateCustomerBulkDeleteError>> {
+
+pub async fn create_customer_bulk_delete(configuration: &configuration::Configuration, params: CreateCustomerBulkDeleteParams) -> Result<crate::models::CreateCustomerBulkDeleteResponse, Error<CreateCustomerBulkDeleteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_customer_bulk_delete_request = params.create_customer_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -368,6 +803,7 @@ pub async fn create_customer_bulk_delete(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_customer_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -384,8 +820,12 @@ pub async fn create_customer_bulk_delete(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_customer_bulk_export(configuration: &configuration::Configuration, ) -> Result<String, Error<CreateCustomerBulkExportError>> {
+pub async fn create_customer_bulk_export(configuration: &configuration::Configuration, params: CreateCustomerBulkExportParams) -> Result<String, Error<CreateCustomerBulkExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_customer_bulk_delete_request = params.create_customer_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -398,6 +838,7 @@ pub async fn create_customer_bulk_export(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_customer_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -414,8 +855,12 @@ pub async fn create_customer_bulk_export(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_customer_refresh_profile(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::CreateCustomerRefreshProfileResponse, Error<CreateCustomerRefreshProfileError>> {
+pub async fn create_customer_refresh_profile(configuration: &configuration::Configuration, params: CreateCustomerRefreshProfileParams) -> Result<crate::models::CreateCustomerRefreshProfileResponse, Error<CreateCustomerRefreshProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -444,8 +889,48 @@ pub async fn create_customer_refresh_profile(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_loyalty_airdrop_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropCancelError>> {
+pub async fn create_customer_send_coupon(configuration: &configuration::Configuration, params: CreateCustomerSendCouponParams) -> Result<crate::models::CreateCustomerSendCouponResponse, Error<CreateCustomerSendCouponError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+    let create_customer_send_coupon_request = params.create_customer_send_coupon_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/customers/{handle}/send-coupon", local_var_configuration.base_path, handle=crate::apis::urlencode(handle));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_customer_send_coupon_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateCustomerSendCouponError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_loyalty_airdrop_cancel(configuration: &configuration::Configuration, params: CreateLoyaltyAirdropCancelParams) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropCancelError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -474,8 +959,12 @@ pub async fn create_loyalty_airdrop_cancel(configuration: &configuration::Config
     }
 }
 
-pub async fn create_loyalty_airdrop_check(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropCheckError>> {
+pub async fn create_loyalty_airdrop_check(configuration: &configuration::Configuration, params: CreateLoyaltyAirdropCheckParams) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -504,8 +993,12 @@ pub async fn create_loyalty_airdrop_check(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_loyalty_airdrop_prepare(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLoyaltyAirdropPrepareResponse, Error<CreateLoyaltyAirdropPrepareError>> {
+pub async fn create_loyalty_airdrop_prepare(configuration: &configuration::Configuration, params: CreateLoyaltyAirdropPrepareParams) -> Result<crate::models::CreateLoyaltyAirdropPrepareResponse, Error<CreateLoyaltyAirdropPrepareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -534,8 +1027,13 @@ pub async fn create_loyalty_airdrop_prepare(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_loyalty_airdrop_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropSubmitError>> {
+pub async fn create_loyalty_airdrop_submit(configuration: &configuration::Configuration, params: CreateLoyaltyAirdropSubmitParams) -> Result<crate::models::LoyaltyAirdropResponse, Error<CreateLoyaltyAirdropSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_loyalty_airdrop_submit_request = params.create_loyalty_airdrop_submit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -548,6 +1046,7 @@ pub async fn create_loyalty_airdrop_submit(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_loyalty_airdrop_submit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -564,8 +1063,12 @@ pub async fn create_loyalty_airdrop_submit(configuration: &configuration::Config
     }
 }
 
-pub async fn create_loyalty_program_invite(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateLoyaltyProgramInviteResponse, Error<CreateLoyaltyProgramInviteError>> {
+pub async fn create_loyalty_program_invite(configuration: &configuration::Configuration, params: CreateLoyaltyProgramInviteParams) -> Result<crate::models::CreateLoyaltyProgramInviteResponse, Error<CreateLoyaltyProgramInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_loyalty_program_invite_request = params.create_loyalty_program_invite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -578,6 +1081,7 @@ pub async fn create_loyalty_program_invite(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_loyalty_program_invite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -594,8 +1098,13 @@ pub async fn create_loyalty_program_invite(configuration: &configuration::Config
     }
 }
 
-pub async fn create_loyalty_program_member_override(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetLoyaltyProgramMemberResponse, Error<CreateLoyaltyProgramMemberOverrideError>> {
+pub async fn create_loyalty_program_member_override(configuration: &configuration::Configuration, params: CreateLoyaltyProgramMemberOverrideParams) -> Result<crate::models::GetLoyaltyProgramMemberResponse, Error<CreateLoyaltyProgramMemberOverrideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_loyalty_program_member_override_request = params.create_loyalty_program_member_override_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -608,6 +1117,7 @@ pub async fn create_loyalty_program_member_override(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_loyalty_program_member_override_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -624,8 +1134,47 @@ pub async fn create_loyalty_program_member_override(configuration: &configuratio
     }
 }
 
-pub async fn create_loyalty_tier(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateLoyaltyTierResponse, Error<CreateLoyaltyTierError>> {
+pub async fn create_loyalty_program_member_point(configuration: &configuration::Configuration, params: CreateLoyaltyProgramMemberPointParams) -> Result<crate::models::CreateLoyaltyProgramMemberPointResponse, Error<CreateLoyaltyProgramMemberPointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_loyalty_program_member_point_request = params.create_loyalty_program_member_point_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/program/members/{id}/points", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_loyalty_program_member_point_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLoyaltyProgramMemberPointError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_loyalty_tier(configuration: &configuration::Configuration) -> Result<crate::models::CreateLoyaltyTierResponse, Error<CreateLoyaltyTierError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -654,8 +1203,113 @@ pub async fn create_loyalty_tier(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn delete_loyalty_tier(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteLoyaltyTierError>> {
+pub async fn create_store_credit(configuration: &configuration::Configuration) -> Result<crate::models::CreateStoreCreditResponse, Error<CreateStoreCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateStoreCreditError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_store_credit_account_adjust(configuration: &configuration::Configuration, params: CreateStoreCreditAccountAdjustParams) -> Result<crate::models::CreateStoreCreditResponse, Error<CreateStoreCreditAccountAdjustError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/accounts/{id}/adjust", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateStoreCreditAccountAdjustError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_loyalty_reward(configuration: &configuration::Configuration, params: DeleteLoyaltyRewardParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteLoyaltyRewardError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let reward_id = params.reward_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/rewards/{rewardId}", local_var_configuration.base_path, rewardId=crate::apis::urlencode(reward_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteLoyaltyRewardError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_loyalty_tier(configuration: &configuration::Configuration, params: DeleteLoyaltyTierParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteLoyaltyTierError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -684,8 +1338,12 @@ pub async fn delete_loyalty_tier(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_customer(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::GetCustomerResponse, Error<GetCustomerError>> {
+pub async fn get_customer(configuration: &configuration::Configuration, params: GetCustomerParams) -> Result<crate::models::GetCustomerResponse, Error<GetCustomerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -714,8 +1372,12 @@ pub async fn get_customer(configuration: &configuration::Configuration, handle: 
     }
 }
 
-pub async fn get_customer_note(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::GetCustomerNoteResponse, Error<GetCustomerNoteError>> {
+pub async fn get_customer_note(configuration: &configuration::Configuration, params: GetCustomerNoteParams) -> Result<crate::models::GetCustomerNoteResponse, Error<GetCustomerNoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -744,8 +1406,51 @@ pub async fn get_customer_note(configuration: &configuration::Configuration, han
     }
 }
 
-pub async fn get_loyalty_airdrop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LoyaltyAirdropResponse, Error<GetLoyaltyAirdropError>> {
+pub async fn get_customer_resolve(configuration: &configuration::Configuration, params: GetCustomerResolveParams) -> Result<crate::models::GetCustomerResolveResponse, Error<GetCustomerResolveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+    let platform = params.platform;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/customers/resolve", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("handle", &handle.to_string())]);
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetCustomerResolveError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_loyalty_airdrop(configuration: &configuration::Configuration, params: GetLoyaltyAirdropParams) -> Result<crate::models::LoyaltyAirdropResponse, Error<GetLoyaltyAirdropError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -774,8 +1479,11 @@ pub async fn get_loyalty_airdrop(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_loyalty_club(configuration: &configuration::Configuration, ) -> Result<crate::models::GetLoyaltyClubResponse, Error<GetLoyaltyClubError>> {
+pub async fn get_loyalty_club(configuration: &configuration::Configuration) -> Result<crate::models::GetLoyaltyClubResponse, Error<GetLoyaltyClubError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -804,8 +1512,11 @@ pub async fn get_loyalty_club(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_loyalty_program(configuration: &configuration::Configuration, ) -> Result<crate::models::GetLoyaltyProgramResponse, Error<GetLoyaltyProgramError>> {
+pub async fn get_loyalty_program(configuration: &configuration::Configuration) -> Result<crate::models::GetLoyaltyProgramResponse, Error<GetLoyaltyProgramError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -834,8 +1545,12 @@ pub async fn get_loyalty_program(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_loyalty_program_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetLoyaltyProgramMemberResponse, Error<GetLoyaltyProgramMemberError>> {
+pub async fn get_loyalty_program_member(configuration: &configuration::Configuration, params: GetLoyaltyProgramMemberParams) -> Result<crate::models::GetLoyaltyProgramMemberResponse, Error<GetLoyaltyProgramMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -864,14 +1579,164 @@ pub async fn get_loyalty_program_member(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_customers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCustomersResponse, Error<ListCustomersError>> {
+pub async fn get_store_credit_account(configuration: &configuration::Configuration, params: GetStoreCreditAccountParams) -> Result<crate::models::GetStoreCreditAccountResponse, Error<GetStoreCreditAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/accounts/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStoreCreditAccountError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_store_credit_customer(configuration: &configuration::Configuration, params: GetStoreCreditCustomerParams) -> Result<crate::models::GetStoreCreditCustomerResponse, Error<GetStoreCreditCustomerError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let buyer_id = params.buyer_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/customers/{buyerId}", local_var_configuration.base_path, buyerId=crate::apis::urlencode(buyer_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStoreCreditCustomerError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_store_credit_customer_by_handle(configuration: &configuration::Configuration, params: GetStoreCreditCustomerByHandleParams) -> Result<crate::models::GetStoreCreditCustomerByHandleResponse, Error<GetStoreCreditCustomerByHandleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/customers/by-handle/{handle}", local_var_configuration.base_path, handle=crate::apis::urlencode(handle));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStoreCreditCustomerByHandleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_store_credit_policy(configuration: &configuration::Configuration) -> Result<crate::models::GetStoreCreditPolicyResponse, Error<GetStoreCreditPolicyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/policy", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStoreCreditPolicyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_customers(configuration: &configuration::Configuration, params: ListCustomersParams) -> Result<crate::models::ListCustomersResponse, Error<ListCustomersError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let search = params.search;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/customers", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = search {
+        local_var_req_builder = local_var_req_builder.query(&[("search", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -894,14 +1759,37 @@ pub async fn list_customers(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_loyalty_airdrops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLoyaltyAirdropsResponse, Error<ListLoyaltyAirdropsError>> {
+pub async fn list_loyalty_airdrops(configuration: &configuration::Configuration, params: ListLoyaltyAirdropsParams) -> Result<crate::models::ListLoyaltyAirdropsResponse, Error<ListLoyaltyAirdropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+    let q = params.q;
+    let page = params.page;
+    let page_size = params.page_size;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/loyalty/airdrops", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -924,8 +1812,11 @@ pub async fn list_loyalty_airdrops(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_loyalty_members(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLoyaltyMembersResponse, Error<ListLoyaltyMembersError>> {
+pub async fn list_loyalty_members(configuration: &configuration::Configuration) -> Result<crate::models::ListLoyaltyMembersResponse, Error<ListLoyaltyMembersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -954,8 +1845,11 @@ pub async fn list_loyalty_members(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_loyalty_program_invite_candidates(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLoyaltyProgramInviteCandidatesResponse, Error<ListLoyaltyProgramInviteCandidatesError>> {
+pub async fn list_loyalty_program_invite_candidates(configuration: &configuration::Configuration) -> Result<crate::models::ListLoyaltyProgramInviteCandidatesResponse, Error<ListLoyaltyProgramInviteCandidatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -984,8 +1878,45 @@ pub async fn list_loyalty_program_invite_candidates(configuration: &configuratio
     }
 }
 
-pub async fn list_loyalty_program_members(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLoyaltyProgramMembersResponse, Error<ListLoyaltyProgramMembersError>> {
+pub async fn list_loyalty_program_member_points(configuration: &configuration::Configuration, params: ListLoyaltyProgramMemberPointsParams) -> Result<crate::models::ListLoyaltyProgramMemberPointsResponse, Error<ListLoyaltyProgramMemberPointsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/program/members/{id}/points", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListLoyaltyProgramMemberPointsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_loyalty_program_members(configuration: &configuration::Configuration) -> Result<crate::models::ListLoyaltyProgramMembersResponse, Error<ListLoyaltyProgramMembersError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1014,8 +1945,127 @@ pub async fn list_loyalty_program_members(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_customer_note(configuration: &configuration::Configuration, handle: &str, update_customer_note_request: crate::models::UpdateCustomerNoteRequest) -> Result<crate::models::GetCustomerNoteResponse, Error<UpdateCustomerNoteError>> {
+pub async fn list_loyalty_rewards(configuration: &configuration::Configuration) -> Result<crate::models::ListLoyaltyRewardsResponse, Error<ListLoyaltyRewardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/rewards", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListLoyaltyRewardsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_store_credit(configuration: &configuration::Configuration, params: ListStoreCreditParams) -> Result<crate::models::ListStoreCreditResponse, Error<ListStoreCreditError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let limit = params.limit;
+    let offset = params.offset;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListStoreCreditError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_customer_flag(configuration: &configuration::Configuration, params: UpdateCustomerFlagParams) -> Result<crate::models::UpdateCustomerFlagRequest, Error<UpdateCustomerFlagError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+    let update_customer_flag_request = params.update_customer_flag_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/customers/{handle}/flags", local_var_configuration.base_path, handle=crate::apis::urlencode(handle));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_customer_flag_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateCustomerFlagError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_customer_note(configuration: &configuration::Configuration, params: UpdateCustomerNoteParams) -> Result<crate::models::GetCustomerNoteResponse, Error<UpdateCustomerNoteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+    let update_customer_note_request = params.update_customer_note_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1045,8 +2095,12 @@ pub async fn update_customer_note(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_loyalty_club(configuration: &configuration::Configuration, ) -> Result<crate::models::GetLoyaltyClubResponse, Error<UpdateLoyaltyClubError>> {
+pub async fn update_loyalty_club(configuration: &configuration::Configuration, params: UpdateLoyaltyClubParams) -> Result<crate::models::GetLoyaltyClubResponse, Error<UpdateLoyaltyClubError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_loyalty_club_request = params.update_loyalty_club_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1059,6 +2113,7 @@ pub async fn update_loyalty_club(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_loyalty_club_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1075,8 +2130,11 @@ pub async fn update_loyalty_club(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_loyalty_program(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateLoyaltyProgramResponse, Error<UpdateLoyaltyProgramError>> {
+pub async fn update_loyalty_program(configuration: &configuration::Configuration) -> Result<crate::models::UpdateLoyaltyProgramResponse, Error<UpdateLoyaltyProgramError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1105,8 +2163,81 @@ pub async fn update_loyalty_program(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_loyalty_tier(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLoyaltyTierResponse, Error<UpdateLoyaltyTierError>> {
+pub async fn update_loyalty_reward(configuration: &configuration::Configuration, params: UpdateLoyaltyRewardParams) -> Result<crate::models::ListLoyaltyRewardsResponse, Error<UpdateLoyaltyRewardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_loyalty_reward_request = params.update_loyalty_reward_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/rewards", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_loyalty_reward_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLoyaltyRewardError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_loyalty_reward_by_reward_id(configuration: &configuration::Configuration, params: UpdateLoyaltyRewardByRewardIdParams) -> Result<crate::models::UpdateLoyaltyRewardByRewardIdResponse, Error<UpdateLoyaltyRewardByRewardIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let reward_id = params.reward_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/loyalty/rewards/{rewardId}", local_var_configuration.base_path, rewardId=crate::apis::urlencode(reward_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLoyaltyRewardByRewardIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_loyalty_tier(configuration: &configuration::Configuration, params: UpdateLoyaltyTierParams) -> Result<crate::models::CreateLoyaltyTierResponse, Error<UpdateLoyaltyTierError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1130,6 +2261,39 @@ pub async fn update_loyalty_tier(configuration: &configuration::Configuration, i
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateLoyaltyTierError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_store_credit_policy(configuration: &configuration::Configuration) -> Result<crate::models::GetStoreCreditPolicyResponse, Error<UpdateStoreCreditPolicyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/store-credit/policy", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateStoreCreditPolicyError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

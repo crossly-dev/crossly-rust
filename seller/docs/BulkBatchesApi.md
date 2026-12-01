@@ -45,7 +45,7 @@ This endpoint does not need any parameter.
 
 ## create_bulk_batch_identify
 
-> crate::models::CreateBulkBatchIdentifyResponse create_bulk_batch_identify(id)
+> crate::models::CreateBulkBatchIdentifyResponse create_bulk_batch_identify(id, create_bulk_batch_identify_request)
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
 
 ### Parameters
@@ -54,6 +54,7 @@ Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs i
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_bulk_batch_identify_request** | Option<**CreateBulkBatchIdentifyRequest**> |  |  |
 
 ### Return type
 
@@ -65,7 +66,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -73,7 +74,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_bulk_batch_item
 
-> crate::models::CreateBulkBatchItemResponse create_bulk_batch_item(id)
+> crate::models::CreateBulkBatchItemResponse create_bulk_batch_item(id, create_bulk_batch_item_request)
 Append one item (every photo of it, primary first).
 
 ### Parameters
@@ -82,6 +83,7 @@ Append one item (every photo of it, primary first).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_bulk_batch_item_request** | **CreateBulkBatchItemRequest** |  | [required] |
 
 ### Return type
 
@@ -93,7 +95,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -101,7 +103,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_bulk_batch_item_bulk
 
-> crate::models::UpdatedResponse create_bulk_batch_item_bulk(id)
+> crate::models::UpdatedResponse create_bulk_batch_item_bulk(id, create_bulk_batch_item_bulk_request)
 Set price/quantity/condition/status on many items.
 
 ### Parameters
@@ -110,6 +112,7 @@ Set price/quantity/condition/status on many items.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_bulk_batch_item_bulk_request** | **CreateBulkBatchItemBulkRequest** |  | [required] |
 
 ### Return type
 
@@ -121,7 +124,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -129,7 +132,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_bulk_batch_publish
 
-> crate::models::CreateBulkBatchPublishResponse create_bulk_batch_publish(id)
+> crate::models::CreateBulkBatchPublishResponse create_bulk_batch_publish(id, create_bulk_batch_publish_request)
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
 
 ### Parameters
@@ -138,6 +141,7 @@ Publish reviewed items: drafts only (default) or live on destinations; adds quan
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_bulk_batch_publish_request** | Option<**CreateBulkBatchPublishRequest**> |  |  |
 
 ### Return type
 
@@ -149,7 +153,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -269,7 +273,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_bulk_batch
 
-> crate::models::ListBulkBatchesItem update_bulk_batch(id)
+> crate::models::ListBulkBatchesItem update_bulk_batch(id, update_bulk_batch_request)
 Change batch settings, or set stage \"identify\" when capture is done.
 
 ### Parameters
@@ -278,6 +282,7 @@ Change batch settings, or set stage \"identify\" when capture is done.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_bulk_batch_request** | **UpdateBulkBatchRequest** |  | [required] |
 
 ### Return type
 
@@ -289,7 +294,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -297,7 +302,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_bulk_batch_item
 
-> crate::models::CreateBulkBatchItemResponse update_bulk_batch_item(id)
+> crate::models::CreateBulkBatchItemResponse update_bulk_batch_item(id, update_bulk_batch_item_request)
 Correct one item (match, title, price, photos…).
 
 ### Parameters
@@ -306,6 +311,7 @@ Correct one item (match, title, price, photos…).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_bulk_batch_item_request** | **UpdateBulkBatchItemRequest** |  | [required] |
 
 ### Return type
 
@@ -317,7 +323,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

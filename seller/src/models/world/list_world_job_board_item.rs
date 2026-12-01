@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,30 +29,30 @@ pub struct ListWorldJobBoardItem {
     pub description: Option<String>,
     #[serde(rename = "status")]
     pub status: Status,
-    #[serde(rename = "title")]
-    pub title: String,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
-    #[serde(rename = "endsAt")]
-    pub ends_at: String,
     #[serde(rename = "role")]
     pub role: String,
+    #[serde(rename = "title")]
+    pub title: String,
+    #[serde(rename = "endsAt")]
+    pub ends_at: String,
+    #[serde(rename = "visibility")]
+    pub visibility: Visibility,
     #[serde(rename = "target")]
     pub target: Box<crate::models::WorldStaffPostingResponseDataTarget>,
     #[serde(rename = "startsAt")]
     pub starts_at: String,
     #[serde(rename = "timezone")]
     pub timezone: String,
-    #[serde(rename = "visibility")]
-    pub visibility: Visibility,
     #[serde(rename = "recurrence")]
     pub recurrence: Box<crate::models::WorldStaffPostingResponseDataRecurrence>,
+    #[serde(rename = "checkIn")]
+    pub check_in: Box<crate::models::WorldStaffPostingResponseDataCheckIn>,
     #[serde(rename = "breaks", skip_serializing_if = "Option::is_none")]
     pub breaks: Option<Box<crate::models::WorldStaffPostingResponseDataBreaks>>,
     #[serde(rename = "pay")]
     pub pay: Box<crate::models::WorldStaffPostingResponseDataPay>,
-    #[serde(rename = "checkIn")]
-    pub check_in: Box<crate::models::WorldStaffPostingResponseDataCheckIn>,
     #[serde(rename = "noShow")]
     pub no_show: Box<crate::models::PenaltyRepStrikesToBlock>,
     #[serde(rename = "minWorkerRep", skip_serializing_if = "Option::is_none")]
@@ -64,7 +64,7 @@ pub struct ListWorldJobBoardItem {
 }
 
 impl ListWorldJobBoardItem {
-    pub fn new(employer: crate::models::ListWorldJobBoardItemEmployer, open_seats: f32, id: String, created_at: String, status: Status, title: String, ends_at: String, role: String, target: crate::models::WorldStaffPostingResponseDataTarget, starts_at: String, timezone: String, visibility: Visibility, recurrence: crate::models::WorldStaffPostingResponseDataRecurrence, pay: crate::models::WorldStaffPostingResponseDataPay, check_in: crate::models::WorldStaffPostingResponseDataCheckIn, no_show: crate::models::PenaltyRepStrikesToBlock, required_badges: Vec<String>, max_staff: f32) -> ListWorldJobBoardItem {
+    pub fn new(employer: crate::models::ListWorldJobBoardItemEmployer, open_seats: f32, id: String, created_at: String, status: Status, role: String, title: String, ends_at: String, visibility: Visibility, target: crate::models::WorldStaffPostingResponseDataTarget, starts_at: String, timezone: String, recurrence: crate::models::WorldStaffPostingResponseDataRecurrence, check_in: crate::models::WorldStaffPostingResponseDataCheckIn, pay: crate::models::WorldStaffPostingResponseDataPay, no_show: crate::models::PenaltyRepStrikesToBlock, required_badges: Vec<String>, max_staff: f32) -> ListWorldJobBoardItem {
         ListWorldJobBoardItem {
             employer: Box::new(employer),
             next_shift: None,
@@ -74,18 +74,18 @@ impl ListWorldJobBoardItem {
             created_at,
             description: None,
             status,
-            title,
             storefront_id: None,
-            ends_at,
             role,
+            title,
+            ends_at,
+            visibility,
             target: Box::new(target),
             starts_at,
             timezone,
-            visibility,
             recurrence: Box::new(recurrence),
+            check_in: Box::new(check_in),
             breaks: None,
             pay: Box::new(pay),
-            check_in: Box::new(check_in),
             no_show: Box::new(no_show),
             min_worker_rep: None,
             required_badges,
@@ -113,15 +113,15 @@ impl Default for Status {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Visibility {
-    #[serde(rename = "public")]
-    Public,
     #[serde(rename = "private")]
     Private,
+    #[serde(rename = "public")]
+    Public,
 }
 
 impl Default for Visibility {
     fn default() -> Visibility {
-        Self::Public
+        Self::Private
     }
 }
 

@@ -10,3 +10,5 @@ pub mod list_network_pool_log_item;
 pub use self::list_network_pool_log_item::ListNetworkPoolLogItem;
 pub mod list_network_pool_log_response;
 pub use self::list_network_pool_log_response::ListNetworkPoolLogResponse;
+pub mod update_network_pool_request;
+pub use self::update_network_pool_request::UpdateNetworkPoolRequest;

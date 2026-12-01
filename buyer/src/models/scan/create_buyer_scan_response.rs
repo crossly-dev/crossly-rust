@@ -36,13 +36,13 @@ pub struct CreateBuyerScanResponse {
     #[serde(rename = "confidence")]
     pub confidence: f32,
     #[serde(rename = "identifier")]
-    pub identifier: Box<crate::models::CreateBuyerScanResponseIdentifier>,
+    pub identifier: Box<crate::models::NsValue>,
     #[serde(rename = "visualMatches")]
     pub visual_matches: Vec<serde_json::Value>,
 }
 
 impl CreateBuyerScanResponse {
-    pub fn new(verdict: Verdict, alternates: Vec<crate::models::CreateBuyerLockonConfirmResponseAlternates>, shipping_unknown: bool, match_method: String, comparable: bool, confidence: f32, identifier: crate::models::CreateBuyerScanResponseIdentifier, visual_matches: Vec<serde_json::Value>) -> CreateBuyerScanResponse {
+    pub fn new(verdict: Verdict, alternates: Vec<crate::models::CreateBuyerLockonConfirmResponseAlternates>, shipping_unknown: bool, match_method: String, comparable: bool, confidence: f32, identifier: crate::models::NsValue, visual_matches: Vec<serde_json::Value>) -> CreateBuyerScanResponse {
         CreateBuyerScanResponse {
             verdict,
             recommended: None,

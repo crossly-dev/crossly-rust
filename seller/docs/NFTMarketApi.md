@@ -14,12 +14,15 @@ Method | HTTP request | Description
 
 ## create_nft_market_external_resale
 
-> crate::models::CreateNftMarketExternalResaleResponse create_nft_market_external_resale()
+> crate::models::CreateNftMarketExternalResaleResponse create_nft_market_external_resale(create_nft_market_external_resale_request)
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_nft_market_external_resale_request** | **CreateNftMarketExternalResaleRequest** |  | [required] |
 
 ### Return type
 
@@ -31,7 +34,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -39,12 +42,15 @@ This endpoint does not need any parameter.
 
 ## create_nft_market_listing
 
-> crate::models::CreateNftMarketListingResponse create_nft_market_listing()
+> crate::models::CreateNftMarketListingResponse create_nft_market_listing(create_nft_market_listing_request)
 List an NFT you own for resale on the Crossly marketplace.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_nft_market_listing_request** | **CreateNftMarketListingRequest** |  | [required] |
 
 ### Return type
 
@@ -56,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -92,7 +98,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_nft_market_listing_confirm_sale
 
-> crate::models::OkResponse create_nft_market_listing_confirm_sale(id)
+> crate::models::OkResponse create_nft_market_listing_confirm_sale(id, create_nft_market_listing_confirm_sale_request)
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
 ### Parameters
@@ -101,6 +107,7 @@ Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_nft_market_listing_confirm_sale_request** | **CreateNftMarketListingConfirmSaleRequest** |  | [required] |
 
 ### Return type
 
@@ -112,7 +119,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,38 +19,38 @@ pub struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     pub id: String,
     #[serde(rename = "createdAt")]
     pub created_at: String,
-    #[serde(rename = "invoiceId")]
-    pub invoice_id: String,
-    #[serde(rename = "buyerUserId")]
-    pub buyer_user_id: String,
-    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
-    pub reason: Option<String>,
     #[serde(rename = "kind")]
     pub kind: String,
-    #[serde(rename = "amountCents")]
-    pub amount_cents: f32,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
+    #[serde(rename = "invoiceId")]
+    pub invoice_id: String,
     #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
     #[serde(rename = "createdByUserId", skip_serializing_if = "Option::is_none")]
     pub created_by_user_id: Option<String>,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
+    #[serde(rename = "amountCents")]
+    pub amount_cents: f32,
+    #[serde(rename = "buyerUserId")]
+    pub buyer_user_id: String,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 
 impl CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
-    pub fn new(id: String, created_at: String, invoice_id: String, buyer_user_id: String, kind: String, amount_cents: f32, seller_user_id: String) -> CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
+    pub fn new(id: String, created_at: String, kind: String, invoice_id: String, seller_user_id: String, amount_cents: f32, buyer_user_id: String) -> CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
         CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
             number: None,
             id,
             created_at,
-            invoice_id,
-            buyer_user_id,
-            reason: None,
             kind,
-            amount_cents,
-            seller_user_id,
+            invoice_id,
             note: None,
             created_by_user_id: None,
+            seller_user_id,
+            amount_cents,
+            buyer_user_id,
+            reason: None,
         }
     }
 }

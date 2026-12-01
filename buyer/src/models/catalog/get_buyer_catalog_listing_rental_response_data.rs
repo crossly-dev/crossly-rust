@@ -33,6 +33,8 @@ pub struct GetBuyerCatalogListingRentalResponseData {
     pub available: bool,
     #[serde(rename = "returnPolicy", skip_serializing_if = "Option::is_none")]
     pub return_policy: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<crate::models::GetBuyerCatalogListingRentalResponseDataPolicy>>,
     #[serde(rename = "booked")]
     pub booked: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataBooked>,
     #[serde(rename = "options")]
@@ -54,6 +56,7 @@ impl GetBuyerCatalogListingRentalResponseData {
             require_approval,
             available,
             return_policy: None,
+            policy: None,
             booked,
             options: Box::new(options),
             units_free,

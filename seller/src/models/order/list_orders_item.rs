@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,6 +17,10 @@ pub struct ListOrdersItem {
     pub app_share: Option<Box<crate::models::GetOrderResponseAppShare>>,
     #[serde(rename = "trade", skip_serializing_if = "Option::is_none")]
     pub trade: Option<Box<crate::models::GetOrderResponseTrade>>,
+    #[serde(rename = "buyerCompany", skip_serializing_if = "Option::is_none")]
+    pub buyer_company: Option<Box<crate::models::GetOrderResponseBuyerCompany>>,
+    #[serde(rename = "buyerAddress", skip_serializing_if = "Option::is_none")]
+    pub buyer_address: Option<Box<crate::models::GetOrderResponseBuyerAddress>>,
     /// DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
     #[serde(rename = "salePrice", skip_serializing_if = "Option::is_none")]
     pub sale_price: Option<f32>,
@@ -53,6 +57,9 @@ pub struct ListOrdersItem {
     pub platform: String,
     #[serde(rename = "platformOrderId", skip_serializing_if = "Option::is_none")]
     pub platform_order_id: Option<String>,
+    /// 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.
+    #[serde(rename = "orderNumber", skip_serializing_if = "Option::is_none")]
+    pub order_number: Option<String>,
     /// 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority.
     #[serde(rename = "reportedByAppId", skip_serializing_if = "Option::is_none")]
     pub reported_by_app_id: Option<String>,
@@ -154,6 +161,9 @@ pub struct ListOrdersItem {
     /// Last time this order's platform CHAT thread was pulled. NULL = never. Separate from lastStatusCheckAt because the cadences differ by an order of magnitude — a buyer question needs answering in minutes, a status reconcile can wait an hour. See migration 0158.
     #[serde(rename = "lastChatCheckAt", skip_serializing_if = "Option::is_none")]
     pub last_chat_check_at: Option<String>,
+    /// Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.
+    #[serde(rename = "lastTrackingCheckAt", skip_serializing_if = "Option::is_none")]
+    pub last_tracking_check_at: Option<String>,
     #[serde(rename = "isDisputed")]
     pub is_disputed: bool,
     #[serde(rename = "disputeReason", skip_serializing_if = "Option::is_none")]
@@ -206,6 +216,9 @@ pub struct ListOrdersItem {
     /// 1074 — when the platform itself reported this email-found order (same order id). Clears the banner.
     #[serde(rename = "platformConfirmedAt", skip_serializing_if = "Option::is_none")]
     pub platform_confirmed_at: Option<String>,
+    /// The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
     #[serde(rename = "updatedAt")]
@@ -220,6 +233,8 @@ impl ListOrdersItem {
         ListOrdersItem {
             app_share: None,
             trade: None,
+            buyer_company: None,
+            buyer_address: None,
             sale_price: None,
             platform_fee: None,
             tax_collected: None,
@@ -236,6 +251,7 @@ impl ListOrdersItem {
             platform_listing_id: None,
             platform,
             platform_order_id: None,
+            order_number: None,
             reported_by_app_id: None,
             storefront_id: None,
             buyer_username: None,
@@ -278,6 +294,7 @@ impl ListOrdersItem {
             oversold_by,
             last_status_check_at: None,
             last_chat_check_at: None,
+            last_tracking_check_at: None,
             is_disputed,
             dispute_reason: None,
             dispute_platform_case_id: None,
@@ -300,6 +317,7 @@ impl ListOrdersItem {
             fulfillment_method,
             source: None,
             platform_confirmed_at: None,
+            assignee_member_id: None,
             created_at,
             updated_at,
             deleted_at: None,

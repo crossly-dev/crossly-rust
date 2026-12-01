@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,23 +14,23 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetBookResponseDataKpis {
     #[serde(rename = "netSales")]
-    pub net_sales: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub net_sales: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "netProfit")]
-    pub net_profit: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub net_profit: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "marginRate")]
-    pub margin_rate: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub margin_rate: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "grossSales")]
-    pub gross_sales: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub gross_sales: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "refunds")]
-    pub refunds: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub refunds: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "grossProfit")]
-    pub gross_profit: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub gross_profit: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "setAside")]
-    pub set_aside: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub set_aside: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
 }
 
 impl GetBookResponseDataKpis {
-    pub fn new(net_sales: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, net_profit: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, margin_rate: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, gross_sales: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, refunds: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, gross_profit: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, set_aside: crate::models::GetAnalyticOverviewResponseDataKpisNetSales) -> GetBookResponseDataKpis {
+    pub fn new(net_sales: crate::models::GetAnalyticOfferResponseDataKpisOffers, net_profit: crate::models::GetAnalyticOfferResponseDataKpisOffers, margin_rate: crate::models::GetAnalyticOfferResponseDataKpisOffers, gross_sales: crate::models::GetAnalyticOfferResponseDataKpisOffers, refunds: crate::models::GetAnalyticOfferResponseDataKpisOffers, gross_profit: crate::models::GetAnalyticOfferResponseDataKpisOffers, set_aside: crate::models::GetAnalyticOfferResponseDataKpisOffers) -> GetBookResponseDataKpis {
         GetBookResponseDataKpis {
             net_sales: Box::new(net_sales),
             net_profit: Box::new(net_profit),

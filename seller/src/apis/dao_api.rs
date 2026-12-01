@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,65 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_dao_proposal`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDaoProposalParams {
+    pub create_dao_proposal_request: crate::models::CreateDaoProposalRequest
+}
+
+/// struct for passing parameters to the method [`create_dao_proposal_finalise`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDaoProposalFinaliseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_dao_proposal_open`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDaoProposalOpenParams {
+    pub id: String,
+    pub create_dao_proposal_open_request: crate::models::CreateDaoProposalOpenRequest
+}
+
+/// struct for passing parameters to the method [`create_dao_proposal_veto`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDaoProposalVetoParams {
+    pub id: String,
+    pub create_dao_proposal_veto_request: crate::models::CreateDaoProposalVetoRequest
+}
+
+/// struct for passing parameters to the method [`create_dao_proposal_vote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDaoProposalVoteParams {
+    pub id: String,
+    pub create_dao_proposal_vote_request: crate::models::CreateDaoProposalVoteRequest
+}
+
+/// struct for passing parameters to the method [`delete_dao_proposal`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteDaoProposalParams {
+    pub id: String,
+    pub subject_id_request: Option<crate::models::SubjectIdRequest>
+}
+
+/// struct for passing parameters to the method [`get_dao_proposal_tally`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDaoProposalTallyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_dao_subject_participation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDaoSubjectParticipationParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_dao_proposals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDaoProposalsParams {
+    pub status: Option<String>,
+    pub limit: Option<f32>
+}
 
 
 /// struct for typed errors of method [`create_dao_proposal`]
@@ -106,6 +165,19 @@ pub enum GetDaoProposalTallyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_dao_subject_participation`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDaoSubjectParticipationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_dao_proposals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -121,8 +193,12 @@ pub enum ListDaoProposalsError {
 
 
 /// Requires staked CBX above `minProposeWeight`, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. `beneficiaryKind` is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A `policy` proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
-pub async fn create_dao_proposal(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateDaoProposalResponse, Error<CreateDaoProposalError>> {
+pub async fn create_dao_proposal(configuration: &configuration::Configuration, params: CreateDaoProposalParams) -> Result<crate::models::CreateDaoProposalResponse, Error<CreateDaoProposalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_dao_proposal_request = params.create_dao_proposal_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -135,6 +211,7 @@ pub async fn create_dao_proposal(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_dao_proposal_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -152,8 +229,12 @@ pub async fn create_dao_proposal(configuration: &configuration::Configuration, )
 }
 
 /// Normally unnecessary — the hourly sweep does it. Exposed so a result can be published immediately after a window closes rather than waiting for a tick. FINALISING RECORDS AN OUTCOME AND NOTHING ELSE. A passed proposal sets a status; disbursing still requires a campaign with a preview and a human approval, and there is no endpoint here that can move value.
-pub async fn create_dao_proposal_finalise(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDaoProposalFinaliseResponse, Error<CreateDaoProposalFinaliseError>> {
+pub async fn create_dao_proposal_finalise(configuration: &configuration::Configuration, params: CreateDaoProposalFinaliseParams) -> Result<crate::models::CreateDaoProposalFinaliseResponse, Error<CreateDaoProposalFinaliseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -183,8 +264,13 @@ pub async fn create_dao_proposal_finalise(configuration: &configuration::Configu
 }
 
 /// ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody's name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
-pub async fn create_dao_proposal_open(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDaoProposalOpenResponse, Error<CreateDaoProposalOpenError>> {
+pub async fn create_dao_proposal_open(configuration: &configuration::Configuration, params: CreateDaoProposalOpenParams) -> Result<crate::models::CreateDaoProposalOpenResponse, Error<CreateDaoProposalOpenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_dao_proposal_open_request = params.create_dao_proposal_open_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -197,6 +283,7 @@ pub async fn create_dao_proposal_open(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_dao_proposal_open_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -214,8 +301,13 @@ pub async fn create_dao_proposal_open(configuration: &configuration::Configurati
 }
 
 /// DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
-pub async fn create_dao_proposal_veto(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDaoProposalVetoResponse, Error<CreateDaoProposalVetoError>> {
+pub async fn create_dao_proposal_veto(configuration: &configuration::Configuration, params: CreateDaoProposalVetoParams) -> Result<crate::models::CreateDaoProposalVetoResponse, Error<CreateDaoProposalVetoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_dao_proposal_veto_request = params.create_dao_proposal_veto_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -228,6 +320,7 @@ pub async fn create_dao_proposal_veto(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_dao_proposal_veto_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -245,8 +338,13 @@ pub async fn create_dao_proposal_veto(configuration: &configuration::Configurati
 }
 
 /// Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
-pub async fn create_dao_proposal_vote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDaoProposalVoteResponse, Error<CreateDaoProposalVoteError>> {
+pub async fn create_dao_proposal_vote(configuration: &configuration::Configuration, params: CreateDaoProposalVoteParams) -> Result<crate::models::CreateDaoProposalVoteResponse, Error<CreateDaoProposalVoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_dao_proposal_vote_request = params.create_dao_proposal_vote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -259,6 +357,7 @@ pub async fn create_dao_proposal_vote(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_dao_proposal_vote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -276,8 +375,13 @@ pub async fn create_dao_proposal_vote(configuration: &configuration::Configurati
 }
 
 /// Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
-pub async fn delete_dao_proposal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteDaoProposalResponse, Error<DeleteDaoProposalError>> {
+pub async fn delete_dao_proposal(configuration: &configuration::Configuration, params: DeleteDaoProposalParams) -> Result<crate::models::DeleteDaoProposalResponse, Error<DeleteDaoProposalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let subject_id_request = params.subject_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -290,6 +394,7 @@ pub async fn delete_dao_proposal(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&subject_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -307,8 +412,12 @@ pub async fn delete_dao_proposal(configuration: &configuration::Configuration, i
 }
 
 /// `turnoutBps` is cast power over the frozen total, and counts abstentions. `approvalBps` is FOR over decisive votes, and does not. A proposal that misses quorum reports `expired` rather than `rejected` when finalised — \"nobody turned up\" and \"the room said no\" are different outcomes and a proposer deserves to know which happened.
-pub async fn get_dao_proposal_tally(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDaoProposalTallyResponse, Error<GetDaoProposalTallyError>> {
+pub async fn get_dao_proposal_tally(configuration: &configuration::Configuration, params: GetDaoProposalTallyParams) -> Result<crate::models::GetDaoProposalTallyResponse, Error<GetDaoProposalTallyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -337,15 +446,61 @@ pub async fn get_dao_proposal_tally(configuration: &configuration::Configuration
     }
 }
 
-/// Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
-pub async fn list_dao_proposals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListDaoProposalsResponse, Error<ListDaoProposalsError>> {
+/// Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+pub async fn get_dao_subject_participation(configuration: &configuration::Configuration, params: GetDaoSubjectParticipationParams) -> Result<crate::models::GetDaoSubjectParticipationResponse, Error<GetDaoSubjectParticipationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/dao/subjects/{subjectId}/participation", local_var_configuration.base_path, subjectId=crate::apis::urlencode(subject_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDaoSubjectParticipationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
+pub async fn list_dao_proposals(configuration: &configuration::Configuration, params: ListDaoProposalsParams) -> Result<crate::models::ListDaoProposalsResponse, Error<ListDaoProposalsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/dao/proposals", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }

@@ -17,12 +17,15 @@ Method | HTTP request | Description
 
 ## create_product_set
 
-> crate::models::ListProductSetsItem create_product_set()
+> crate::models::ListProductSetsItem create_product_set(create_product_set_request)
 Create a product set (filters, explicit picks, or both).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_product_set_request** | **CreateProductSetRequest** |  | [required] |
 
 ### Return type
 
@@ -34,7 +37,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -42,7 +45,7 @@ This endpoint does not need any parameter.
 
 ## create_product_set_bulk
 
-> crate::models::CreateProductSetBulkResponse create_product_set_bulk(id)
+> crate::models::CreateProductSetBulkResponse create_product_set_bulk(id, create_product_set_bulk_request)
 Run a bulk action (delist / relist / check-status) against the set's current members.
 
 ### Parameters
@@ -51,6 +54,7 @@ Run a bulk action (delist / relist / check-status) against the set's current mem
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_product_set_bulk_request** | **CreateProductSetBulkRequest** |  | [required] |
 
 ### Return type
 
@@ -62,7 +66,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -70,7 +74,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_product_set_member
 
-> crate::models::ListProductSetsItem create_product_set_member(id)
+> crate::models::ListProductSetsItem create_product_set_member(id, create_product_set_member_request)
 Add / exclude / remove explicit picks for a set.
 
 ### Parameters
@@ -79,6 +83,7 @@ Add / exclude / remove explicit picks for a set.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_product_set_member_request** | **CreateProductSetMemberRequest** |  | [required] |
 
 ### Return type
 
@@ -90,7 +95,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -209,7 +214,7 @@ This endpoint does not need any parameter.
 
 ## update_product_set
 
-> crate::models::ListProductSetsItem update_product_set(id)
+> crate::models::ListProductSetsItem update_product_set(id, update_product_set_request)
 Update a set: rename, description, or replace its filters.
 
 ### Parameters
@@ -218,6 +223,7 @@ Update a set: rename, description, or replace its filters.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_product_set_request** | **UpdateProductSetRequest** |  | [required] |
 
 ### Return type
 
@@ -229,7 +235,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

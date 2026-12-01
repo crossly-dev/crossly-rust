@@ -39,7 +39,7 @@ Method | HTTP request | Description
 
 ## create_cosm_attestation_anchor
 
-> crate::models::CreateCosmAttestationAnchorResponse create_cosm_attestation_anchor(id)
+> crate::models::CreateCosmAttestationAnchorResponse create_cosm_attestation_anchor(id, create_cosm_attestation_anchor_request)
 Record a signature for a commitment anchored BY HAND.
 
 An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, `attestationMemo()` emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
@@ -50,6 +50,7 @@ An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedica
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_cosm_attestation_anchor_request** | **CreateCosmAttestationAnchorRequest** |  | [required] |
 
 ### Return type
 
@@ -61,7 +62,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -69,14 +70,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_auction
 
-> crate::models::CreateCosmAuctionResponse create_cosm_auction()
+> crate::models::CreateCosmAuctionResponse create_cosm_auction(create_cosm_auction_request)
 List an owned cosmetic for COSM.
 
 Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. `askBaseUnits` is a STRING of base units and must exceed 1.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cosm_auction_request** | **CreateCosmAuctionRequest** |  | [required] |
 
 ### Return type
 
@@ -88,7 +92,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -96,7 +100,7 @@ This endpoint does not need any parameter.
 
 ## create_cosm_auction_buy
 
-> crate::models::CreateCosmFusionResponse create_cosm_auction_buy(id)
+> crate::models::CreateCosmFusionResponse create_cosm_auction_buy(id, subject_id_request)
 Buy an open listing.
 
 Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of `open` BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
@@ -107,6 +111,7 @@ Three ledger rows: the buyer is debited the ask, the seller is credited it, and 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**subject_id_request** | **SubjectIdRequest** |  | [required] |
 
 ### Return type
 
@@ -118,7 +123,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -126,7 +131,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_cosmetic_buy
 
-> crate::models::CreateCosmCosmeticBuyResponse create_cosm_cosmetic_buy(id)
+> crate::models::CreateCosmCosmeticBuyResponse create_cosm_cosmetic_buy(id, subject_id_request)
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
 Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
@@ -137,6 +142,7 @@ Not credited to a treasury. Keeping it would make cosmetics a round trip rather 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**subject_id_request** | **SubjectIdRequest** |  | [required] |
 
 ### Return type
 
@@ -148,7 +154,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -156,7 +162,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_cosmetic_buy_cbx
 
-> crate::models::CreateCosmCosmeticBuyCbxResponse create_cosm_cosmetic_buy_cbx(id)
+> crate::models::CreateCosmCosmeticBuyCbxResponse create_cosm_cosmetic_buy_cbx(id, create_cosm_cosmetic_buy_cbx_request)
 Buy a dollar-priced cosmetic, paying in CBX.
 
 The SKU's `priceCents` is paid from the subject's EARNED CBX at spot. `requestKey` (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
@@ -167,6 +173,7 @@ The SKU's `priceCents` is paid from the subject's EARNED CBX at spot. `requestKe
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_cosm_cosmetic_buy_cbx_request** | **CreateCosmCosmeticBuyCbxRequest** |  | [required] |
 
 ### Return type
 
@@ -178,7 +185,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -186,7 +193,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_cosmetic_claim
 
-> crate::models::CreateCosmCosmeticClaimResponse create_cosm_cosmetic_claim(id)
+> crate::models::CreateCosmCosmeticClaimResponse create_cosm_cosmetic_claim(id, subject_id_request)
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
 Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns `granted: false` with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
@@ -197,6 +204,7 @@ Bound forever, and purchasable by nobody at any price in any currency. What peop
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**subject_id_request** | **SubjectIdRequest** |  | [required] |
 
 ### Return type
 
@@ -208,7 +216,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -216,7 +224,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_fusion
 
-> crate::models::CreateCosmFusionResponse create_cosm_fusion(recipe_id)
+> crate::models::CreateCosmFusionResponse create_cosm_fusion(recipe_id, subject_id_request)
 Fuse two cosmetics plus COSM into a rarer one.
 
 The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged `fusable`. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
@@ -227,6 +235,7 @@ The deepest sink available: it destroys on three axes at once — both input ite
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **recipe_id** | **String** |  | [required] |
+**subject_id_request** | **SubjectIdRequest** |  | [required] |
 
 ### Return type
 
@@ -238,7 +247,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -246,14 +255,17 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_handle
 
-> crate::models::CreateCosmHandleResponse create_cosm_handle()
+> crate::models::CreateCosmHandleResponse create_cosm_handle(create_cosm_handle_request)
 Claim a vanity handle, burning COSM.
 
 One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cosm_handle_request** | **CreateCosmHandleRequest** |  | [required] |
 
 ### Return type
 
@@ -265,7 +277,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -273,14 +285,17 @@ This endpoint does not need any parameter.
 
 ## create_cosm_withdrawal
 
-> crate::models::CreateCosmWithdrawalResponse create_cosm_withdrawal()
+> crate::models::CreateCosmWithdrawalResponse create_cosm_withdrawal(create_cosm_withdrawal_request)
 Request a withdrawal to your own proven wallet. REFUSES today.
 
 Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on `externalId`. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_cosm_withdrawal_request** | **CreateCosmWithdrawalRequest** |  | [required] |
 
 ### Return type
 
@@ -292,7 +307,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -300,14 +315,17 @@ This endpoint does not need any parameter.
 
 ## delete_cosm_handle
 
-> crate::models::DeleteCosmHandleResponse delete_cosm_handle()
+> crate::models::DeleteCosmHandleResponse delete_cosm_handle(delete_cosm_handle_request)
 Release a handle. NOTHING IS REFUNDED.
 
 The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns `released: false` when the subject held none.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**delete_cosm_handle_request** | Option<**DeleteCosmHandleRequest**> |  |  |
 
 ### Return type
 
@@ -319,7 +337,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -327,7 +345,7 @@ This endpoint does not need any parameter.
 
 ## delete_cosm_peg
 
-> crate::models::DeleteCosmPegResponse delete_cosm_peg(listing_id)
+> crate::models::DeleteCosmPegResponse delete_cosm_peg(listing_id, delete_cosm_peg_request)
 Stop repricing. The current ask stays where it is.
 
 Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
@@ -338,6 +356,7 @@ Disabling means “stop moving it”, not “revert to something the buyer never
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **listing_id** | **String** |  | [required] |
+**delete_cosm_peg_request** | Option<**DeleteCosmPegRequest**> |  |  |
 
 ### Return type
 
@@ -349,7 +368,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -357,7 +376,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_cosm_attestation_proof
 
-> crate::models::GetCosmAttestationProofResponse get_cosm_attestation_proof(id)
+> crate::models::GetCosmAttestationProofResponse get_cosm_attestation_proof(id, subject_id)
 A Merkle inclusion proof for one subject, against a published root.
 
 Returns `canonicalLeaf`, a `proof` of sibling hashes, and the `root`. VERIFY IT YOURSELF rather than trusting `verified`: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
@@ -368,6 +387,7 @@ Returns `canonicalLeaf`, a `proof` of sibling hashes, and the `root`. VERIFY IT 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -414,14 +434,17 @@ This endpoint does not need any parameter.
 
 ## get_cosm_balance
 
-> crate::models::GetCosmBalanceResponse get_cosm_balance()
+> crate::models::GetCosmBalanceResponse get_cosm_balance(subject_id)
 A subject's COSM balance and the earn rate in force.
 
 Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. `taper` is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -441,14 +464,17 @@ This endpoint does not need any parameter.
 
 ## get_cosm_employee_fee_quote
 
-> crate::models::GetCosmEmployeeFeeQuoteResponse get_cosm_employee_fee_quote()
+> crate::models::GetCosmEmployeeFeeQuoteResponse get_cosm_employee_fee_quote(total_cents)
 What one shop-employee conversation will cost, in COSM.
 
 A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**total_cents** | **f32** |  | [required] |
 
 ### Return type
 
@@ -498,14 +524,17 @@ Name | Type | Description  | Required | Notes
 
 ## get_cosm_stake_tenure
 
-> crate::models::GetCosmStakeTenureResponse get_cosm_stake_tenure()
+> crate::models::GetCosmStakeTenureResponse get_cosm_stake_tenure(subject_id)
 How long a subject has held a stake continuously, in days.
 
 The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -552,14 +581,18 @@ This endpoint does not need any parameter.
 
 ## list_cosm_attestations
 
-> crate::models::ListCosmAttestationsResponse list_cosm_attestations()
+> crate::models::ListCosmAttestationsResponse list_cosm_attestations(kind, limit)
 Published Merkle commitments. What you can check instead of trusting us.
 
 Two claims become verifiable here. `cosm_emission` commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. `cbx_liability` commits every balance, which is the half of proof-of-reserve usually hand-waved. READ `anchoredAt` BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. `totalBaseUnits` lets you check the sum without rebuilding the tree.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -579,14 +612,17 @@ This endpoint does not need any parameter.
 
 ## list_cosm_auction
 
-> crate::models::ListCosmAuctionResponse list_cosm_auction()
+> crate::models::ListCosmAuctionResponse list_cosm_auction(cosmetic_id)
 Open auction listings, priced in COSM.
 
 A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. `feeBaseUnits` was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**cosmetic_id** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -606,14 +642,18 @@ This endpoint does not need any parameter.
 
 ## list_cosm_cosmetics
 
-> crate::models::ListCosmCosmeticsResponse list_cosm_cosmetics()
+> crate::models::ListCosmCosmeticsResponse list_cosm_cosmetics(tier, slot)
 The cosmetics catalogue.
 
 Tiers are DISJOINT and no SKU carries two prices: `premium` is cash only, `earned` is COSM only, `stake_exclusive` cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. `priceCents` is set only on premium, `priceBaseUnits` only on earned.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tier** | Option<**String**> |  |  |
+**slot** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -660,14 +700,17 @@ This endpoint does not need any parameter.
 
 ## list_cosm_inventory
 
-> crate::models::ListCosmInventoryResponse list_cosm_inventory()
+> crate::models::ListCosmInventoryResponse list_cosm_inventory(subject_id)
 Cosmetics a subject holds.
 
 `bound` is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. `editionNumber` identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -687,14 +730,17 @@ This endpoint does not need any parameter.
 
 ## list_cosm_pegs
 
-> crate::models::ListCosmPegsResponse list_cosm_pegs()
+> crate::models::ListCosmPegsResponse list_cosm_pegs(seller_user_id)
 CBX-pegged listings and why each last moved.
 
 A peg holds a CBX ask at a dollar target. `lastReason` says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**seller_user_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -768,14 +814,17 @@ This endpoint does not need any parameter.
 
 ## list_cosm_unlocks
 
-> crate::models::ListCosmUnlocksResponse list_cosm_unlocks()
+> crate::models::ListCosmUnlocksResponse list_cosm_unlocks(subject_id)
 Which spatial cosmetic values this subject may apply.
 
 Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -795,14 +844,17 @@ This endpoint does not need any parameter.
 
 ## list_cosm_withdrawals
 
-> crate::models::ListCosmWithdrawalsResponse list_cosm_withdrawals()
+> crate::models::ListCosmWithdrawalsResponse list_cosm_withdrawals(subject_id)
 Withdrawal history, and whether withdrawals are open at all.
 
 COSM does not leave the platform yet. `open` is false and `outstanding` lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**subject_id** | **String** |  | [required] |
 
 ### Return type
 
@@ -822,7 +874,7 @@ This endpoint does not need any parameter.
 
 ## update_cosm_cosmetic_unlock
 
-> crate::models::UpdateCosmCosmeticUnlockResponse update_cosm_cosmetic_unlock(id)
+> crate::models::UpdateCosmCosmeticUnlockResponse update_cosm_cosmetic_unlock(id, update_cosm_cosmetic_unlock_request)
 Set (or clear) what a cosmetic unlocks spatially.
 
 A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
@@ -833,6 +885,7 @@ A cosmetic can gate a spatial control — a theme, a prop, a room feature — by
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_cosm_cosmetic_unlock_request** | **UpdateCosmCosmeticUnlockRequest** |  | [required] |
 
 ### Return type
 
@@ -844,7 +897,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -852,14 +905,17 @@ Name | Type | Description  | Required | Notes
 
 ## update_cosm_peg
 
-> crate::models::UpdateCosmPegResponse update_cosm_peg()
+> crate::models::UpdateCosmPegResponse update_cosm_peg(update_cosm_peg_request)
 Set or update a CBX price peg. OFF unless you turn it on.
 
 Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: `maxChangeBps` stops one bad reading posting an absurd ask (it converges over cycles instead), `floorBaseUnits` and `ceilingBaseUnits` are YOUR limits so a sustained real move never posts a price you did not consider, and `minChangeBps` stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_cosm_peg_request** | **UpdateCosmPegRequest** |  | [required] |
 
 ### Return type
 
@@ -871,7 +927,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

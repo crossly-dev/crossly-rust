@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,10 +15,15 @@
 pub struct CreatePlatformAccountHistoryImportResponse {
     #[serde(rename = "pendingAccounts")]
     pub pending_accounts: f32,
+    /// The account rows the window was saved on (user_platform_accounts / platform_connections ids).
+    #[serde(rename = "accountIds", skip_serializing_if = "Option::is_none")]
+    pub account_ids: Option<Vec<String>>,
     #[serde(rename = "ledgerFired")]
     pub ledger_fired: bool,
     #[serde(rename = "listingsFired")]
     pub listings_fired: bool,
+    #[serde(rename = "messagesFired", skip_serializing_if = "Option::is_none")]
+    pub messages_fired: Option<bool>,
     #[serde(rename = "ok")]
     pub ok: bool,
 }
@@ -27,8 +32,10 @@ impl CreatePlatformAccountHistoryImportResponse {
     pub fn new(pending_accounts: f32, ledger_fired: bool, listings_fired: bool, ok: bool) -> CreatePlatformAccountHistoryImportResponse {
         CreatePlatformAccountHistoryImportResponse {
             pending_accounts,
+            account_ids: None,
             ledger_fired,
             listings_fired,
+            messages_fired: None,
             ok,
         }
     }

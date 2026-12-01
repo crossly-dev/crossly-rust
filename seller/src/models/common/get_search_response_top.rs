@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -73,6 +73,8 @@ impl GetSearchResponseTop {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
+    #[serde(rename = "sales")]
+    Sales,
     #[serde(rename = "listings")]
     Listings,
     #[serde(rename = "inventory")]
@@ -81,8 +83,6 @@ pub enum Type {
     Orders,
     #[serde(rename = "offers")]
     Offers,
-    #[serde(rename = "sales")]
-    Sales,
     #[serde(rename = "conversations")]
     Conversations,
     #[serde(rename = "returns")]
@@ -95,7 +95,7 @@ pub enum Type {
 
 impl Default for Type {
     fn default() -> Type {
-        Self::Listings
+        Self::Sales
     }
 }
 /// 
@@ -107,6 +107,8 @@ pub enum Matched {
     Brand,
     #[serde(rename = "email")]
     Email,
+    #[serde(rename = "text")]
+    Text,
     #[serde(rename = "sku")]
     Sku,
     #[serde(rename = "listing_id")]
@@ -115,8 +117,6 @@ pub enum Matched {
     Title,
     #[serde(rename = "order_id")]
     OrderId,
-    #[serde(rename = "text")]
-    Text,
     #[serde(rename = "url")]
     Url,
     #[serde(rename = "buyer")]

@@ -19,17 +19,23 @@ pub struct CreateBuyerRentalExtensionResponseData {
     pub status: String,
     #[serde(rename = "cents")]
     pub cents: f32,
+    #[serde(rename = "freeDays")]
+    pub free_days: f32,
     #[serde(rename = "clientSecret", skip_serializing_if = "Option::is_none")]
     pub client_secret: Option<serde_json::Value>,
+    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
 }
 
 impl CreateBuyerRentalExtensionResponseData {
-    pub fn new(extension_id: String, status: String, cents: f32) -> CreateBuyerRentalExtensionResponseData {
+    pub fn new(extension_id: String, status: String, cents: f32, free_days: f32) -> CreateBuyerRentalExtensionResponseData {
         CreateBuyerRentalExtensionResponseData {
             extension_id,
             status,
             cents,
+            free_days,
             client_secret: None,
+            note: None,
         }
     }
 }

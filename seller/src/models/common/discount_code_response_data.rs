@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,14 +29,14 @@ pub struct DiscountCodeResponseData {
     pub status: String,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
-    #[serde(rename = "batchId", skip_serializing_if = "Option::is_none")]
-    pub batch_id: Option<String>,
     #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
     #[serde(rename = "code")]
     pub code: String,
     #[serde(rename = "sellerUserId", skip_serializing_if = "Option::is_none")]
     pub seller_user_id: Option<String>,
+    #[serde(rename = "batchId", skip_serializing_if = "Option::is_none")]
+    pub batch_id: Option<String>,
     #[serde(rename = "startsAt", skip_serializing_if = "Option::is_none")]
     pub starts_at: Option<String>,
     #[serde(rename = "discountType")]
@@ -74,10 +74,10 @@ impl DiscountCodeResponseData {
             expires_at: None,
             status,
             storefront_id: None,
-            batch_id: None,
             kind: None,
             code,
             seller_user_id: None,
+            batch_id: None,
             starts_at: None,
             discount_type,
             percent_off_bps: None,

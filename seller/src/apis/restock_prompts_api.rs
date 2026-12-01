@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,25 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_restock_prompt_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRestockPromptDismissParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_restock_prompt_republish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRestockPromptRepublishParams {
+    pub id: String,
+    pub create_restock_prompt_republish_request: crate::models::CreateRestockPromptRepublishRequest
+}
+
+/// struct for passing parameters to the method [`update_restock_prompt_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateRestockPromptSettingParams {
+    pub get_restock_prompt_setting_response: crate::models::GetRestockPromptSettingResponse
+}
 
 
 /// struct for typed errors of method [`create_restock_prompt_dismiss`]
@@ -81,8 +100,12 @@ pub enum UpdateRestockPromptSettingError {
 }
 
 
-pub async fn create_restock_prompt_dismiss(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateRestockPromptDismissError>> {
+pub async fn create_restock_prompt_dismiss(configuration: &configuration::Configuration, params: CreateRestockPromptDismissParams) -> Result<crate::models::OkResponse, Error<CreateRestockPromptDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -111,8 +134,13 @@ pub async fn create_restock_prompt_dismiss(configuration: &configuration::Config
     }
 }
 
-pub async fn create_restock_prompt_republish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateRestockPromptRepublishResponse, Error<CreateRestockPromptRepublishError>> {
+pub async fn create_restock_prompt_republish(configuration: &configuration::Configuration, params: CreateRestockPromptRepublishParams) -> Result<crate::models::CreateRestockPromptRepublishResponse, Error<CreateRestockPromptRepublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_restock_prompt_republish_request = params.create_restock_prompt_republish_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -125,6 +153,7 @@ pub async fn create_restock_prompt_republish(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_restock_prompt_republish_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -141,9 +170,12 @@ pub async fn create_restock_prompt_republish(configuration: &configuration::Conf
     }
 }
 
-/// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
-pub async fn get_restock_prompt_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetRestockPromptSettingResponse, Error<GetRestockPromptSettingError>> {
+/// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
+pub async fn get_restock_prompt_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetRestockPromptSettingResponse, Error<GetRestockPromptSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -172,8 +204,11 @@ pub async fn get_restock_prompt_setting(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_restock_prompts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListRestockPromptsResponse, Error<ListRestockPromptsError>> {
+pub async fn list_restock_prompts(configuration: &configuration::Configuration) -> Result<crate::models::ListRestockPromptsResponse, Error<ListRestockPromptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -202,8 +237,12 @@ pub async fn list_restock_prompts(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_restock_prompt_setting(configuration: &configuration::Configuration, get_restock_prompt_setting_response: crate::models::GetRestockPromptSettingResponse) -> Result<crate::models::GetRestockPromptSettingResponse, Error<UpdateRestockPromptSettingError>> {
+pub async fn update_restock_prompt_setting(configuration: &configuration::Configuration, params: UpdateRestockPromptSettingParams) -> Result<crate::models::GetRestockPromptSettingResponse, Error<UpdateRestockPromptSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let get_restock_prompt_setting_response = params.get_restock_prompt_setting_response;
+
 
     let local_var_client = &local_var_configuration.client;
 

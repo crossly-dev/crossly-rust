@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,71 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_category_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCategoryByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_taxonomy_category`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxonomyCategoryParams {
+    pub platform: String,
+    pub parent: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_taxonomy_category_aspect`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxonomyCategoryAspectParams {
+    pub platform: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_taxonomy_category_children`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxonomyCategoryChildrenParams {
+    pub platform: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_taxonomy_required_field`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxonomyRequiredFieldParams {
+    pub platform: String,
+    /// Optional — used to inline aspects when present.
+    pub category_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_category_aspects`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCategoryAspectsParams {
+    pub id: String,
+    pub values_limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_category_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCategorySearchParams {
+    pub q: Option<String>,
+    pub node_path: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_taxonomy_ebay_charities`]
+#[derive(Clone, Debug, Default)]
+pub struct ListTaxonomyEbayCharitiesParams {
+    pub q: Option<String>,
+    pub limit: Option<i32>,
+    pub marketplace: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_taxonomy_suggest`]
+#[derive(Clone, Debug, Default)]
+pub struct ListTaxonomySuggestParams {
+    pub platform: String,
+    pub q: Option<String>
+}
 
 
 /// struct for typed errors of method [`get_category_by_id`]
@@ -133,8 +198,12 @@ pub enum ListTaxonomySuggestError {
 }
 
 
-pub async fn get_category_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetCategoryByIdResponse, Error<GetCategoryByIdError>> {
+pub async fn get_category_by_id(configuration: &configuration::Configuration, params: GetCategoryByIdParams) -> Result<crate::models::GetCategoryByIdResponse, Error<GetCategoryByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -163,8 +232,13 @@ pub async fn get_category_by_id(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_taxonomy_category(configuration: &configuration::Configuration, platform: &str, parent: Option<&str>) -> Result<crate::models::GetTaxonomyCategoryResponse, Error<GetTaxonomyCategoryError>> {
+pub async fn get_taxonomy_category(configuration: &configuration::Configuration, params: GetTaxonomyCategoryParams) -> Result<crate::models::GetTaxonomyCategoryResponse, Error<GetTaxonomyCategoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let parent = params.parent;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -196,8 +270,13 @@ pub async fn get_taxonomy_category(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_taxonomy_category_aspect(configuration: &configuration::Configuration, platform: &str, id: &str) -> Result<crate::models::GetTaxonomyCategoryAspectResponse, Error<GetTaxonomyCategoryAspectError>> {
+pub async fn get_taxonomy_category_aspect(configuration: &configuration::Configuration, params: GetTaxonomyCategoryAspectParams) -> Result<crate::models::GetTaxonomyCategoryAspectResponse, Error<GetTaxonomyCategoryAspectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -226,8 +305,13 @@ pub async fn get_taxonomy_category_aspect(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_taxonomy_category_children(configuration: &configuration::Configuration, platform: &str, id: &str) -> Result<crate::models::GetTaxonomyCategoryChildrenResponse, Error<GetTaxonomyCategoryChildrenError>> {
+pub async fn get_taxonomy_category_children(configuration: &configuration::Configuration, params: GetTaxonomyCategoryChildrenParams) -> Result<crate::models::GetTaxonomyCategoryChildrenResponse, Error<GetTaxonomyCategoryChildrenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -256,8 +340,13 @@ pub async fn get_taxonomy_category_children(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_taxonomy_required_field(configuration: &configuration::Configuration, platform: &str, category_id: Option<&str>) -> Result<crate::models::GetTaxonomyRequiredFieldResponse, Error<GetTaxonomyRequiredFieldError>> {
+pub async fn get_taxonomy_required_field(configuration: &configuration::Configuration, params: GetTaxonomyRequiredFieldParams) -> Result<crate::models::GetTaxonomyRequiredFieldResponse, Error<GetTaxonomyRequiredFieldError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let category_id = params.category_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -290,8 +379,13 @@ pub async fn get_taxonomy_required_field(configuration: &configuration::Configur
 }
 
 /// Required-ness and cardinality come from the eBay category the concept maps to. `freeText` = any text is accepted; otherwise `values` are the known values (up to `valuesLimit`). `marketplaces` gives the attribute name each marketplace uses for the aspect. Send them as `itemSpecifics` on POST /v1/listings.
-pub async fn list_category_aspects(configuration: &configuration::Configuration, id: &str, values_limit: Option<i32>) -> Result<crate::models::ListCategoryAspectsResponse, Error<ListCategoryAspectsError>> {
+pub async fn list_category_aspects(configuration: &configuration::Configuration, params: ListCategoryAspectsParams) -> Result<crate::models::ListCategoryAspectsResponse, Error<ListCategoryAspectsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let values_limit = params.values_limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -324,8 +418,14 @@ pub async fn list_category_aspects(configuration: &configuration::Configuration,
 }
 
 /// `q` matches the category name and path. `path` (e.g. \"Clothing & Shoes > Men\") limits to one branch. Without `q`, `meta.branches` lists the next level under `path` (the root when omitted) so a client can walk the tree down to a leaf.
-pub async fn list_category_search(configuration: &configuration::Configuration, q: Option<&str>, path: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListCategorySearchResponse, Error<ListCategorySearchError>> {
+pub async fn list_category_search(configuration: &configuration::Configuration, params: ListCategorySearchParams) -> Result<crate::models::ListCategorySearchResponse, Error<ListCategorySearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let node_path = params.node_path;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -335,8 +435,8 @@ pub async fn list_category_search(configuration: &configuration::Configuration, 
     if let Some(ref local_var_str) = q {
         local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
     }
-    if let Some(ref local_var_str) = path {
-        local_var_req_builder = local_var_req_builder.query(&[("path", &local_var_str.to_string())]);
+    if let Some(ref local_var_str) = node_path {
+        local_var_req_builder = local_var_req_builder.query(&[("nodePath", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = limit {
         local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
@@ -364,8 +464,14 @@ pub async fn list_category_search(configuration: &configuration::Configuration, 
 }
 
 /// Send the chosen `charityOrgId` as `overrides.ebay.charityId` with `overrides.ebay.donationPercentage` (10-100 in steps of 5) on a listing to donate that share of the eBay sale. `q` needs at least 2 characters.
-pub async fn list_taxonomy_ebay_charities(configuration: &configuration::Configuration, q: Option<&str>, limit: Option<i32>, marketplace: Option<&str>) -> Result<crate::models::ListTaxonomyEbayCharitiesResponse, Error<ListTaxonomyEbayCharitiesError>> {
+pub async fn list_taxonomy_ebay_charities(configuration: &configuration::Configuration, params: ListTaxonomyEbayCharitiesParams) -> Result<crate::models::ListTaxonomyEbayCharitiesResponse, Error<ListTaxonomyEbayCharitiesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let limit = params.limit;
+    let marketplace = params.marketplace;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -403,8 +509,13 @@ pub async fn list_taxonomy_ebay_charities(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_taxonomy_suggest(configuration: &configuration::Configuration, platform: &str, q: Option<&str>) -> Result<crate::models::ListTaxonomySuggestResponse, Error<ListTaxonomySuggestError>> {
+pub async fn list_taxonomy_suggest(configuration: &configuration::Configuration, params: ListTaxonomySuggestParams) -> Result<crate::models::ListTaxonomySuggestResponse, Error<ListTaxonomySuggestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 

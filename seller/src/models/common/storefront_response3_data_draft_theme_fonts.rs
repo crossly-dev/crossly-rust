@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,14 +36,6 @@ impl StorefrontResponse3DataDraftThemeFonts {
 pub enum Heading {
     #[serde(rename = "inter")]
     Inter,
-    #[serde(rename = "playfair")]
-    Playfair,
-    #[serde(rename = "cormorant")]
-    Cormorant,
-    #[serde(rename = "space-grotesk")]
-    SpaceGrotesk,
-    #[serde(rename = "archivo-black")]
-    ArchivoBlack,
     #[serde(rename = "dm-sans")]
     DmSans,
     #[serde(rename = "manrope")]
@@ -54,12 +46,20 @@ pub enum Heading {
     Montserrat,
     #[serde(rename = "work-sans")]
     WorkSans,
+    #[serde(rename = "space-grotesk")]
+    SpaceGrotesk,
+    #[serde(rename = "playfair")]
+    Playfair,
+    #[serde(rename = "cormorant")]
+    Cormorant,
     #[serde(rename = "fraunces")]
     Fraunces,
     #[serde(rename = "libre-baskerville")]
     LibreBaskerville,
     #[serde(rename = "bebas-neue")]
     BebasNeue,
+    #[serde(rename = "archivo-black")]
+    ArchivoBlack,
     #[serde(rename = "jetbrains-mono")]
     JetbrainsMono,
 }
@@ -74,14 +74,6 @@ impl Default for Heading {
 pub enum Body {
     #[serde(rename = "inter")]
     Inter,
-    #[serde(rename = "playfair")]
-    Playfair,
-    #[serde(rename = "cormorant")]
-    Cormorant,
-    #[serde(rename = "space-grotesk")]
-    SpaceGrotesk,
-    #[serde(rename = "archivo-black")]
-    ArchivoBlack,
     #[serde(rename = "dm-sans")]
     DmSans,
     #[serde(rename = "manrope")]
@@ -92,12 +84,20 @@ pub enum Body {
     Montserrat,
     #[serde(rename = "work-sans")]
     WorkSans,
+    #[serde(rename = "space-grotesk")]
+    SpaceGrotesk,
+    #[serde(rename = "playfair")]
+    Playfair,
+    #[serde(rename = "cormorant")]
+    Cormorant,
     #[serde(rename = "fraunces")]
     Fraunces,
     #[serde(rename = "libre-baskerville")]
     LibreBaskerville,
     #[serde(rename = "bebas-neue")]
     BebasNeue,
+    #[serde(rename = "archivo-black")]
+    ArchivoBlack,
     #[serde(rename = "jetbrains-mono")]
     JetbrainsMono,
 }

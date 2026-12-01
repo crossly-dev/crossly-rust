@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,7 +25,7 @@ pub struct GetProductFeedReportResponseSample {
     pub image_link: Option<String>,
     #[serde(rename = "additionalImageLinks")]
     pub additional_image_links: Vec<String>,
-    /// \"12.50 USD\".
+    /// \"12.50 USD\" (or the feed's currency).
     #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
     pub price: Option<String>,
     #[serde(rename = "salePrice", skip_serializing_if = "Option::is_none")]
@@ -53,6 +53,8 @@ pub struct GetProductFeedReportResponseSample {
     pub product_type: Option<String>,
     #[serde(rename = "itemGroupId", skip_serializing_if = "Option::is_none")]
     pub item_group_id: Option<String>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<String>,
     #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
     #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
@@ -66,12 +68,28 @@ pub struct GetProductFeedReportResponseSample {
     pub shipping_weight: Option<String>,
     #[serde(rename = "identifierExists")]
     pub identifier_exists: bool,
+    /// custom_label_0..4 (mapping or per-item override).
+    #[serde(rename = "customLabels")]
+    pub custom_labels: Vec<String>,
+    /// Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+    #[serde(rename = "shipping")]
+    pub shipping: Vec<::std::collections::HashMap<String, serde_json::Value>>,
+    /// The listing's tags and dates, for generic feeds.
+    #[serde(rename = "tags")]
+    pub tags: Vec<String>,
+    #[serde(rename = "publishedAt", skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<String>,
+    #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+    /// Values a field mapping produced for columns that have no typed field (generic feeds).
+    #[serde(rename = "extra")]
+    pub extra: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "issues")]
     pub issues: Vec<::std::collections::HashMap<String, serde_json::Value>>,
 }
 
 impl GetProductFeedReportResponseSample {
-    pub fn new(id: String, title: String, description: String, link: String, additional_image_links: Vec<String>, availability: Availability, quantity: f32, condition: Condition, identifier_exists: bool, issues: Vec<::std::collections::HashMap<String, serde_json::Value>>) -> GetProductFeedReportResponseSample {
+    pub fn new(id: String, title: String, description: String, link: String, additional_image_links: Vec<String>, availability: Availability, quantity: f32, condition: Condition, identifier_exists: bool, custom_labels: Vec<String>, shipping: Vec<::std::collections::HashMap<String, serde_json::Value>>, tags: Vec<String>, extra: ::std::collections::HashMap<String, serde_json::Value>, issues: Vec<::std::collections::HashMap<String, serde_json::Value>>) -> GetProductFeedReportResponseSample {
         GetProductFeedReportResponseSample {
             id,
             title,
@@ -91,12 +109,19 @@ impl GetProductFeedReportResponseSample {
             google_product_category: None,
             product_type: None,
             item_group_id: None,
+            sku: None,
             color: None,
             size: None,
             material: None,
             gender: None,
             shipping_weight: None,
             identifier_exists,
+            custom_labels,
+            shipping,
+            tags,
+            published_at: None,
+            updated_at: None,
+            extra,
             issues,
         }
     }

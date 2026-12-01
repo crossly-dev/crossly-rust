@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,12 +33,14 @@ pub struct ListBrandingDropsItemConfig {
     pub fulfilment: Box<crate::models::ListBrandingDropsItemConfigFulfilment>,
     #[serde(rename = "after")]
     pub after: Box<crate::models::ListBrandingDropsItemConfigAfter>,
+    #[serde(rename = "release")]
+    pub release: Box<crate::models::ListBrandingDropsItemConfigRelease>,
     #[serde(rename = "world", skip_serializing_if = "Option::is_none")]
     pub world: Option<Box<crate::models::ListBrandingDropsItemConfigWorld>>,
 }
 
 impl ListBrandingDropsItemConfig {
-    pub fn new(what: crate::models::ListBrandingDropsItemConfigWhat, _where: crate::models::ListBrandingDropsItemConfigWhere, format: crate::models::ListBrandingDropsItemConfigFormat, access: crate::models::ListBrandingDropsItemConfigAccess, limits: crate::models::ListBrandingDropsItemConfigLimits, pricing: crate::models::ListBrandingDropsItemConfigPricing, schedule: crate::models::ListBrandingDropsItemConfigSchedule, promotion: crate::models::ListBrandingDropsItemConfigPromotion, fulfilment: crate::models::ListBrandingDropsItemConfigFulfilment, after: crate::models::ListBrandingDropsItemConfigAfter) -> ListBrandingDropsItemConfig {
+    pub fn new(what: crate::models::ListBrandingDropsItemConfigWhat, _where: crate::models::ListBrandingDropsItemConfigWhere, format: crate::models::ListBrandingDropsItemConfigFormat, access: crate::models::ListBrandingDropsItemConfigAccess, limits: crate::models::ListBrandingDropsItemConfigLimits, pricing: crate::models::ListBrandingDropsItemConfigPricing, schedule: crate::models::ListBrandingDropsItemConfigSchedule, promotion: crate::models::ListBrandingDropsItemConfigPromotion, fulfilment: crate::models::ListBrandingDropsItemConfigFulfilment, after: crate::models::ListBrandingDropsItemConfigAfter, release: crate::models::ListBrandingDropsItemConfigRelease) -> ListBrandingDropsItemConfig {
         ListBrandingDropsItemConfig {
             what: Box::new(what),
             _where: Box::new(_where),
@@ -50,6 +52,7 @@ impl ListBrandingDropsItemConfig {
             promotion: Box::new(promotion),
             fulfilment: Box::new(fulfilment),
             after: Box::new(after),
+            release: Box::new(release),
             world: None,
         }
     }

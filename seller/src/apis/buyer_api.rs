@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,13 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_spatial_auction_room_bid`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialAuctionRoomBidParams {
+    pub scene_id: String,
+    pub create_spatial_auction_room_bid_request: crate::models::CreateSpatialAuctionRoomBidRequest
+}
 
 
 /// struct for typed errors of method [`create_spatial_auction_room_bid`]
@@ -30,8 +37,13 @@ pub enum CreateSpatialAuctionRoomBidError {
 
 
 /// Bids on whatever the auctioneer has up RIGHT NOW. Pass `lotId` to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. `amountCents` is CENTS and must be at least the room state's `minimumNextBidCents` — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 `bid_too_low` carrying `details.minimumNextBidCents`, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 `forbidden` with `details.reason: \"physical_lot\"`, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 `bidding_too_fast` carries `retryInSeconds`. A hammered or skipped lot answers 409 `lot_closed`. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
-pub async fn create_spatial_auction_room_bid(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::CreateSpatialAuctionRoomBidResponse, Error<CreateSpatialAuctionRoomBidError>> {
+pub async fn create_spatial_auction_room_bid(configuration: &configuration::Configuration, params: CreateSpatialAuctionRoomBidParams) -> Result<crate::models::CreateSpatialAuctionRoomBidResponse, Error<CreateSpatialAuctionRoomBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+    let create_spatial_auction_room_bid_request = params.create_spatial_auction_room_bid_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -44,6 +56,7 @@ pub async fn create_spatial_auction_room_bid(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_auction_room_bid_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

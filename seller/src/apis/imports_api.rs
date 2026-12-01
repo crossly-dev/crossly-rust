@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,49 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateImportParams {
+    pub create_import_request: crate::models::CreateImportRequest
+}
+
+/// struct for passing parameters to the method [`create_import_competitor`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateImportCompetitorParams {
+    pub create_import_competitor_request: crate::models::CreateImportCompetitorRequest
+}
+
+/// struct for passing parameters to the method [`get_import`]
+#[derive(Clone, Debug, Default)]
+pub struct GetImportParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_import_site`]
+#[derive(Clone, Debug, Default)]
+pub struct GetImportSiteParams {
+    /// Default ebay.
+    pub platform: Option<String>
+}
+
 
 /// struct for typed errors of method [`create_import`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateImportError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_import_competitor`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateImportCompetitorError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -68,8 +106,12 @@ pub enum ListImportsError {
 }
 
 
-pub async fn create_import(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateImportResponse, Error<CreateImportError>> {
+pub async fn create_import(configuration: &configuration::Configuration, params: CreateImportParams) -> Result<crate::models::CreateImportResponse, Error<CreateImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_import_request = params.create_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -82,6 +124,7 @@ pub async fn create_import(configuration: &configuration::Configuration, ) -> Re
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -98,8 +141,47 @@ pub async fn create_import(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn get_import(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListImportsItem, Error<GetImportError>> {
+pub async fn create_import_competitor(configuration: &configuration::Configuration, params: CreateImportCompetitorParams) -> Result<crate::models::CreateImportCompetitorResponse, Error<CreateImportCompetitorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_import_competitor_request = params.create_import_competitor_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/imports/competitor", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_import_competitor_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateImportCompetitorError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_import(configuration: &configuration::Configuration, params: GetImportParams) -> Result<crate::models::ListImportsItem, Error<GetImportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -128,8 +210,12 @@ pub async fn get_import(configuration: &configuration::Configuration, id: &str) 
     }
 }
 
-pub async fn get_import_site(configuration: &configuration::Configuration, platform: Option<&str>) -> Result<crate::models::GetImportSiteResponse, Error<GetImportSiteError>> {
+pub async fn get_import_site(configuration: &configuration::Configuration, params: GetImportSiteParams) -> Result<crate::models::GetImportSiteResponse, Error<GetImportSiteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -161,8 +247,11 @@ pub async fn get_import_site(configuration: &configuration::Configuration, platf
     }
 }
 
-pub async fn list_imports(configuration: &configuration::Configuration, ) -> Result<crate::models::ListImportsResponse, Error<ListImportsError>> {
+pub async fn list_imports(configuration: &configuration::Configuration) -> Result<crate::models::ListImportsResponse, Error<ListImportsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

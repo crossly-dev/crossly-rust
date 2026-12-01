@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,41 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_http_domain`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceHttpDomainParams {
+    pub experience_id: String,
+    pub create_world_experience_http_domain_request: Option<crate::models::CreateWorldExperienceHttpDomainRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_http_domain`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceHttpDomainParams {
+    pub experience_id: String,
+    pub domain_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_http_secret`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceHttpSecretParams {
+    pub experience_id: String,
+    pub name: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_http`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceHttpParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_http_secret`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceHttpSecretParams {
+    pub experience_id: String,
+    pub name: String,
+    pub update_world_experience_http_secret_request: Option<crate::models::UpdateWorldExperienceHttpSecretRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_experience_http_domain`]
@@ -81,8 +116,13 @@ pub enum UpdateWorldExperienceHttpSecretError {
 }
 
 
-pub async fn create_world_experience_http_domain(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceHttpDomainResponse, Error<CreateWorldExperienceHttpDomainError>> {
+pub async fn create_world_experience_http_domain(configuration: &configuration::Configuration, params: CreateWorldExperienceHttpDomainParams) -> Result<crate::models::CreateWorldExperienceHttpDomainResponse, Error<CreateWorldExperienceHttpDomainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_http_domain_request = params.create_world_experience_http_domain_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -95,6 +135,7 @@ pub async fn create_world_experience_http_domain(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_http_domain_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -111,8 +152,13 @@ pub async fn create_world_experience_http_domain(configuration: &configuration::
     }
 }
 
-pub async fn delete_world_experience_http_domain(configuration: &configuration::Configuration, experience_id: &str, domain_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceHttpDomainError>> {
+pub async fn delete_world_experience_http_domain(configuration: &configuration::Configuration, params: DeleteWorldExperienceHttpDomainParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceHttpDomainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let domain_id = params.domain_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -141,8 +187,13 @@ pub async fn delete_world_experience_http_domain(configuration: &configuration::
     }
 }
 
-pub async fn delete_world_experience_http_secret(configuration: &configuration::Configuration, experience_id: &str, name: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceHttpSecretError>> {
+pub async fn delete_world_experience_http_secret(configuration: &configuration::Configuration, params: DeleteWorldExperienceHttpSecretParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceHttpSecretError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let name = params.name;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -171,8 +222,12 @@ pub async fn delete_world_experience_http_secret(configuration: &configuration::
     }
 }
 
-pub async fn get_world_experience_http(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceHttpResponse, Error<GetWorldExperienceHttpError>> {
+pub async fn get_world_experience_http(configuration: &configuration::Configuration, params: GetWorldExperienceHttpParams) -> Result<crate::models::GetWorldExperienceHttpResponse, Error<GetWorldExperienceHttpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -201,8 +256,14 @@ pub async fn get_world_experience_http(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_world_experience_http_secret(configuration: &configuration::Configuration, experience_id: &str, name: &str) -> Result<crate::models::UpdateWorldExperienceHttpSecretResponse, Error<UpdateWorldExperienceHttpSecretError>> {
+pub async fn update_world_experience_http_secret(configuration: &configuration::Configuration, params: UpdateWorldExperienceHttpSecretParams) -> Result<crate::models::UpdateWorldExperienceHttpSecretResponse, Error<UpdateWorldExperienceHttpSecretError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let name = params.name;
+    let update_world_experience_http_secret_request = params.update_world_experience_http_secret_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -215,6 +276,7 @@ pub async fn update_world_experience_http_secret(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_http_secret_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

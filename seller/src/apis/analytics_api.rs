@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,453 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_analytic_experiment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAnalyticExperimentParams {
+    pub create_analytic_experiment_request: crate::models::CreateAnalyticExperimentRequest
+}
+
+/// struct for passing parameters to the method [`create_analytic_experiment_declare`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAnalyticExperimentDeclareParams {
+    /// The experiment id (a uuid; any other id is a 404).
+    pub id: String,
+    pub create_analytic_experiment_declare_request: crate::models::CreateAnalyticExperimentDeclareRequest
+}
+
+/// struct for passing parameters to the method [`create_analytic_experiment_stop`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAnalyticExperimentStopParams {
+    /// The experiment id (a uuid; any other id is a 404).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_analytic_experiment`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAnalyticExperimentParams {
+    /// The experiment id (a uuid; any other id is a 404).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_analytic_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAnalyticGoalParams {
+    /// The goal id (a uuid; any other id is a 404).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_analytic_automation_by_workflow_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticAutomationByWorkflowIdParams {
+    pub workflow_id: String
+}
+
+/// struct for passing parameters to the method [`get_analytic_bookkeeping`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticBookkeepingParams {
+    pub year: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_analytic_by_platform`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticByPlatformParams {
+    /// Calendar days back, today included. Larger values are clamped to 365.
+    pub days: Option<i32>,
+    /// IANA time zone for day boundaries. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_compare`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticCompareParams {
+    /// Comma-separated listing ids, 2 to 4. The first is arm A.
+    pub ids: String,
+    /// age = x is days since first listed (default); calendar = x is the date.
+    pub align: Option<String>,
+    /// Restrict engagement to one channel (platform id).
+    pub platform: Option<String>,
+    /// IANA time zone. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_dashboard`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticDashboardParams {
+    pub range: Option<String>,
+    pub start_date: Option<String>,
+    pub end_date: Option<String>,
+    pub labels: Option<String>,
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_experiment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticExperimentParams {
+    /// Default all.
+    pub status: Option<String>,
+    /// 1-indexed page. Default 1.
+    pub page: Option<i32>,
+    /// Rows per page. Default 20.
+    pub size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_analytic_experiment_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticExperimentByIdParams {
+    /// The experiment id (a uuid).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_analytic_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticGoalParams {
+    /// 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    pub scope: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_goal_progress`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticGoalProgressParams {
+    /// 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+    pub scope: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticInventoryParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// Days an item has to sell within to count as sold in the cohort. Default 30.
+    pub maturity: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_analytic_item`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticItemParams {
+    pub page: Option<f32>,
+    pub limit: Option<f32>,
+    pub sort_by: Option<String>,
+    pub sort_order: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_item_by_listing_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticItemByListingIdParams {
+    /// A listings.id you own (or an inventory item id with by=inventory).
+    pub listing_id: String,
+    /// inventory = the id is an inventory item id; the answer is { redirectListingId }. Default listing.
+    pub by: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_marketplace`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticMarketplaceParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// Comma-separated 2-3 platform ids for the head-to-head.
+    pub vs: Option<String>,
+    /// Default netSales.
+    pub sort: Option<String>,
+    /// Default desc.
+    pub dir: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_marketplace_by_platform`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticMarketplaceByPlatformParams {
+    /// A platform id, e.g. ebay, poshmark.
+    pub platform: String,
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticOfferParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// Only this marketplace (a platform id, e.g. ebay, poshmark).
+    pub platform: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_overview`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticOverviewParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// Comma-separated store ids.
+    pub stores: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_performance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticPerformanceParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// unsold = listed at least minDays with no completed sale.
+    pub status: Option<String>,
+    /// Title, SKU or brand contains.
+    pub q: Option<String>,
+    /// Default lastActivity.
+    pub sort: Option<String>,
+    /// Default desc.
+    pub dir: Option<String>,
+    /// 1-indexed page. Default 1.
+    pub page: Option<i32>,
+    /// Rows per page. Default 50.
+    pub size: Option<i32>,
+    /// Minimum days listed (for status=unsold). Default 0.
+    pub min_days: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_analytic_program`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticProgramParams {
+    pub program: String,
+    /// First UTC day (YYYY-MM-DD), inclusive.
+    pub from: Option<String>,
+    /// Last UTC day (YYYY-MM-DD), inclusive. Default today.
+    pub to: Option<String>,
+    /// Breakdown dimension, when the program offers one (worlds: showroom, property, event).
+    pub by: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_segment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticSegmentParams {
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>,
+    /// category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
+    pub dim: Option<String>,
+    /// Default netSales.
+    pub sort: Option<String>,
+    /// Default desc.
+    pub dir: Option<String>,
+    /// Minimum sample for a row to count as a winner or loser. Default 3.
+    pub min_n: Option<i32>,
+    /// Segment label contains.
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_segment_by_key`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticSegmentByKeyParams {
+    /// One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
+    pub dim: String,
+    /// The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
+    pub key: String,
+    /// Reporting window. Default 30d. custom needs from and to.
+    pub range: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    pub to: Option<String>,
+    /// Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    pub compare: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_from: Option<String>,
+    /// YYYY-MM-DD. Only with compare=custom.
+    pub cmp_to: Option<String>,
+    /// Comma-separated inventory labels (any of them).
+    pub labels: Option<String>,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>,
+    /// Canonical main-category key.
+    pub category: Option<String>,
+    /// Brand name.
+    pub brand: Option<String>,
+    /// IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_summary`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticSummaryParams {
+    /// Calendar days back, today included. Larger values are clamped to 365.
+    pub days: Option<i32>,
+    /// IANA time zone for day boundaries. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_analytic_timesery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAnalyticTimeseryParams {
+    /// Calendar days back, today included. Larger values are clamped to 365.
+    pub days: Option<i32>,
+    /// IANA time zone for day boundaries. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_insight_by_platform`]
+#[derive(Clone, Debug, Default)]
+pub struct ListInsightByPlatformParams {
+    /// IANA time zone for day boundaries. Default UTC.
+    pub tz: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_analytic_benchmark_sharing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAnalyticBenchmarkSharingParams {
+    pub update_analytic_benchmark_sharing_request: crate::models::UpdateAnalyticBenchmarkSharingRequest
+}
+
+/// struct for passing parameters to the method [`update_analytic_experiment`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAnalyticExperimentParams {
+    /// The experiment id (a uuid; any other id is a 404).
+    pub id: String,
+    pub update_analytic_experiment_request: crate::models::UpdateAnalyticExperimentRequest
+}
+
+/// struct for passing parameters to the method [`update_analytic_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAnalyticGoalParams {
+    /// The goal id (a uuid; any other id is a 404).
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_analytic_experiment`]
@@ -54,10 +501,88 @@ pub enum CreateAnalyticExperimentStopError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_analytic_goal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAnalyticGoalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_analytic_experiment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteAnalyticExperimentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_analytic_goal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteAnalyticGoalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_automation`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticAutomationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_automation_by_workflow_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticAutomationByWorkflowIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_benchmark`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticBenchmarkError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_benchmark_sharing`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticBenchmarkSharingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -145,6 +670,32 @@ pub enum GetAnalyticExperimentByIdError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_analytic_goal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticGoalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_goal_progress`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticGoalProgressError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_analytic_inventory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -201,6 +752,19 @@ pub enum GetAnalyticMarketplaceError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAnalyticMarketplaceByPlatformError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_analytic_offer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAnalyticOfferError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -327,6 +891,19 @@ pub enum ListInsightByPlatformError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_analytic_benchmark_sharing`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAnalyticBenchmarkSharingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_analytic_experiment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -340,9 +917,26 @@ pub enum UpdateAnalyticExperimentError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_analytic_goal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAnalyticGoalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_analytic_experiment(configuration: &configuration::Configuration, ) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentError>> {
+
+pub async fn create_analytic_experiment(configuration: &configuration::Configuration, params: CreateAnalyticExperimentParams) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_analytic_experiment_request = params.create_analytic_experiment_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -355,6 +949,7 @@ pub async fn create_analytic_experiment(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_analytic_experiment_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -371,8 +966,13 @@ pub async fn create_analytic_experiment(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_analytic_experiment_declare(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentDeclareError>> {
+pub async fn create_analytic_experiment_declare(configuration: &configuration::Configuration, params: CreateAnalyticExperimentDeclareParams) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentDeclareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_analytic_experiment_declare_request = params.create_analytic_experiment_declare_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -385,6 +985,7 @@ pub async fn create_analytic_experiment_declare(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_analytic_experiment_declare_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -401,8 +1002,12 @@ pub async fn create_analytic_experiment_declare(configuration: &configuration::C
     }
 }
 
-pub async fn create_analytic_experiment_stop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentStopError>> {
+pub async fn create_analytic_experiment_stop(configuration: &configuration::Configuration, params: CreateAnalyticExperimentStopParams) -> Result<crate::models::AnalyticExperimentResponse, Error<CreateAnalyticExperimentStopError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -431,8 +1036,45 @@ pub async fn create_analytic_experiment_stop(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_analytic_experiment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteStoryResponse, Error<DeleteAnalyticExperimentError>> {
+pub async fn create_analytic_goal(configuration: &configuration::Configuration) -> Result<crate::models::CreateAnalyticGoalResponse, Error<CreateAnalyticGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/goals", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAnalyticGoalError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_analytic_experiment(configuration: &configuration::Configuration, params: DeleteAnalyticExperimentParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteAnalyticExperimentError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -461,14 +1103,188 @@ pub async fn delete_analytic_experiment(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_analytic_bookkeeping(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAnalyticBookkeepingResponse, Error<GetAnalyticBookkeepingError>> {
+pub async fn delete_analytic_goal(configuration: &configuration::Configuration, params: DeleteAnalyticGoalParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteAnalyticGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/goals/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteAnalyticGoalError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_automation(configuration: &configuration::Configuration) -> Result<crate::models::GetAnalyticAutomationResponse, Error<GetAnalyticAutomationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/automation", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticAutomationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_automation_by_workflow_id(configuration: &configuration::Configuration, params: GetAnalyticAutomationByWorkflowIdParams) -> Result<crate::models::GetAnalyticAutomationByWorkflowIdResponse, Error<GetAnalyticAutomationByWorkflowIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let workflow_id = params.workflow_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/automation/{workflowId}", local_var_configuration.base_path, workflowId=crate::apis::urlencode(workflow_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticAutomationByWorkflowIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_benchmark(configuration: &configuration::Configuration) -> Result<crate::models::GetAnalyticBenchmarkResponse, Error<GetAnalyticBenchmarkError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/benchmarks", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticBenchmarkError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_benchmark_sharing(configuration: &configuration::Configuration) -> Result<crate::models::GetAnalyticBenchmarkSharingResponse, Error<GetAnalyticBenchmarkSharingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/benchmarks/sharing", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticBenchmarkSharingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_bookkeeping(configuration: &configuration::Configuration, params: GetAnalyticBookkeepingParams) -> Result<crate::models::GetAnalyticBookkeepingResponse, Error<GetAnalyticBookkeepingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/analytics/bookkeeping", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = year {
+        local_var_req_builder = local_var_req_builder.query(&[("year", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -491,8 +1307,13 @@ pub async fn get_analytic_bookkeeping(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_analytic_by_platform(configuration: &configuration::Configuration, days: Option<i32>, tz: Option<&str>) -> Result<crate::models::GetAnalyticByPlatformResponse, Error<GetAnalyticByPlatformError>> {
+pub async fn get_analytic_by_platform(configuration: &configuration::Configuration, params: GetAnalyticByPlatformParams) -> Result<crate::models::GetAnalyticByPlatformResponse, Error<GetAnalyticByPlatformError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -527,8 +1348,15 @@ pub async fn get_analytic_by_platform(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_analytic_compare(configuration: &configuration::Configuration, ids: &str, align: Option<&str>, platform: Option<&str>, tz: Option<&str>) -> Result<crate::models::GetAnalyticCompareResponse, Error<GetAnalyticCompareError>> {
+pub async fn get_analytic_compare(configuration: &configuration::Configuration, params: GetAnalyticCompareParams) -> Result<crate::models::GetAnalyticCompareResponse, Error<GetAnalyticCompareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let ids = params.ids;
+    let align = params.align;
+    let platform = params.platform;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -567,14 +1395,37 @@ pub async fn get_analytic_compare(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_analytic_dashboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAnalyticDashboardResponse, Error<GetAnalyticDashboardError>> {
+pub async fn get_analytic_dashboard(configuration: &configuration::Configuration, params: GetAnalyticDashboardParams) -> Result<crate::models::GetAnalyticDashboardResponse, Error<GetAnalyticDashboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let start_date = params.start_date;
+    let end_date = params.end_date;
+    let labels = params.labels;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/analytics/dashboard", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = range {
+        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = start_date {
+        local_var_req_builder = local_var_req_builder.query(&[("startDate", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = end_date {
+        local_var_req_builder = local_var_req_builder.query(&[("endDate", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = labels {
+        local_var_req_builder = local_var_req_builder.query(&[("labels", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tz {
+        local_var_req_builder = local_var_req_builder.query(&[("tz", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -597,8 +1448,14 @@ pub async fn get_analytic_dashboard(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_analytic_experiment(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i32>, size: Option<i32>) -> Result<crate::models::GetAnalyticExperimentResponse, Error<GetAnalyticExperimentError>> {
+pub async fn get_analytic_experiment(configuration: &configuration::Configuration, params: GetAnalyticExperimentParams) -> Result<crate::models::GetAnalyticExperimentResponse, Error<GetAnalyticExperimentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let page = params.page;
+    let size = params.size;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -636,8 +1493,12 @@ pub async fn get_analytic_experiment(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_analytic_experiment_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAnalyticExperimentByIdResponse, Error<GetAnalyticExperimentByIdError>> {
+pub async fn get_analytic_experiment_by_id(configuration: &configuration::Configuration, params: GetAnalyticExperimentByIdParams) -> Result<crate::models::GetAnalyticExperimentByIdResponse, Error<GetAnalyticExperimentByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -666,8 +1527,97 @@ pub async fn get_analytic_experiment_by_id(configuration: &configuration::Config
     }
 }
 
-pub async fn get_analytic_inventory(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, maturity: Option<i32>) -> Result<crate::models::GetAnalyticInventoryResponse, Error<GetAnalyticInventoryError>> {
+pub async fn get_analytic_goal(configuration: &configuration::Configuration, params: GetAnalyticGoalParams) -> Result<crate::models::GetAnalyticGoalResponse, Error<GetAnalyticGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scope = params.scope;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/goals", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = scope {
+        local_var_req_builder = local_var_req_builder.query(&[("scope", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticGoalError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_goal_progress(configuration: &configuration::Configuration, params: GetAnalyticGoalProgressParams) -> Result<crate::models::GetAnalyticGoalProgressResponse, Error<GetAnalyticGoalProgressError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scope = params.scope;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/goals/progress", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = scope {
+        local_var_req_builder = local_var_req_builder.query(&[("scope", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticGoalProgressError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_inventory(configuration: &configuration::Configuration, params: GetAnalyticInventoryParams) -> Result<crate::models::GetAnalyticInventoryResponse, Error<GetAnalyticInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let maturity = params.maturity;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -732,14 +1682,33 @@ pub async fn get_analytic_inventory(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_analytic_item(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAnalyticItemResponse, Error<GetAnalyticItemError>> {
+pub async fn get_analytic_item(configuration: &configuration::Configuration, params: GetAnalyticItemParams) -> Result<crate::models::GetAnalyticItemResponse, Error<GetAnalyticItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let sort_by = params.sort_by;
+    let sort_order = params.sort_order;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/analytics/items", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_by {
+        local_var_req_builder = local_var_req_builder.query(&[("sortBy", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_order {
+        local_var_req_builder = local_var_req_builder.query(&[("sortOrder", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -762,8 +1731,14 @@ pub async fn get_analytic_item(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_analytic_item_by_listing_id(configuration: &configuration::Configuration, listing_id: &str, by: Option<&str>, tz: Option<&str>) -> Result<crate::models::GetAnalyticItemByListingIdResponse, Error<GetAnalyticItemByListingIdError>> {
+pub async fn get_analytic_item_by_listing_id(configuration: &configuration::Configuration, params: GetAnalyticItemByListingIdParams) -> Result<crate::models::GetAnalyticItemByListingIdResponse, Error<GetAnalyticItemByListingIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_id = params.listing_id;
+    let by = params.by;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -798,8 +1773,25 @@ pub async fn get_analytic_item_by_listing_id(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_analytic_marketplace(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, vs: Option<&str>, sort: Option<&str>, dir: Option<&str>) -> Result<crate::models::GetAnalyticMarketplaceResponse, Error<GetAnalyticMarketplaceError>> {
+pub async fn get_analytic_marketplace(configuration: &configuration::Configuration, params: GetAnalyticMarketplaceParams) -> Result<crate::models::GetAnalyticMarketplaceResponse, Error<GetAnalyticMarketplaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let vs = params.vs;
+    let sort = params.sort;
+    let dir = params.dir;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -870,8 +1862,23 @@ pub async fn get_analytic_marketplace(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_analytic_marketplace_by_platform(configuration: &configuration::Configuration, platform: &str, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>) -> Result<crate::models::GetAnalyticMarketplaceByPlatformResponse, Error<GetAnalyticMarketplaceByPlatformError>> {
+pub async fn get_analytic_marketplace_by_platform(configuration: &configuration::Configuration, params: GetAnalyticMarketplaceByPlatformParams) -> Result<crate::models::GetAnalyticMarketplaceByPlatformResponse, Error<GetAnalyticMarketplaceByPlatformError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -933,8 +1940,104 @@ pub async fn get_analytic_marketplace_by_platform(configuration: &configuration:
     }
 }
 
-pub async fn get_analytic_overview(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, stores: Option<&str>) -> Result<crate::models::GetAnalyticOverviewResponse, Error<GetAnalyticOverviewError>> {
+pub async fn get_analytic_offer(configuration: &configuration::Configuration, params: GetAnalyticOfferParams) -> Result<crate::models::GetAnalyticOfferResponse, Error<GetAnalyticOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let platform = params.platform;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/offers", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = range {
+        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = compare {
+        local_var_req_builder = local_var_req_builder.query(&[("compare", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cmp_from {
+        local_var_req_builder = local_var_req_builder.query(&[("cmpFrom", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cmp_to {
+        local_var_req_builder = local_var_req_builder.query(&[("cmpTo", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = labels {
+        local_var_req_builder = local_var_req_builder.query(&[("labels", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platforms {
+        local_var_req_builder = local_var_req_builder.query(&[("platforms", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = brand {
+        local_var_req_builder = local_var_req_builder.query(&[("brand", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tz {
+        local_var_req_builder = local_var_req_builder.query(&[("tz", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAnalyticOfferError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_analytic_overview(configuration: &configuration::Configuration, params: GetAnalyticOverviewParams) -> Result<crate::models::GetAnalyticOverviewResponse, Error<GetAnalyticOverviewError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let stores = params.stores;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -999,8 +2102,29 @@ pub async fn get_analytic_overview(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_analytic_performance(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, status: Option<&str>, q: Option<&str>, sort: Option<&str>, dir: Option<&str>, page: Option<i32>, size: Option<i32>, min_days: Option<i32>) -> Result<crate::models::GetAnalyticPerformanceResponse, Error<GetAnalyticPerformanceError>> {
+pub async fn get_analytic_performance(configuration: &configuration::Configuration, params: GetAnalyticPerformanceParams) -> Result<crate::models::GetAnalyticPerformanceResponse, Error<GetAnalyticPerformanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let status = params.status;
+    let q = params.q;
+    let sort = params.sort;
+    let dir = params.dir;
+    let page = params.page;
+    let size = params.size;
+    let min_days = params.min_days;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1083,8 +2207,15 @@ pub async fn get_analytic_performance(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_analytic_program(configuration: &configuration::Configuration, program: &str, from: Option<String>, to: Option<String>, by: Option<&str>) -> Result<crate::models::GetAnalyticProgramResponse, Error<GetAnalyticProgramError>> {
+pub async fn get_analytic_program(configuration: &configuration::Configuration, params: GetAnalyticProgramParams) -> Result<crate::models::GetAnalyticProgramResponse, Error<GetAnalyticProgramError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let program = params.program;
+    let from = params.from;
+    let to = params.to;
+    let by = params.by;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1122,8 +2253,27 @@ pub async fn get_analytic_program(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_analytic_segment(configuration: &configuration::Configuration, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>, dim: Option<&str>, sort: Option<&str>, dir: Option<&str>, min_n: Option<i32>, q: Option<&str>) -> Result<crate::models::GetAnalyticSegmentResponse, Error<GetAnalyticSegmentError>> {
+pub async fn get_analytic_segment(configuration: &configuration::Configuration, params: GetAnalyticSegmentParams) -> Result<crate::models::GetAnalyticSegmentResponse, Error<GetAnalyticSegmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+    let dim = params.dim;
+    let sort = params.sort;
+    let dir = params.dir;
+    let min_n = params.min_n;
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1200,8 +2350,24 @@ pub async fn get_analytic_segment(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_analytic_segment_by_key(configuration: &configuration::Configuration, dim: &str, key: &str, range: Option<&str>, from: Option<&str>, to: Option<&str>, compare: Option<&str>, cmp_from: Option<&str>, cmp_to: Option<&str>, labels: Option<&str>, platforms: Option<&str>, category: Option<&str>, brand: Option<&str>, tz: Option<&str>) -> Result<crate::models::GetAnalyticSegmentByKeyResponse, Error<GetAnalyticSegmentByKeyError>> {
+pub async fn get_analytic_segment_by_key(configuration: &configuration::Configuration, params: GetAnalyticSegmentByKeyParams) -> Result<crate::models::GetAnalyticSegmentByKeyResponse, Error<GetAnalyticSegmentByKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let dim = params.dim;
+    let key = params.key;
+    let range = params.range;
+    let from = params.from;
+    let to = params.to;
+    let compare = params.compare;
+    let cmp_from = params.cmp_from;
+    let cmp_to = params.cmp_to;
+    let labels = params.labels;
+    let platforms = params.platforms;
+    let category = params.category;
+    let brand = params.brand;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1263,8 +2429,13 @@ pub async fn get_analytic_segment_by_key(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_analytic_summary(configuration: &configuration::Configuration, days: Option<i32>, tz: Option<&str>) -> Result<crate::models::GetAnalyticSummaryResponse, Error<GetAnalyticSummaryError>> {
+pub async fn get_analytic_summary(configuration: &configuration::Configuration, params: GetAnalyticSummaryParams) -> Result<crate::models::GetAnalyticSummaryResponse, Error<GetAnalyticSummaryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1299,8 +2470,13 @@ pub async fn get_analytic_summary(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_analytic_timesery(configuration: &configuration::Configuration, days: Option<i32>, tz: Option<&str>) -> Result<crate::models::GetAnalyticTimeseryResponse, Error<GetAnalyticTimeseryError>> {
+pub async fn get_analytic_timesery(configuration: &configuration::Configuration, params: GetAnalyticTimeseryParams) -> Result<crate::models::GetAnalyticTimeseryResponse, Error<GetAnalyticTimeseryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let days = params.days;
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1335,8 +2511,11 @@ pub async fn get_analytic_timesery(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_analytic_today(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAnalyticTodayResponse, Error<GetAnalyticTodayError>> {
+pub async fn get_analytic_today(configuration: &configuration::Configuration) -> Result<crate::models::GetAnalyticTodayResponse, Error<GetAnalyticTodayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1365,8 +2544,12 @@ pub async fn get_analytic_today(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_insight_by_platform(configuration: &configuration::Configuration, tz: Option<&str>) -> Result<crate::models::ListInsightByPlatformResponse, Error<ListInsightByPlatformError>> {
+pub async fn list_insight_by_platform(configuration: &configuration::Configuration, params: ListInsightByPlatformParams) -> Result<crate::models::ListInsightByPlatformResponse, Error<ListInsightByPlatformError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let tz = params.tz;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1398,12 +2581,87 @@ pub async fn list_insight_by_platform(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_analytic_experiment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::AnalyticExperimentResponse, Error<UpdateAnalyticExperimentError>> {
+pub async fn update_analytic_benchmark_sharing(configuration: &configuration::Configuration, params: UpdateAnalyticBenchmarkSharingParams) -> Result<crate::models::GetAnalyticBenchmarkSharingResponse, Error<UpdateAnalyticBenchmarkSharingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_analytic_benchmark_sharing_request = params.update_analytic_benchmark_sharing_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/benchmarks/sharing", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_analytic_benchmark_sharing_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAnalyticBenchmarkSharingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_analytic_experiment(configuration: &configuration::Configuration, params: UpdateAnalyticExperimentParams) -> Result<crate::models::AnalyticExperimentResponse, Error<UpdateAnalyticExperimentError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_analytic_experiment_request = params.update_analytic_experiment_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/analytics/experiments/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_analytic_experiment_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAnalyticExperimentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_analytic_goal(configuration: &configuration::Configuration, params: UpdateAnalyticGoalParams) -> Result<crate::models::CreateAnalyticGoalResponse, Error<UpdateAnalyticGoalError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/analytics/goals/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -1422,7 +2680,7 @@ pub async fn update_analytic_experiment(configuration: &configuration::Configura
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<UpdateAnalyticExperimentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<UpdateAnalyticGoalError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

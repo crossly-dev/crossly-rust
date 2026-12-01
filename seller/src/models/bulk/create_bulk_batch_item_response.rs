@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,6 +19,8 @@ pub struct CreateBulkBatchItemResponse {
     pub created_at: String,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "variantId", skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
     #[serde(rename = "quantity")]
     pub quantity: f32,
     #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
@@ -31,14 +33,12 @@ pub struct CreateBulkBatchItemResponse {
     pub title: Option<String>,
     #[serde(rename = "listingId", skip_serializing_if = "Option::is_none")]
     pub listing_id: Option<String>,
-    #[serde(rename = "variantId", skip_serializing_if = "Option::is_none")]
-    pub variant_id: Option<String>,
-    #[serde(rename = "batchId")]
-    pub batch_id: String,
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<String>,
     #[serde(rename = "position")]
     pub position: f32,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(rename = "batchId")]
+    pub batch_id: String,
     #[serde(rename = "identifyRoute", skip_serializing_if = "Option::is_none")]
     pub identify_route: Option<String>,
     #[serde(rename = "sourceImageUrl")]
@@ -80,21 +80,21 @@ pub struct CreateBulkBatchItemResponse {
 }
 
 impl CreateBulkBatchItemResponse {
-    pub fn new(id: String, created_at: String, status: String, quantity: f32, batch_id: String, position: f32, source_image_url: String, image_urls: Vec<String>) -> CreateBulkBatchItemResponse {
+    pub fn new(id: String, created_at: String, status: String, quantity: f32, position: f32, batch_id: String, source_image_url: String, image_urls: Vec<String>) -> CreateBulkBatchItemResponse {
         CreateBulkBatchItemResponse {
             id,
             created_at,
             status,
+            variant_id: None,
             quantity,
             condition: None,
             grading: None,
             cost_basis_cents: None,
             title: None,
             listing_id: None,
-            variant_id: None,
-            batch_id,
-            error: None,
             position,
+            error: None,
+            batch_id,
             identify_route: None,
             source_image_url,
             image_urls,

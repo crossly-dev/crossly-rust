@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,14 +13,14 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetNetworkPoolResponse {
-    #[serde(rename = "member")]
-    pub member: Box<crate::models::GetNetworkPoolResponseMember>,
+    #[serde(rename = "member", skip_serializing_if = "Option::is_none")]
+    pub member: Option<Box<crate::models::GetNetworkPoolResponseMember>>,
 }
 
 impl GetNetworkPoolResponse {
-    pub fn new(member: crate::models::GetNetworkPoolResponseMember) -> GetNetworkPoolResponse {
+    pub fn new() -> GetNetworkPoolResponse {
         GetNetworkPoolResponse {
-            member: Box::new(member),
+            member: None,
         }
     }
 }

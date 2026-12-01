@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,18 +20,26 @@ pub struct GetBookResponseData {
     pub first_sale_year: Option<f32>,
     #[serde(rename = "period")]
     pub period: Period,
+    /// The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).
+    #[serde(rename = "method")]
+    pub method: Method,
     #[serde(rename = "range")]
     pub range: Box<crate::models::GetBookExpenseResponseDataRange>,
     #[serde(rename = "prevRange")]
-    pub prev_range: Box<crate::models::FromTo2>,
+    pub prev_range: Box<crate::models::CreateListingTagRenameRequest>,
     #[serde(rename = "kpis")]
     pub kpis: Box<crate::models::GetBookResponseDataKpis>,
     #[serde(rename = "pnl")]
     pub pnl: Box<crate::models::GetBookResponseDataPnl>,
+    #[serde(rename = "programs", skip_serializing_if = "Option::is_none")]
+    pub programs: Option<Box<crate::models::GetBookResponseDataPrograms>>,
     #[serde(rename = "monthly")]
     pub monthly: Vec<crate::models::GetBookResponseDataMonthly>,
     #[serde(rename = "byMarketplace")]
     pub by_marketplace: Vec<crate::models::GetBookResponseDataByMarketplace>,
+    /// Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads.
+    #[serde(rename = "byStore", skip_serializing_if = "Option::is_none")]
+    pub by_store: Option<Vec<crate::models::GetBookResponseDataByStore>>,
     #[serde(rename = "cogsDetail")]
     pub cogs_detail: Box<crate::models::GetBookResponseDataCogsDetail>,
     #[serde(rename = "mileage")]
@@ -42,27 +50,33 @@ pub struct GetBookResponseData {
     pub estimated_tax: Box<crate::models::GetBookResponseDataEstimatedTax>,
     #[serde(rename = "salesTax")]
     pub sales_tax: Box<crate::models::GetBookResponseDataSalesTax>,
+    #[serde(rename = "liabilities", skip_serializing_if = "Option::is_none")]
+    pub liabilities: Option<Box<crate::models::GetBookResponseDataLiabilities>>,
     #[serde(rename = "health")]
     pub health: Box<crate::models::GetBookResponseDataHealth>,
 }
 
 impl GetBookResponseData {
-    pub fn new(year: f32, period: Period, range: crate::models::GetBookExpenseResponseDataRange, prev_range: crate::models::FromTo2, kpis: crate::models::GetBookResponseDataKpis, pnl: crate::models::GetBookResponseDataPnl, monthly: Vec<crate::models::GetBookResponseDataMonthly>, by_marketplace: Vec<crate::models::GetBookResponseDataByMarketplace>, cogs_detail: crate::models::GetBookResponseDataCogsDetail, mileage: crate::models::GetBookResponseDataMileage, expenses_totals: Vec<crate::models::GetBookResponseDataExpensesTotals>, estimated_tax: crate::models::GetBookResponseDataEstimatedTax, sales_tax: crate::models::GetBookResponseDataSalesTax, health: crate::models::GetBookResponseDataHealth) -> GetBookResponseData {
+    pub fn new(year: f32, period: Period, method: Method, range: crate::models::GetBookExpenseResponseDataRange, prev_range: crate::models::CreateListingTagRenameRequest, kpis: crate::models::GetBookResponseDataKpis, pnl: crate::models::GetBookResponseDataPnl, monthly: Vec<crate::models::GetBookResponseDataMonthly>, by_marketplace: Vec<crate::models::GetBookResponseDataByMarketplace>, cogs_detail: crate::models::GetBookResponseDataCogsDetail, mileage: crate::models::GetBookResponseDataMileage, expenses_totals: Vec<crate::models::GetBookResponseDataExpensesTotals>, estimated_tax: crate::models::GetBookResponseDataEstimatedTax, sales_tax: crate::models::GetBookResponseDataSalesTax, health: crate::models::GetBookResponseDataHealth) -> GetBookResponseData {
         GetBookResponseData {
             year,
             first_sale_year: None,
             period,
+            method,
             range: Box::new(range),
             prev_range: Box::new(prev_range),
             kpis: Box::new(kpis),
             pnl: Box::new(pnl),
+            programs: None,
             monthly,
             by_marketplace,
+            by_store: None,
             cogs_detail: Box::new(cogs_detail),
             mileage: Box::new(mileage),
             expenses_totals,
             estimated_tax: Box::new(estimated_tax),
             sales_tax: Box::new(sales_tax),
+            liabilities: None,
             health: Box::new(health),
         }
     }
@@ -112,6 +126,20 @@ pub enum Period {
 impl Default for Period {
     fn default() -> Period {
         Self::Fy
+    }
+}
+/// The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Method {
+    #[serde(rename = "cash")]
+    Cash,
+    #[serde(rename = "accrual")]
+    Accrual,
+}
+
+impl Default for Method {
+    fn default() -> Method {
+        Self::Cash
     }
 }
 

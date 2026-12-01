@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,10 +17,10 @@ pub struct GetNetworkPoolResponseMember {
     pub id: String,
     #[serde(rename = "userId")]
     pub user_id: String,
-    #[serde(rename = "platforms")]
-    pub platforms: String,
     #[serde(rename = "joinedAt")]
     pub joined_at: String,
+    #[serde(rename = "platforms")]
+    pub platforms: String,
     #[serde(rename = "shareEnabled")]
     pub share_enabled: bool,
     #[serde(rename = "followEnabled")]
@@ -38,12 +38,12 @@ pub struct GetNetworkPoolResponseMember {
 }
 
 impl GetNetworkPoolResponseMember {
-    pub fn new(id: String, user_id: String, platforms: String, joined_at: String, share_enabled: bool, follow_enabled: bool, like_enabled: bool, engagements_performed: f32, engagements_received: f32) -> GetNetworkPoolResponseMember {
+    pub fn new(id: String, user_id: String, joined_at: String, platforms: String, share_enabled: bool, follow_enabled: bool, like_enabled: bool, engagements_performed: f32, engagements_received: f32) -> GetNetworkPoolResponseMember {
         GetNetworkPoolResponseMember {
             id,
             user_id,
-            platforms,
             joined_at,
+            platforms,
             share_enabled,
             follow_enabled,
             like_enabled,

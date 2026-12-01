@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,197 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_automatic_discount`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomaticDiscountParams {
+    pub create_automatic_discount_request: crate::models::CreateAutomaticDiscountRequest
+}
+
+/// struct for passing parameters to the method [`create_automatic_discount_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomaticDiscountPreviewParams {
+    pub create_automatic_discount_preview_request: crate::models::CreateAutomaticDiscountPreviewRequest
+}
+
+/// struct for passing parameters to the method [`create_discount_code`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountCodeParams {
+    pub create_discount_code_request: crate::models::CreateDiscountCodeRequest
+}
+
+/// struct for passing parameters to the method [`create_discount_code_generate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountCodeGenerateParams {
+    pub id: String,
+    pub create_discount_code_generate_request: crate::models::CreateDiscountCodeGenerateRequest
+}
+
+/// struct for passing parameters to the method [`create_discount_code_pause_all`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountCodePauseAllParams {
+    pub create_discount_code_pause_all_request: crate::models::CreateDiscountCodePauseAllRequest
+}
+
+/// struct for passing parameters to the method [`create_discount_code_status`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountCodeStatusParams {
+    pub id: String,
+    pub create_promo_rule_status_request: crate::models::CreatePromoRuleStatusRequest
+}
+
+/// struct for passing parameters to the method [`create_discount_gift_card_resend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountGiftCardResendParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_discount_gift_card_void`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountGiftCardVoidParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_discount_sale_end`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDiscountSaleEndParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_promo_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePromoRuleParams {
+    pub create_promo_rule_request: crate::models::CreatePromoRuleRequest
+}
+
+/// struct for passing parameters to the method [`create_promo_rule_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePromoRulePreviewParams {
+    pub create_promo_rule_preview_request: crate::models::CreatePromoRulePreviewRequest
+}
+
+/// struct for passing parameters to the method [`create_promo_rule_status`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePromoRuleStatusParams {
+    pub id: String,
+    pub create_promo_rule_status_request: crate::models::CreatePromoRuleStatusRequest
+}
+
+/// struct for passing parameters to the method [`delete_automatic_discount`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAutomaticDiscountParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_discount_holder`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteDiscountHolderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_promo_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeletePromoRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_discount_code`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDiscountCodeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_discount_code_share`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDiscountCodeShareParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_discount_holder`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDiscountHolderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_promo_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPromoRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_automatic_discounts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListAutomaticDiscountsParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_discount_code_redemptions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDiscountCodeRedemptionsParams {
+    pub id: String,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_discount_codes`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDiscountCodesParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_discount_holders`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDiscountHoldersParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_discount_sales`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDiscountSalesParams {
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_promo_rules`]
+#[derive(Clone, Debug, Default)]
+pub struct ListPromoRulesParams {
+    pub archived: Option<bool>
+}
+
+/// struct for passing parameters to the method [`update_automatic_discount`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAutomaticDiscountParams {
+    pub id: String,
+    pub create_automatic_discount_request: crate::models::CreateAutomaticDiscountRequest
+}
+
+/// struct for passing parameters to the method [`update_discount_code`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDiscountCodeParams {
+    pub id: String,
+    pub update_discount_code_request: crate::models::UpdateDiscountCodeRequest
+}
+
+/// struct for passing parameters to the method [`update_discount_holder`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDiscountHolderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_promo_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePromoRuleParams {
+    pub id: String,
+    pub create_promo_rule_request: crate::models::CreatePromoRuleRequest
+}
 
 
 /// struct for typed errors of method [`create_automatic_discount`]
@@ -67,6 +258,19 @@ pub enum CreateDiscountCodeGenerateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_discount_code_pause_all`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountCodePauseAllError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_discount_code_status`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -80,10 +284,127 @@ pub enum CreateDiscountCodeStatusError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_discount_gift_card`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountGiftCardError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_discount_gift_card_resend`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountGiftCardResendError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_discount_gift_card_void`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountGiftCardVoidError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_discount_holder`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateDiscountHolderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_discount_offer_rule_send_now`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountOfferRuleSendNowError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_discount_sale`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountSaleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_discount_sale_end`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDiscountSaleEndError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_promo_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePromoRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_promo_rule_preview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePromoRulePreviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_promo_rule_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePromoRuleStatusError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -119,6 +440,19 @@ pub enum DeleteDiscountHolderError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_promo_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeletePromoRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_discount_code`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -145,10 +479,49 @@ pub enum GetDiscountCodeShareError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_discount_gift_card_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDiscountGiftCardSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_discount_holder`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetDiscountHolderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_discount_offer_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDiscountOfferRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_promo_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetPromoRuleError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -197,10 +570,62 @@ pub enum ListDiscountCodesError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_discount_gift_cards`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDiscountGiftCardsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_discount_holders`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListDiscountHoldersError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_discount_offer_rule_activity`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDiscountOfferRuleActivityError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_discount_sales`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDiscountSalesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_promo_rules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListPromoRulesError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -236,6 +661,19 @@ pub enum UpdateDiscountCodeError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_discount_gift_card_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDiscountGiftCardSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_discount_holder`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -249,9 +687,39 @@ pub enum UpdateDiscountHolderError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_discount_offer_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDiscountOfferRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_automatic_discount(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAutomaticDiscountResponse, Error<CreateAutomaticDiscountError>> {
+/// struct for typed errors of method [`update_promo_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdatePromoRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+pub async fn create_automatic_discount(configuration: &configuration::Configuration, params: CreateAutomaticDiscountParams) -> Result<crate::models::CreateAutomaticDiscountResponse, Error<CreateAutomaticDiscountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automatic_discount_request = params.create_automatic_discount_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -264,6 +732,7 @@ pub async fn create_automatic_discount(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_automatic_discount_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -280,8 +749,12 @@ pub async fn create_automatic_discount(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_automatic_discount_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAutomaticDiscountPreviewResponse, Error<CreateAutomaticDiscountPreviewError>> {
+pub async fn create_automatic_discount_preview(configuration: &configuration::Configuration, params: CreateAutomaticDiscountPreviewParams) -> Result<crate::models::CreateAutomaticDiscountPreviewResponse, Error<CreateAutomaticDiscountPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automatic_discount_preview_request = params.create_automatic_discount_preview_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -294,6 +767,7 @@ pub async fn create_automatic_discount_preview(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_automatic_discount_preview_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -310,8 +784,12 @@ pub async fn create_automatic_discount_preview(configuration: &configuration::Co
     }
 }
 
-pub async fn create_discount_code(configuration: &configuration::Configuration, ) -> Result<crate::models::DiscountCodeResponse, Error<CreateDiscountCodeError>> {
+pub async fn create_discount_code(configuration: &configuration::Configuration, params: CreateDiscountCodeParams) -> Result<crate::models::DiscountCodeResponse, Error<CreateDiscountCodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_discount_code_request = params.create_discount_code_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -324,6 +802,7 @@ pub async fn create_discount_code(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_discount_code_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -340,8 +819,13 @@ pub async fn create_discount_code(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_discount_code_generate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDiscountCodeGenerateResponse, Error<CreateDiscountCodeGenerateError>> {
+pub async fn create_discount_code_generate(configuration: &configuration::Configuration, params: CreateDiscountCodeGenerateParams) -> Result<crate::models::CreateDiscountCodeGenerateResponse, Error<CreateDiscountCodeGenerateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_discount_code_generate_request = params.create_discount_code_generate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -354,6 +838,7 @@ pub async fn create_discount_code_generate(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_discount_code_generate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -370,12 +855,86 @@ pub async fn create_discount_code_generate(configuration: &configuration::Config
     }
 }
 
-pub async fn create_discount_code_status(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DiscountCodeResponse, Error<CreateDiscountCodeStatusError>> {
+pub async fn create_discount_code_pause_all(configuration: &configuration::Configuration, params: CreateDiscountCodePauseAllParams) -> Result<crate::models::CreateDiscountCodePauseAllResponse, Error<CreateDiscountCodePauseAllError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_discount_code_pause_all_request = params.create_discount_code_pause_all_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discount-codes/pause-all", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_discount_code_pause_all_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountCodePauseAllError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_discount_code_status(configuration: &configuration::Configuration, params: CreateDiscountCodeStatusParams) -> Result<crate::models::DiscountCodeResponse, Error<CreateDiscountCodeStatusError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_promo_rule_status_request = params.create_promo_rule_status_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/discount-codes/{id}/status", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_promo_rule_status_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountCodeStatusError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_discount_gift_card(configuration: &configuration::Configuration) -> Result<crate::models::DiscountGiftCardResponse, Error<CreateDiscountGiftCardError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -394,14 +953,85 @@ pub async fn create_discount_code_status(configuration: &configuration::Configur
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateDiscountCodeStatusError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateDiscountGiftCardError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_discount_holder(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateDiscountHolderResponse, Error<CreateDiscountHolderError>> {
+pub async fn create_discount_gift_card_resend(configuration: &configuration::Configuration, params: CreateDiscountGiftCardResendParams) -> Result<crate::models::DiscountGiftCardResponse, Error<CreateDiscountGiftCardResendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards/{id}/resend", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountGiftCardResendError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_discount_gift_card_void(configuration: &configuration::Configuration, params: CreateDiscountGiftCardVoidParams) -> Result<crate::models::DiscountGiftCardResponse, Error<CreateDiscountGiftCardVoidError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards/{id}/void", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountGiftCardVoidError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_discount_holder(configuration: &configuration::Configuration) -> Result<crate::models::CreateDiscountHolderResponse, Error<CreateDiscountHolderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -430,8 +1060,220 @@ pub async fn create_discount_holder(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_automatic_discount(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteAutomaticDiscountError>> {
+/// Body `{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }`. A listing whose offer would be under the seller's offer floor is skipped (`skipped`).
+pub async fn create_discount_offer_rule_send_now(configuration: &configuration::Configuration) -> Result<crate::models::CreateDiscountOfferRuleSendNowResponse, Error<CreateDiscountOfferRuleSendNowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/offer-rules/send-now", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountOfferRuleSendNowError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ name, discountType: \"percent\" | \"fixed_price\", percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }`. Runs the store's sale workflow once (`runId`); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+pub async fn create_discount_sale(configuration: &configuration::Configuration) -> Result<crate::models::CreateDiscountSaleResponse, Error<CreateDiscountSaleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/sales", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountSaleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_discount_sale_end(configuration: &configuration::Configuration, params: CreateDiscountSaleEndParams) -> Result<crate::models::CreateDiscountSaleEndResponse, Error<CreateDiscountSaleEndError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/sales/{id}/end", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDiscountSaleEndError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_promo_rule(configuration: &configuration::Configuration, params: CreatePromoRuleParams) -> Result<crate::models::PromoRuleResponse, Error<CreatePromoRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_promo_rule_request = params.create_promo_rule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_promo_rule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreatePromoRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_promo_rule_preview(configuration: &configuration::Configuration, params: CreatePromoRulePreviewParams) -> Result<crate::models::CreatePromoRulePreviewResponse, Error<CreatePromoRulePreviewError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_promo_rule_preview_request = params.create_promo_rule_preview_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules/preview", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_promo_rule_preview_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreatePromoRulePreviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_promo_rule_status(configuration: &configuration::Configuration, params: CreatePromoRuleStatusParams) -> Result<crate::models::PromoRuleResponse, Error<CreatePromoRuleStatusError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_promo_rule_status_request = params.create_promo_rule_status_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules/{id}/status", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_promo_rule_status_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreatePromoRuleStatusError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_automatic_discount(configuration: &configuration::Configuration, params: DeleteAutomaticDiscountParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteAutomaticDiscountError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -460,8 +1302,12 @@ pub async fn delete_automatic_discount(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_discount_holder(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteDiscountHolderError>> {
+pub async fn delete_discount_holder(configuration: &configuration::Configuration, params: DeleteDiscountHolderParams) -> Result<crate::models::OkResponse, Error<DeleteDiscountHolderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -490,8 +1336,46 @@ pub async fn delete_discount_holder(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_discount_code(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDiscountCodeResponse, Error<GetDiscountCodeError>> {
+pub async fn delete_promo_rule(configuration: &configuration::Configuration, params: DeletePromoRuleParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeletePromoRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeletePromoRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_discount_code(configuration: &configuration::Configuration, params: GetDiscountCodeParams) -> Result<crate::models::GetDiscountCodeResponse, Error<GetDiscountCodeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -520,8 +1404,12 @@ pub async fn get_discount_code(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn get_discount_code_share(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDiscountCodeShareResponse, Error<GetDiscountCodeShareError>> {
+pub async fn get_discount_code_share(configuration: &configuration::Configuration, params: GetDiscountCodeShareParams) -> Result<crate::models::GetDiscountCodeShareResponse, Error<GetDiscountCodeShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -550,8 +1438,45 @@ pub async fn get_discount_code_share(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_discount_holder(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDiscountHolderResponse, Error<GetDiscountHolderError>> {
+pub async fn get_discount_gift_card_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetDiscountGiftCardSettingResponse, Error<GetDiscountGiftCardSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards/settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDiscountGiftCardSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_discount_holder(configuration: &configuration::Configuration, params: GetDiscountHolderParams) -> Result<crate::models::GetDiscountHolderResponse, Error<GetDiscountHolderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -580,14 +1505,100 @@ pub async fn get_discount_holder(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn list_automatic_discounts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListAutomaticDiscountsResponse, Error<ListAutomaticDiscountsError>> {
+pub async fn get_discount_offer_rule(configuration: &configuration::Configuration) -> Result<crate::models::GetDiscountOfferRuleResponse, Error<GetDiscountOfferRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/offer-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDiscountOfferRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_promo_rule(configuration: &configuration::Configuration, params: GetPromoRuleParams) -> Result<crate::models::PromoRuleResponse, Error<GetPromoRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetPromoRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_automatic_discounts(configuration: &configuration::Configuration, params: ListAutomaticDiscountsParams) -> Result<crate::models::ListAutomaticDiscountsResponse, Error<ListAutomaticDiscountsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let page = params.page;
+    let page_size = params.page_size;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/automatic-discounts", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -610,14 +1621,26 @@ pub async fn list_automatic_discounts(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_discount_code_redemptions(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListDiscountCodeRedemptionsResponse, Error<ListDiscountCodeRedemptionsError>> {
+pub async fn list_discount_code_redemptions(configuration: &configuration::Configuration, params: ListDiscountCodeRedemptionsParams) -> Result<crate::models::ListDiscountCodeRedemptionsResponse, Error<ListDiscountCodeRedemptionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/discount-codes/{id}/redemptions", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -640,14 +1663,33 @@ pub async fn list_discount_code_redemptions(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_discount_codes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListDiscountCodesResponse, Error<ListDiscountCodesError>> {
+pub async fn list_discount_codes(configuration: &configuration::Configuration, params: ListDiscountCodesParams) -> Result<crate::models::ListDiscountCodesResponse, Error<ListDiscountCodesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let page = params.page;
+    let page_size = params.page_size;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/discount-codes", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -670,14 +1712,66 @@ pub async fn list_discount_codes(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_discount_holders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListDiscountHoldersResponse, Error<ListDiscountHoldersError>> {
+pub async fn list_discount_gift_cards(configuration: &configuration::Configuration) -> Result<crate::models::ListDiscountGiftCardsResponse, Error<ListDiscountGiftCardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListDiscountGiftCardsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_discount_holders(configuration: &configuration::Configuration, params: ListDiscountHoldersParams) -> Result<crate::models::ListDiscountHoldersResponse, Error<ListDiscountHoldersError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let page = params.page;
+    let page_size = params.page_size;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/discounts/holders", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -700,12 +1794,194 @@ pub async fn list_discount_holders(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_automatic_discount(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateAutomaticDiscountResponse, Error<UpdateAutomaticDiscountError>> {
+pub async fn list_discount_offer_rule_activity(configuration: &configuration::Configuration) -> Result<crate::models::ListWorkflowRunsResponse, Error<ListDiscountOfferRuleActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/offer-rules/activity", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListDiscountOfferRuleActivityError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_discount_sales(configuration: &configuration::Configuration, params: ListDiscountSalesParams) -> Result<crate::models::ListDiscountSalesResponse, Error<ListDiscountSalesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/sales", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListDiscountSalesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_promo_rules(configuration: &configuration::Configuration, params: ListPromoRulesParams) -> Result<crate::models::ListPromoRulesResponse, Error<ListPromoRulesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let archived = params.archived;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = archived {
+        local_var_req_builder = local_var_req_builder.query(&[("archived", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListPromoRulesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_automatic_discount(configuration: &configuration::Configuration, params: UpdateAutomaticDiscountParams) -> Result<crate::models::CreateAutomaticDiscountResponse, Error<UpdateAutomaticDiscountError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_automatic_discount_request = params.create_automatic_discount_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/automatic-discounts/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_automatic_discount_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAutomaticDiscountError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_discount_code(configuration: &configuration::Configuration, params: UpdateDiscountCodeParams) -> Result<crate::models::DiscountCodeResponse, Error<UpdateDiscountCodeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_discount_code_request = params.update_discount_code_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discount-codes/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_discount_code_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateDiscountCodeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_discount_gift_card_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetDiscountGiftCardSettingResponse, Error<UpdateDiscountGiftCardSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/gift-cards/settings", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -724,44 +2000,18 @@ pub async fn update_automatic_discount(configuration: &configuration::Configurat
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<UpdateAutomaticDiscountError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<UpdateDiscountGiftCardSettingError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn update_discount_code(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DiscountCodeResponse, Error<UpdateDiscountCodeError>> {
+pub async fn update_discount_holder(configuration: &configuration::Configuration, params: UpdateDiscountHolderParams) -> Result<crate::models::CreateDiscountHolderResponse, Error<UpdateDiscountHolderError>> {
     let local_var_configuration = configuration;
 
-    let local_var_client = &local_var_configuration.client;
+    // unbox the parameters
+    let id = params.id;
 
-    let local_var_uri_str = format!("{}/v1/discount-codes/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
-
-    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
-        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
-    }
-    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
-        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
-    };
-
-    let local_var_req = local_var_req_builder.build()?;
-    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
-
-    let local_var_status = local_var_resp.status();
-    let local_var_content = local_var_resp.text().await?;
-
-    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
-        serde_json::from_str(&local_var_content).map_err(Error::from)
-    } else {
-        let local_var_entity: Option<UpdateDiscountCodeError> = serde_json::from_str(&local_var_content).ok();
-        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
-        Err(Error::ResponseError(local_var_error))
-    }
-}
-
-pub async fn update_discount_holder(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDiscountHolderResponse, Error<UpdateDiscountHolderError>> {
-    let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
 
@@ -785,6 +2035,76 @@ pub async fn update_discount_holder(configuration: &configuration::Configuration
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateDiscountHolderError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }`. Each marketplace's own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller's offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+pub async fn update_discount_offer_rule(configuration: &configuration::Configuration) -> Result<crate::models::GetDiscountOfferRuleResponse, Error<UpdateDiscountOfferRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/discounts/offer-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateDiscountOfferRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_promo_rule(configuration: &configuration::Configuration, params: UpdatePromoRuleParams) -> Result<crate::models::PromoRuleResponse, Error<UpdatePromoRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_promo_rule_request = params.create_promo_rule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/promo-rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_promo_rule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdatePromoRuleError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

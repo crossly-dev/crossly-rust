@@ -19,6 +19,8 @@ pub struct GetBuyerRentalResponseDataExtensions {
     pub days: f32,
     #[serde(rename = "cents")]
     pub cents: f32,
+    #[serde(rename = "freeDays")]
+    pub free_days: f32,
     #[serde(rename = "status")]
     pub status: String,
     #[serde(rename = "createdAt")]
@@ -28,11 +30,12 @@ pub struct GetBuyerRentalResponseDataExtensions {
 }
 
 impl GetBuyerRentalResponseDataExtensions {
-    pub fn new(id: String, days: f32, cents: f32, status: String, created_at: String) -> GetBuyerRentalResponseDataExtensions {
+    pub fn new(id: String, days: f32, cents: f32, free_days: f32, status: String, created_at: String) -> GetBuyerRentalResponseDataExtensions {
         GetBuyerRentalResponseDataExtensions {
             id,
             days,
             cents,
+            free_days,
             status,
             created_at,
             decided_at: None,

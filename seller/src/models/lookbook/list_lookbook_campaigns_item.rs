@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,6 +19,10 @@ pub struct ListLookbookCampaignsItem {
     pub created_at: String,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
     #[serde(rename = "subject")]
     pub subject: String,
     #[serde(rename = "startedAt", skip_serializing_if = "Option::is_none")]
@@ -27,10 +31,6 @@ pub struct ListLookbookCampaignsItem {
     pub finished_at: Option<String>,
     #[serde(rename = "skippedCount")]
     pub skipped_count: f32,
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<String>,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
     #[serde(rename = "scheduledAt")]
     pub scheduled_at: String,
     #[serde(rename = "designVersion")]
@@ -66,17 +66,17 @@ pub struct ListLookbookCampaignsItem {
 }
 
 impl ListLookbookCampaignsItem {
-    pub fn new(id: String, created_at: String, status: String, subject: String, skipped_count: f32, seller_user_id: String, scheduled_at: String, design_version: f32, collection_id: String, footer_address: String, recipients_total: f32, sent_count: f32, failed_count: f32, opened_count: f32, clicked_count: f32, bounced_count: f32, unsubscribed_count: f32, created_via: String) -> ListLookbookCampaignsItem {
+    pub fn new(id: String, created_at: String, status: String, seller_user_id: String, subject: String, skipped_count: f32, scheduled_at: String, design_version: f32, collection_id: String, footer_address: String, recipients_total: f32, sent_count: f32, failed_count: f32, opened_count: f32, clicked_count: f32, bounced_count: f32, unsubscribed_count: f32, created_via: String) -> ListLookbookCampaignsItem {
         ListLookbookCampaignsItem {
             id,
             created_at,
             status,
+            seller_user_id,
+            error: None,
             subject,
             started_at: None,
             finished_at: None,
             skipped_count,
-            error: None,
-            seller_user_id,
             scheduled_at,
             design_version,
             collection_id,

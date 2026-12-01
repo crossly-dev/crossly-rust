@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,12 +43,12 @@ pub struct GetAnalyticExperimentByIdResponseData {
     pub name: String,
     #[serde(rename = "status")]
     pub status: Status,
+    #[serde(rename = "kind")]
+    pub kind: Kind,
     #[serde(rename = "field")]
     pub field: Field,
     #[serde(rename = "startedAt", skip_serializing_if = "Option::is_none")]
     pub started_at: Option<String>,
-    #[serde(rename = "kind")]
-    pub kind: Kind,
     #[serde(rename = "verdict")]
     pub verdict: Verdict,
     #[serde(rename = "primaryMetric")]
@@ -60,7 +60,7 @@ pub struct GetAnalyticExperimentByIdResponseData {
 }
 
 impl GetAnalyticExperimentByIdResponseData {
-    pub fn new(arms: Vec<crate::models::GetAnalyticExperimentByIdResponseDataArms>, primary: Vec<crate::models::GetAnalyticExperimentByIdResponseDataPrimary>, guardrails: Vec<crate::models::GetAnalyticExperimentByIdResponseDataPrimary>, daily: Vec<crate::models::AnalyticExperimentResponseDataDaily>, recommendation: crate::models::AnalyticExperimentResponseDataRecommendation, id: String, name: String, status: Status, field: Field, kind: Kind, verdict: Verdict, primary_metric: PrimaryMetric, days_running: f32) -> GetAnalyticExperimentByIdResponseData {
+    pub fn new(arms: Vec<crate::models::GetAnalyticExperimentByIdResponseDataArms>, primary: Vec<crate::models::GetAnalyticExperimentByIdResponseDataPrimary>, guardrails: Vec<crate::models::GetAnalyticExperimentByIdResponseDataPrimary>, daily: Vec<crate::models::AnalyticExperimentResponseDataDaily>, recommendation: crate::models::AnalyticExperimentResponseDataRecommendation, id: String, name: String, status: Status, kind: Kind, field: Field, verdict: Verdict, primary_metric: PrimaryMetric, days_running: f32) -> GetAnalyticExperimentByIdResponseData {
         GetAnalyticExperimentByIdResponseData {
             hypothesis: None,
             notes: None,
@@ -77,9 +77,9 @@ impl GetAnalyticExperimentByIdResponseData {
             id,
             name,
             status,
+            kind,
             field,
             started_at: None,
-            kind,
             verdict,
             primary_metric,
             days_running,
@@ -122,6 +122,20 @@ impl Default for Status {
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Kind {
+    #[serde(rename = "split")]
+    Split,
+    #[serde(rename = "sequential")]
+    Sequential,
+}
+
+impl Default for Kind {
+    fn default() -> Kind {
+        Self::Split
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Field {
     #[serde(rename = "description")]
     Description,
@@ -144,20 +158,6 @@ pub enum Field {
 impl Default for Field {
     fn default() -> Field {
         Self::Description
-    }
-}
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum Kind {
-    #[serde(rename = "split")]
-    Split,
-    #[serde(rename = "sequential")]
-    Sequential,
-}
-
-impl Default for Kind {
-    fn default() -> Kind {
-        Self::Split
     }
 }
 /// 

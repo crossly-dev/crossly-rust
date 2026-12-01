@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,8 +35,14 @@ pub struct GetListingResponse {
     pub description: Option<String>,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "source")]
     pub source: String,
+    #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<String>>,
     #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
     pub sku: Option<String>,
     #[serde(rename = "quantity")]
@@ -63,8 +69,6 @@ pub struct GetListingResponse {
     pub size_system: Option<String>,
     #[serde(rename = "color")]
     pub color: Vec<String>,
-    #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
-    pub images: Option<Vec<String>>,
     #[serde(rename = "videoUrl", skip_serializing_if = "Option::is_none")]
     pub video_url: Option<String>,
     #[serde(rename = "tags")]
@@ -73,6 +77,8 @@ pub struct GetListingResponse {
     pub grade_key: Option<String>,
     #[serde(rename = "grading", skip_serializing_if = "Option::is_none")]
     pub grading: Option<Box<crate::models::CreateBulkBatchItemResponseGrading>>,
+    #[serde(rename = "firstListedAt", skip_serializing_if = "Option::is_none")]
+    pub first_listed_at: Option<String>,
     #[serde(rename = "priceFloorCents", skip_serializing_if = "Option::is_none")]
     pub price_floor_cents: Option<f32>,
     #[serde(rename = "floorIsNet")]
@@ -87,14 +93,14 @@ pub struct GetListingResponse {
     pub dimension_win: Option<String>,
     #[serde(rename = "dimensionHIn", skip_serializing_if = "Option::is_none")]
     pub dimension_hin: Option<String>,
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "descriptionHtml", skip_serializing_if = "Option::is_none")]
     pub description_html: Option<String>,
     #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
     pub price: Option<String>,
-    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
-    pub currency: Option<String>,
     #[serde(rename = "aiMediaUrls")]
     pub ai_media_urls: Vec<String>,
     #[serde(rename = "aiMediaDeclared")]
@@ -137,6 +143,8 @@ pub struct GetListingResponse {
     pub ebay_attributes_enriched_at: Option<String>,
     #[serde(rename = "duplicateOfListingId", skip_serializing_if = "Option::is_none")]
     pub duplicate_of_listing_id: Option<String>,
+    #[serde(rename = "duplicatedFromId", skip_serializing_if = "Option::is_none")]
+    pub duplicated_from_id: Option<String>,
     #[serde(rename = "clientDraftId", skip_serializing_if = "Option::is_none")]
     pub client_draft_id: Option<String>,
     #[serde(rename = "attributedOauthAppId", skip_serializing_if = "Option::is_none")]
@@ -145,6 +153,10 @@ pub struct GetListingResponse {
     pub attributed_grant_id: Option<String>,
     #[serde(rename = "quotaBucket", skip_serializing_if = "Option::is_none")]
     pub quota_bucket: Option<String>,
+    #[serde(rename = "lastPriceChangeAt", skip_serializing_if = "Option::is_none")]
+    pub last_price_change_at: Option<String>,
+    #[serde(rename = "qualityScore", skip_serializing_if = "Option::is_none")]
+    pub quality_score: Option<f32>,
 }
 
 impl GetListingResponse {
@@ -161,7 +173,10 @@ impl GetListingResponse {
             user_id,
             description: None,
             status,
+            currency: None,
+            storefront_id: None,
             source,
+            images: None,
             sku: None,
             quantity,
             quantity_available,
@@ -175,11 +190,11 @@ impl GetListingResponse {
             item_type: None,
             size_system: None,
             color,
-            images: None,
             video_url: None,
             tags,
             grade_key: None,
             grading: None,
+            first_listed_at: None,
             price_floor_cents: None,
             floor_is_net,
             weight_lb: None,
@@ -187,10 +202,10 @@ impl GetListingResponse {
             dimension_lin: None,
             dimension_win: None,
             dimension_hin: None,
+            assignee_member_id: None,
             title: None,
             description_html: None,
             price: None,
-            currency: None,
             ai_media_urls,
             ai_media_declared,
             ai_media_detected_urls,
@@ -212,10 +227,13 @@ impl GetListingResponse {
             sold_at: None,
             ebay_attributes_enriched_at: None,
             duplicate_of_listing_id: None,
+            duplicated_from_id: None,
             client_draft_id: None,
             attributed_oauth_app_id: None,
             attributed_grant_id: None,
             quota_bucket: None,
+            last_price_change_at: None,
+            quality_score: None,
         }
     }
 }

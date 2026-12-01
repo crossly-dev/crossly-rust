@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,19 +13,53 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct CreateInventoryUnitLookupResponseData {
+    #[serde(rename = "unitId", skip_serializing_if = "Option::is_none")]
+    pub unit_id: Option<String>,
+    #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
+    pub inventory_item_id: Option<String>,
+    #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
+    pub order_id: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "matchedBy", skip_serializing_if = "Option::is_none")]
+    pub matched_by: Option<MatchedBy>,
+    /// The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.
+    #[serde(rename = "serial", skip_serializing_if = "Option::is_none")]
+    pub serial: Option<String>,
+    /// The unit's live passport code, when it has one.
+    #[serde(rename = "passportCode", skip_serializing_if = "Option::is_none")]
+    pub passport_code: Option<String>,
     #[serde(rename = "found")]
     pub found: bool,
-    #[serde(rename = "reason")]
-    pub reason: String,
 }
 
 impl CreateInventoryUnitLookupResponseData {
-    pub fn new(found: bool, reason: String) -> CreateInventoryUnitLookupResponseData {
+    pub fn new(found: bool) -> CreateInventoryUnitLookupResponseData {
         CreateInventoryUnitLookupResponseData {
+            unit_id: None,
+            inventory_item_id: None,
+            order_id: None,
+            status: None,
+            matched_by: None,
+            serial: None,
+            passport_code: None,
             found,
-            reason,
         }
     }
 }
 
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum MatchedBy {
+    #[serde(rename = "passport")]
+    Passport,
+    #[serde(rename = "serial")]
+    Serial,
+}
+
+impl Default for MatchedBy {
+    fn default() -> MatchedBy {
+        Self::Passport
+    }
+}
 

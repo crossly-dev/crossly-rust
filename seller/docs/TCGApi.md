@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 ## create_tcg_challenge
 
-> crate::models::TcgResponse create_tcg_challenge(game)
+> crate::models::TcgResponse create_tcg_challenge(game, deck_id_request)
 Open a 1v1 challenge with one of your decks; another player joins it.
 
 ### Parameters
@@ -45,6 +45,7 @@ Open a 1v1 challenge with one of your decks; another player joins it.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**deck_id_request** | Option<**DeckIdRequest**> |  |  |
 
 ### Return type
 
@@ -56,7 +57,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -64,7 +65,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_deck
 
-> crate::models::CreateTcgDeckResponse create_tcg_deck(game)
+> crate::models::CreateTcgDeckResponse create_tcg_deck(game, create_tcg_deck_request)
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
 
 ### Parameters
@@ -73,6 +74,7 @@ Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**create_tcg_deck_request** | Option<**CreateTcgDeckRequest**> |  |  |
 
 ### Return type
 
@@ -84,7 +86,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -92,7 +94,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_match_act
 
-> crate::models::TcgResponse create_tcg_match_act(id)
+> crate::models::TcgResponse create_tcg_match_act(id, create_tcg_match_act_request)
 Make one move: { action } as listed in the match's legal moves. The engine checks it.
 
 ### Parameters
@@ -101,6 +103,7 @@ Make one move: { action } as listed in the match's legal moves. The engine check
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_tcg_match_act_request** | Option<**CreateTcgMatchActRequest**> |  |  |
 
 ### Return type
 
@@ -112,7 +115,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -120,7 +123,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_match_join
 
-> crate::models::TcgResponse create_tcg_match_join(id)
+> crate::models::TcgResponse create_tcg_match_join(id, deck_id_request)
 Join an open 1v1 challenge with one of your decks.
 
 ### Parameters
@@ -129,6 +132,7 @@ Join an open 1v1 challenge with one of your decks.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**deck_id_request** | Option<**DeckIdRequest**> |  |  |
 
 ### Return type
 
@@ -140,7 +144,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -176,7 +180,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_practice
 
-> crate::models::TcgResponse create_tcg_practice(game)
+> crate::models::TcgResponse create_tcg_practice(game, deck_id_request)
 Start a practice match against the house bot with one of your decks.
 
 ### Parameters
@@ -185,6 +189,7 @@ Start a practice match against the house bot with one of your decks.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**deck_id_request** | Option<**DeckIdRequest**> |  |  |
 
 ### Return type
 
@@ -196,7 +201,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -204,7 +209,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_queue
 
-> crate::models::CreateTcgQueueResponse create_tcg_queue(game)
+> crate::models::CreateTcgQueueResponse create_tcg_queue(game, deck_id_request)
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
 
 ### Parameters
@@ -213,6 +218,7 @@ Join the ranked queue with an owned, legal deck (free). Returns the match at onc
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**deck_id_request** | Option<**DeckIdRequest**> |  |  |
 
 ### Return type
 
@@ -224,7 +230,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -232,7 +238,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_starter
 
-> crate::models::CreateTcgStarterResponse create_tcg_starter(game)
+> crate::models::CreateTcgStarterResponse create_tcg_starter(game, create_tcg_starter_request)
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
 
 ### Parameters
@@ -241,6 +247,7 @@ Claim the free starter deck for a game, choosing its faction (once per account; 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**create_tcg_starter_request** | Option<**CreateTcgStarterRequest**> |  |  |
 
 ### Return type
 
@@ -252,7 +259,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -260,7 +267,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_table
 
-> crate::models::TcgResponse create_tcg_table(game)
+> crate::models::TcgResponse create_tcg_table(game, create_tcg_table_request)
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
 
 ### Parameters
@@ -269,6 +276,7 @@ Sit at a table with your free starter deck (claimed now if you never did: starte
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**create_tcg_table_request** | Option<**CreateTcgTableRequest**> |  |  |
 
 ### Return type
 
@@ -280,7 +288,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -288,7 +296,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_tournament
 
-> crate::models::CreateTcgTournamentResponse create_tcg_tournament(game)
+> crate::models::CreateTcgTournamentResponse create_tcg_tournament(game, create_tcg_tournament_request)
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
 
 ### Parameters
@@ -297,6 +305,7 @@ Host a Swiss tournament: name, optional top cut (4 or 8), round length, player c
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **game** | **String** |  | [required] |
+**create_tcg_tournament_request** | Option<**CreateTcgTournamentRequest**> |  |  |
 
 ### Return type
 
@@ -308,7 +317,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -344,7 +353,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_tcg_tournament_register
 
-> crate::models::TcgTournamentResponse create_tcg_tournament_register(id)
+> crate::models::TcgTournamentResponse create_tcg_tournament_register(id, deck_id_request)
 Enter a tournament with an owned, legal deck before it starts.
 
 ### Parameters
@@ -353,6 +362,7 @@ Enter a tournament with an owned, legal deck before it starts.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**deck_id_request** | Option<**DeckIdRequest**> |  |  |
 
 ### Return type
 
@@ -364,7 +374,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

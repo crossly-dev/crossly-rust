@@ -14,6 +14,24 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_drop_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerDropJoinParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_drop_join`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerDropJoinParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_drop_me`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerDropMeParams {
+    pub id: String
+}
+
 
 /// struct for typed errors of method [`create_buyer_drop_join`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -55,8 +73,12 @@ pub enum GetBuyerDropMeError {
 }
 
 
-pub async fn create_buyer_drop_join(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerDropJoinResponse, Error<CreateBuyerDropJoinError>> {
+pub async fn create_buyer_drop_join(configuration: &configuration::Configuration, params: CreateBuyerDropJoinParams) -> Result<crate::models::CreateBuyerDropJoinResponse, Error<CreateBuyerDropJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -85,8 +107,12 @@ pub async fn create_buyer_drop_join(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_buyer_drop_join(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteBuyerDropJoinResponse, Error<DeleteBuyerDropJoinError>> {
+pub async fn delete_buyer_drop_join(configuration: &configuration::Configuration, params: DeleteBuyerDropJoinParams) -> Result<crate::models::DeleteBuyerDropJoinResponse, Error<DeleteBuyerDropJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -115,8 +141,12 @@ pub async fn delete_buyer_drop_join(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_buyer_drop_me(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerDropMeResponse, Error<GetBuyerDropMeError>> {
+pub async fn get_buyer_drop_me(configuration: &configuration::Configuration, params: GetBuyerDropMeParams) -> Result<crate::models::GetBuyerDropMeResponse, Error<GetBuyerDropMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 

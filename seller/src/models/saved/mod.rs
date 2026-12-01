@@ -1,0 +1,12 @@
+pub mod create_saved_view_request;
+pub use self::create_saved_view_request::CreateSavedViewRequest;
+pub mod create_saved_view_request_layout;
+pub use self::create_saved_view_request_layout::CreateSavedViewRequestLayout;
+pub mod create_saved_view_request_layout_mobile_meta_item;
+pub use self::create_saved_view_request_layout_mobile_meta_item::CreateSavedViewRequestLayoutMobileMetaItem;
+pub mod list_saved_views_item;
+pub use self::list_saved_views_item::ListSavedViewsItem;
+pub mod list_saved_views_response;
+pub use self::list_saved_views_response::ListSavedViewsResponse;
+pub mod update_saved_view_request;
+pub use self::update_saved_view_request::UpdateSavedViewRequest;

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,321 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_wholesale_buyer_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleBuyerInviteParams {
+    pub create_wholesale_buyer_invite_request: Option<crate::models::CreateWholesaleBuyerInviteRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_buyer_remove`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleBuyerRemoveParams {
+    pub create_wholesale_buyer_remove_request: Option<crate::models::CreateWholesaleBuyerRemoveRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_catalog`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleCatalogParams {
+    pub create_wholesale_catalog_request: Option<crate::models::CreateWholesaleCatalogRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_catalog_access_resend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleCatalogAccessResendParams {
+    pub id: String,
+    pub grant_id: String
+}
+
+/// struct for passing parameters to the method [`create_wholesale_catalog_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleCatalogItemParams {
+    pub id: String,
+    pub create_wholesale_catalog_item_request: Option<crate::models::CreateWholesaleCatalogItemRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleDropParams {
+    pub create_wholesale_drop_request: Option<crate::models::CreateWholesaleDropRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_drop_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleDropReleaseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_wholesale_freight_request_answer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleFreightRequestAnswerParams {
+    pub id: String,
+    pub create_wholesale_freight_request_answer_request: Option<crate::models::CreateWholesaleFreightRequestAnswerRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_group`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleGroupParams {
+    pub create_wholesale_group_request: Option<crate::models::CreateWholesaleGroupRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_group_member`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleGroupMemberParams {
+    pub id: String,
+    pub create_wholesale_buyer_remove_request: Option<crate::models::CreateWholesaleBuyerRemoveRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_credit_note`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceCreditNoteParams {
+    pub id: String,
+    pub create_wholesale_invoice_credit_note_request: Option<crate::models::CreateWholesaleInvoiceCreditNoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_late_fee`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceLateFeeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_mark_paid`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceMarkPaidParams {
+    pub id: String,
+    pub create_wholesale_invoice_mark_paid_request: Option<crate::models::CreateWholesaleInvoiceMarkPaidRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_send`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceSendParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_void`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceVoidParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_wholesale_invoice_write_off`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleInvoiceWriteOffParams {
+    pub id: String,
+    pub note_request: Option<crate::models::NoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_profile_ships_from_validate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleProfileShipsFromValidateParams {
+    pub create_wholesale_profile_ships_from_validate_request: Option<crate::models::CreateWholesaleProfileShipsFromValidateRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_quote_answer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleQuoteAnswerParams {
+    pub id: String,
+    pub create_wholesale_quote_answer_request: Option<crate::models::CreateWholesaleQuoteAnswerRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_quote_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleQuoteDeclineParams {
+    pub id: String,
+    pub reason_request2: Option<crate::models::ReasonRequest2>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_request_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleRequestDecideParams {
+    pub id: String,
+    pub create_wholesale_request_decide_request: Option<crate::models::CreateWholesaleRequestDecideRequest>
+}
+
+/// struct for passing parameters to the method [`create_wholesale_tier_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWholesaleTierBulkParams {
+    pub create_wholesale_tier_bulk_request: Option<crate::models::CreateWholesaleTierBulkRequest>
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_buyer_term`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleBuyerTermParams {
+    pub buyer_user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_catalog`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleCatalogParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_catalog_access`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleCatalogAccessParams {
+    pub id: String,
+    pub grant_id: String
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_catalog_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleCatalogItemParams {
+    pub id: String,
+    pub platform_listing_id: String
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_group`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleGroupParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_wholesale_group_member`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWholesaleGroupMemberParams {
+    pub id: String,
+    pub buyer_user_id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_catalog_line_sheet`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleCatalogLineSheetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_catalog_share`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleCatalogShareParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleDropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_invoice`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleInvoiceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_reserve`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleReserveParams {
+    pub inventory_item_id: String
+}
+
+/// struct for passing parameters to the method [`get_wholesale_term_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWholesaleTermPreviewParams {
+    pub catalog_id: Option<String>,
+    pub platform_listing_id: Option<String>,
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_wholesale_catalog_items`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWholesaleCatalogItemsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_wholesale_drops`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWholesaleDropsParams {
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_wholesale_invoices`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWholesaleInvoicesParams {
+    pub status: Option<String>,
+    pub buyer_user_id: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_wholesale_quotes`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWholesaleQuotesParams {
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_buyer_term`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleBuyerTermParams {
+    pub buyer_user_id: String,
+    pub update_wholesale_buyer_term_request: Option<crate::models::UpdateWholesaleBuyerTermRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_catalog`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleCatalogParams {
+    pub id: String,
+    pub update_wholesale_catalog_request: Option<crate::models::UpdateWholesaleCatalogRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_catalog_item`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleCatalogItemParams {
+    pub id: String,
+    pub update_wholesale_catalog_item_request: Option<crate::models::UpdateWholesaleCatalogItemRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_catalog_item_by_platform_listing_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleCatalogItemByPlatformListingIdParams {
+    pub id: String,
+    pub platform_listing_id: String,
+    pub update_wholesale_catalog_item_by_platform_listing_id_request: Option<crate::models::UpdateWholesaleCatalogItemByPlatformListingIdRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_catalog_item_order`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleCatalogItemOrderParams {
+    pub id: String,
+    pub create_sponsored_ad_boost_remove_request: Option<crate::models::CreateSponsoredAdBoostRemoveRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleDropParams {
+    pub id: String,
+    pub update_wholesale_drop_request: Option<crate::models::UpdateWholesaleDropRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_group`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleGroupParams {
+    pub id: String,
+    pub update_wholesale_group_request: Option<crate::models::UpdateWholesaleGroupRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_listing_tier`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleListingTierParams {
+    pub platform_listing_id: String,
+    pub update_wholesale_listing_tier_request: Option<crate::models::UpdateWholesaleListingTierRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleProfileParams {
+    pub update_wholesale_profile_request: Option<crate::models::UpdateWholesaleProfileRequest>
+}
+
+/// struct for passing parameters to the method [`update_wholesale_reserve`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWholesaleReserveParams {
+    pub inventory_item_id: String,
+    pub update_wholesale_reserve_request: Option<crate::models::UpdateWholesaleReserveRequest>
+}
 
 
 /// struct for typed errors of method [`create_wholesale_buyer_invite`]
@@ -45,6 +360,19 @@ pub enum CreateWholesaleBuyerRemoveError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateWholesaleCatalogError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_wholesale_catalog_access_resend`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateWholesaleCatalogAccessResendError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -292,6 +620,19 @@ pub enum DeleteWholesaleBuyerTermError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteWholesaleCatalogError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_wholesale_catalog_access`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteWholesaleCatalogAccessError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -744,8 +1085,12 @@ pub enum UpdateWholesaleReserveError {
 }
 
 
-pub async fn create_wholesale_buyer_invite(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleBuyerInviteResponse, Error<CreateWholesaleBuyerInviteError>> {
+pub async fn create_wholesale_buyer_invite(configuration: &configuration::Configuration, params: CreateWholesaleBuyerInviteParams) -> Result<crate::models::CreateWholesaleBuyerInviteResponse, Error<CreateWholesaleBuyerInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_buyer_invite_request = params.create_wholesale_buyer_invite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -758,6 +1103,7 @@ pub async fn create_wholesale_buyer_invite(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_buyer_invite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -774,8 +1120,12 @@ pub async fn create_wholesale_buyer_invite(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_buyer_remove(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleBuyerRemoveResponse, Error<CreateWholesaleBuyerRemoveError>> {
+pub async fn create_wholesale_buyer_remove(configuration: &configuration::Configuration, params: CreateWholesaleBuyerRemoveParams) -> Result<crate::models::CreateWholesaleBuyerRemoveResponse, Error<CreateWholesaleBuyerRemoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_buyer_remove_request = params.create_wholesale_buyer_remove_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -788,6 +1138,7 @@ pub async fn create_wholesale_buyer_remove(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_buyer_remove_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -804,8 +1155,12 @@ pub async fn create_wholesale_buyer_remove(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_catalog(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleCatalogResponse, Error<CreateWholesaleCatalogError>> {
+pub async fn create_wholesale_catalog(configuration: &configuration::Configuration, params: CreateWholesaleCatalogParams) -> Result<crate::models::CreateWholesaleCatalogResponse, Error<CreateWholesaleCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_catalog_request = params.create_wholesale_catalog_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -818,6 +1173,7 @@ pub async fn create_wholesale_catalog(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_catalog_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -834,8 +1190,48 @@ pub async fn create_wholesale_catalog(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_wholesale_catalog_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleCatalogItemResponse, Error<CreateWholesaleCatalogItemError>> {
+pub async fn create_wholesale_catalog_access_resend(configuration: &configuration::Configuration, params: CreateWholesaleCatalogAccessResendParams) -> Result<crate::models::CreateWholesaleCatalogAccessResendResponse, Error<CreateWholesaleCatalogAccessResendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let grant_id = params.grant_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/wholesale/catalogs/{id}/access/{grantId}/resend", local_var_configuration.base_path, id=crate::apis::urlencode(id), grantId=crate::apis::urlencode(grant_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateWholesaleCatalogAccessResendError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_wholesale_catalog_item(configuration: &configuration::Configuration, params: CreateWholesaleCatalogItemParams) -> Result<crate::models::CreateWholesaleCatalogItemResponse, Error<CreateWholesaleCatalogItemError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_catalog_item_request = params.create_wholesale_catalog_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -848,6 +1244,7 @@ pub async fn create_wholesale_catalog_item(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_catalog_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -864,8 +1261,12 @@ pub async fn create_wholesale_catalog_item(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_drop(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleDropResponse, Error<CreateWholesaleDropError>> {
+pub async fn create_wholesale_drop(configuration: &configuration::Configuration, params: CreateWholesaleDropParams) -> Result<crate::models::CreateWholesaleDropResponse, Error<CreateWholesaleDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_drop_request = params.create_wholesale_drop_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -878,6 +1279,7 @@ pub async fn create_wholesale_drop(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_drop_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -894,8 +1296,12 @@ pub async fn create_wholesale_drop(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_wholesale_drop_release(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleDropReleaseResponse, Error<CreateWholesaleDropReleaseError>> {
+pub async fn create_wholesale_drop_release(configuration: &configuration::Configuration, params: CreateWholesaleDropReleaseParams) -> Result<crate::models::CreateWholesaleDropReleaseResponse, Error<CreateWholesaleDropReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -924,8 +1330,13 @@ pub async fn create_wholesale_drop_release(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_freight_request_answer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleFreightRequestAnswerResponse, Error<CreateWholesaleFreightRequestAnswerError>> {
+pub async fn create_wholesale_freight_request_answer(configuration: &configuration::Configuration, params: CreateWholesaleFreightRequestAnswerParams) -> Result<crate::models::CreateWholesaleFreightRequestAnswerResponse, Error<CreateWholesaleFreightRequestAnswerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_freight_request_answer_request = params.create_wholesale_freight_request_answer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -938,6 +1349,7 @@ pub async fn create_wholesale_freight_request_answer(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_freight_request_answer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -954,8 +1366,12 @@ pub async fn create_wholesale_freight_request_answer(configuration: &configurati
     }
 }
 
-pub async fn create_wholesale_group(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleGroupResponse, Error<CreateWholesaleGroupError>> {
+pub async fn create_wholesale_group(configuration: &configuration::Configuration, params: CreateWholesaleGroupParams) -> Result<crate::models::CreateWholesaleGroupResponse, Error<CreateWholesaleGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_group_request = params.create_wholesale_group_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -968,6 +1384,7 @@ pub async fn create_wholesale_group(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_group_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -984,8 +1401,13 @@ pub async fn create_wholesale_group(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_wholesale_group_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleGroupMemberResponse, Error<CreateWholesaleGroupMemberError>> {
+pub async fn create_wholesale_group_member(configuration: &configuration::Configuration, params: CreateWholesaleGroupMemberParams) -> Result<crate::models::CreateWholesaleGroupMemberResponse, Error<CreateWholesaleGroupMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_buyer_remove_request = params.create_wholesale_buyer_remove_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -998,6 +1420,7 @@ pub async fn create_wholesale_group_member(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_buyer_remove_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1014,8 +1437,13 @@ pub async fn create_wholesale_group_member(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_invoice_credit_note(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleInvoiceCreditNoteResponse, Error<CreateWholesaleInvoiceCreditNoteError>> {
+pub async fn create_wholesale_invoice_credit_note(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceCreditNoteParams) -> Result<crate::models::CreateWholesaleInvoiceCreditNoteResponse, Error<CreateWholesaleInvoiceCreditNoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_invoice_credit_note_request = params.create_wholesale_invoice_credit_note_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1028,6 +1456,7 @@ pub async fn create_wholesale_invoice_credit_note(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_invoice_credit_note_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1044,8 +1473,12 @@ pub async fn create_wholesale_invoice_credit_note(configuration: &configuration:
     }
 }
 
-pub async fn create_wholesale_invoice_late_fee(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceLateFeeError>> {
+pub async fn create_wholesale_invoice_late_fee(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceLateFeeParams) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceLateFeeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1074,8 +1507,13 @@ pub async fn create_wholesale_invoice_late_fee(configuration: &configuration::Co
     }
 }
 
-pub async fn create_wholesale_invoice_mark_paid(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceMarkPaidError>> {
+pub async fn create_wholesale_invoice_mark_paid(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceMarkPaidParams) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceMarkPaidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_invoice_mark_paid_request = params.create_wholesale_invoice_mark_paid_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1088,6 +1526,7 @@ pub async fn create_wholesale_invoice_mark_paid(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_invoice_mark_paid_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1104,8 +1543,12 @@ pub async fn create_wholesale_invoice_mark_paid(configuration: &configuration::C
     }
 }
 
-pub async fn create_wholesale_invoice_send(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleInvoiceSendResponse, Error<CreateWholesaleInvoiceSendError>> {
+pub async fn create_wholesale_invoice_send(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceSendParams) -> Result<crate::models::CreateWholesaleInvoiceSendResponse, Error<CreateWholesaleInvoiceSendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1134,8 +1577,12 @@ pub async fn create_wholesale_invoice_send(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_invoice_void(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceVoidError>> {
+pub async fn create_wholesale_invoice_void(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceVoidParams) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceVoidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1164,8 +1611,13 @@ pub async fn create_wholesale_invoice_void(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_invoice_write_off(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceWriteOffError>> {
+pub async fn create_wholesale_invoice_write_off(configuration: &configuration::Configuration, params: CreateWholesaleInvoiceWriteOffParams) -> Result<crate::models::WholesaleInvoiceResponse, Error<CreateWholesaleInvoiceWriteOffError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let note_request = params.note_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1178,6 +1630,7 @@ pub async fn create_wholesale_invoice_write_off(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&note_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1194,8 +1647,12 @@ pub async fn create_wholesale_invoice_write_off(configuration: &configuration::C
     }
 }
 
-pub async fn create_wholesale_profile_ships_from_validate(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleProfileShipsFromValidateResponse, Error<CreateWholesaleProfileShipsFromValidateError>> {
+pub async fn create_wholesale_profile_ships_from_validate(configuration: &configuration::Configuration, params: CreateWholesaleProfileShipsFromValidateParams) -> Result<crate::models::CreateWholesaleProfileShipsFromValidateResponse, Error<CreateWholesaleProfileShipsFromValidateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_profile_ships_from_validate_request = params.create_wholesale_profile_ships_from_validate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1208,6 +1665,7 @@ pub async fn create_wholesale_profile_ships_from_validate(configuration: &config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_profile_ships_from_validate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1224,8 +1682,13 @@ pub async fn create_wholesale_profile_ships_from_validate(configuration: &config
     }
 }
 
-pub async fn create_wholesale_quote_answer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleQuoteResponse, Error<CreateWholesaleQuoteAnswerError>> {
+pub async fn create_wholesale_quote_answer(configuration: &configuration::Configuration, params: CreateWholesaleQuoteAnswerParams) -> Result<crate::models::WholesaleQuoteResponse, Error<CreateWholesaleQuoteAnswerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_quote_answer_request = params.create_wholesale_quote_answer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1238,6 +1701,7 @@ pub async fn create_wholesale_quote_answer(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_quote_answer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1254,8 +1718,13 @@ pub async fn create_wholesale_quote_answer(configuration: &configuration::Config
     }
 }
 
-pub async fn create_wholesale_quote_decline(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleQuoteResponse, Error<CreateWholesaleQuoteDeclineError>> {
+pub async fn create_wholesale_quote_decline(configuration: &configuration::Configuration, params: CreateWholesaleQuoteDeclineParams) -> Result<crate::models::WholesaleQuoteResponse, Error<CreateWholesaleQuoteDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let reason_request2 = params.reason_request2;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1268,6 +1737,7 @@ pub async fn create_wholesale_quote_decline(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request2);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1284,8 +1754,13 @@ pub async fn create_wholesale_quote_decline(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_wholesale_request_decide(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleRequestDecideResponse, Error<CreateWholesaleRequestDecideError>> {
+pub async fn create_wholesale_request_decide(configuration: &configuration::Configuration, params: CreateWholesaleRequestDecideParams) -> Result<crate::models::CreateWholesaleRequestDecideResponse, Error<CreateWholesaleRequestDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_wholesale_request_decide_request = params.create_wholesale_request_decide_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1298,6 +1773,7 @@ pub async fn create_wholesale_request_decide(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_request_decide_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1314,8 +1790,12 @@ pub async fn create_wholesale_request_decide(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_wholesale_tier_bulk(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWholesaleTierBulkResponse, Error<CreateWholesaleTierBulkError>> {
+pub async fn create_wholesale_tier_bulk(configuration: &configuration::Configuration, params: CreateWholesaleTierBulkParams) -> Result<crate::models::CreateWholesaleTierBulkResponse, Error<CreateWholesaleTierBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_wholesale_tier_bulk_request = params.create_wholesale_tier_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1328,6 +1808,7 @@ pub async fn create_wholesale_tier_bulk(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_wholesale_tier_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1344,8 +1825,12 @@ pub async fn create_wholesale_tier_bulk(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_wholesale_buyer_term(configuration: &configuration::Configuration, buyer_user_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteWholesaleBuyerTermError>> {
+pub async fn delete_wholesale_buyer_term(configuration: &configuration::Configuration, params: DeleteWholesaleBuyerTermParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteWholesaleBuyerTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let buyer_user_id = params.buyer_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1374,8 +1859,12 @@ pub async fn delete_wholesale_buyer_term(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_wholesale_catalog(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteWholesaleCatalogError>> {
+pub async fn delete_wholesale_catalog(configuration: &configuration::Configuration, params: DeleteWholesaleCatalogParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteWholesaleCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1404,8 +1893,48 @@ pub async fn delete_wholesale_catalog(configuration: &configuration::Configurati
     }
 }
 
-pub async fn delete_wholesale_catalog_item(configuration: &configuration::Configuration, id: &str, platform_listing_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteWholesaleCatalogItemError>> {
+pub async fn delete_wholesale_catalog_access(configuration: &configuration::Configuration, params: DeleteWholesaleCatalogAccessParams) -> Result<crate::models::DeleteWholesaleCatalogAccessResponse, Error<DeleteWholesaleCatalogAccessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let grant_id = params.grant_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/wholesale/catalogs/{id}/access/{grantId}", local_var_configuration.base_path, id=crate::apis::urlencode(id), grantId=crate::apis::urlencode(grant_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteWholesaleCatalogAccessError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_wholesale_catalog_item(configuration: &configuration::Configuration, params: DeleteWholesaleCatalogItemParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteWholesaleCatalogItemError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform_listing_id = params.platform_listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1434,8 +1963,12 @@ pub async fn delete_wholesale_catalog_item(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_wholesale_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteWholesaleGroupError>> {
+pub async fn delete_wholesale_group(configuration: &configuration::Configuration, params: DeleteWholesaleGroupParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteWholesaleGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1464,8 +1997,13 @@ pub async fn delete_wholesale_group(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_wholesale_group_member(configuration: &configuration::Configuration, id: &str, buyer_user_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteWholesaleGroupMemberError>> {
+pub async fn delete_wholesale_group_member(configuration: &configuration::Configuration, params: DeleteWholesaleGroupMemberParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteWholesaleGroupMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let buyer_user_id = params.buyer_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1494,8 +2032,12 @@ pub async fn delete_wholesale_group_member(configuration: &configuration::Config
     }
 }
 
-pub async fn get_wholesale_catalog_line_sheet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWholesaleCatalogLineSheetResponse, Error<GetWholesaleCatalogLineSheetError>> {
+pub async fn get_wholesale_catalog_line_sheet(configuration: &configuration::Configuration, params: GetWholesaleCatalogLineSheetParams) -> Result<crate::models::GetWholesaleCatalogLineSheetResponse, Error<GetWholesaleCatalogLineSheetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1524,8 +2066,12 @@ pub async fn get_wholesale_catalog_line_sheet(configuration: &configuration::Con
     }
 }
 
-pub async fn get_wholesale_catalog_share(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWholesaleCatalogShareResponse, Error<GetWholesaleCatalogShareError>> {
+pub async fn get_wholesale_catalog_share(configuration: &configuration::Configuration, params: GetWholesaleCatalogShareParams) -> Result<crate::models::GetWholesaleCatalogShareResponse, Error<GetWholesaleCatalogShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1554,8 +2100,11 @@ pub async fn get_wholesale_catalog_share(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_wholesale_category(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWholesaleCategoryResponse, Error<GetWholesaleCategoryError>> {
+pub async fn get_wholesale_category(configuration: &configuration::Configuration) -> Result<crate::models::GetWholesaleCategoryResponse, Error<GetWholesaleCategoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1584,8 +2133,12 @@ pub async fn get_wholesale_category(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_wholesale_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWholesaleDropResponse, Error<GetWholesaleDropError>> {
+pub async fn get_wholesale_drop(configuration: &configuration::Configuration, params: GetWholesaleDropParams) -> Result<crate::models::GetWholesaleDropResponse, Error<GetWholesaleDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1614,8 +2167,12 @@ pub async fn get_wholesale_drop(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_wholesale_invoice(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleInvoiceResponse, Error<GetWholesaleInvoiceError>> {
+pub async fn get_wholesale_invoice(configuration: &configuration::Configuration, params: GetWholesaleInvoiceParams) -> Result<crate::models::WholesaleInvoiceResponse, Error<GetWholesaleInvoiceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1644,8 +2201,11 @@ pub async fn get_wholesale_invoice(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_wholesale_overview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWholesaleOverviewResponse, Error<GetWholesaleOverviewError>> {
+pub async fn get_wholesale_overview(configuration: &configuration::Configuration) -> Result<crate::models::GetWholesaleOverviewResponse, Error<GetWholesaleOverviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1674,8 +2234,11 @@ pub async fn get_wholesale_overview(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_wholesale_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWholesaleProfileResponse, Error<GetWholesaleProfileError>> {
+pub async fn get_wholesale_profile(configuration: &configuration::Configuration) -> Result<crate::models::GetWholesaleProfileResponse, Error<GetWholesaleProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1704,8 +2267,12 @@ pub async fn get_wholesale_profile(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_wholesale_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WholesaleQuoteResponse, Error<GetWholesaleQuoteError>> {
+pub async fn get_wholesale_quote(configuration: &configuration::Configuration, params: GetWholesaleQuoteParams) -> Result<crate::models::WholesaleQuoteResponse, Error<GetWholesaleQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1734,8 +2301,12 @@ pub async fn get_wholesale_quote(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_wholesale_reserve(configuration: &configuration::Configuration, inventory_item_id: &str) -> Result<crate::models::GetWholesaleReserveResponse, Error<GetWholesaleReserveError>> {
+pub async fn get_wholesale_reserve(configuration: &configuration::Configuration, params: GetWholesaleReserveParams) -> Result<crate::models::GetWholesaleReserveResponse, Error<GetWholesaleReserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1764,14 +2335,29 @@ pub async fn get_wholesale_reserve(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_wholesale_term_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWholesaleTermPreviewResponse, Error<GetWholesaleTermPreviewError>> {
+pub async fn get_wholesale_term_preview(configuration: &configuration::Configuration, params: GetWholesaleTermPreviewParams) -> Result<crate::models::GetWholesaleTermPreviewResponse, Error<GetWholesaleTermPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let catalog_id = params.catalog_id;
+    let platform_listing_id = params.platform_listing_id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/wholesale/terms/preview", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = catalog_id {
+        local_var_req_builder = local_var_req_builder.query(&[("catalogId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform_listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("platformListingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = storefront_id {
+        local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1794,8 +2380,11 @@ pub async fn get_wholesale_term_preview(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_wholesale_buyers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleBuyersResponse, Error<ListWholesaleBuyersError>> {
+pub async fn list_wholesale_buyers(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleBuyersResponse, Error<ListWholesaleBuyersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1824,8 +2413,12 @@ pub async fn list_wholesale_buyers(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_wholesale_catalog_items(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWholesaleCatalogItemsResponse, Error<ListWholesaleCatalogItemsError>> {
+pub async fn list_wholesale_catalog_items(configuration: &configuration::Configuration, params: ListWholesaleCatalogItemsParams) -> Result<crate::models::ListWholesaleCatalogItemsResponse, Error<ListWholesaleCatalogItemsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1854,8 +2447,11 @@ pub async fn list_wholesale_catalog_items(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_wholesale_catalogs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleCatalogsResponse, Error<ListWholesaleCatalogsError>> {
+pub async fn list_wholesale_catalogs(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleCatalogsResponse, Error<ListWholesaleCatalogsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1884,14 +2480,21 @@ pub async fn list_wholesale_catalogs(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_wholesale_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleDropsResponse, Error<ListWholesaleDropsError>> {
+pub async fn list_wholesale_drops(configuration: &configuration::Configuration, params: ListWholesaleDropsParams) -> Result<crate::models::ListWholesaleDropsResponse, Error<ListWholesaleDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/wholesale/drops", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1914,8 +2517,11 @@ pub async fn list_wholesale_drops(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_wholesale_freight_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleFreightRequestsResponse, Error<ListWholesaleFreightRequestsError>> {
+pub async fn list_wholesale_freight_requests(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleFreightRequestsResponse, Error<ListWholesaleFreightRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1944,8 +2550,11 @@ pub async fn list_wholesale_freight_requests(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_wholesale_groups(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleGroupsResponse, Error<ListWholesaleGroupsError>> {
+pub async fn list_wholesale_groups(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleGroupsResponse, Error<ListWholesaleGroupsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1974,14 +2583,29 @@ pub async fn list_wholesale_groups(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_wholesale_invoices(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleInvoicesResponse, Error<ListWholesaleInvoicesError>> {
+pub async fn list_wholesale_invoices(configuration: &configuration::Configuration, params: ListWholesaleInvoicesParams) -> Result<crate::models::ListWholesaleInvoicesResponse, Error<ListWholesaleInvoicesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let buyer_user_id = params.buyer_user_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/wholesale/invoices", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = buyer_user_id {
+        local_var_req_builder = local_var_req_builder.query(&[("buyerUserId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -2004,8 +2628,11 @@ pub async fn list_wholesale_invoices(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_wholesale_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleOrdersResponse, Error<ListWholesaleOrdersError>> {
+pub async fn list_wholesale_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleOrdersResponse, Error<ListWholesaleOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2034,14 +2661,21 @@ pub async fn list_wholesale_orders(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_wholesale_quotes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleQuotesResponse, Error<ListWholesaleQuotesError>> {
+pub async fn list_wholesale_quotes(configuration: &configuration::Configuration, params: ListWholesaleQuotesParams) -> Result<crate::models::ListWholesaleQuotesResponse, Error<ListWholesaleQuotesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/wholesale/quotes", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -2064,8 +2698,11 @@ pub async fn list_wholesale_quotes(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_wholesale_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleRequestsResponse, Error<ListWholesaleRequestsError>> {
+pub async fn list_wholesale_requests(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleRequestsResponse, Error<ListWholesaleRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2094,8 +2731,11 @@ pub async fn list_wholesale_requests(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_wholesale_setup_steps(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWholesaleSetupStepsResponse, Error<ListWholesaleSetupStepsError>> {
+pub async fn list_wholesale_setup_steps(configuration: &configuration::Configuration) -> Result<crate::models::ListWholesaleSetupStepsResponse, Error<ListWholesaleSetupStepsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2124,8 +2764,13 @@ pub async fn list_wholesale_setup_steps(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_wholesale_buyer_term(configuration: &configuration::Configuration, buyer_user_id: &str) -> Result<crate::models::UpdateWholesaleBuyerTermResponse, Error<UpdateWholesaleBuyerTermError>> {
+pub async fn update_wholesale_buyer_term(configuration: &configuration::Configuration, params: UpdateWholesaleBuyerTermParams) -> Result<crate::models::UpdateWholesaleBuyerTermResponse, Error<UpdateWholesaleBuyerTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let buyer_user_id = params.buyer_user_id;
+    let update_wholesale_buyer_term_request = params.update_wholesale_buyer_term_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2138,6 +2783,7 @@ pub async fn update_wholesale_buyer_term(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_buyer_term_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2154,8 +2800,13 @@ pub async fn update_wholesale_buyer_term(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_wholesale_catalog(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleCatalogResponse, Error<UpdateWholesaleCatalogError>> {
+pub async fn update_wholesale_catalog(configuration: &configuration::Configuration, params: UpdateWholesaleCatalogParams) -> Result<crate::models::CreateWholesaleCatalogResponse, Error<UpdateWholesaleCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_wholesale_catalog_request = params.update_wholesale_catalog_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2168,6 +2819,7 @@ pub async fn update_wholesale_catalog(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_catalog_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2184,8 +2836,13 @@ pub async fn update_wholesale_catalog(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_wholesale_catalog_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWholesaleCatalogItemResponse, Error<UpdateWholesaleCatalogItemError>> {
+pub async fn update_wholesale_catalog_item(configuration: &configuration::Configuration, params: UpdateWholesaleCatalogItemParams) -> Result<crate::models::UpdateWholesaleCatalogItemResponse, Error<UpdateWholesaleCatalogItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_wholesale_catalog_item_request = params.update_wholesale_catalog_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2198,6 +2855,7 @@ pub async fn update_wholesale_catalog_item(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_catalog_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2214,8 +2872,14 @@ pub async fn update_wholesale_catalog_item(configuration: &configuration::Config
     }
 }
 
-pub async fn update_wholesale_catalog_item_by_platform_listing_id(configuration: &configuration::Configuration, id: &str, platform_listing_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<UpdateWholesaleCatalogItemByPlatformListingIdError>> {
+pub async fn update_wholesale_catalog_item_by_platform_listing_id(configuration: &configuration::Configuration, params: UpdateWholesaleCatalogItemByPlatformListingIdParams) -> Result<crate::models::DeleteLiveClipResponse, Error<UpdateWholesaleCatalogItemByPlatformListingIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform_listing_id = params.platform_listing_id;
+    let update_wholesale_catalog_item_by_platform_listing_id_request = params.update_wholesale_catalog_item_by_platform_listing_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2228,6 +2892,7 @@ pub async fn update_wholesale_catalog_item_by_platform_listing_id(configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_catalog_item_by_platform_listing_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2244,8 +2909,13 @@ pub async fn update_wholesale_catalog_item_by_platform_listing_id(configuration:
     }
 }
 
-pub async fn update_wholesale_catalog_item_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWholesaleCatalogItemsResponse, Error<UpdateWholesaleCatalogItemOrderError>> {
+pub async fn update_wholesale_catalog_item_order(configuration: &configuration::Configuration, params: UpdateWholesaleCatalogItemOrderParams) -> Result<crate::models::ListWholesaleCatalogItemsResponse, Error<UpdateWholesaleCatalogItemOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_sponsored_ad_boost_remove_request = params.create_sponsored_ad_boost_remove_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2258,6 +2928,7 @@ pub async fn update_wholesale_catalog_item_order(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sponsored_ad_boost_remove_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2274,8 +2945,13 @@ pub async fn update_wholesale_catalog_item_order(configuration: &configuration::
     }
 }
 
-pub async fn update_wholesale_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleDropResponse, Error<UpdateWholesaleDropError>> {
+pub async fn update_wholesale_drop(configuration: &configuration::Configuration, params: UpdateWholesaleDropParams) -> Result<crate::models::CreateWholesaleDropResponse, Error<UpdateWholesaleDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_wholesale_drop_request = params.update_wholesale_drop_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2288,6 +2964,7 @@ pub async fn update_wholesale_drop(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_drop_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2304,8 +2981,13 @@ pub async fn update_wholesale_drop(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_wholesale_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWholesaleGroupResponse, Error<UpdateWholesaleGroupError>> {
+pub async fn update_wholesale_group(configuration: &configuration::Configuration, params: UpdateWholesaleGroupParams) -> Result<crate::models::CreateWholesaleGroupResponse, Error<UpdateWholesaleGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_wholesale_group_request = params.update_wholesale_group_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2318,6 +3000,7 @@ pub async fn update_wholesale_group(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_group_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2334,8 +3017,13 @@ pub async fn update_wholesale_group(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_wholesale_listing_tier(configuration: &configuration::Configuration, platform_listing_id: &str) -> Result<crate::models::UpdateWholesaleListingTierResponse, Error<UpdateWholesaleListingTierError>> {
+pub async fn update_wholesale_listing_tier(configuration: &configuration::Configuration, params: UpdateWholesaleListingTierParams) -> Result<crate::models::UpdateWholesaleListingTierResponse, Error<UpdateWholesaleListingTierError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform_listing_id = params.platform_listing_id;
+    let update_wholesale_listing_tier_request = params.update_wholesale_listing_tier_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2348,6 +3036,7 @@ pub async fn update_wholesale_listing_tier(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_listing_tier_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2364,8 +3053,12 @@ pub async fn update_wholesale_listing_tier(configuration: &configuration::Config
     }
 }
 
-pub async fn update_wholesale_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWholesaleProfileResponse, Error<UpdateWholesaleProfileError>> {
+pub async fn update_wholesale_profile(configuration: &configuration::Configuration, params: UpdateWholesaleProfileParams) -> Result<crate::models::UpdateWholesaleProfileResponse, Error<UpdateWholesaleProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_wholesale_profile_request = params.update_wholesale_profile_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2378,6 +3071,7 @@ pub async fn update_wholesale_profile(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_profile_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2394,8 +3088,13 @@ pub async fn update_wholesale_profile(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_wholesale_reserve(configuration: &configuration::Configuration, inventory_item_id: &str) -> Result<crate::models::GetWholesaleReserveResponse, Error<UpdateWholesaleReserveError>> {
+pub async fn update_wholesale_reserve(configuration: &configuration::Configuration, params: UpdateWholesaleReserveParams) -> Result<crate::models::GetWholesaleReserveResponse, Error<UpdateWholesaleReserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+    let update_wholesale_reserve_request = params.update_wholesale_reserve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2408,6 +3107,7 @@ pub async fn update_wholesale_reserve(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_wholesale_reserve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

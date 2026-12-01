@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,97 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`delete_channel_account_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteChannelAccountSettingParams {
+    pub account_id: String
+}
+
+/// struct for passing parameters to the method [`delete_channel_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteChannelInventoryParams {
+    pub platform: String,
+    pub slot: i32
+}
+
+/// struct for passing parameters to the method [`get_channel_account_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetChannelAccountSettingParams {
+    pub account_id: String
+}
+
+/// struct for passing parameters to the method [`get_channel_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct GetChannelInventoryParams {
+    pub platform: String,
+    pub slot: i32
+}
+
+/// struct for passing parameters to the method [`update_channel_account_default`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateChannelAccountDefaultParams {
+    pub update_channel_account_default_request: crate::models::UpdateChannelAccountDefaultRequest
+}
+
+/// struct for passing parameters to the method [`update_channel_account_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateChannelAccountSettingParams {
+    pub account_id: String,
+    pub update_channel_inventory_request: crate::models::UpdateChannelInventoryRequest
+}
+
+/// struct for passing parameters to the method [`update_channel_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateChannelInventoryParams {
+    pub platform: String,
+    pub slot: i32,
+    pub update_channel_inventory_request: crate::models::UpdateChannelInventoryRequest
+}
+
+
+/// struct for typed errors of method [`delete_channel_account_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteChannelAccountSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`delete_channel_inventory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteChannelInventoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_channel_account_default`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetChannelAccountDefaultError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_channel_account_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetChannelAccountSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -41,10 +127,49 @@ pub enum GetChannelInventoryError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_channel_accounts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListChannelAccountsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_channel_inventory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListChannelInventoryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_channel_account_default`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateChannelAccountDefaultError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_channel_account_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateChannelAccountSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -68,8 +193,47 @@ pub enum UpdateChannelInventoryError {
 }
 
 
-pub async fn delete_channel_inventory(configuration: &configuration::Configuration, platform: &str, slot: i32) -> Result<crate::models::ListChannelInventoryItem, Error<DeleteChannelInventoryError>> {
+pub async fn delete_channel_account_setting(configuration: &configuration::Configuration, params: DeleteChannelAccountSettingParams) -> Result<crate::models::ListChannelAccountsItem, Error<DeleteChannelAccountSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/{accountId}/settings", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteChannelAccountSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_channel_inventory(configuration: &configuration::Configuration, params: DeleteChannelInventoryParams) -> Result<crate::models::ListChannelAccountsItem, Error<DeleteChannelInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let slot = params.slot;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -98,8 +262,80 @@ pub async fn delete_channel_inventory(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_channel_inventory(configuration: &configuration::Configuration, platform: &str, slot: i32) -> Result<crate::models::ListChannelInventoryItem, Error<GetChannelInventoryError>> {
+pub async fn get_channel_account_default(configuration: &configuration::Configuration) -> Result<crate::models::GetChannelAccountDefaultResponse, Error<GetChannelAccountDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/defaults", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetChannelAccountDefaultError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_channel_account_setting(configuration: &configuration::Configuration, params: GetChannelAccountSettingParams) -> Result<crate::models::ListChannelAccountsItem, Error<GetChannelAccountSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/{accountId}/settings", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetChannelAccountSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_channel_inventory(configuration: &configuration::Configuration, params: GetChannelInventoryParams) -> Result<crate::models::ListChannelAccountsItem, Error<GetChannelInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let slot = params.slot;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -128,8 +364,44 @@ pub async fn get_channel_inventory(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_channel_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::ListChannelInventoryResponse, Error<ListChannelInventoryError>> {
+pub async fn list_channel_accounts(configuration: &configuration::Configuration) -> Result<crate::models::ListChannelAccountsResponse, Error<ListChannelAccountsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListChannelAccountsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_channel_inventory(configuration: &configuration::Configuration) -> Result<crate::models::ListChannelAccountsResponse, Error<ListChannelInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -158,8 +430,85 @@ pub async fn list_channel_inventory(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_channel_inventory(configuration: &configuration::Configuration, platform: &str, slot: i32) -> Result<crate::models::ListChannelInventoryItem, Error<UpdateChannelInventoryError>> {
+pub async fn update_channel_account_default(configuration: &configuration::Configuration, params: UpdateChannelAccountDefaultParams) -> Result<crate::models::GetChannelAccountDefaultResponse, Error<UpdateChannelAccountDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_channel_account_default_request = params.update_channel_account_default_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/defaults", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_channel_account_default_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateChannelAccountDefaultError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_channel_account_setting(configuration: &configuration::Configuration, params: UpdateChannelAccountSettingParams) -> Result<crate::models::ListChannelAccountsItem, Error<UpdateChannelAccountSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let account_id = params.account_id;
+    let update_channel_inventory_request = params.update_channel_inventory_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/channel-accounts/{accountId}/settings", local_var_configuration.base_path, accountId=crate::apis::urlencode(account_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_channel_inventory_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateChannelAccountSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_channel_inventory(configuration: &configuration::Configuration, params: UpdateChannelInventoryParams) -> Result<crate::models::ListChannelAccountsItem, Error<UpdateChannelInventoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let slot = params.slot;
+    let update_channel_inventory_request = params.update_channel_inventory_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -172,6 +521,7 @@ pub async fn update_channel_inventory(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_channel_inventory_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

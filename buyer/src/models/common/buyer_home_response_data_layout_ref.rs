@@ -31,14 +31,14 @@ impl BuyerHomeResponseDataLayoutRef {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Kind {
-    #[serde(rename = "inventory")]
-    Inventory,
     #[serde(rename = "vault")]
     Vault,
-    #[serde(rename = "portal")]
-    Portal,
     #[serde(rename = "token")]
     Token,
+    #[serde(rename = "inventory")]
+    Inventory,
+    #[serde(rename = "portal")]
+    Portal,
     #[serde(rename = "purchase")]
     Purchase,
     #[serde(rename = "nft")]
@@ -49,7 +49,7 @@ pub enum Kind {
 
 impl Default for Kind {
     fn default() -> Kind {
-        Self::Inventory
+        Self::Vault
     }
 }
 

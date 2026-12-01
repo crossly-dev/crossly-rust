@@ -11,12 +11,15 @@ Method | HTTP request | Description
 
 ## create_sale_bulk_delete
 
-> crate::models::CreateSaleBulkDeleteResponse create_sale_bulk_delete()
+> crate::models::CreateSaleBulkDeleteResponse create_sale_bulk_delete(create_sale_bulk_delete_request)
 Bulk soft-delete sales rows.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest** |  | [required] |
 
 ### Return type
 
@@ -28,7 +31,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -36,12 +39,16 @@ This endpoint does not need any parameter.
 
 ## list_sales
 
-> crate::models::ListSalesResponse list_sales()
+> crate::models::ListSalesResponse list_sales(page, limit)
 List sales (each unique sale event).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**page** | Option<**i32**> |  |  |[default to 1]
+**limit** | Option<**i32**> |  |  |[default to 25]
 
 ### Return type
 

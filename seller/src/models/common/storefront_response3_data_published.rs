@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,8 @@ pub struct StorefrontResponse3DataPublished {
     pub popup: Box<crate::models::StorefrontResponse3DataDraftPopup>,
     #[serde(rename = "seo")]
     pub seo: Box<crate::models::StorefrontResponse3DataDraftSeo>,
+    #[serde(rename = "tracking")]
+    pub tracking: Box<crate::models::StorefrontResponse3DataDraftTracking>,
     #[serde(rename = "pages")]
     pub pages: Vec<crate::models::StorefrontResponse3DataDraftPages>,
     #[serde(rename = "templates")]
@@ -34,7 +36,7 @@ pub struct StorefrontResponse3DataPublished {
 }
 
 impl StorefrontResponse3DataPublished {
-    pub fn new(version: f32, theme: crate::models::StorefrontResponse3DataDraftTheme, header: crate::models::StorefrontResponse3DataDraftHeader, announcement: crate::models::StorefrontResponse3DataDraftAnnouncement, footer: crate::models::StorefrontResponse3DataDraftFooter, popup: crate::models::StorefrontResponse3DataDraftPopup, seo: crate::models::StorefrontResponse3DataDraftSeo, pages: Vec<crate::models::StorefrontResponse3DataDraftPages>, templates: crate::models::StorefrontResponse3DataDraftTemplates) -> StorefrontResponse3DataPublished {
+    pub fn new(version: f32, theme: crate::models::StorefrontResponse3DataDraftTheme, header: crate::models::StorefrontResponse3DataDraftHeader, announcement: crate::models::StorefrontResponse3DataDraftAnnouncement, footer: crate::models::StorefrontResponse3DataDraftFooter, popup: crate::models::StorefrontResponse3DataDraftPopup, seo: crate::models::StorefrontResponse3DataDraftSeo, tracking: crate::models::StorefrontResponse3DataDraftTracking, pages: Vec<crate::models::StorefrontResponse3DataDraftPages>, templates: crate::models::StorefrontResponse3DataDraftTemplates) -> StorefrontResponse3DataPublished {
         StorefrontResponse3DataPublished {
             version,
             theme: Box::new(theme),
@@ -43,6 +45,7 @@ impl StorefrontResponse3DataPublished {
             footer: Box::new(footer),
             popup: Box::new(popup),
             seo: Box::new(seo),
+            tracking: Box::new(tracking),
             pages,
             templates: Box::new(templates),
         }

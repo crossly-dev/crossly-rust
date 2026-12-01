@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,10 +21,18 @@ pub struct ListInventoryActivityItem {
     pub user_id: String,
     #[serde(rename = "platform", skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
+    #[serde(rename = "actorUserId", skip_serializing_if = "Option::is_none")]
+    pub actor_user_id: Option<String>,
     #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
     pub inventory_item_id: Option<String>,
     #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
     pub order_id: Option<String>,
+    #[serde(rename = "costCents", skip_serializing_if = "Option::is_none")]
+    pub cost_cents: Option<f32>,
+    #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
     #[serde(rename = "type")]
     pub _type: String,
     #[serde(rename = "delta", skip_serializing_if = "Option::is_none")]
@@ -44,8 +52,12 @@ impl ListInventoryActivityItem {
             created_at,
             user_id,
             platform: None,
+            actor_user_id: None,
             inventory_item_id: None,
             order_id: None,
+            cost_cents: None,
+            note: None,
+            reason: None,
             _type,
             delta: None,
             quantity_before: None,

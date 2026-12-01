@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,91 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_lookbook`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLookbookParams {
+    pub create_lookbook_request: Option<crate::models::CreateLookbookRequest>
+}
+
+/// struct for passing parameters to the method [`create_lookbook_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLookbookCampaignParams {
+    pub create_lookbook_campaign_request: Option<crate::models::CreateLookbookCampaignRequest>
+}
+
+/// struct for passing parameters to the method [`create_lookbook_campaign_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLookbookCampaignCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_lookbook_campaign_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLookbookCampaignPreviewParams {
+    pub create_lookbook_campaign_request: Option<crate::models::CreateLookbookCampaignRequest>
+}
+
+/// struct for passing parameters to the method [`create_lookbook_share_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLookbookShareLinkParams {
+    pub id: String,
+    pub create_lookbook_share_link_request: Option<crate::models::CreateLookbookShareLinkRequest>
+}
+
+/// struct for passing parameters to the method [`create_print_mail_job`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePrintMailJobParams {
+    pub create_print_mail_job_request: Option<crate::models::CreatePrintMailJobRequest>
+}
+
+/// struct for passing parameters to the method [`create_print_mail_job_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePrintMailJobConfirmParams {
+    pub id: String,
+    pub create_print_mail_job_confirm_request: Option<crate::models::CreatePrintMailJobConfirmRequest>
+}
+
+/// struct for passing parameters to the method [`get_lookbook_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLookbookCampaignParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_lookbook_design`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLookbookDesignParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_lookbook_campaign_recipients`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLookbookCampaignRecipientsParams {
+    pub id: String,
+    pub page: Option<f32>,
+    pub limit: Option<f32>,
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_lookbook_campaigns`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLookbookCampaignsParams {
+    pub collection_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_email_provider_us`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateEmailProviderUsParams {
+    pub id: String,
+    pub update_email_provider_us_request: Option<crate::models::UpdateEmailProviderUsRequest>
+}
+
+/// struct for passing parameters to the method [`update_lookbook_design`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLookbookDesignParams {
+    pub id: String,
+    pub update_lookbook_design_request: Option<crate::models::UpdateLookbookDesignRequest>
+}
 
 
 /// struct for typed errors of method [`create_lookbook`]
@@ -197,6 +282,19 @@ pub enum ListPrintMailJobsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_email_provider_us`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateEmailProviderUsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_lookbook_design`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -211,8 +309,12 @@ pub enum UpdateLookbookDesignError {
 }
 
 
-pub async fn create_lookbook(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateLookbookResponse, Error<CreateLookbookError>> {
+pub async fn create_lookbook(configuration: &configuration::Configuration, params: CreateLookbookParams) -> Result<crate::models::CreateLookbookResponse, Error<CreateLookbookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_lookbook_request = params.create_lookbook_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -225,6 +327,7 @@ pub async fn create_lookbook(configuration: &configuration::Configuration, ) -> 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_lookbook_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -241,8 +344,12 @@ pub async fn create_lookbook(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn create_lookbook_campaign(configuration: &configuration::Configuration, ) -> Result<crate::models::LookbookCampaignResponse, Error<CreateLookbookCampaignError>> {
+pub async fn create_lookbook_campaign(configuration: &configuration::Configuration, params: CreateLookbookCampaignParams) -> Result<crate::models::LookbookCampaignResponse, Error<CreateLookbookCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_lookbook_campaign_request = params.create_lookbook_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -255,6 +362,7 @@ pub async fn create_lookbook_campaign(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_lookbook_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -271,8 +379,12 @@ pub async fn create_lookbook_campaign(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_lookbook_campaign_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LookbookCampaignResponse, Error<CreateLookbookCampaignCancelError>> {
+pub async fn create_lookbook_campaign_cancel(configuration: &configuration::Configuration, params: CreateLookbookCampaignCancelParams) -> Result<crate::models::LookbookCampaignResponse, Error<CreateLookbookCampaignCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -301,8 +413,12 @@ pub async fn create_lookbook_campaign_cancel(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_lookbook_campaign_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateLookbookCampaignPreviewResponse, Error<CreateLookbookCampaignPreviewError>> {
+pub async fn create_lookbook_campaign_preview(configuration: &configuration::Configuration, params: CreateLookbookCampaignPreviewParams) -> Result<crate::models::CreateLookbookCampaignPreviewResponse, Error<CreateLookbookCampaignPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_lookbook_campaign_request = params.create_lookbook_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -315,6 +431,7 @@ pub async fn create_lookbook_campaign_preview(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_lookbook_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -331,8 +448,13 @@ pub async fn create_lookbook_campaign_preview(configuration: &configuration::Con
     }
 }
 
-pub async fn create_lookbook_share_link(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLookbookShareLinkResponse, Error<CreateLookbookShareLinkError>> {
+pub async fn create_lookbook_share_link(configuration: &configuration::Configuration, params: CreateLookbookShareLinkParams) -> Result<crate::models::CreateLookbookShareLinkResponse, Error<CreateLookbookShareLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_lookbook_share_link_request = params.create_lookbook_share_link_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -345,6 +467,7 @@ pub async fn create_lookbook_share_link(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_lookbook_share_link_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -361,8 +484,12 @@ pub async fn create_lookbook_share_link(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_print_mail_job(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatePrintMailJobResponse, Error<CreatePrintMailJobError>> {
+pub async fn create_print_mail_job(configuration: &configuration::Configuration, params: CreatePrintMailJobParams) -> Result<crate::models::CreatePrintMailJobResponse, Error<CreatePrintMailJobError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_print_mail_job_request = params.create_print_mail_job_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -375,6 +502,7 @@ pub async fn create_print_mail_job(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_print_mail_job_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -391,8 +519,13 @@ pub async fn create_print_mail_job(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_print_mail_job_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatePrintMailJobConfirmResponse, Error<CreatePrintMailJobConfirmError>> {
+pub async fn create_print_mail_job_confirm(configuration: &configuration::Configuration, params: CreatePrintMailJobConfirmParams) -> Result<crate::models::CreatePrintMailJobConfirmResponse, Error<CreatePrintMailJobConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_print_mail_job_confirm_request = params.create_print_mail_job_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -405,6 +538,7 @@ pub async fn create_print_mail_job_confirm(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_print_mail_job_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -421,8 +555,12 @@ pub async fn create_print_mail_job_confirm(configuration: &configuration::Config
     }
 }
 
-pub async fn get_lookbook_campaign(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LookbookCampaignResponse, Error<GetLookbookCampaignError>> {
+pub async fn get_lookbook_campaign(configuration: &configuration::Configuration, params: GetLookbookCampaignParams) -> Result<crate::models::LookbookCampaignResponse, Error<GetLookbookCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -451,8 +589,12 @@ pub async fn get_lookbook_campaign(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_lookbook_design(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetLookbookDesignResponse, Error<GetLookbookDesignError>> {
+pub async fn get_lookbook_design(configuration: &configuration::Configuration, params: GetLookbookDesignParams) -> Result<crate::models::GetLookbookDesignResponse, Error<GetLookbookDesignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -481,8 +623,11 @@ pub async fn get_lookbook_design(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn list_email_providers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListEmailProvidersResponse, Error<ListEmailProvidersError>> {
+pub async fn list_email_providers(configuration: &configuration::Configuration) -> Result<crate::models::ListEmailProvidersResponse, Error<ListEmailProvidersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -511,14 +656,30 @@ pub async fn list_email_providers(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_lookbook_campaign_recipients(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListLookbookCampaignRecipientsResponse, Error<ListLookbookCampaignRecipientsError>> {
+pub async fn list_lookbook_campaign_recipients(configuration: &configuration::Configuration, params: ListLookbookCampaignRecipientsParams) -> Result<crate::models::ListLookbookCampaignRecipientsResponse, Error<ListLookbookCampaignRecipientsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let page = params.page;
+    let limit = params.limit;
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/lookbook-campaigns/{id}/recipients", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -541,14 +702,21 @@ pub async fn list_lookbook_campaign_recipients(configuration: &configuration::Co
     }
 }
 
-pub async fn list_lookbook_campaigns(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLookbookCampaignsResponse, Error<ListLookbookCampaignsError>> {
+pub async fn list_lookbook_campaigns(configuration: &configuration::Configuration, params: ListLookbookCampaignsParams) -> Result<crate::models::ListLookbookCampaignsResponse, Error<ListLookbookCampaignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let collection_id = params.collection_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/lookbook-campaigns", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = collection_id {
+        local_var_req_builder = local_var_req_builder.query(&[("collectionId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -571,8 +739,11 @@ pub async fn list_lookbook_campaigns(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_lookbooks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLookbooksResponse, Error<ListLookbooksError>> {
+pub async fn list_lookbooks(configuration: &configuration::Configuration) -> Result<crate::models::ListLookbooksResponse, Error<ListLookbooksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -601,8 +772,11 @@ pub async fn list_lookbooks(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_print_mail_jobs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListPrintMailJobsResponse, Error<ListPrintMailJobsError>> {
+pub async fn list_print_mail_jobs(configuration: &configuration::Configuration) -> Result<crate::models::ListPrintMailJobsResponse, Error<ListPrintMailJobsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -631,8 +805,49 @@ pub async fn list_print_mail_jobs(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_lookbook_design(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateLookbookDesignResponse, Error<UpdateLookbookDesignError>> {
+pub async fn update_email_provider_us(configuration: &configuration::Configuration, params: UpdateEmailProviderUsParams) -> Result<crate::models::UpdateEmailProviderUsResponse, Error<UpdateEmailProviderUsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_email_provider_us_request = params.update_email_provider_us_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/email-providers/{id}/uses", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_email_provider_us_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateEmailProviderUsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_lookbook_design(configuration: &configuration::Configuration, params: UpdateLookbookDesignParams) -> Result<crate::models::UpdateLookbookDesignResponse, Error<UpdateLookbookDesignError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_lookbook_design_request = params.update_lookbook_design_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -645,6 +860,7 @@ pub async fn update_lookbook_design(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_lookbook_design_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

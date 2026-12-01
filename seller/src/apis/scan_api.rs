@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,23 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`list_scan_captures`]
+#[derive(Clone, Debug, Default)]
+pub struct ListScanCapturesParams {
+    /// Filter to one status.
+    pub status: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_scan_models`]
+#[derive(Clone, Debug, Default)]
+pub struct ListScanModelsParams {
+    /// Comma-separated catalogue variant ids, max 200.
+    pub variant_ids: Option<String>,
+    /// Comma-separated inventory item ids, max 200.
+    pub inventory_item_ids: Option<String>
+}
 
 
 /// struct for typed errors of method [`list_scan_captures`]
@@ -43,8 +60,13 @@ pub enum ListScanModelsError {
 
 
 /// One row per scan, newest first. `status` is capturing | uploaded | processing | ready | failed | rejected; `rejectReason` says why in the same words the seller was shown. A capture that reports `ready` with no mesh is normal — most items are textured onto a known shape rather than having geometry generated, which is cheaper and looks the same. When an item that WOULD have been generated was not, `generationSkipped` says why: out of monthly allowance, too few distinct angles, or you had already had a model built from this object.
-pub async fn list_scan_captures(configuration: &configuration::Configuration, status: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListScanCapturesResponse, Error<ListScanCapturesError>> {
+pub async fn list_scan_captures(configuration: &configuration::Configuration, params: ListScanCapturesParams) -> Result<crate::models::ListScanCapturesResponse, Error<ListScanCapturesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -80,8 +102,13 @@ pub async fn list_scan_captures(configuration: &configuration::Configuration, st
 }
 
 /// Ask by CATALOGUE variant (`variantIds`) or by your own inventory rows (`inventoryItemIds`), comma separated, up to 200 of each. At least one is required. Returns only the ones that have a model. The two are different KINDS of answer. A catalogue model belongs to the product and is shared: a hit means your listing gets it with nothing to capture, because somebody else already paid to generate it. An inventory model belongs to one of your rows, because an object with no catalogue identity — a lamp, a one-off — is not a product anyone else can claim. `longestEdgeMm` is present only when a capture MEASURED the item against something of known size; null means the mesh has correct proportions and no real-world scale.
-pub async fn list_scan_models(configuration: &configuration::Configuration, variant_ids: Option<&str>, inventory_item_ids: Option<&str>) -> Result<crate::models::ListScanModelsResponse, Error<ListScanModelsError>> {
+pub async fn list_scan_models(configuration: &configuration::Configuration, params: ListScanModelsParams) -> Result<crate::models::ListScanModelsResponse, Error<ListScanModelsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let variant_ids = params.variant_ids;
+    let inventory_item_ids = params.inventory_item_ids;
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,22 +27,26 @@ pub struct UpdateOrderResponse {
     pub status: String,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
     #[serde(rename = "quantity")]
     pub quantity: f32,
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
     #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
     pub inventory_item_id: Option<String>,
     #[serde(rename = "listingId", skip_serializing_if = "Option::is_none")]
     pub listing_id: Option<String>,
     #[serde(rename = "platformListingId", skip_serializing_if = "Option::is_none")]
     pub platform_listing_id: Option<String>,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "handlingTimeDays", skip_serializing_if = "Option::is_none")]
     pub handling_time_days: Option<f32>,
     #[serde(rename = "platformOrderId", skip_serializing_if = "Option::is_none")]
     pub platform_order_id: Option<String>,
+    #[serde(rename = "orderNumber", skip_serializing_if = "Option::is_none")]
+    pub order_number: Option<String>,
     #[serde(rename = "reportedByAppId", skip_serializing_if = "Option::is_none")]
     pub reported_by_app_id: Option<String>,
     #[serde(rename = "buyerUsername", skip_serializing_if = "Option::is_none")]
@@ -121,6 +125,8 @@ pub struct UpdateOrderResponse {
     pub last_status_check_at: Option<String>,
     #[serde(rename = "lastChatCheckAt", skip_serializing_if = "Option::is_none")]
     pub last_chat_check_at: Option<String>,
+    #[serde(rename = "lastTrackingCheckAt", skip_serializing_if = "Option::is_none")]
+    pub last_tracking_check_at: Option<String>,
     #[serde(rename = "isDisputed")]
     pub is_disputed: bool,
     #[serde(rename = "disputeReason", skip_serializing_if = "Option::is_none")]
@@ -175,14 +181,16 @@ impl UpdateOrderResponse {
             platform,
             status,
             notes: None,
+            storefront_id: None,
             source: None,
             quantity,
+            assignee_member_id: None,
             inventory_item_id: None,
             listing_id: None,
             platform_listing_id: None,
-            storefront_id: None,
             handling_time_days: None,
             platform_order_id: None,
+            order_number: None,
             reported_by_app_id: None,
             buyer_username: None,
             pickup_point: None,
@@ -222,6 +230,7 @@ impl UpdateOrderResponse {
             oversold_by,
             last_status_check_at: None,
             last_chat_check_at: None,
+            last_tracking_check_at: None,
             is_disputed,
             dispute_reason: None,
             dispute_platform_case_id: None,

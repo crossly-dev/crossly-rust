@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,10 @@ pub struct GetVaultMarketTaxOptionResponseDisposals {
     pub proceeds_cents: f32,
     #[serde(rename = "how")]
     pub how: How,
-    #[serde(rename = "gainCents")]
-    pub gain_cents: f32,
     #[serde(rename = "term")]
     pub term: Term,
+    #[serde(rename = "gainCents")]
+    pub gain_cents: f32,
     #[serde(rename = "section1256")]
     pub section1256: bool,
     #[serde(rename = "openedAt")]
@@ -40,7 +40,7 @@ pub struct GetVaultMarketTaxOptionResponseDisposals {
 }
 
 impl GetVaultMarketTaxOptionResponseDisposals {
-    pub fn new(symbol: String, cost_cents: f32, position: Position, qty_milli: f32, contract_id: String, proceeds_cents: f32, how: How, gain_cents: f32, term: Term, section1256: bool, opened_at: String, closed_at: String) -> GetVaultMarketTaxOptionResponseDisposals {
+    pub fn new(symbol: String, cost_cents: f32, position: Position, qty_milli: f32, contract_id: String, proceeds_cents: f32, how: How, term: Term, gain_cents: f32, section1256: bool, opened_at: String, closed_at: String) -> GetVaultMarketTaxOptionResponseDisposals {
         GetVaultMarketTaxOptionResponseDisposals {
             symbol,
             cost_cents,
@@ -49,8 +49,8 @@ impl GetVaultMarketTaxOptionResponseDisposals {
             contract_id,
             proceeds_cents,
             how,
-            gain_cents,
             term,
+            gain_cents,
             section1256,
             opened_at,
             closed_at,

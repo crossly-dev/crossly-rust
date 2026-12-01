@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,7 +23,7 @@ pub struct ListEmailEventsItem {
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
-    pub price: Option<Box<crate::models::ListEmailEventsItemPrice>>,
+    pub price: Option<Box<crate::models::AmountCurrency>>,
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
     #[serde(rename = "createdAt")]
@@ -31,6 +31,9 @@ pub struct ListEmailEventsItem {
     /// The seller's listings it could be about. One = obvious; several = the seller picks.
     #[serde(rename = "candidates")]
     pub candidates: Vec<crate::models::ListEmailEventsItemCandidates>,
+    /// The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".
+    #[serde(rename = "detectedEventId", skip_serializing_if = "Option::is_none")]
+    pub detected_event_id: Option<String>,
 }
 
 impl ListEmailEventsItem {
@@ -44,6 +47,7 @@ impl ListEmailEventsItem {
             detail: None,
             created_at,
             candidates,
+            detected_event_id: None,
         }
     }
 }

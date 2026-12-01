@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,7 +14,7 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct ListGroupBuysItem {
     #[serde(rename = "qtyTiers")]
-    pub qty_tiers: Vec<crate::models::GetGroupBuyResponseDataTiers>,
+    pub qty_tiers: Vec<crate::models::MinQtyPriceCents>,
     #[serde(rename = "tiers")]
     pub tiers: Vec<crate::models::ListGroupBuysItemTiers>,
     #[serde(rename = "minBuyers")]
@@ -92,7 +92,7 @@ pub struct ListGroupBuysItem {
 }
 
 impl ListGroupBuysItem {
-    pub fn new(qty_tiers: Vec<crate::models::GetGroupBuyResponseDataTiers>, tiers: Vec<crate::models::ListGroupBuysItemTiers>, min_buyers: f32, max_buyers: f32, joined: f32, id: String, status: String, created_at: String, ends_at: String, ms_left: f32, base_price_cents: f32, progress: Vec<crate::models::GetGroupBuyResponseDataProgress>, goal_qty: f32, min_qty_to_proceed: f32, per_buyer_max: f32, max_qty: f32, payment_mode: String, goal_miss: String, extend_days: f32, extended: bool, visibility: String, placement: crate::models::GetGroupBuyResponseDataPlacement, committed_qty: f32, buyers: f32, current_price_cents: f32, minimum_met: bool) -> ListGroupBuysItem {
+    pub fn new(qty_tiers: Vec<crate::models::MinQtyPriceCents>, tiers: Vec<crate::models::ListGroupBuysItemTiers>, min_buyers: f32, max_buyers: f32, joined: f32, id: String, status: String, created_at: String, ends_at: String, ms_left: f32, base_price_cents: f32, progress: Vec<crate::models::GetGroupBuyResponseDataProgress>, goal_qty: f32, min_qty_to_proceed: f32, per_buyer_max: f32, max_qty: f32, payment_mode: String, goal_miss: String, extend_days: f32, extended: bool, visibility: String, placement: crate::models::GetGroupBuyResponseDataPlacement, committed_qty: f32, buyers: f32, current_price_cents: f32, minimum_met: bool) -> ListGroupBuysItem {
         ListGroupBuysItem {
             qty_tiers,
             tiers,

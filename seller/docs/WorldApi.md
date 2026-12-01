@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**create_spatial_scene_unpin**](WorldApi.md#create_spatial_scene_unpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**create_spatial_scene_visibility**](WorldApi.md#create_spatial_scene_visibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**create_spatial_scene_warehouse_stock**](WorldApi.md#create_spatial_scene_warehouse_stock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**create_spatial_street_admission_accept**](WorldApi.md#create_spatial_street_admission_accept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**create_spatial_street_admission_decline**](WorldApi.md#create_spatial_street_admission_decline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**create_spatial_street_admission_withdraw**](WorldApi.md#create_spatial_street_admission_withdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**create_spatial_street_apply**](WorldApi.md#create_spatial_street_apply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**create_spatial_street_invite**](WorldApi.md#create_spatial_street_invite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**create_world_attendant_test_chat**](WorldApi.md#create_world_attendant_test_chat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**create_world_staff_assignment_rate_worker**](WorldApi.md#create_world_staff_assignment_rate_worker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**create_world_staff_posting**](WorldApi.md#create_world_staff_posting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**create_world_staff_posting_status**](WorldApi.md#create_world_staff_posting_status) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**create_world_street_owned_upkeep_pay**](WorldApi.md#create_world_street_owned_upkeep_pay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street's upkeep forward.
+[**create_world_street_owned_upkeep_pay**](WorldApi.md#create_world_street_owned_upkeep_pay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store's street upkeep forward.
 [**create_world_venue_booking_cancel**](WorldApi.md#create_world_venue_booking_cancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**create_world_work_assignment_rate_employer**](WorldApi.md#create_world_work_assignment_rate_employer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**create_world_work_posting_apply**](WorldApi.md#create_world_work_posting_apply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**get_world_space_can_host**](WorldApi.md#get_world_space_can_host) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**get_world_staff_posting**](WorldApi.md#get_world_staff_posting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**get_world_staff_reputation**](WorldApi.md#get_world_staff_reputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**get_world_stand**](WorldApi.md#get_world_stand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**get_world_stand_shop**](WorldApi.md#get_world_stand_shop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**get_world_street_fund**](WorldApi.md#get_world_street_fund) | **GET** /v1/world/streets/{slug}/fund | A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**get_world_street_owned**](WorldApi.md#get_world_street_owned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**get_world_street_owned**](WorldApi.md#get_world_street_owned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 [**get_world_street_trespass_barrier**](WorldApi.md#get_world_street_trespass_barrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**get_world_trial_leaderboard**](WorldApi.md#get_world_trial_leaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course's boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week's ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \"A player\". 404 for an unknown course; course 1 is commons-loop.
 [**get_world_trial_mine**](WorldApi.md#get_world_trial_mine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,7 +343,7 @@ Method | HTTP request | Description
 [**update_world_space_holder_gate**](WorldApi.md#update_world_space_holder_gate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns `{ gate }`.
 [**update_world_staff_posting**](WorldApi.md#update_world_staff_posting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**update_world_stall_booking_booth**](WorldApi.md#update_world_stall_booking_booth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**update_world_street_owned_theme**](WorldApi.md#update_world_street_owned_theme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street's theme.
+[**update_world_street_owned_theme**](WorldApi.md#update_world_street_owned_theme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store's street theme.
 
 
 
@@ -369,7 +374,7 @@ This endpoint does not need any parameter.
 
 ## create_game_pack_break_pick
 
-> crate::models::CreateGamePackBreakPickResponse create_game_pack_break_pick(id)
+> crate::models::CreateGamePackBreakPickResponse create_game_pack_break_pick(id, create_game_pack_break_pick_request)
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
 
 ### Parameters
@@ -378,6 +383,7 @@ Pick the pull you think is worth the most: every lowest open ask is revealed, an
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_game_pack_break_pick_request** | Option<**CreateGamePackBreakPickRequest**> |  |  |
 
 ### Return type
 
@@ -389,7 +395,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -397,7 +403,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_showroom
 
-> crate::models::CreateShowroomResponse create_showroom(storefront_id)
+> crate::models::CreateShowroomResponse create_showroom(create_showroom_request, storefront_id)
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
 ### Parameters
@@ -405,6 +411,7 @@ Add a showroom. The first is included; an extra one has a monthly fee and is add
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**create_showroom_request** | **CreateShowroomRequest** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -417,7 +424,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -425,7 +432,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_showroom_placement
 
-> crate::models::CreateShowroomPlacementResponse create_showroom_placement(id, storefront_id)
+> crate::models::CreateShowroomPlacementResponse create_showroom_placement(id, create_showroom_placement_request, storefront_id)
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
 ### Parameters
@@ -434,6 +441,7 @@ Stand a showroom on a plot your store owns or rents (403 when it does not; 409 w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_showroom_placement_request** | **CreateShowroomPlacementRequest** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -446,7 +454,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -454,12 +462,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_invite_accept
 
-> crate::models::CreateSpatialInviteAcceptResponse create_spatial_invite_accept()
+> crate::models::CreateSpatialInviteAcceptResponse create_spatial_invite_accept(create_order_pack_scan_request)
 Redeem an invite code (dashes optional); returns the room it opens.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_pack_scan_request** | **CreateOrderPackScanRequest** |  | [required] |
 
 ### Return type
 
@@ -471,7 +482,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -535,7 +546,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_scene_grant
 
-> crate::models::CreateSpatialSceneGrantResponse create_spatial_scene_grant(id)
+> crate::models::CreateSpatialSceneGrantResponse create_spatial_scene_grant(id, create_spatial_scene_grant_request)
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
 ### Parameters
@@ -544,6 +555,7 @@ Let a specific user into one of your rooms (visitor or staff), no code needed.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_spatial_scene_grant_request** | **CreateSpatialSceneGrantRequest** |  | [required] |
 
 ### Return type
 
@@ -555,7 +567,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -563,7 +575,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_scene_invite
 
-> crate::models::CreateSpatialSceneInviteResponse create_spatial_scene_invite(id)
+> crate::models::CreateSpatialSceneInviteResponse create_spatial_scene_invite(id, create_spatial_scene_invite_request)
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
 
 ### Parameters
@@ -572,6 +584,7 @@ Mint an invite code to one of your rooms (visitor or staff, optional expiry in h
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_spatial_scene_invite_request** | Option<**CreateSpatialSceneInviteRequest**> |  |  |
 
 ### Return type
 
@@ -583,7 +596,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -591,7 +604,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_scene_node
 
-> crate::models::CreateSpatialSceneNodeResponse create_spatial_scene_node(id)
+> crate::models::CreateSpatialSceneNodeResponse create_spatial_scene_node(id, create_spatial_scene_node_request)
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
 ### Parameters
@@ -600,6 +613,7 @@ Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_spatial_scene_node_request** | **CreateSpatialSceneNodeRequest** |  | [required] |
 
 ### Return type
 
@@ -611,7 +625,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -676,7 +690,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_scene_shop_place
 
-> crate::models::CreateSpatialSceneShopPlaceResponse create_spatial_scene_shop_place(id)
+> crate::models::CreateSpatialSceneShopPlaceResponse create_spatial_scene_shop_place(id, create_spatial_scene_shop_place_request)
 Place an inventory item in a section and display of your shop room.
 
 ### Parameters
@@ -685,6 +699,7 @@ Place an inventory item in a section and display of your shop room.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_spatial_scene_shop_place_request** | **CreateSpatialSceneShopPlaceRequest** |  | [required] |
 
 ### Return type
 
@@ -696,7 +711,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -761,8 +776,37 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_scene_warehouse_stock
 
-> crate::models::CreateSpatialScenePlaceResponse create_spatial_scene_warehouse_stock(id)
+> crate::models::CreateSpatialScenePlaceResponse create_spatial_scene_warehouse_stock(id, create_spatial_scene_warehouse_stock_request)
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_spatial_scene_warehouse_stock_request** | **CreateSpatialSceneWarehouseStockRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_spatial_street_admission_accept
+
+> crate::models::SpatialStreetAdmissionResponse create_spatial_street_admission_accept(id)
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
 
 ### Parameters
 
@@ -773,7 +817,63 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-**crate::models::CreateSpatialScenePlaceResponse**
+**crate::models::SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_spatial_street_admission_decline
+
+> crate::models::SpatialStreetAdmissionResponse create_spatial_street_admission_decline(id)
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_spatial_street_admission_withdraw
+
+> crate::models::SpatialStreetAdmissionResponse create_spatial_street_admission_withdraw(id)
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -817,7 +917,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_spatial_street_invite
 
-> crate::models::CreateSpatialStreetApplyResponse create_spatial_street_invite(slug)
+> crate::models::CreateSpatialStreetApplyResponse create_spatial_street_invite(slug, create_spatial_street_invite_request)
 Invite a shop (by its slug) to open on a street you own.
 
 ### Parameters
@@ -826,6 +926,7 @@ Invite a shop (by its slug) to open on a street you own.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_spatial_street_invite_request** | **CreateSpatialStreetInviteRequest** |  | [required] |
 
 ### Return type
 
@@ -837,7 +938,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -845,12 +946,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_attendant_test_chat
 
-> crate::models::CreateWorldAttendantTestChatResponse create_world_attendant_test_chat()
+> crate::models::CreateWorldAttendantTestChatResponse create_world_attendant_test_chat(create_world_attendant_test_chat_request)
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_attendant_test_chat_request** | **CreateWorldAttendantTestChatRequest** |  | [required] |
 
 ### Return type
 
@@ -862,7 +966,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -926,12 +1030,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_avatar_wearable
 
-> crate::models::CreateWorldAvatarWearableResponse create_world_avatar_wearable()
+> crate::models::CreateWorldAvatarWearableResponse create_world_avatar_wearable(create_world_avatar_wearable_request)
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_avatar_wearable_request** | Option<**CreateWorldAvatarWearableRequest**> |  |  |
 
 ### Return type
 
@@ -943,7 +1050,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1032,12 +1139,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention
 
-> crate::models::CreateWorldConventionResponse create_world_convention()
+> crate::models::CreateWorldConventionResponse create_world_convention(create_world_convention_request)
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_convention_request** | Option<**CreateWorldConventionRequest**> |  |  |
 
 ### Return type
 
@@ -1049,7 +1159,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1057,7 +1167,7 @@ This endpoint does not need any parameter.
 
 ## create_world_convention_accept
 
-> crate::models::CreateWorldConventionAcceptResponse create_world_convention_accept(id)
+> crate::models::CreateWorldConventionAcceptResponse create_world_convention_accept(id, create_world_convention_accept_request)
 Accept: your own invitation (no body), or, as host, an application (username).
 
 ### Parameters
@@ -1066,6 +1176,7 @@ Accept: your own invitation (no body), or, as host, an application (username).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_accept_request** | Option<**CreateWorldConventionAcceptRequest**> |  |  |
 
 ### Return type
 
@@ -1077,7 +1188,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1113,7 +1224,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_booth_apply
 
-> crate::models::CreateWorldConventionBoothApplyResponse create_world_convention_booth_apply(id)
+> crate::models::CreateWorldConventionBoothApplyResponse create_world_convention_booth_apply(id, create_world_convention_booth_apply_request)
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
 
 ### Parameters
@@ -1122,6 +1233,7 @@ Apply for a booth tier (or book it at once in open mode): { tierId, note?, categ
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_booth_apply_request** | Option<**CreateWorldConventionBoothApplyRequest**> |  |  |
 
 ### Return type
 
@@ -1133,7 +1245,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1141,7 +1253,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_booth_fee
 
-> crate::models::CreateWorldConventionBoothFeeResponse create_world_convention_booth_fee(id)
+> crate::models::CreateWorldConventionBoothFeeResponse create_world_convention_booth_fee(id, create_world_convention_booth_fee_request)
 Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
 
 ### Parameters
@@ -1150,6 +1262,7 @@ Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\"
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_booth_fee_request** | Option<**CreateWorldConventionBoothFeeRequest**> |  |  |
 
 ### Return type
 
@@ -1161,7 +1274,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1169,7 +1282,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_check_in
 
-> crate::models::CreateWorldConventionCheckInResponse create_world_convention_check_in(id)
+> crate::models::CreateWorldConventionCheckInResponse create_world_convention_check_in(id, create_world_convention_check_in_request)
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
 
 ### Parameters
@@ -1178,6 +1291,7 @@ Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_check_in_request** | Option<**CreateWorldConventionCheckInRequest**> |  |  |
 
 ### Return type
 
@@ -1189,7 +1303,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1197,12 +1311,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_full
 
-> crate::models::GetWorldConventionManageResponse create_world_convention_full()
+> crate::models::GetWorldConventionManageResponse create_world_convention_full(create_world_convention_full_request)
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_convention_full_request** | Option<**CreateWorldConventionFullRequest**> |  |  |
 
 ### Return type
 
@@ -1214,7 +1331,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1222,7 +1339,7 @@ This endpoint does not need any parameter.
 
 ## create_world_convention_invite
 
-> crate::models::CreateWorldSpaceInviteResponse create_world_convention_invite(id)
+> crate::models::CreateWorldSpaceInviteResponse create_world_convention_invite(id, create_world_convention_paid_request)
 Invite a seller (by shop handle) to a convention you host.
 
 ### Parameters
@@ -1231,6 +1348,7 @@ Invite a seller (by shop handle) to a convention you host.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_paid_request** | Option<**CreateWorldConventionPaidRequest**> |  |  |
 
 ### Return type
 
@@ -1242,7 +1360,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1250,7 +1368,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_message
 
-> crate::models::CreateWorldConventionMessageResponse create_world_convention_message(id)
+> crate::models::CreateWorldConventionMessageResponse create_world_convention_message(id, create_world_convention_message_request)
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
 
 ### Parameters
@@ -1259,6 +1377,7 @@ Send a convention message: { body, toUserId? }. The organiser writes to one sell
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_message_request** | Option<**CreateWorldConventionMessageRequest**> |  |  |
 
 ### Return type
 
@@ -1270,7 +1389,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1278,7 +1397,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_paid
 
-> crate::models::UpdateGroupBuyResponse create_world_convention_paid(id)
+> crate::models::DeleteLiveClipResponse create_world_convention_paid(id, create_world_convention_paid_request)
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
 ### Parameters
@@ -1287,10 +1406,11 @@ As host, record that a seller (username) paid their table fee off-platform. Move
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_paid_request** | Option<**CreateWorldConventionPaidRequest**> |  |  |
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1298,7 +1418,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1306,7 +1426,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_seller_assign
 
-> crate::models::CreateWorldConventionSellerAssignResponse create_world_convention_seller_assign(id)
+> crate::models::CreateWorldConventionSellerAssignResponse create_world_convention_seller_assign(id, create_world_convention_seller_assign_request)
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
 
 ### Parameters
@@ -1315,6 +1435,7 @@ Move an accepted seller to another booth of their tier (swaps with whoever is th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_seller_assign_request** | Option<**CreateWorldConventionSellerAssignRequest**> |  |  |
 
 ### Return type
 
@@ -1326,7 +1447,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1334,7 +1455,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_seller_decide
 
-> crate::models::CreateWorldConventionBoothApplyResponse create_world_convention_seller_decide(id)
+> crate::models::CreateWorldConventionBoothApplyResponse create_world_convention_seller_decide(id, create_world_convention_seller_decide_request)
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
 
 ### Parameters
@@ -1343,6 +1464,7 @@ Approve (terms frozen, a booth assigned) or decline an application: { exhibitorI
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_seller_decide_request** | Option<**CreateWorldConventionSellerDecideRequest**> |  |  |
 
 ### Return type
 
@@ -1354,7 +1476,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1362,7 +1484,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_convention_withdraw
 
-> crate::models::UpdateGroupBuyResponse create_world_convention_withdraw(id)
+> crate::models::DeleteLiveClipResponse create_world_convention_withdraw(id, create_world_convention_withdraw_request)
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
 ### Parameters
@@ -1371,10 +1493,11 @@ Withdraw your table or decline your invitation; as host, decline someone (userna
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_convention_withdraw_request** | Option<**CreateWorldConventionWithdrawRequest**> |  |  |
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1382,7 +1505,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1499,12 +1622,15 @@ This endpoint does not need any parameter.
 
 ## create_world_decor_design
 
-> crate::models::CreateWorldDecorDesignResponse create_world_decor_design()
+> crate::models::CreateWorldDecorDesignResponse create_world_decor_design(create_world_decor_design_request)
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_decor_design_request** | Option<**CreateWorldDecorDesignRequest**> |  |  |
 
 ### Return type
 
@@ -1516,7 +1642,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1552,12 +1678,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_decor_retract
 
-> crate::models::CreateWorldDecorRetractResponse create_world_decor_retract()
+> crate::models::CreateWorldDecorRetractResponse create_world_decor_retract(create_world_decor_retract_request)
 Take a placed decor piece back into your inventory; answers the inventory after.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_decor_retract_request** | Option<**CreateWorldDecorRetractRequest**> |  |  |
 
 ### Return type
 
@@ -1569,7 +1698,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1663,12 +1792,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_game_package
 
-> crate::models::CreateWorldGamePackageResponse create_world_game_package()
+> crate::models::CreateWorldGamePackageResponse create_world_game_package(create_world_game_package_request)
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_game_package_request** | Option<**CreateWorldGamePackageRequest**> |  |  |
 
 ### Return type
 
@@ -1680,7 +1812,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1688,12 +1820,15 @@ This endpoint does not need any parameter.
 
 ## create_world_game_package_check
 
-> crate::models::CreateWorldGamePackageCheckResponse create_world_game_package_check()
+> crate::models::CreateWorldGamePackageCheckResponse create_world_game_package_check(create_tcg_creator_game_request)
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_tcg_creator_game_request** | Option<**CreateTcgCreatorGameRequest**> |  |  |
 
 ### Return type
 
@@ -1705,7 +1840,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1713,7 +1848,7 @@ This endpoint does not need any parameter.
 
 ## create_world_game_package_publish
 
-> crate::models::CreateWorldGamePackagePublishResponse create_world_game_package_publish(id)
+> crate::models::CreateWorldGamePackagePublishResponse create_world_game_package_publish(id, create_world_game_package_publish_request)
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
 
 ### Parameters
@@ -1722,6 +1857,7 @@ Make an approved version the one every placed copy runs (rollback or roll-forwar
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_game_package_publish_request** | Option<**CreateWorldGamePackagePublishRequest**> |  |  |
 
 ### Return type
 
@@ -1733,7 +1869,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1826,7 +1962,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_game_rating
 
-> crate::models::CreateWorldGameRatingResponse create_world_game_rating(id)
+> crate::models::CreateWorldGameRatingResponse create_world_game_rating(id, create_world_game_rating_request)
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
 
 ### Parameters
@@ -1835,6 +1971,7 @@ Rate a game you played, 1 to 5 stars (rating again replaces it). Only players th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_game_rating_request** | Option<**CreateWorldGameRatingRequest**> |  |  |
 
 ### Return type
 
@@ -1846,7 +1983,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1854,7 +1991,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_game_report
 
-> crate::models::CreateWorldGameReportResponse create_world_game_report(id)
+> crate::models::CreateWorldGameReportResponse create_world_game_report(id, create_world_game_report_request)
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
 
 ### Parameters
@@ -1863,6 +2000,7 @@ Report a game: reason broken | unfair | offensive | scam | other, optional detai
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_game_report_request** | Option<**CreateWorldGameReportRequest**> |  |  |
 
 ### Return type
 
@@ -1874,7 +2012,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1911,12 +2049,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_grail_match
 
-> crate::models::CreateWorldGrailMatchResponse create_world_grail_match()
+> crate::models::CreateWorldGrailMatchResponse create_world_grail_match(create_world_grail_match_request)
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_grail_match_request** | Option<**CreateWorldGrailMatchRequest**> |  |  |
 
 ### Return type
 
@@ -1928,7 +2069,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1936,12 +2077,15 @@ This endpoint does not need any parameter.
 
 ## create_world_hall_loan
 
-> crate::models::CreateWorldHallLoanResponse create_world_hall_loan()
+> crate::models::CreateWorldHallLoanResponse create_world_hall_loan(create_world_hall_loan_request)
 Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_hall_loan_request** | Option<**CreateWorldHallLoanRequest**> |  |  |
 
 ### Return type
 
@@ -1953,7 +2097,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1961,7 +2105,7 @@ This endpoint does not need any parameter.
 
 ## create_world_home_ask
 
-> crate::models::CreateWorldHomeAskResponse create_world_home_ask(slug)
+> crate::models::CreateWorldHomeAskResponse create_world_home_ask(slug, create_world_home_ask_request)
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
 
 ### Parameters
@@ -1970,6 +2114,7 @@ Ask a home owner whether they would sell a piece you saw there (an item or a dec
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_world_home_ask_request** | Option<**CreateWorldHomeAskRequest**> |  |  |
 
 ### Return type
 
@@ -1981,7 +2126,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1989,7 +2134,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_home_guestbook
 
-> crate::models::CreateWorldHomeGuestbookResponse create_world_home_guestbook(slug)
+> crate::models::CreateWorldHomeGuestbookResponse create_world_home_guestbook(slug, body_request)
 Sign a home guestbook (one short line).
 
 ### Parameters
@@ -1998,6 +2143,7 @@ Sign a home guestbook (one short line).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**body_request** | Option<**BodyRequest**> |  |  |
 
 ### Return type
 
@@ -2009,7 +2155,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2017,7 +2163,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_home_guestbook_report
 
-> crate::models::CreateWorldGameReportResponse create_world_home_guestbook_report(slug, id)
+> crate::models::CreateWorldGameReportResponse create_world_home_guestbook_report(slug, id, create_world_home_guestbook_report_request)
 Report a guestbook entry to moderation.
 
 ### Parameters
@@ -2027,6 +2173,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
 **id** | **String** |  | [required] |
+**create_world_home_guestbook_report_request** | Option<**CreateWorldHomeGuestbookReportRequest**> |  |  |
 
 ### Return type
 
@@ -2038,7 +2185,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2071,12 +2218,15 @@ This endpoint does not need any parameter.
 
 ## create_world_interactive_asset
 
-> crate::models::CreateWorldInteractiveAssetResponse create_world_interactive_asset()
+> crate::models::CreateWorldInteractiveAssetResponse create_world_interactive_asset(create_world_interactive_asset_request)
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_interactive_asset_request** | Option<**CreateWorldInteractiveAssetRequest**> |  |  |
 
 ### Return type
 
@@ -2088,7 +2238,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2096,12 +2246,15 @@ This endpoint does not need any parameter.
 
 ## create_world_interactive_design
 
-> crate::models::GetWorldInteractiveDesignResponse create_world_interactive_design()
+> crate::models::GetWorldInteractiveDesignResponse create_world_interactive_design(create_world_interactive_design_request)
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_interactive_design_request** | Option<**CreateWorldInteractiveDesignRequest**> |  |  |
 
 ### Return type
 
@@ -2113,7 +2266,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2205,12 +2358,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_interactive_reset
 
-> crate::models::CreateWorldInteractiveResetResponse create_world_interactive_reset()
+> crate::models::CreateWorldInteractiveResetResponse create_world_interactive_reset(create_world_interactive_reset_request)
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_interactive_reset_request** | Option<**CreateWorldInteractiveResetRequest**> |  |  |
 
 ### Return type
 
@@ -2222,7 +2378,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2230,7 +2386,7 @@ This endpoint does not need any parameter.
 
 ## create_world_job_appraisal_answer
 
-> crate::models::CreateWorldJobAppraisalAnswerResponse create_world_job_appraisal_answer(id)
+> crate::models::CreateWorldJobAppraisalAnswerResponse create_world_job_appraisal_answer(id, create_world_job_appraisal_answer_request)
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
 ### Parameters
@@ -2239,6 +2395,7 @@ Answer a price check: your estimate of the item value in CENTS and an optional n
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_job_appraisal_answer_request** | **CreateWorldJobAppraisalAnswerRequest** |  | [required] |
 
 ### Return type
 
@@ -2250,7 +2407,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2314,7 +2471,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_market_buy
 
-> crate::models::CreateWorldMarketBuyResponse create_world_market_buy(kind, id)
+> crate::models::CreateWorldMarketBuyResponse create_world_market_buy(kind, id, create_world_market_buy_request)
 Buy a plot or a street.
 
 ### Parameters
@@ -2324,6 +2481,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **kind** | **String** |  | [required] |
 **id** | **String** |  | [required] |
+**create_world_market_buy_request** | Option<**CreateWorldMarketBuyRequest**> |  |  |
 
 ### Return type
 
@@ -2335,7 +2493,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2343,12 +2501,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_market_listing
 
-> crate::models::CreateWorldMarketListingResponse create_world_market_listing()
+> crate::models::CreateWorldMarketListingResponse create_world_market_listing(create_world_market_listing_request)
 List a plot for sale or rent, or a street for sale.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_market_listing_request** | **CreateWorldMarketListingRequest** |  | [required] |
 
 ### Return type
 
@@ -2360,7 +2521,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2368,7 +2529,7 @@ This endpoint does not need any parameter.
 
 ## create_world_market_plot_rent
 
-> crate::models::CreateWorldMarketPlotRentResponse create_world_market_plot_rent(id)
+> crate::models::CreateWorldMarketPlotRentResponse create_world_market_plot_rent(id, create_world_market_buy_request)
 Rent a plot offered for lease.
 
 ### Parameters
@@ -2377,6 +2538,7 @@ Rent a plot offered for lease.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_market_buy_request** | Option<**CreateWorldMarketBuyRequest**> |  |  |
 
 ### Return type
 
@@ -2388,7 +2550,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2477,7 +2639,7 @@ This endpoint does not need any parameter.
 
 ## create_world_party_chat
 
-> crate::models::WorldResponse create_world_party_chat(id)
+> crate::models::WorldResponse create_world_party_chat(id, create_world_party_chat_request)
 Say something in your party chat (up to 2000 characters).
 
 ### Parameters
@@ -2486,6 +2648,7 @@ Say something in your party chat (up to 2000 characters).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_party_chat_request** | Option<**CreateWorldPartyChatRequest**> |  |  |
 
 ### Return type
 
@@ -2497,7 +2660,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2505,7 +2668,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_party_invite
 
-> crate::models::CreateWorldPartyInviteResponse create_world_party_invite(id)
+> crate::models::CreateWorldPartyInviteResponse create_world_party_invite(id, user_id_request)
 Invite a friend (userId) to your party.
 
 ### Parameters
@@ -2514,6 +2677,7 @@ Invite a friend (userId) to your party.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**user_id_request** | Option<**UserIdRequest**> |  |  |
 
 ### Return type
 
@@ -2525,7 +2689,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2589,7 +2753,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_party_kick
 
-> crate::models::CreateWorldPartyKickResponse create_world_party_kick(id)
+> crate::models::CreateWorldPartyKickResponse create_world_party_kick(id, user_id_request)
 As leader, remove a member (userId).
 
 ### Parameters
@@ -2598,6 +2762,7 @@ As leader, remove a member (userId).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**user_id_request** | Option<**UserIdRequest**> |  |  |
 
 ### Return type
 
@@ -2609,7 +2774,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2617,7 +2782,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_party_leader
 
-> crate::models::CreateWorldPartyLeaderResponse create_world_party_leader(id)
+> crate::models::CreateWorldPartyLeaderResponse create_world_party_leader(id, user_id_request)
 As leader, pass the lead to a member (userId).
 
 ### Parameters
@@ -2626,6 +2791,7 @@ As leader, pass the lead to a member (userId).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**user_id_request** | Option<**UserIdRequest**> |  |  |
 
 ### Return type
 
@@ -2637,7 +2803,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2673,7 +2839,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_party_wishlist
 
-> crate::models::CreateWorldPartyWishlistResponse create_world_party_wishlist(id)
+> crate::models::CreateWorldPartyWishlistResponse create_world_party_wishlist(id, create_world_party_wishlist_request)
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
 
 ### Parameters
@@ -2682,6 +2848,7 @@ Add a listing (listingId, or its shop slug) to the party wishlist; answers the w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_party_wishlist_request** | Option<**CreateWorldPartyWishlistRequest**> |  |  |
 
 ### Return type
 
@@ -2693,7 +2860,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2759,7 +2926,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_property_plot_photo_upload_url
 
-> crate::models::CreateWorldPropertyPlotPhotoUploadUrlResponse create_world_property_plot_photo_upload_url(plot_id)
+> crate::models::CreateWorldPropertyPlotPhotoUploadUrlResponse create_world_property_plot_photo_upload_url(plot_id, create_world_property_plot_photo_upload_url_request)
 A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
 ### Parameters
@@ -2768,6 +2935,7 @@ A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **plot_id** | **String** |  | [required] |
+**create_world_property_plot_photo_upload_url_request** | **CreateWorldPropertyPlotPhotoUploadUrlRequest** |  | [required] |
 
 ### Return type
 
@@ -2779,7 +2947,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2787,7 +2955,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_property_plot_showroom
 
-> crate::models::CreateWorldPropertyPlotShowroomResponse create_world_property_plot_showroom(plot_id)
+> crate::models::CreateWorldPropertyPlotShowroomResponse create_world_property_plot_showroom(plot_id, create_world_property_plot_showroom_request)
 Stand one of your showrooms on a plot you own or rent.
 
 ### Parameters
@@ -2796,6 +2964,7 @@ Stand one of your showrooms on a plot you own or rent.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **plot_id** | **String** |  | [required] |
+**create_world_property_plot_showroom_request** | **CreateWorldPropertyPlotShowroomRequest** |  | [required] |
 
 ### Return type
 
@@ -2807,7 +2976,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2815,12 +2984,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_property_trespassed
 
-> crate::models::ListWorldPropertyTrespassedResponse create_world_property_trespassed()
+> crate::models::ListWorldPropertyTrespassedResponse create_world_property_trespassed(create_world_property_trespassed_request)
 Ban someone owner-wide or from one showroom.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_property_trespassed_request** | **CreateWorldPropertyTrespassedRequest** |  | [required] |
 
 ### Return type
 
@@ -2832,7 +3004,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2840,12 +3012,15 @@ This endpoint does not need any parameter.
 
 ## create_world_space
 
-> crate::models::CreateWorldSpaceResponse create_world_space()
+> crate::models::CreateWorldSpaceResponse create_world_space(create_world_space_request)
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_space_request** | **CreateWorldSpaceRequest** |  | [required] |
 
 ### Return type
 
@@ -2857,7 +3032,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2865,7 +3040,7 @@ This endpoint does not need any parameter.
 
 ## create_world_space_event
 
-> crate::models::CreateWorldSpaceEventResponse create_world_space_event(slug)
+> crate::models::CreateWorldSpaceEventResponse create_world_space_event(slug, create_world_space_event_request)
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
 ### Parameters
@@ -2874,6 +3049,7 @@ As host or co-host, put an event on: title, kind, optional about, ISO start and 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_world_space_event_request** | **CreateWorldSpaceEventRequest** |  | [required] |
 
 ### Return type
 
@@ -2885,7 +3061,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2893,7 +3069,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_space_event_rsvp
 
-> crate::models::CreateWorldSpaceEventRsvpResponse create_world_space_event_rsvp(slug, id)
+> crate::models::CreateWorldSpaceEventRsvpResponse create_world_space_event_rsvp(slug, id, create_world_space_event_rsvp_request)
 Say whether you are going to an event.
 
 ### Parameters
@@ -2903,6 +3079,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
 **id** | **String** |  | [required] |
+**create_world_space_event_rsvp_request** | **CreateWorldSpaceEventRsvpRequest** |  | [required] |
 
 ### Return type
 
@@ -2914,7 +3091,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2922,7 +3099,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_space_invite
 
-> crate::models::CreateWorldSpaceInviteResponse create_world_space_invite(slug)
+> crate::models::CreateWorldSpaceInviteResponse create_world_space_invite(slug, user_id_request)
 Invite somebody (userId) to a Space.
 
 ### Parameters
@@ -2931,6 +3108,7 @@ Invite somebody (userId) to a Space.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**user_id_request** | **UserIdRequest** |  | [required] |
 
 ### Return type
 
@@ -2942,7 +3120,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3006,7 +3184,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_space_request_by_user_id
 
-> crate::models::CreateWorldSpaceRequestByUserIdResponse create_world_space_request_by_user_id(slug, user_id)
+> crate::models::CreateWorldSpaceRequestByUserIdResponse create_world_space_request_by_user_id(slug, user_id, create_world_space_request_by_user_id_request)
 As host or co-host, accept or turn down a request to join.
 
 ### Parameters
@@ -3016,6 +3194,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
 **user_id** | **String** |  | [required] |
+**create_world_space_request_by_user_id_request** | **CreateWorldSpaceRequestByUserIdRequest** |  | [required] |
 
 ### Return type
 
@@ -3027,7 +3206,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3035,7 +3214,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_space_role
 
-> crate::models::CreateWorldSpaceRoleResponse create_world_space_role(slug)
+> crate::models::CreateWorldSpaceRoleResponse create_world_space_role(slug, create_world_space_role_request)
 As host, make a member a co-host or back to a member.
 
 ### Parameters
@@ -3044,6 +3223,7 @@ As host, make a member a co-host or back to a member.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**create_world_space_role_request** | **CreateWorldSpaceRoleRequest** |  | [required] |
 
 ### Return type
 
@@ -3055,7 +3235,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3063,7 +3243,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_staff_application_decide
 
-> crate::models::CreateWorldStaffApplicationDecideResponse create_world_staff_application_decide(id)
+> crate::models::CreateWorldStaffApplicationDecideResponse create_world_staff_application_decide(id, create_world_staff_application_decide_request)
 Accept or decline an application.
 
 ### Parameters
@@ -3072,6 +3252,7 @@ Accept or decline an application.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_staff_application_decide_request** | **CreateWorldStaffApplicationDecideRequest** |  | [required] |
 
 ### Return type
 
@@ -3083,7 +3264,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3091,7 +3272,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_staff_assignment_rate_worker
 
-> crate::models::CreateWorldStaffAssignmentRateWorkerResponse create_world_staff_assignment_rate_worker(id)
+> crate::models::CreateWorldStaffAssignmentRateWorkerResponse create_world_staff_assignment_rate_worker(id, create_world_staff_assignment_rate_worker_request)
 Rate the worker of one of your seats.
 
 ### Parameters
@@ -3100,6 +3281,7 @@ Rate the worker of one of your seats.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_staff_assignment_rate_worker_request** | **CreateWorldStaffAssignmentRateWorkerRequest** |  | [required] |
 
 ### Return type
 
@@ -3111,7 +3293,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3119,12 +3301,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_staff_posting
 
-> crate::models::WorldStaffPostingResponse create_world_staff_posting()
+> crate::models::WorldStaffPostingResponse create_world_staff_posting(create_world_staff_posting_request)
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_staff_posting_request** | **CreateWorldStaffPostingRequest** |  | [required] |
 
 ### Return type
 
@@ -3136,7 +3321,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3144,7 +3329,7 @@ This endpoint does not need any parameter.
 
 ## create_world_staff_posting_status
 
-> crate::models::WorldStaffPostingResponse create_world_staff_posting_status(id)
+> crate::models::WorldStaffPostingResponse create_world_staff_posting_status(id, create_world_staff_posting_status_request)
 Open, pause or close a posting.
 
 ### Parameters
@@ -3153,6 +3338,7 @@ Open, pause or close a posting.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_staff_posting_status_request** | **CreateWorldStaffPostingStatusRequest** |  | [required] |
 
 ### Return type
 
@@ -3164,7 +3350,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3172,8 +3358,8 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_street_owned_upkeep_pay
 
-> crate::models::CreateWorldStreetOwnedUpkeepPayResponse create_world_street_owned_upkeep_pay(id)
-Pay your street's upkeep forward.
+> crate::models::CreateWorldStreetOwnedUpkeepPayResponse create_world_street_owned_upkeep_pay(id, create_world_street_owned_upkeep_pay_request)
+Pay your store's street upkeep forward.
 
 ### Parameters
 
@@ -3181,6 +3367,7 @@ Pay your street's upkeep forward.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_street_owned_upkeep_pay_request** | **CreateWorldStreetOwnedUpkeepPayRequest** |  | [required] |
 
 ### Return type
 
@@ -3192,7 +3379,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3228,7 +3415,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_work_assignment_rate_employer
 
-> crate::models::CreateWorldStaffAssignmentRateWorkerResponse create_world_work_assignment_rate_employer(id)
+> crate::models::CreateWorldStaffAssignmentRateWorkerResponse create_world_work_assignment_rate_employer(id, create_world_work_assignment_rate_employer_request)
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
 ### Parameters
@@ -3237,6 +3424,7 @@ Rate the employer of a public-job shift you worked: paid on time, job as describ
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_work_assignment_rate_employer_request** | **CreateWorldWorkAssignmentRateEmployerRequest** |  | [required] |
 
 ### Return type
 
@@ -3248,7 +3436,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3256,7 +3444,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_work_posting_apply
 
-> crate::models::CreateWorldWorkPostingApplyResponse create_world_work_posting_apply(id)
+> crate::models::CreateWorldWorkPostingApplyResponse create_world_work_posting_apply(id, create_video_request_decline_request)
 Apply for a job.
 
 ### Parameters
@@ -3265,6 +3453,7 @@ Apply for a job.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_video_request_decline_request** | Option<**CreateVideoRequestDeclineRequest**> |  |  |
 
 ### Return type
 
@@ -3276,7 +3465,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3372,7 +3561,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_spatial_scene_node
 
-> crate::models::DeleteSpatialSceneNodeResponse delete_spatial_scene_node(id)
+> crate::models::DeleteSpatialSceneNodeResponse delete_spatial_scene_node(id, delete_spatial_scene_node_request)
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
 ### Parameters
@@ -3381,6 +3570,7 @@ Remove units (by id, up to 500) from one of your warehouse rooms.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**delete_spatial_scene_node_request** | **DeleteSpatialSceneNodeRequest** |  | [required] |
 
 ### Return type
 
@@ -3392,7 +3582,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3400,7 +3590,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_spatial_scene_warehouse_stock
 
-> crate::models::DeleteSpatialSceneGrantResponse delete_spatial_scene_warehouse_stock(id)
+> crate::models::DeleteSpatialSceneGrantResponse delete_spatial_scene_warehouse_stock(id, delete_spatial_scene_warehouse_stock_request)
 Take an inventory item (or unit) off its rack.
 
 ### Parameters
@@ -3409,6 +3599,7 @@ Take an inventory item (or unit) off its rack.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**delete_spatial_scene_warehouse_stock_request** | **DeleteSpatialSceneWarehouseStockRequest** |  | [required] |
 
 ### Return type
 
@@ -3420,7 +3611,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3541,7 +3732,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_world_game_package
 
-> crate::models::DeleteWorldGamePackageResponse delete_world_game_package(id)
+> crate::models::DeleteWorldGamePackageResponse delete_world_game_package(id, delete_world_experience_request)
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
 ### Parameters
@@ -3550,6 +3741,7 @@ Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**delete_world_experience_request** | Option<**DeleteWorldExperienceRequest**> |  |  |
 
 ### Return type
 
@@ -3561,7 +3753,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3826,7 +4018,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_world_property_trespassed
 
-> crate::models::DeleteSpatialSceneGrantResponse delete_world_property_trespassed(user_id)
+> crate::models::DeleteSpatialSceneGrantResponse delete_world_property_trespassed(user_id, place)
 Lift a ban.
 
 ### Parameters
@@ -3835,6 +4027,7 @@ Lift a ban.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **user_id** | **String** |  | [required] |
+**place** | **String** |  | [required] |
 
 ### Return type
 
@@ -5122,7 +5315,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_world_game_package_stat
 
-> crate::models::GetWorldGamePackageStatResponse get_world_game_package_stat(id)
+> crate::models::GetWorldGamePackageStatResponse get_world_game_package_stat(id, days)
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
 
 ### Parameters
@@ -5131,6 +5324,7 @@ Play stats for one of your Classic games: 30-day totals, the daily series the la
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -5178,7 +5372,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_world_game_template
 
-> crate::models::GetWorldGameTemplateResponse get_world_game_template(kind)
+> crate::models::GetWorldGameTemplateResponse get_world_game_template(kind, id, name)
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
 
 ### Parameters
@@ -5187,6 +5381,8 @@ A fresh game package from a template (table, arena, object; collection is an NFT
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **kind** | **String** |  | [required] |
+**id** | Option<**String**> |  |  |
+**name** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -6032,6 +6228,64 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_world_stand
+
+> crate::models::GetWorldStandResponse get_world_stand(kind, id, storefront_id)
+The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | **String** |  | [required] |
+**id** | **String** |  | [required] |
+**storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
+
+### Return type
+
+**crate::models::GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_world_stand_shop
+
+> crate::models::GetWorldStandResponse get_world_stand_shop(storefront_id)
+The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
+
+### Return type
+
+**crate::models::GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_world_street_fund
 
 > crate::models::GetWorldStreetFundResponse get_world_street_fund(slug)
@@ -6063,7 +6317,7 @@ Name | Type | Description  | Required | Notes
 ## get_world_street_owned
 
 > crate::models::GetWorldStreetOwnedResponse get_world_street_owned(id)
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 
 ### Parameters
 
@@ -6171,7 +6425,7 @@ This endpoint does not need any parameter.
 
 ## get_world_venue_quote
 
-> crate::models::GetWorldVenueQuoteResponse get_world_venue_quote(id)
+> crate::models::GetWorldVenueQuoteResponse get_world_venue_quote(id, starts_on, ends_on)
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
 ### Parameters
@@ -6180,6 +6434,8 @@ What a hall costs for those days (startsOn, endsOn), the full-refund date, and w
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**starts_on** | **String** |  | [required] |
+**ends_on** | **String** |  | [required] |
 
 ### Return type
 
@@ -6324,7 +6580,7 @@ This endpoint does not need any parameter.
 
 ## list_showroom_item_search
 
-> crate::models::ListShowroomItemSearchResponse list_showroom_item_search(id, storefront_id)
+> crate::models::ListShowroomItemSearchResponse list_showroom_item_search(id, storefront_id, q, brand, category, condition, listed)
 Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
 
 ### Parameters
@@ -6334,6 +6590,11 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
+**q** | Option<**String**> |  |  |
+**brand** | Option<**String**> |  |  |
+**category** | Option<**String**> |  |  |
+**condition** | Option<**String**> |  |  |
+**listed** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -6434,7 +6695,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_spatial_scene_warehouse_unplaced
 
-> crate::models::ListSpatialSceneWarehouseUnplacedResponse list_spatial_scene_warehouse_unplaced(id)
+> crate::models::ListSpatialSceneWarehouseUnplacedResponse list_spatial_scene_warehouse_unplaced(id, q, limit)
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
 
 ### Parameters
@@ -6443,6 +6704,8 @@ Stock not yet on a shelf in a warehouse room you can arrange (q filters by title
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**q** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -6750,7 +7013,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_convention_messages
 
-> crate::models::ListWorldConventionMessagesResponse list_world_convention_messages(id)
+> crate::models::ListWorldConventionMessagesResponse list_world_convention_messages(id, with)
 Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
 
 ### Parameters
@@ -6759,6 +7022,7 @@ Convention messages you may read: the organiser all of them (?with=<userId> for 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**with** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -6985,12 +7249,15 @@ This endpoint does not need any parameter.
 
 ## list_world_decor_market
 
-> crate::models::ListWorldDecorMarketResponse list_world_decor_market()
+> crate::models::ListWorldDecorMarketResponse list_world_decor_market(pair)
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**pair** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -7391,12 +7658,25 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_job_board
 
-> crate::models::ListWorldJobBoardResponse list_world_job_board()
+> crate::models::ListWorldJobBoardResponse list_world_job_board(role, rail, basis, place, min_pay_cents, min_employer_rep, after, before, q, sort, limit)
 The public Job Board, filterable.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**role** | Option<**String**> |  |  |
+**rail** | Option<**String**> |  |  |
+**basis** | Option<**String**> |  |  |
+**place** | Option<**String**> |  |  |
+**min_pay_cents** | Option<**f32**> |  |  |
+**min_employer_rep** | Option<**f32**> |  |  |
+**after** | Option<**String**> |  |  |
+**before** | Option<**String**> |  |  |
+**q** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -7441,12 +7721,25 @@ This endpoint does not need any parameter.
 
 ## list_world_market
 
-> crate::models::ListWorldMarketResponse list_world_market()
+> crate::models::ListWorldMarketResponse list_world_market(kind, mode, street, theme, min_price, max_price, size, traffic, sort, offset, limit)
 Plots and streets for sale or rent in the Worlds Market.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | Option<**String**> |  |  |
+**mode** | Option<**String**> |  |  |
+**street** | Option<**String**> |  |  |
+**theme** | Option<**String**> |  |  |
+**min_price** | Option<**f32**> |  |  |
+**max_price** | Option<**f32**> |  |  |
+**size** | Option<**String**> |  |  |
+**traffic** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**offset** | Option<**f32**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -7715,12 +8008,16 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_promoted
 
-> crate::models::ListWorldPromotedResponse list_world_promoted()
+> crate::models::ListWorldPromotedResponse list_world_promoted(kind, limit)
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -7840,12 +8137,15 @@ This endpoint does not need any parameter.
 
 ## list_world_provenance
 
-> crate::models::ListWorldProvenanceResponse list_world_provenance()
+> crate::models::ListWorldProvenanceResponse list_world_provenance(listing_ids)
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**listing_ids** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -7968,12 +8268,15 @@ This endpoint does not need any parameter.
 
 ## list_world_spaces
 
-> crate::models::ListWorldSpacesResponse list_world_spaces()
+> crate::models::ListWorldSpacesResponse list_world_spaces(venue)
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**venue** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -7993,12 +8296,15 @@ This endpoint does not need any parameter.
 
 ## list_world_staff_applicants
 
-> crate::models::ListWorldStaffApplicantsResponse list_world_staff_applicants()
+> crate::models::ListWorldStaffApplicantsResponse list_world_staff_applicants(posting_id)
 Who applied to your postings, with their worker reputation.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**posting_id** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -8218,12 +8524,16 @@ This endpoint does not need any parameter.
 
 ## list_world_venues
 
-> crate::models::ListWorldVenuesResponse list_world_venues()
+> crate::models::ListWorldVenuesResponse list_world_venues(from, to)
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**from** | Option<**String**> |  |  |
+**to** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -8243,7 +8553,7 @@ This endpoint does not need any parameter.
 
 ## update_showroom
 
-> crate::models::UpdateShowroomResponse update_showroom(storefront_id)
+> crate::models::UpdateShowroomResponse update_showroom(update_showroom_request, storefront_id)
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
 ### Parameters
@@ -8251,6 +8561,7 @@ Replace the whole showroom layout (room, fixtures, placements, settings). Valida
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**update_showroom_request** | **UpdateShowroomRequest** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -8263,7 +8574,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8271,7 +8582,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_showroom2
 
-> crate::models::UpdateShowroom2Response update_showroom2(storefront_id)
+> crate::models::UpdateShowroom2Response update_showroom2(update_showroom2_request, storefront_id)
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
 ### Parameters
@@ -8279,6 +8590,7 @@ Apply showroom ops in order, all or nothing: place, move, remove, fill (from a c
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**update_showroom2_request** | **UpdateShowroom2Request** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -8291,7 +8603,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8299,7 +8611,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_showroom3
 
-> crate::models::UpdateShowroom2Response update_showroom3(id, storefront_id)
+> crate::models::UpdateShowroom2Response update_showroom3(id, update_showroom2_request, storefront_id)
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
 ### Parameters
@@ -8308,6 +8620,7 @@ Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_showroom2_request** | **UpdateShowroom2Request** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -8320,7 +8633,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8328,7 +8641,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_showroom_by_id
 
-> crate::models::UpdateShowroomResponse update_showroom_by_id(id, storefront_id)
+> crate::models::UpdateShowroomResponse update_showroom_by_id(id, update_showroom_request, storefront_id)
 Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
 ### Parameters
@@ -8337,6 +8650,7 @@ Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_showroom_request** | **UpdateShowroomRequest** |  | [required] |
 **storefront_id** | Option<**String**> | Which store (else X-Storefront-Id, else your default store). |  |
 
 ### Return type
@@ -8349,7 +8663,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8385,7 +8699,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_spatial_scene_node
 
-> crate::models::UpdateSpatialSceneNodeResponse update_spatial_scene_node(id, node_id)
+> crate::models::UpdateSpatialSceneNodeResponse update_spatial_scene_node(id, node_id, update_spatial_scene_node_request)
 Move a rack in one of your warehouse rooms (position in metres).
 
 ### Parameters
@@ -8395,6 +8709,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **node_id** | **String** |  | [required] |
+**update_spatial_scene_node_request** | **UpdateSpatialSceneNodeRequest** |  | [required] |
 
 ### Return type
 
@@ -8406,7 +8721,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8414,7 +8729,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_spatial_scene_setting
 
-> crate::models::SpatialSceneResponse update_spatial_scene_setting(id)
+> crate::models::SpatialSceneResponse update_spatial_scene_setting(id, update_spatial_scene_setting_request)
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
 
 ### Parameters
@@ -8423,6 +8738,7 @@ How one of your rooms is laid out and lit: grouping and sort keys, theme, overla
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_spatial_scene_setting_request** | Option<**UpdateSpatialSceneSettingRequest**> |  |  |
 
 ### Return type
 
@@ -8434,7 +8750,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8442,7 +8758,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_spatial_scene_shop_layout
 
-> crate::models::UpdateSpatialSceneShopLayoutResponse update_spatial_scene_shop_layout(id)
+> crate::models::UpdateSpatialSceneShopLayoutResponse update_spatial_scene_shop_layout(id, update_spatial_scene_shop_layout_request)
 Save your shop room's sections and displays (validated server-side; the response is the stored layout).
 
 ### Parameters
@@ -8451,6 +8767,7 @@ Save your shop room's sections and displays (validated server-side; the response
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_spatial_scene_shop_layout_request** | **UpdateSpatialSceneShopLayoutRequest** |  | [required] |
 
 ### Return type
 
@@ -8462,7 +8779,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8470,7 +8787,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_spatial_scene_window
 
-> crate::models::UpdateSpatialSceneWindowResponse update_spatial_scene_window(id)
+> crate::models::UpdateSpatialSceneWindowResponse update_spatial_scene_window(id, update_brand_drop_listing_request)
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
 ### Parameters
@@ -8479,6 +8796,7 @@ Choose up to three of your live Crossly listings for the street window of your s
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_brand_drop_listing_request** | **UpdateBrandDropListingRequest** |  | [required] |
 
 ### Return type
 
@@ -8490,7 +8808,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8526,7 +8844,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_spatial_street_owned
 
-> crate::models::SpatialStreetResponse update_spatial_street_owned(id)
+> crate::models::SpatialStreetResponse update_spatial_street_owned(id, update_spatial_street_owned_request)
 Who may open a shop on a street you own (open, apply or invite).
 
 ### Parameters
@@ -8535,6 +8853,7 @@ Who may open a shop on a street you own (open, apply or invite).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_spatial_street_owned_request** | **UpdateSpatialStreetOwnedRequest** |  | [required] |
 
 ### Return type
 
@@ -8546,7 +8865,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8554,12 +8873,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_attendant
 
-> crate::models::UpdateWorldAttendantResponse update_world_attendant()
+> crate::models::UpdateWorldAttendantResponse update_world_attendant(update_world_attendant_request)
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_attendant_request** | **UpdateWorldAttendantRequest** |  | [required] |
 
 ### Return type
 
@@ -8571,7 +8893,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8579,12 +8901,15 @@ This endpoint does not need any parameter.
 
 ## update_world_avatar_identity
 
-> crate::models::UpdateWorldAvatarIdentityResponse update_world_avatar_identity()
+> crate::models::UpdateWorldAvatarIdentityResponse update_world_avatar_identity(update_world_avatar_identity_request)
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_avatar_identity_request** | Option<**UpdateWorldAvatarIdentityRequest**> |  |  |
 
 ### Return type
 
@@ -8596,7 +8921,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8604,12 +8929,15 @@ This endpoint does not need any parameter.
 
 ## update_world_avatar_look
 
-> crate::models::UpdateWorldAvatarLookResponse update_world_avatar_look()
+> crate::models::UpdateWorldAvatarLookResponse update_world_avatar_look(update_world_avatar_look_request)
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_avatar_look_request** | Option<**UpdateWorldAvatarLookRequest**> |  |  |
 
 ### Return type
 
@@ -8621,7 +8949,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8654,12 +8982,15 @@ This endpoint does not need any parameter.
 
 ## update_world_capability_wear
 
-> crate::models::GetWorldCapabilityWearResponse update_world_capability_wear()
+> crate::models::GetWorldCapabilityWearResponse update_world_capability_wear(update_world_capability_wear_request)
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_capability_wear_request** | Option<**UpdateWorldCapabilityWearRequest**> |  |  |
 
 ### Return type
 
@@ -8671,7 +9002,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8708,12 +9039,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_control
 
-> crate::models::GetWorldControlResponse update_world_control()
+> crate::models::GetWorldControlResponse update_world_control(update_world_control_request)
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_control_request** | Option<**UpdateWorldControlRequest**> |  |  |
 
 ### Return type
 
@@ -8725,7 +9059,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8733,7 +9067,7 @@ This endpoint does not need any parameter.
 
 ## update_world_convention_hall
 
-> crate::models::UpdateWorldConventionHallResponse update_world_convention_hall(id)
+> crate::models::UpdateWorldConventionHallResponse update_world_convention_hall(id, update_world_convention_hall_request)
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
 
 ### Parameters
@@ -8742,6 +9076,7 @@ Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisl
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_world_convention_hall_request** | Option<**UpdateWorldConventionHallRequest**> |  |  |
 
 ### Return type
 
@@ -8753,7 +9088,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8761,7 +9096,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_convention_my_booth
 
-> crate::models::UpdateWorldConventionMyBoothResponse update_world_convention_my_booth(id)
+> crate::models::UpdateWorldConventionMyBoothResponse update_world_convention_my_booth(id, update_brand_drop_listing_request)
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
 
 ### Parameters
@@ -8770,6 +9105,7 @@ Pick what your booth shows: { listingIds } — any of your live listings, up to 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_brand_drop_listing_request** | Option<**UpdateBrandDropListingRequest**> |  |  |
 
 ### Return type
 
@@ -8781,7 +9117,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8789,7 +9125,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_convention_status
 
-> crate::models::UpdateWorldConventionStatusResponse update_world_convention_status(id)
+> crate::models::UpdateWorldConventionStatusResponse update_world_convention_status(id, update_world_convention_status_request)
 Open, start, end or cancel a convention you host.
 
 ### Parameters
@@ -8798,6 +9134,7 @@ Open, start, end or cancel a convention you host.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_world_convention_status_request** | Option<**UpdateWorldConventionStatusRequest**> |  |  |
 
 ### Return type
 
@@ -8809,7 +9146,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8817,7 +9154,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_cosm_design_chain_auto_unlock
 
-> crate::models::CreateCosmDesignerChainAutoUnlockResponse update_world_cosm_design_chain_auto_unlock(id)
+> crate::models::CreateCosmDesignerChainAutoUnlockResponse update_world_cosm_design_chain_auto_unlock(id, enabled_request)
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
 
 ### Parameters
@@ -8826,6 +9163,7 @@ Opt one of your COSM designs in or out of the free chain unlock it earns when po
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**enabled_request** | Option<**EnabledRequest**> |  |  |
 
 ### Return type
 
@@ -8837,7 +9175,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8873,12 +9211,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_fit_value_share
 
-> crate::models::UpdateWorldFitValueShareResponse update_world_fit_value_share()
+> crate::models::UpdateWorldFitValueShareResponse update_world_fit_value_share(update_world_fit_value_share_request)
 Whether people in a room can see what your outfit is worth.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_fit_value_share_request** | Option<**UpdateWorldFitValueShareRequest**> |  |  |
 
 ### Return type
 
@@ -8890,7 +9231,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8898,12 +9239,15 @@ This endpoint does not need any parameter.
 
 ## update_world_home
 
-> crate::models::WorldHomeResponse update_world_home()
+> crate::models::WorldHomeResponse update_world_home(update_world_home_request)
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_home_request** | Option<**UpdateWorldHomeRequest**> |  |  |
 
 ### Return type
 
@@ -8915,7 +9259,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8951,12 +9295,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_home_layout
 
-> crate::models::WorldHomeResponse update_world_home_layout()
+> crate::models::WorldHomeResponse update_world_home_layout(update_world_home_layout_request)
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_home_layout_request** | Option<**UpdateWorldHomeLayoutRequest**> |  |  |
 
 ### Return type
 
@@ -8968,7 +9315,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8976,7 +9323,7 @@ This endpoint does not need any parameter.
 
 ## update_world_home_layout_by_slug
 
-> crate::models::WorldHomeResponse update_world_home_layout_by_slug(slug)
+> crate::models::WorldHomeResponse update_world_home_layout_by_slug(slug, update_world_home_layout_request)
 Rearrange a home you co-build (never adding the owner bought pieces).
 
 ### Parameters
@@ -8985,6 +9332,7 @@ Rearrange a home you co-build (never adding the owner bought pieces).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**update_world_home_layout_request** | Option<**UpdateWorldHomeLayoutRequest**> |  |  |
 
 ### Return type
 
@@ -8996,7 +9344,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9004,7 +9352,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_interactive_design_draft
 
-> crate::models::UpdateWorldInteractiveDesignDraftResponse update_world_interactive_design_draft(id)
+> crate::models::UpdateWorldInteractiveDesignDraftResponse update_world_interactive_design_draft(id, update_world_interactive_design_draft_request)
 Save the draft MML source (up to 64 KB); the response carries its static check.
 
 ### Parameters
@@ -9013,6 +9361,7 @@ Save the draft MML source (up to 64 KB); the response carries its static check.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_world_interactive_design_draft_request** | Option<**UpdateWorldInteractiveDesignDraftRequest**> |  |  |
 
 ### Return type
 
@@ -9024,7 +9373,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9032,7 +9381,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_listing_holders_only
 
-> crate::models::UpdateWorldListingHoldersOnlyResponse update_world_listing_holders_only(id)
+> crate::models::UpdateWorldListingHoldersOnlyResponse update_world_listing_holders_only(id, enabled_request)
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
 
 ### Parameters
@@ -9041,6 +9390,7 @@ Reserve one of your listings for holders of a collection you declared a holders_
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**enabled_request** | Option<**EnabledRequest**> |  |  |
 
 ### Return type
 
@@ -9052,7 +9402,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9117,7 +9467,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_property_plot_photo
 
-> crate::models::UpdateWorldPropertyPlotPhotoResponse update_world_property_plot_photo(plot_id)
+> crate::models::UpdateWorldPropertyPlotPhotoResponse update_world_property_plot_photo(plot_id, update_world_property_plot_photo_request)
 Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
 
 ### Parameters
@@ -9126,6 +9476,7 @@ Store a plot's photo: an image of its frontage you uploaded through POST .../pho
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **plot_id** | **String** |  | [required] |
+**update_world_property_plot_photo_request** | **UpdateWorldPropertyPlotPhotoRequest** |  | [required] |
 
 ### Return type
 
@@ -9137,7 +9488,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9145,7 +9496,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_property_renting
 
-> crate::models::UpdateWorldPropertyRentingResponse update_world_property_renting(lease_id)
+> crate::models::UpdateWorldPropertyRentingResponse update_world_property_renting(lease_id, update_world_property_renting_request)
 Turn weekly autopay on or off (card leases).
 
 ### Parameters
@@ -9154,6 +9505,7 @@ Turn weekly autopay on or off (card leases).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **lease_id** | **String** |  | [required] |
+**update_world_property_renting_request** | **UpdateWorldPropertyRentingRequest** |  | [required] |
 
 ### Return type
 
@@ -9165,7 +9517,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9229,7 +9581,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_space
 
-> crate::models::UpdateWorldSpaceResponse update_world_space(slug)
+> crate::models::UpdateWorldSpaceResponse update_world_space(slug, update_world_space_request)
 As host, change a Space name, about or membership.
 
 ### Parameters
@@ -9238,6 +9590,7 @@ As host, change a Space name, about or membership.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**update_world_space_request** | **UpdateWorldSpaceRequest** |  | [required] |
 
 ### Return type
 
@@ -9249,7 +9602,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9285,7 +9638,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_staff_posting
 
-> crate::models::WorldStaffPostingResponse update_world_staff_posting(id)
+> crate::models::WorldStaffPostingResponse update_world_staff_posting(id, create_world_staff_posting_request)
 Replace a posting; its future unstaffed shifts are re-made.
 
 ### Parameters
@@ -9294,6 +9647,7 @@ Replace a posting; its future unstaffed shifts are re-made.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_world_staff_posting_request** | **CreateWorldStaffPostingRequest** |  | [required] |
 
 ### Return type
 
@@ -9305,7 +9659,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9341,8 +9695,8 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_street_owned_theme
 
-> crate::models::UpdateWorldStreetOwnedThemeResponse update_world_street_owned_theme(id)
-Set your street's theme.
+> crate::models::UpdateWorldStreetOwnedThemeResponse update_world_street_owned_theme(id, update_world_street_owned_theme_request)
+Set your store's street theme.
 
 ### Parameters
 
@@ -9350,6 +9704,7 @@ Set your street's theme.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_world_street_owned_theme_request** | **UpdateWorldStreetOwnedThemeRequest** |  | [required] |
 
 ### Return type
 
@@ -9361,7 +9716,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,12 @@ pub struct ListSalesItem {
     pub user_id: String,
     #[serde(rename = "platform")]
     pub platform: String,
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
+    #[serde(rename = "variantId", skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
     #[serde(rename = "netProfit", skip_serializing_if = "Option::is_none")]
     pub net_profit: Option<String>,
     #[serde(rename = "shippingCost", skip_serializing_if = "Option::is_none")]
@@ -29,14 +35,10 @@ pub struct ListSalesItem {
     pub shipping_charged: Option<String>,
     #[serde(rename = "inventoryItemId", skip_serializing_if = "Option::is_none")]
     pub inventory_item_id: Option<String>,
-    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
-    pub currency: Option<String>,
     #[serde(rename = "listingId", skip_serializing_if = "Option::is_none")]
     pub listing_id: Option<String>,
     #[serde(rename = "platformListingId", skip_serializing_if = "Option::is_none")]
     pub platform_listing_id: Option<String>,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "platformOrderId", skip_serializing_if = "Option::is_none")]
     pub platform_order_id: Option<String>,
     #[serde(rename = "costOfGoods", skip_serializing_if = "Option::is_none")]
@@ -67,8 +69,6 @@ pub struct ListSalesItem {
     pub details_pending: bool,
     #[serde(rename = "variantSku", skip_serializing_if = "Option::is_none")]
     pub variant_sku: Option<String>,
-    #[serde(rename = "variantId", skip_serializing_if = "Option::is_none")]
-    pub variant_id: Option<String>,
 }
 
 impl ListSalesItem {
@@ -78,14 +78,15 @@ impl ListSalesItem {
             id,
             user_id,
             platform,
+            currency: None,
+            storefront_id: None,
+            variant_id: None,
             net_profit: None,
             shipping_cost: None,
             shipping_charged: None,
             inventory_item_id: None,
-            currency: None,
             listing_id: None,
             platform_listing_id: None,
-            storefront_id: None,
             platform_order_id: None,
             cost_of_goods: None,
             cancelled_at: None,
@@ -101,7 +102,6 @@ impl ListSalesItem {
             refunded_amount: None,
             details_pending,
             variant_sku: None,
-            variant_id: None,
         }
     }
 }

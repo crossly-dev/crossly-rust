@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,69 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_tcg_creator_game`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTcgCreatorGameParams {
+    pub create_tcg_creator_game_request: crate::models::CreateTcgCreatorGameRequest
+}
+
+/// struct for passing parameters to the method [`create_tcg_creator_game_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTcgCreatorGameCheckParams {
+    pub create_tcg_creator_game_request: crate::models::CreateTcgCreatorGameRequest
+}
+
+/// struct for passing parameters to the method [`create_tcg_creator_game_pack_open`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTcgCreatorGamePackOpenParams {
+    pub id: String,
+    pub pack_id: String
+}
+
+/// struct for passing parameters to the method [`create_tcg_creator_game_starter`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTcgCreatorGameStarterParams {
+    pub id: String,
+    pub create_tcg_creator_game_starter_request: Option<crate::models::CreateTcgCreatorGameStarterRequest>
+}
+
+/// struct for passing parameters to the method [`create_tcg_creator_game_version_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateTcgCreatorGameVersionWithdrawParams {
+    pub id: String,
+    pub v: String
+}
+
+/// struct for passing parameters to the method [`get_tcg_creator_game`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTcgCreatorGameParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_tcg_creator_game_collection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTcgCreatorGameCollectionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_tcg_creator_game_popularity`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTcgCreatorGamePopularityParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_tcg_creator_game_shelf`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTcgCreatorGameShelfParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_tcg_creator_game_packs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListTcgCreatorGamePacksParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_tcg_creator_game`]
@@ -172,8 +235,12 @@ pub enum ListTcgCreatorMineError {
 }
 
 
-pub async fn create_tcg_creator_game(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateTcgCreatorGameResponse, Error<CreateTcgCreatorGameError>> {
+pub async fn create_tcg_creator_game(configuration: &configuration::Configuration, params: CreateTcgCreatorGameParams) -> Result<crate::models::CreateTcgCreatorGameResponse, Error<CreateTcgCreatorGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_tcg_creator_game_request = params.create_tcg_creator_game_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -186,6 +253,7 @@ pub async fn create_tcg_creator_game(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_tcg_creator_game_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -202,8 +270,12 @@ pub async fn create_tcg_creator_game(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_tcg_creator_game_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateTcgCreatorGameCheckResponse, Error<CreateTcgCreatorGameCheckError>> {
+pub async fn create_tcg_creator_game_check(configuration: &configuration::Configuration, params: CreateTcgCreatorGameCheckParams) -> Result<crate::models::CreateTcgCreatorGameCheckResponse, Error<CreateTcgCreatorGameCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_tcg_creator_game_request = params.create_tcg_creator_game_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -216,6 +288,7 @@ pub async fn create_tcg_creator_game_check(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_tcg_creator_game_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -232,8 +305,13 @@ pub async fn create_tcg_creator_game_check(configuration: &configuration::Config
     }
 }
 
-pub async fn create_tcg_creator_game_pack_open(configuration: &configuration::Configuration, id: &str, pack_id: &str) -> Result<crate::models::CreateTcgCreatorGamePackOpenResponse, Error<CreateTcgCreatorGamePackOpenError>> {
+pub async fn create_tcg_creator_game_pack_open(configuration: &configuration::Configuration, params: CreateTcgCreatorGamePackOpenParams) -> Result<crate::models::CreateTcgCreatorGamePackOpenResponse, Error<CreateTcgCreatorGamePackOpenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let pack_id = params.pack_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -262,8 +340,13 @@ pub async fn create_tcg_creator_game_pack_open(configuration: &configuration::Co
     }
 }
 
-pub async fn create_tcg_creator_game_starter(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateTcgStarterResponse, Error<CreateTcgCreatorGameStarterError>> {
+pub async fn create_tcg_creator_game_starter(configuration: &configuration::Configuration, params: CreateTcgCreatorGameStarterParams) -> Result<crate::models::CreateTcgStarterResponse, Error<CreateTcgCreatorGameStarterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_tcg_creator_game_starter_request = params.create_tcg_creator_game_starter_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -276,6 +359,7 @@ pub async fn create_tcg_creator_game_starter(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_tcg_creator_game_starter_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -292,8 +376,13 @@ pub async fn create_tcg_creator_game_starter(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_tcg_creator_game_version_withdraw(configuration: &configuration::Configuration, id: &str, v: &str) -> Result<(), Error<CreateTcgCreatorGameVersionWithdrawError>> {
+pub async fn create_tcg_creator_game_version_withdraw(configuration: &configuration::Configuration, params: CreateTcgCreatorGameVersionWithdrawParams) -> Result<(), Error<CreateTcgCreatorGameVersionWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let v = params.v;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -322,8 +411,12 @@ pub async fn create_tcg_creator_game_version_withdraw(configuration: &configurat
     }
 }
 
-pub async fn get_tcg_creator_game(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetTcgCreatorGameResponse, Error<GetTcgCreatorGameError>> {
+pub async fn get_tcg_creator_game(configuration: &configuration::Configuration, params: GetTcgCreatorGameParams) -> Result<crate::models::GetTcgCreatorGameResponse, Error<GetTcgCreatorGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -352,8 +445,12 @@ pub async fn get_tcg_creator_game(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_tcg_creator_game_collection(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetTcgCreatorGameCollectionResponse, Error<GetTcgCreatorGameCollectionError>> {
+pub async fn get_tcg_creator_game_collection(configuration: &configuration::Configuration, params: GetTcgCreatorGameCollectionParams) -> Result<crate::models::GetTcgCreatorGameCollectionResponse, Error<GetTcgCreatorGameCollectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -382,8 +479,12 @@ pub async fn get_tcg_creator_game_collection(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_tcg_creator_game_popularity(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetTcgCreatorGamePopularityResponse, Error<GetTcgCreatorGamePopularityError>> {
+pub async fn get_tcg_creator_game_popularity(configuration: &configuration::Configuration, params: GetTcgCreatorGamePopularityParams) -> Result<crate::models::GetTcgCreatorGamePopularityResponse, Error<GetTcgCreatorGamePopularityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -412,8 +513,12 @@ pub async fn get_tcg_creator_game_popularity(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_tcg_creator_game_shelf(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetTcgCreatorGameShelfResponse, Error<GetTcgCreatorGameShelfError>> {
+pub async fn get_tcg_creator_game_shelf(configuration: &configuration::Configuration, params: GetTcgCreatorGameShelfParams) -> Result<crate::models::GetTcgCreatorGameShelfResponse, Error<GetTcgCreatorGameShelfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -442,8 +547,12 @@ pub async fn get_tcg_creator_game_shelf(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_tcg_creator_game_packs(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListTcgCreatorGamePacksResponse, Error<ListTcgCreatorGamePacksError>> {
+pub async fn list_tcg_creator_game_packs(configuration: &configuration::Configuration, params: ListTcgCreatorGamePacksParams) -> Result<crate::models::ListTcgCreatorGamePacksResponse, Error<ListTcgCreatorGamePacksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -472,8 +581,11 @@ pub async fn list_tcg_creator_game_packs(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_tcg_creator_games(configuration: &configuration::Configuration, ) -> Result<crate::models::ListTcgCreatorGamesResponse, Error<ListTcgCreatorGamesError>> {
+pub async fn list_tcg_creator_games(configuration: &configuration::Configuration) -> Result<crate::models::ListTcgCreatorGamesResponse, Error<ListTcgCreatorGamesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -502,8 +614,11 @@ pub async fn list_tcg_creator_games(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_tcg_creator_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListTcgCreatorMineResponse, Error<ListTcgCreatorMineError>> {
+pub async fn list_tcg_creator_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListTcgCreatorMineResponse, Error<ListTcgCreatorMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

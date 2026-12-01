@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,18 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_embed_key`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEmbedKeyParams {
+    pub create_embed_key_request: crate::models::CreateEmbedKeyRequest
+}
+
+/// struct for passing parameters to the method [`delete_embed_key`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteEmbedKeyParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_embed_key`]
@@ -55,8 +67,12 @@ pub enum ListEmbedKeysError {
 }
 
 
-pub async fn create_embed_key(configuration: &configuration::Configuration, create_embed_key_request: crate::models::CreateEmbedKeyRequest) -> Result<crate::models::CreateEmbedKeyResponse, Error<CreateEmbedKeyError>> {
+pub async fn create_embed_key(configuration: &configuration::Configuration, params: CreateEmbedKeyParams) -> Result<crate::models::CreateEmbedKeyResponse, Error<CreateEmbedKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_embed_key_request = params.create_embed_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -87,8 +103,12 @@ pub async fn create_embed_key(configuration: &configuration::Configuration, crea
 }
 
 /// Takes effect immediately. Any site still using it will show an empty catalog, so replace the key in the page before revoking the old one.
-pub async fn delete_embed_key(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteEmbedKeyError>> {
+pub async fn delete_embed_key(configuration: &configuration::Configuration, params: DeleteEmbedKeyParams) -> Result<(), Error<DeleteEmbedKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -118,8 +138,11 @@ pub async fn delete_embed_key(configuration: &configuration::Configuration, id: 
 }
 
 /// Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
-pub async fn list_embed_keys(configuration: &configuration::Configuration, ) -> Result<crate::models::ListEmbedKeysResponse, Error<ListEmbedKeysError>> {
+pub async fn list_embed_keys(configuration: &configuration::Configuration) -> Result<crate::models::ListEmbedKeysResponse, Error<ListEmbedKeysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

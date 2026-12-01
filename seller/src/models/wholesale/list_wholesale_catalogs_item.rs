@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,28 +31,28 @@ pub struct ListWholesaleCatalogsItem {
     pub updated_at: String,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(rename = "listedAt", skip_serializing_if = "Option::is_none")]
-    pub listed_at: Option<String>,
     #[serde(rename = "slug")]
     pub slug: String,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
+    #[serde(rename = "listedAt", skip_serializing_if = "Option::is_none")]
+    pub listed_at: Option<String>,
     #[serde(rename = "minOrderQuantity", skip_serializing_if = "Option::is_none")]
     pub min_order_quantity: Option<f32>,
     #[serde(rename = "sellerUserId")]
     pub seller_user_id: String,
+    #[serde(rename = "visibility")]
+    pub visibility: String,
     #[serde(rename = "coverImageUrl", skip_serializing_if = "Option::is_none")]
     pub cover_image_url: Option<String>,
     #[serde(rename = "minOrderCents", skip_serializing_if = "Option::is_none")]
     pub min_order_cents: Option<f32>,
     #[serde(rename = "listed")]
     pub listed: bool,
-    #[serde(rename = "visibility")]
-    pub visibility: String,
-    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
-    pub return_preset_id: Option<String>,
     #[serde(rename = "shippingPresetId", skip_serializing_if = "Option::is_none")]
     pub shipping_preset_id: Option<String>,
+    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
+    pub return_preset_id: Option<String>,
     #[serde(rename = "paymentPresetId", skip_serializing_if = "Option::is_none")]
     pub payment_preset_id: Option<String>,
     #[serde(rename = "autoApprove")]
@@ -84,7 +84,7 @@ pub struct ListWholesaleCatalogsItem {
 }
 
 impl ListWholesaleCatalogsItem {
-    pub fn new(item_count: f32, grant_count: f32, pending_requests: f32, id: String, name: String, active: bool, created_at: String, updated_at: String, slug: String, seller_user_id: String, listed: bool, visibility: String, auto_approve: String, requires_business_verification: bool, directory_categories: Vec<String>) -> ListWholesaleCatalogsItem {
+    pub fn new(item_count: f32, grant_count: f32, pending_requests: f32, id: String, name: String, active: bool, created_at: String, updated_at: String, slug: String, seller_user_id: String, visibility: String, listed: bool, auto_approve: String, requires_business_verification: bool, directory_categories: Vec<String>) -> ListWholesaleCatalogsItem {
         ListWholesaleCatalogsItem {
             item_count,
             grant_count,
@@ -95,17 +95,17 @@ impl ListWholesaleCatalogsItem {
             created_at,
             updated_at,
             description: None,
-            listed_at: None,
             slug,
             storefront_id: None,
+            listed_at: None,
             min_order_quantity: None,
             seller_user_id,
+            visibility,
             cover_image_url: None,
             min_order_cents: None,
             listed,
-            visibility,
-            return_preset_id: None,
             shipping_preset_id: None,
+            return_preset_id: None,
             payment_preset_id: None,
             auto_approve,
             requires_business_verification,

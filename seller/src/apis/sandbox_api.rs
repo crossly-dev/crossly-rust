@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,54 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateInventoryParams {
+    pub create_sandbox_simulate_inventory_request: crate::models::CreateSandboxSimulateInventoryRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_listing_sold_out`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateListingSoldOutParams {
+    pub create_sandbox_simulate_listing_sold_out_request: crate::models::CreateSandboxSimulateListingSoldOutRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateOrderParams {
+    pub create_sandbox_simulate_order_request: crate::models::CreateSandboxSimulateOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_order_address`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateOrderAddressParams {
+    pub create_sandbox_simulate_order_address_request: crate::models::CreateSandboxSimulateOrderAddressRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_order_cancelled`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateOrderCancelledParams {
+    pub create_sandbox_simulate_order_cancelled_request: crate::models::CreateSandboxSimulateOrderCancelledRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_order_delivered`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateOrderDeliveredParams {
+    pub create_sandbox_simulate_order_cancelled_request: crate::models::CreateSandboxSimulateOrderCancelledRequest
+}
+
+/// struct for passing parameters to the method [`create_sandbox_simulate_refund`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSandboxSimulateRefundParams {
+    pub create_sandbox_simulate_refund_request: crate::models::CreateSandboxSimulateRefundRequest
+}
+
+/// struct for passing parameters to the method [`list_sandbox_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSandboxEventsParams {
+    pub limit: Option<f32>
+}
 
 
 /// struct for typed errors of method [`create_sandbox_reset`]
@@ -146,8 +194,11 @@ pub enum ListSandboxEventsError {
 }
 
 
-pub async fn create_sandbox_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxResetResponse, Error<CreateSandboxResetError>> {
+pub async fn create_sandbox_reset(configuration: &configuration::Configuration) -> Result<crate::models::CreateSandboxResetResponse, Error<CreateSandboxResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -176,8 +227,12 @@ pub async fn create_sandbox_reset(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_sandbox_simulate_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateInboxConversationBulkResponse, Error<CreateSandboxSimulateInventoryError>> {
+pub async fn create_sandbox_simulate_inventory(configuration: &configuration::Configuration, params: CreateSandboxSimulateInventoryParams) -> Result<crate::models::CreateInboxConversationBulkResponse, Error<CreateSandboxSimulateInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_inventory_request = params.create_sandbox_simulate_inventory_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -190,6 +245,7 @@ pub async fn create_sandbox_simulate_inventory(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_inventory_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -206,8 +262,12 @@ pub async fn create_sandbox_simulate_inventory(configuration: &configuration::Co
     }
 }
 
-pub async fn create_sandbox_simulate_listing_sold_out(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateListingSoldOutResponse, Error<CreateSandboxSimulateListingSoldOutError>> {
+pub async fn create_sandbox_simulate_listing_sold_out(configuration: &configuration::Configuration, params: CreateSandboxSimulateListingSoldOutParams) -> Result<crate::models::CreateSandboxSimulateListingSoldOutResponse, Error<CreateSandboxSimulateListingSoldOutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_listing_sold_out_request = params.create_sandbox_simulate_listing_sold_out_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -220,6 +280,7 @@ pub async fn create_sandbox_simulate_listing_sold_out(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_listing_sold_out_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -236,8 +297,12 @@ pub async fn create_sandbox_simulate_listing_sold_out(configuration: &configurat
     }
 }
 
-pub async fn create_sandbox_simulate_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateOrderResponse, Error<CreateSandboxSimulateOrderError>> {
+pub async fn create_sandbox_simulate_order(configuration: &configuration::Configuration, params: CreateSandboxSimulateOrderParams) -> Result<crate::models::CreateSandboxSimulateOrderResponse, Error<CreateSandboxSimulateOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_order_request = params.create_sandbox_simulate_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -250,6 +315,7 @@ pub async fn create_sandbox_simulate_order(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -266,8 +332,12 @@ pub async fn create_sandbox_simulate_order(configuration: &configuration::Config
     }
 }
 
-pub async fn create_sandbox_simulate_order_address(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateOrderAddressResponse, Error<CreateSandboxSimulateOrderAddressError>> {
+pub async fn create_sandbox_simulate_order_address(configuration: &configuration::Configuration, params: CreateSandboxSimulateOrderAddressParams) -> Result<crate::models::CreateSandboxSimulateOrderAddressResponse, Error<CreateSandboxSimulateOrderAddressError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_order_address_request = params.create_sandbox_simulate_order_address_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -280,6 +350,7 @@ pub async fn create_sandbox_simulate_order_address(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_order_address_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -296,8 +367,12 @@ pub async fn create_sandbox_simulate_order_address(configuration: &configuration
     }
 }
 
-pub async fn create_sandbox_simulate_order_cancelled(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateOrderCancelledResponse, Error<CreateSandboxSimulateOrderCancelledError>> {
+pub async fn create_sandbox_simulate_order_cancelled(configuration: &configuration::Configuration, params: CreateSandboxSimulateOrderCancelledParams) -> Result<crate::models::CreateSandboxSimulateOrderCancelledResponse, Error<CreateSandboxSimulateOrderCancelledError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_order_cancelled_request = params.create_sandbox_simulate_order_cancelled_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -310,6 +385,7 @@ pub async fn create_sandbox_simulate_order_cancelled(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_order_cancelled_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -326,8 +402,12 @@ pub async fn create_sandbox_simulate_order_cancelled(configuration: &configurati
     }
 }
 
-pub async fn create_sandbox_simulate_order_delivered(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateOrderDeliveredResponse, Error<CreateSandboxSimulateOrderDeliveredError>> {
+pub async fn create_sandbox_simulate_order_delivered(configuration: &configuration::Configuration, params: CreateSandboxSimulateOrderDeliveredParams) -> Result<crate::models::CreateSandboxSimulateOrderDeliveredResponse, Error<CreateSandboxSimulateOrderDeliveredError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_order_cancelled_request = params.create_sandbox_simulate_order_cancelled_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -340,6 +420,7 @@ pub async fn create_sandbox_simulate_order_delivered(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_order_cancelled_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -356,8 +437,12 @@ pub async fn create_sandbox_simulate_order_delivered(configuration: &configurati
     }
 }
 
-pub async fn create_sandbox_simulate_refund(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSandboxSimulateRefundResponse, Error<CreateSandboxSimulateRefundError>> {
+pub async fn create_sandbox_simulate_refund(configuration: &configuration::Configuration, params: CreateSandboxSimulateRefundParams) -> Result<crate::models::CreateSandboxSimulateRefundResponse, Error<CreateSandboxSimulateRefundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sandbox_simulate_refund_request = params.create_sandbox_simulate_refund_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -370,6 +455,7 @@ pub async fn create_sandbox_simulate_refund(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sandbox_simulate_refund_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -386,8 +472,11 @@ pub async fn create_sandbox_simulate_refund(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_sandbox(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSandboxResponse, Error<GetSandboxError>> {
+pub async fn get_sandbox(configuration: &configuration::Configuration) -> Result<crate::models::GetSandboxResponse, Error<GetSandboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -416,14 +505,21 @@ pub async fn get_sandbox(configuration: &configuration::Configuration, ) -> Resu
     }
 }
 
-pub async fn list_sandbox_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSandboxEventsResponse, Error<ListSandboxEventsError>> {
+pub async fn list_sandbox_events(configuration: &configuration::Configuration, params: ListSandboxEventsParams) -> Result<crate::models::ListSandboxEventsResponse, Error<ListSandboxEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sandbox/events", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }

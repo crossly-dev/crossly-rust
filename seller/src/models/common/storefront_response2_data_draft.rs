@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,8 @@ pub struct StorefrontResponse2DataDraft {
     pub popup: Box<crate::models::StorefrontResponse3DataDraftPopup>,
     #[serde(rename = "seo")]
     pub seo: Box<crate::models::StorefrontResponse3DataDraftSeo>,
+    #[serde(rename = "tracking")]
+    pub tracking: Box<crate::models::StorefrontResponse2DataDraftTracking>,
     #[serde(rename = "pages")]
     pub pages: Vec<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "templates")]
@@ -34,7 +36,7 @@ pub struct StorefrontResponse2DataDraft {
 }
 
 impl StorefrontResponse2DataDraft {
-    pub fn new(version: f32, theme: crate::models::StorefrontResponse2DataDraftTheme, header: crate::models::StorefrontResponse3DataDraftHeader, announcement: crate::models::StorefrontResponse3DataDraftAnnouncement, footer: crate::models::StorefrontResponse3DataDraftFooter, popup: crate::models::StorefrontResponse3DataDraftPopup, seo: crate::models::StorefrontResponse3DataDraftSeo, pages: Vec<::std::collections::HashMap<String, serde_json::Value>>, templates: crate::models::StorefrontResponse2DataDraftTemplates) -> StorefrontResponse2DataDraft {
+    pub fn new(version: f32, theme: crate::models::StorefrontResponse2DataDraftTheme, header: crate::models::StorefrontResponse3DataDraftHeader, announcement: crate::models::StorefrontResponse3DataDraftAnnouncement, footer: crate::models::StorefrontResponse3DataDraftFooter, popup: crate::models::StorefrontResponse3DataDraftPopup, seo: crate::models::StorefrontResponse3DataDraftSeo, tracking: crate::models::StorefrontResponse2DataDraftTracking, pages: Vec<::std::collections::HashMap<String, serde_json::Value>>, templates: crate::models::StorefrontResponse2DataDraftTemplates) -> StorefrontResponse2DataDraft {
         StorefrontResponse2DataDraft {
             version,
             theme: Box::new(theme),
@@ -43,6 +45,7 @@ impl StorefrontResponse2DataDraft {
             footer: Box::new(footer),
             popup: Box::new(popup),
             seo: Box::new(seo),
+            tracking: Box::new(tracking),
             pages,
             templates: Box::new(templates),
         }

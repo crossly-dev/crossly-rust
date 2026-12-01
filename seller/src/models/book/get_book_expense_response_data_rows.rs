@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -41,6 +41,17 @@ pub struct GetBookExpenseResponseDataRows {
     pub recurring_until: Option<String>,
     #[serde(rename = "source")]
     pub source: String,
+    /// The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+    #[serde(rename = "sourceRef", skip_serializing_if = "Option::is_none")]
+    pub source_ref: Option<String>,
+    /// Where it came from in words (\"Crossly ads\", \"Entered by you\").
+    #[serde(rename = "sourceLabel")]
+    pub source_label: String,
+    /// Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+    #[serde(rename = "crossly")]
+    pub crossly: bool,
+    #[serde(rename = "possibleDuplicateOf", skip_serializing_if = "Option::is_none")]
+    pub possible_duplicate_of: Option<Box<crate::models::CreateBookExpenseResponseDataPossibleDuplicateOf>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
@@ -48,7 +59,7 @@ pub struct GetBookExpenseResponseDataRows {
 }
 
 impl GetBookExpenseResponseDataRows {
-    pub fn new(occurrences: f32, amount_in_range_cents: f32, id: String, date: String, amount_cents: f32, category: String, category_label: String, schedule_c_line: String, source: String) -> GetBookExpenseResponseDataRows {
+    pub fn new(occurrences: f32, amount_in_range_cents: f32, id: String, date: String, amount_cents: f32, category: String, category_label: String, schedule_c_line: String, source: String, source_label: String, crossly: bool) -> GetBookExpenseResponseDataRows {
         GetBookExpenseResponseDataRows {
             occurrences,
             amount_in_range_cents,
@@ -64,6 +75,10 @@ impl GetBookExpenseResponseDataRows {
             recurring: None,
             recurring_until: None,
             source,
+            source_ref: None,
+            source_label,
+            crossly,
+            possible_duplicate_of: None,
             created_at: None,
             updated_at: None,
         }

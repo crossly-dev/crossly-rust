@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,10 +19,10 @@ pub struct GetMarketProductResponseDataVariants {
     pub label: String,
     #[serde(rename = "sortKey")]
     pub sort_key: f32,
-    #[serde(rename = "skuId")]
-    pub sku_id: String,
     #[serde(rename = "externalId", skip_serializing_if = "Option::is_none")]
     pub external_id: Option<String>,
+    #[serde(rename = "skuId")]
+    pub sku_id: String,
     #[serde(rename = "externalSource", skip_serializing_if = "Option::is_none")]
     pub external_source: Option<String>,
     #[serde(rename = "externalSyncedAt", skip_serializing_if = "Option::is_none")]
@@ -45,8 +45,8 @@ impl GetMarketProductResponseDataVariants {
             id,
             label,
             sort_key,
-            sku_id,
             external_id: None,
+            sku_id,
             external_source: None,
             external_synced_at: None,
             last_sale_cents: None,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,16 +19,18 @@ pub struct GetWeb3CollectionResponseCollection {
     pub name: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
-    pub category: Option<String>,
     #[serde(rename = "slug", skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
+    #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
     #[serde(rename = "imageUrl", skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
     #[serde(rename = "verified")]
     pub verified: bool,
     #[serde(rename = "hiddenAt", skip_serializing_if = "Option::is_none")]
     pub hidden_at: Option<String>,
+    #[serde(rename = "discord", skip_serializing_if = "Option::is_none")]
+    pub discord: Option<String>,
     #[serde(rename = "refreshedAt")]
     pub refreshed_at: String,
     #[serde(rename = "externalUrl", skip_serializing_if = "Option::is_none")]
@@ -49,8 +51,6 @@ pub struct GetWeb3CollectionResponseCollection {
     pub banner_url: Option<String>,
     #[serde(rename = "twitter", skip_serializing_if = "Option::is_none")]
     pub twitter: Option<String>,
-    #[serde(rename = "discord", skip_serializing_if = "Option::is_none")]
-    pub discord: Option<String>,
     #[serde(rename = "deployedBlock", skip_serializing_if = "Option::is_none")]
     pub deployed_block: Option<f32>,
     #[serde(rename = "collectors")]
@@ -81,11 +81,12 @@ impl GetWeb3CollectionResponseCollection {
             symbol: None,
             name: None,
             description: None,
-            category: None,
             slug: None,
+            category: None,
             image_url: None,
             verified,
             hidden_at: None,
+            discord: None,
             refreshed_at,
             external_url: None,
             chain,
@@ -96,7 +97,6 @@ impl GetWeb3CollectionResponseCollection {
             first_seen_at,
             banner_url: None,
             twitter: None,
-            discord: None,
             deployed_block: None,
             collectors,
             indexed_at: None,

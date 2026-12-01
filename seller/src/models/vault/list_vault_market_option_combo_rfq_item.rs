@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,16 +21,16 @@ pub struct ListVaultMarketOptionComboRfqItem {
     pub expires_at: String,
     #[serde(rename = "status")]
     pub status: Status,
-    #[serde(rename = "strategy")]
-    pub strategy: String,
     #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
     pub closed_at: Option<String>,
+    #[serde(rename = "seriesId")]
+    pub series_id: String,
     #[serde(rename = "holderAccountId", skip_serializing_if = "Option::is_none")]
     pub holder_account_id: Option<String>,
     #[serde(rename = "side")]
     pub side: Side,
-    #[serde(rename = "seriesId")]
-    pub series_id: String,
+    #[serde(rename = "strategy")]
+    pub strategy: String,
     #[serde(rename = "comboKey")]
     pub combo_key: String,
     #[serde(rename = "legs")]
@@ -46,17 +46,17 @@ pub struct ListVaultMarketOptionComboRfqItem {
 }
 
 impl ListVaultMarketOptionComboRfqItem {
-    pub fn new(id: String, created_at: String, expires_at: String, status: Status, strategy: String, side: Side, series_id: String, combo_key: String, legs: Vec<crate::models::ListVaultMarketOptionCombosItemLegs>, qty_milli: f32, requester_user_id: String) -> ListVaultMarketOptionComboRfqItem {
+    pub fn new(id: String, created_at: String, expires_at: String, status: Status, series_id: String, side: Side, strategy: String, combo_key: String, legs: Vec<crate::models::ListVaultMarketOptionCombosItemLegs>, qty_milli: f32, requester_user_id: String) -> ListVaultMarketOptionComboRfqItem {
         ListVaultMarketOptionComboRfqItem {
             id,
             created_at,
             expires_at,
             status,
-            strategy,
             closed_at: None,
+            series_id,
             holder_account_id: None,
             side,
-            series_id,
+            strategy,
             combo_key,
             legs,
             qty_milli,
@@ -70,19 +70,19 @@ impl ListVaultMarketOptionComboRfqItem {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
+    #[serde(rename = "expired")]
+    Expired,
     #[serde(rename = "cancelled")]
     Cancelled,
     #[serde(rename = "open")]
     Open,
-    #[serde(rename = "expired")]
-    Expired,
     #[serde(rename = "filled")]
     Filled,
 }
 
 impl Default for Status {
     fn default() -> Status {
-        Self::Cancelled
+        Self::Expired
     }
 }
 /// 

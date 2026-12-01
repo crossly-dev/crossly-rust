@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,211 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_datastore_entry_increment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceDatastoreEntryIncrementParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_memory_queue_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceMemoryQueueItemParams {
+    pub experience_id: String,
+    pub queue: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_memory_queue_read`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceMemoryQueueReadParams {
+    pub experience_id: String,
+    pub queue: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_messaging`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceMessagingParams {
+    pub experience_id: String,
+    pub topic: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_ordered_entry_increment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceOrderedEntryIncrementParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_datastore_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceDatastoreEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_memory_map`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceMemoryMapParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_memory_queue_read`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceMemoryQueueReadParams {
+    pub experience_id: String,
+    pub queue: String,
+    pub read_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_memory_sorted`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceMemorySortedParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_ordered_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceOrderedEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_data_usage`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceDataUsageParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_datastore_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceDatastoreEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_datastore_entry_version`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceDatastoreEntryVersionParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String,
+    pub version: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_memory_map`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceMemoryMapParams {
+    pub experience_id: String,
+    pub map: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_memory_map_by_key`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceMemoryMapByKeyParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_memory_queue`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceMemoryQueueParams {
+    pub experience_id: String,
+    pub queue: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_memory_sorted`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceMemorySortedParams {
+    pub experience_id: String,
+    pub map: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_memory_sorted_by_key`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceMemorySortedByKeyParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_ordered`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceOrderedParams {
+    pub experience_id: String,
+    pub store: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_ordered_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceOrderedEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_datastore_entries`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceDatastoreEntriesParams {
+    pub experience_id: String,
+    pub store: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_datastore_entry_versions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceDatastoreEntryVersionsParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_datastores`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceDatastoresParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_datastore_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceDatastoreEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_memory_map`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceMemoryMapParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_memory_sorted`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceMemorySortedParams {
+    pub experience_id: String,
+    pub map: String,
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_ordered_entry`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceOrderedEntryParams {
+    pub experience_id: String,
+    pub store: String,
+    pub key: String
+}
 
 
 /// struct for typed errors of method [`create_world_experience_datastore_entry_increment`]
@@ -367,8 +572,14 @@ pub enum UpdateWorldExperienceOrderedEntryError {
 }
 
 
-pub async fn create_world_experience_datastore_entry_increment(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::CreateWorldExperienceDatastoreEntryIncrementResponse, Error<CreateWorldExperienceDatastoreEntryIncrementError>> {
+pub async fn create_world_experience_datastore_entry_increment(configuration: &configuration::Configuration, params: CreateWorldExperienceDatastoreEntryIncrementParams) -> Result<crate::models::CreateWorldExperienceDatastoreEntryIncrementResponse, Error<CreateWorldExperienceDatastoreEntryIncrementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -397,8 +608,13 @@ pub async fn create_world_experience_datastore_entry_increment(configuration: &c
     }
 }
 
-pub async fn create_world_experience_memory_queue_item(configuration: &configuration::Configuration, experience_id: &str, queue: &str) -> Result<crate::models::CreateWorldPartyInviteResponse, Error<CreateWorldExperienceMemoryQueueItemError>> {
+pub async fn create_world_experience_memory_queue_item(configuration: &configuration::Configuration, params: CreateWorldExperienceMemoryQueueItemParams) -> Result<crate::models::CreateWorldPartyInviteResponse, Error<CreateWorldExperienceMemoryQueueItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let queue = params.queue;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -427,8 +643,13 @@ pub async fn create_world_experience_memory_queue_item(configuration: &configura
     }
 }
 
-pub async fn create_world_experience_memory_queue_read(configuration: &configuration::Configuration, experience_id: &str, queue: &str) -> Result<crate::models::CreateWorldExperienceMemoryQueueReadResponse, Error<CreateWorldExperienceMemoryQueueReadError>> {
+pub async fn create_world_experience_memory_queue_read(configuration: &configuration::Configuration, params: CreateWorldExperienceMemoryQueueReadParams) -> Result<crate::models::CreateWorldExperienceMemoryQueueReadResponse, Error<CreateWorldExperienceMemoryQueueReadError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let queue = params.queue;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -457,8 +678,13 @@ pub async fn create_world_experience_memory_queue_read(configuration: &configura
     }
 }
 
-pub async fn create_world_experience_messaging(configuration: &configuration::Configuration, experience_id: &str, topic: &str) -> Result<crate::models::CreateWorldExperienceMessagingResponse, Error<CreateWorldExperienceMessagingError>> {
+pub async fn create_world_experience_messaging(configuration: &configuration::Configuration, params: CreateWorldExperienceMessagingParams) -> Result<crate::models::CreateWorldExperienceMessagingResponse, Error<CreateWorldExperienceMessagingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let topic = params.topic;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -487,8 +713,14 @@ pub async fn create_world_experience_messaging(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_experience_ordered_entry_increment(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<CreateWorldExperienceOrderedEntryIncrementError>> {
+pub async fn create_world_experience_ordered_entry_increment(configuration: &configuration::Configuration, params: CreateWorldExperienceOrderedEntryIncrementParams) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<CreateWorldExperienceOrderedEntryIncrementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -517,8 +749,14 @@ pub async fn create_world_experience_ordered_entry_increment(configuration: &con
     }
 }
 
-pub async fn delete_world_experience_datastore_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::DeleteWorldExperienceDatastoreEntryResponse, Error<DeleteWorldExperienceDatastoreEntryError>> {
+pub async fn delete_world_experience_datastore_entry(configuration: &configuration::Configuration, params: DeleteWorldExperienceDatastoreEntryParams) -> Result<crate::models::DeleteWorldExperienceDatastoreEntryResponse, Error<DeleteWorldExperienceDatastoreEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -547,8 +785,14 @@ pub async fn delete_world_experience_datastore_entry(configuration: &configurati
     }
 }
 
-pub async fn delete_world_experience_memory_map(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceMemoryMapError>> {
+pub async fn delete_world_experience_memory_map(configuration: &configuration::Configuration, params: DeleteWorldExperienceMemoryMapParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceMemoryMapError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -577,8 +821,14 @@ pub async fn delete_world_experience_memory_map(configuration: &configuration::C
     }
 }
 
-pub async fn delete_world_experience_memory_queue_read(configuration: &configuration::Configuration, experience_id: &str, queue: &str, read_id: &str) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<DeleteWorldExperienceMemoryQueueReadError>> {
+pub async fn delete_world_experience_memory_queue_read(configuration: &configuration::Configuration, params: DeleteWorldExperienceMemoryQueueReadParams) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<DeleteWorldExperienceMemoryQueueReadError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let queue = params.queue;
+    let read_id = params.read_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -607,8 +857,14 @@ pub async fn delete_world_experience_memory_queue_read(configuration: &configura
     }
 }
 
-pub async fn delete_world_experience_memory_sorted(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceMemorySortedError>> {
+pub async fn delete_world_experience_memory_sorted(configuration: &configuration::Configuration, params: DeleteWorldExperienceMemorySortedParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceMemorySortedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -637,8 +893,14 @@ pub async fn delete_world_experience_memory_sorted(configuration: &configuration
     }
 }
 
-pub async fn delete_world_experience_ordered_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::DeleteWorldExperienceOrderedEntryResponse, Error<DeleteWorldExperienceOrderedEntryError>> {
+pub async fn delete_world_experience_ordered_entry(configuration: &configuration::Configuration, params: DeleteWorldExperienceOrderedEntryParams) -> Result<crate::models::DeleteWorldExperienceOrderedEntryResponse, Error<DeleteWorldExperienceOrderedEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -667,8 +929,12 @@ pub async fn delete_world_experience_ordered_entry(configuration: &configuration
     }
 }
 
-pub async fn get_world_experience_data_usage(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceDataUsageResponse, Error<GetWorldExperienceDataUsageError>> {
+pub async fn get_world_experience_data_usage(configuration: &configuration::Configuration, params: GetWorldExperienceDataUsageParams) -> Result<crate::models::GetWorldExperienceDataUsageResponse, Error<GetWorldExperienceDataUsageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -697,8 +963,14 @@ pub async fn get_world_experience_data_usage(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_world_experience_datastore_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::GetWorldExperienceDatastoreEntryResponse, Error<GetWorldExperienceDatastoreEntryError>> {
+pub async fn get_world_experience_datastore_entry(configuration: &configuration::Configuration, params: GetWorldExperienceDatastoreEntryParams) -> Result<crate::models::GetWorldExperienceDatastoreEntryResponse, Error<GetWorldExperienceDatastoreEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -727,8 +999,15 @@ pub async fn get_world_experience_datastore_entry(configuration: &configuration:
     }
 }
 
-pub async fn get_world_experience_datastore_entry_version(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str, version: &str) -> Result<crate::models::GetWorldExperienceDatastoreEntryResponse, Error<GetWorldExperienceDatastoreEntryVersionError>> {
+pub async fn get_world_experience_datastore_entry_version(configuration: &configuration::Configuration, params: GetWorldExperienceDatastoreEntryVersionParams) -> Result<crate::models::GetWorldExperienceDatastoreEntryResponse, Error<GetWorldExperienceDatastoreEntryVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+    let version = params.version;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -757,8 +1036,13 @@ pub async fn get_world_experience_datastore_entry_version(configuration: &config
     }
 }
 
-pub async fn get_world_experience_memory_map(configuration: &configuration::Configuration, experience_id: &str, map: &str) -> Result<crate::models::GetWorldExperienceMemoryMapResponse, Error<GetWorldExperienceMemoryMapError>> {
+pub async fn get_world_experience_memory_map(configuration: &configuration::Configuration, params: GetWorldExperienceMemoryMapParams) -> Result<crate::models::GetWorldExperienceMemoryMapResponse, Error<GetWorldExperienceMemoryMapError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -787,8 +1071,14 @@ pub async fn get_world_experience_memory_map(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_world_experience_memory_map_by_key(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::GetWorldExperienceMemoryMapByKeyResponse, Error<GetWorldExperienceMemoryMapByKeyError>> {
+pub async fn get_world_experience_memory_map_by_key(configuration: &configuration::Configuration, params: GetWorldExperienceMemoryMapByKeyParams) -> Result<crate::models::GetWorldExperienceMemoryMapByKeyResponse, Error<GetWorldExperienceMemoryMapByKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -817,8 +1107,13 @@ pub async fn get_world_experience_memory_map_by_key(configuration: &configuratio
     }
 }
 
-pub async fn get_world_experience_memory_queue(configuration: &configuration::Configuration, experience_id: &str, queue: &str) -> Result<crate::models::GetWorldExperienceMemoryQueueResponse, Error<GetWorldExperienceMemoryQueueError>> {
+pub async fn get_world_experience_memory_queue(configuration: &configuration::Configuration, params: GetWorldExperienceMemoryQueueParams) -> Result<crate::models::GetWorldExperienceMemoryQueueResponse, Error<GetWorldExperienceMemoryQueueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let queue = params.queue;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -847,8 +1142,13 @@ pub async fn get_world_experience_memory_queue(configuration: &configuration::Co
     }
 }
 
-pub async fn get_world_experience_memory_sorted(configuration: &configuration::Configuration, experience_id: &str, map: &str) -> Result<crate::models::GetWorldExperienceMemoryMapResponse, Error<GetWorldExperienceMemorySortedError>> {
+pub async fn get_world_experience_memory_sorted(configuration: &configuration::Configuration, params: GetWorldExperienceMemorySortedParams) -> Result<crate::models::GetWorldExperienceMemoryMapResponse, Error<GetWorldExperienceMemorySortedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -877,8 +1177,14 @@ pub async fn get_world_experience_memory_sorted(configuration: &configuration::C
     }
 }
 
-pub async fn get_world_experience_memory_sorted_by_key(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::GetWorldExperienceMemoryMapByKeyResponse, Error<GetWorldExperienceMemorySortedByKeyError>> {
+pub async fn get_world_experience_memory_sorted_by_key(configuration: &configuration::Configuration, params: GetWorldExperienceMemorySortedByKeyParams) -> Result<crate::models::GetWorldExperienceMemoryMapByKeyResponse, Error<GetWorldExperienceMemorySortedByKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -907,8 +1213,13 @@ pub async fn get_world_experience_memory_sorted_by_key(configuration: &configura
     }
 }
 
-pub async fn get_world_experience_ordered(configuration: &configuration::Configuration, experience_id: &str, store: &str) -> Result<crate::models::GetWorldExperienceOrderedResponse, Error<GetWorldExperienceOrderedError>> {
+pub async fn get_world_experience_ordered(configuration: &configuration::Configuration, params: GetWorldExperienceOrderedParams) -> Result<crate::models::GetWorldExperienceOrderedResponse, Error<GetWorldExperienceOrderedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -937,8 +1248,14 @@ pub async fn get_world_experience_ordered(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_world_experience_ordered_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<GetWorldExperienceOrderedEntryError>> {
+pub async fn get_world_experience_ordered_entry(configuration: &configuration::Configuration, params: GetWorldExperienceOrderedEntryParams) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<GetWorldExperienceOrderedEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -967,8 +1284,13 @@ pub async fn get_world_experience_ordered_entry(configuration: &configuration::C
     }
 }
 
-pub async fn list_world_experience_datastore_entries(configuration: &configuration::Configuration, experience_id: &str, store: &str) -> Result<crate::models::ListWorldExperienceDatastoreEntriesResponse, Error<ListWorldExperienceDatastoreEntriesError>> {
+pub async fn list_world_experience_datastore_entries(configuration: &configuration::Configuration, params: ListWorldExperienceDatastoreEntriesParams) -> Result<crate::models::ListWorldExperienceDatastoreEntriesResponse, Error<ListWorldExperienceDatastoreEntriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -997,8 +1319,14 @@ pub async fn list_world_experience_datastore_entries(configuration: &configurati
     }
 }
 
-pub async fn list_world_experience_datastore_entry_versions(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::ListWorldExperienceDatastoreEntryVersionsResponse, Error<ListWorldExperienceDatastoreEntryVersionsError>> {
+pub async fn list_world_experience_datastore_entry_versions(configuration: &configuration::Configuration, params: ListWorldExperienceDatastoreEntryVersionsParams) -> Result<crate::models::ListWorldExperienceDatastoreEntryVersionsResponse, Error<ListWorldExperienceDatastoreEntryVersionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1027,8 +1355,12 @@ pub async fn list_world_experience_datastore_entry_versions(configuration: &conf
     }
 }
 
-pub async fn list_world_experience_datastores(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceDatastoresResponse, Error<ListWorldExperienceDatastoresError>> {
+pub async fn list_world_experience_datastores(configuration: &configuration::Configuration, params: ListWorldExperienceDatastoresParams) -> Result<crate::models::ListWorldExperienceDatastoresResponse, Error<ListWorldExperienceDatastoresError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1057,8 +1389,14 @@ pub async fn list_world_experience_datastores(configuration: &configuration::Con
     }
 }
 
-pub async fn update_world_experience_datastore_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::UpdateWorldExperienceDatastoreEntryResponse, Error<UpdateWorldExperienceDatastoreEntryError>> {
+pub async fn update_world_experience_datastore_entry(configuration: &configuration::Configuration, params: UpdateWorldExperienceDatastoreEntryParams) -> Result<crate::models::UpdateWorldExperienceDatastoreEntryResponse, Error<UpdateWorldExperienceDatastoreEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1087,8 +1425,14 @@ pub async fn update_world_experience_datastore_entry(configuration: &configurati
     }
 }
 
-pub async fn update_world_experience_memory_map(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::UpdateWorldExperienceMemoryMapResponse, Error<UpdateWorldExperienceMemoryMapError>> {
+pub async fn update_world_experience_memory_map(configuration: &configuration::Configuration, params: UpdateWorldExperienceMemoryMapParams) -> Result<crate::models::UpdateWorldExperienceMemoryMapResponse, Error<UpdateWorldExperienceMemoryMapError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1117,8 +1461,14 @@ pub async fn update_world_experience_memory_map(configuration: &configuration::C
     }
 }
 
-pub async fn update_world_experience_memory_sorted(configuration: &configuration::Configuration, experience_id: &str, map: &str, key: &str) -> Result<crate::models::UpdateWorldExperienceMemoryMapResponse, Error<UpdateWorldExperienceMemorySortedError>> {
+pub async fn update_world_experience_memory_sorted(configuration: &configuration::Configuration, params: UpdateWorldExperienceMemorySortedParams) -> Result<crate::models::UpdateWorldExperienceMemoryMapResponse, Error<UpdateWorldExperienceMemorySortedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let map = params.map;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1147,8 +1497,14 @@ pub async fn update_world_experience_memory_sorted(configuration: &configuration
     }
 }
 
-pub async fn update_world_experience_ordered_entry(configuration: &configuration::Configuration, experience_id: &str, store: &str, key: &str) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<UpdateWorldExperienceOrderedEntryError>> {
+pub async fn update_world_experience_ordered_entry(configuration: &configuration::Configuration, params: UpdateWorldExperienceOrderedEntryParams) -> Result<crate::models::WorldExperienceOrderedEntryResponse, Error<UpdateWorldExperienceOrderedEntryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let store = params.store;
+    let key = params.key;
+
 
     let local_var_client = &local_var_configuration.client;
 

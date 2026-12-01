@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,36 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_app`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAppParams {
+    pub client_id: String
+}
+
+/// struct for passing parameters to the method [`get_app_earning`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAppEarningParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_app_listing_allowance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAppListingAllowanceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_apps`]
+#[derive(Clone, Debug, Default)]
+pub struct ListAppsParams {
+    pub directory: Option<String>,
+    pub sort: Option<String>,
+    pub featured: Option<String>,
+    pub category: Option<String>,
+    pub q: Option<String>,
+    pub limit: Option<i32>,
+    pub cursor: Option<String>
+}
 
 
 /// struct for typed errors of method [`get_app`]
@@ -68,8 +98,12 @@ pub enum ListAppsError {
 }
 
 
-pub async fn get_app(configuration: &configuration::Configuration, client_id: &str) -> Result<crate::models::ListAppsItem, Error<GetAppError>> {
+pub async fn get_app(configuration: &configuration::Configuration, params: GetAppParams) -> Result<crate::models::ListAppsItem, Error<GetAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let client_id = params.client_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -98,8 +132,12 @@ pub async fn get_app(configuration: &configuration::Configuration, client_id: &s
     }
 }
 
-pub async fn get_app_earning(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAppEarningResponse, Error<GetAppEarningError>> {
+pub async fn get_app_earning(configuration: &configuration::Configuration, params: GetAppEarningParams) -> Result<crate::models::GetAppEarningResponse, Error<GetAppEarningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -128,8 +166,12 @@ pub async fn get_app_earning(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn get_app_listing_allowance(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAppListingAllowanceResponse, Error<GetAppListingAllowanceError>> {
+pub async fn get_app_listing_allowance(configuration: &configuration::Configuration, params: GetAppListingAllowanceParams) -> Result<crate::models::GetAppListingAllowanceResponse, Error<GetAppListingAllowanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -158,8 +200,18 @@ pub async fn get_app_listing_allowance(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_apps(configuration: &configuration::Configuration, directory: Option<&str>, sort: Option<&str>, featured: Option<&str>, category: Option<&str>, q: Option<&str>, limit: Option<i32>, cursor: Option<&str>) -> Result<crate::models::ListAppsResponse, Error<ListAppsError>> {
+pub async fn list_apps(configuration: &configuration::Configuration, params: ListAppsParams) -> Result<crate::models::ListAppsResponse, Error<ListAppsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let directory = params.directory;
+    let sort = params.sort;
+    let featured = params.featured;
+    let category = params.category;
+    let q = params.q;
+    let limit = params.limit;
+    let cursor = params.cursor;
+
 
     let local_var_client = &local_var_configuration.client;
 

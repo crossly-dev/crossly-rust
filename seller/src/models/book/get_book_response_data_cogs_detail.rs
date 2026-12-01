@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,6 +15,7 @@
 pub struct GetBookResponseDataCogsDetail {
     #[serde(rename = "beginningInventoryCents", skip_serializing_if = "Option::is_none")]
     pub beginning_inventory_cents: Option<f32>,
+    /// Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses.
     #[serde(rename = "purchasesCents")]
     pub purchases_cents: f32,
     #[serde(rename = "endingInventoryCents", skip_serializing_if = "Option::is_none")]
@@ -23,6 +24,12 @@ pub struct GetBookResponseDataCogsDetail {
     pub derived_cogs_cents: Option<f32>,
     #[serde(rename = "soldCogsCents")]
     pub sold_cogs_cents: f32,
+    /// Lost / written-off stock at its cost (the \"Inventory written off\" line 4 cost); 0 with none.
+    #[serde(rename = "writeOffCents", skip_serializing_if = "Option::is_none")]
+    pub write_off_cents: Option<f32>,
+    /// How many write-off adjustments make it up.
+    #[serde(rename = "writeOffs", skip_serializing_if = "Option::is_none")]
+    pub write_offs: Option<f32>,
     #[serde(rename = "soldWithoutCost")]
     pub sold_without_cost: f32,
     #[serde(rename = "snapshotCoverage")]
@@ -37,6 +44,8 @@ impl GetBookResponseDataCogsDetail {
             ending_inventory_cents: None,
             derived_cogs_cents: None,
             sold_cogs_cents,
+            write_off_cents: None,
+            write_offs: None,
             sold_without_cost,
             snapshot_coverage: Box::new(snapshot_coverage),
         }

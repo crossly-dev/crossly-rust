@@ -16,12 +16,15 @@ Method | HTTP request | Description
 
 ## create_break
 
-> crate::models::CreateBreakResponse create_break()
+> crate::models::CreateBreakResponse create_break(create_break_request)
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_break_request** | **CreateBreakRequest** |  | [required] |
 
 ### Return type
 
@@ -33,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -41,7 +44,7 @@ This endpoint does not need any parameter.
 
 ## create_break_cancel
 
-> crate::models::UpdateGroupBuyResponse create_break_cancel(id)
+> crate::models::DeleteLiveClipResponse create_break_cancel(id)
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
 ### Parameters
@@ -53,7 +56,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -97,7 +100,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_break_opened
 
-> crate::models::UpdateGroupBuyResponse create_break_opened(id)
+> crate::models::DeleteLiveClipResponse create_break_opened(id)
 Mark the product opened on stream.
 
 ### Parameters
@@ -109,7 +112,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -125,7 +128,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_break_spot_hit
 
-> crate::models::UpdateGroupBuyResponse create_break_spot_hit(id, spot_id)
+> crate::models::DeleteLiveClipResponse create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
 Record what a spot pulled.
 
 ### Parameters
@@ -135,10 +138,11 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **spot_id** | **String** |  | [required] |
+**create_break_spot_hit_request** | **CreateBreakSpotHitRequest** |  | [required] |
 
 ### Return type
 
-**crate::models::UpdateGroupBuyResponse**
+**crate::models::DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -146,7 +150,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

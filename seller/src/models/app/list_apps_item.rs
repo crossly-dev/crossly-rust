@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -77,7 +77,7 @@ pub struct ListAppsItem {
     #[serde(rename = "termsUrl", skip_serializing_if = "Option::is_none")]
     pub terms_url: Option<String>,
     #[serde(rename = "docsLinks")]
-    pub docs_links: Vec<crate::models::ListAppsItemDocsLinks>,
+    pub docs_links: Vec<crate::models::LabelUrl>,
     /// Live connections (grants not revoked).
     #[serde(rename = "installCount")]
     pub install_count: f32,
@@ -89,7 +89,7 @@ pub struct ListAppsItem {
 }
 
 impl ListAppsItem {
-    pub fn new(client_id: String, name: String, audience: Audience, screenshots: Vec<String>, verified: bool, featured: bool, scopes: Vec<String>, capabilities: Vec<crate::models::ListAppsItemCapabilities>, monetization: String, docs_links: Vec<crate::models::ListAppsItemDocsLinks>, install_count: f32, profile_path: String) -> ListAppsItem {
+    pub fn new(client_id: String, name: String, audience: Audience, screenshots: Vec<String>, verified: bool, featured: bool, scopes: Vec<String>, capabilities: Vec<crate::models::ListAppsItemCapabilities>, monetization: String, docs_links: Vec<crate::models::LabelUrl>, install_count: f32, profile_path: String) -> ListAppsItem {
         ListAppsItem {
             client_id,
             slug: None,

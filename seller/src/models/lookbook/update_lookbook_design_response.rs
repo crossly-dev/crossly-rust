@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,11 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct UpdateLookbookDesignResponse {
     #[serde(rename = "data")]
-    pub data: Box<crate::models::UpdateLookbookDesignResponseData>,
+    pub data: Box<crate::models::CreateWorldExperienceConfigRollbackRequest>,
 }
 
 impl UpdateLookbookDesignResponse {
-    pub fn new(data: crate::models::UpdateLookbookDesignResponseData) -> UpdateLookbookDesignResponse {
+    pub fn new(data: crate::models::CreateWorldExperienceConfigRollbackRequest) -> UpdateLookbookDesignResponse {
         UpdateLookbookDesignResponse {
             data: Box::new(data),
         }

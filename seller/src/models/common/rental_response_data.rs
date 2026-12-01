@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,12 +19,12 @@ pub struct RentalResponseData {
     pub created_at: String,
     #[serde(rename = "status")]
     pub status: String,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "days")]
     pub days: f32,
     #[serde(rename = "platformListingId")]
     pub platform_listing_id: String,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "shippedAt", skip_serializing_if = "Option::is_none")]
     pub shipped_at: Option<String>,
     #[serde(rename = "deliveredAt", skip_serializing_if = "Option::is_none")]
@@ -33,24 +33,24 @@ pub struct RentalResponseData {
     pub cancelled_at: Option<String>,
     #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
     pub order_id: Option<String>,
-    #[serde(rename = "inspectedAt", skip_serializing_if = "Option::is_none")]
-    pub inspected_at: Option<String>,
-    #[serde(rename = "stripePaymentIntentId", skip_serializing_if = "Option::is_none")]
-    pub stripe_payment_intent_id: Option<String>,
+    #[serde(rename = "shippingCents")]
+    pub shipping_cents: f32,
     #[serde(rename = "sellerUserId")]
     pub seller_user_id: String,
+    #[serde(rename = "approvedAt", skip_serializing_if = "Option::is_none")]
+    pub approved_at: Option<String>,
+    #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
+    pub closed_at: Option<String>,
+    #[serde(rename = "inspectedAt", skip_serializing_if = "Option::is_none")]
+    pub inspected_at: Option<String>,
+    #[serde(rename = "returnLabelUrl", skip_serializing_if = "Option::is_none")]
+    pub return_label_url: Option<String>,
+    #[serde(rename = "stripePaymentIntentId", skip_serializing_if = "Option::is_none")]
+    pub stripe_payment_intent_id: Option<String>,
     #[serde(rename = "payoutAccountId", skip_serializing_if = "Option::is_none")]
     pub payout_account_id: Option<String>,
     #[serde(rename = "crosslyFeeCents")]
     pub crossly_fee_cents: f32,
-    #[serde(rename = "shippingCents")]
-    pub shipping_cents: f32,
-    #[serde(rename = "returnLabelUrl", skip_serializing_if = "Option::is_none")]
-    pub return_label_url: Option<String>,
-    #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
-    pub closed_at: Option<String>,
-    #[serde(rename = "approvedAt", skip_serializing_if = "Option::is_none")]
-    pub approved_at: Option<String>,
     #[serde(rename = "terms")]
     pub terms: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "depositCents")]
@@ -118,7 +118,7 @@ pub struct RentalResponseData {
     #[serde(rename = "conditionPhotosReturn")]
     pub condition_photos_return: Vec<String>,
     #[serde(rename = "inspection")]
-    pub inspection: Vec<crate::models::RentalResponseDataInspection>,
+    pub inspection: Vec<crate::models::ItemOk>,
     #[serde(rename = "boughtOutAt", skip_serializing_if = "Option::is_none")]
     pub bought_out_at: Option<String>,
     #[serde(rename = "buyoutCents", skip_serializing_if = "Option::is_none")]
@@ -128,27 +128,27 @@ pub struct RentalResponseData {
 }
 
 impl RentalResponseData {
-    pub fn new(id: String, created_at: String, status: String, days: f32, platform_listing_id: String, seller_user_id: String, crossly_fee_cents: f32, shipping_cents: f32, terms: ::std::collections::HashMap<String, serde_json::Value>, deposit_cents: f32, fulfilment: String, ship_to: ::std::collections::HashMap<String, serde_json::Value>, renter_user_id: String, start_date: String, end_date: String, rent_cents: f32, claim_cents: f32, claim_photos: Vec<String>, claim_disputed: bool, deposit_refunded_cents: f32, condition_photos_out: Vec<String>, condition_photos_in: Vec<String>, unit_index: f32, charges: ::std::collections::HashMap<String, serde_json::Value>, damage_waiver: bool, cleaning_fee_cents: f32, damage_waiver_cents: f32, late_fee_cents: f32, rent_refunded_cents: f32, payout_timing: String, condition_photos_return: Vec<String>, inspection: Vec<crate::models::RentalResponseDataInspection>) -> RentalResponseData {
+    pub fn new(id: String, created_at: String, status: String, days: f32, platform_listing_id: String, shipping_cents: f32, seller_user_id: String, crossly_fee_cents: f32, terms: ::std::collections::HashMap<String, serde_json::Value>, deposit_cents: f32, fulfilment: String, ship_to: ::std::collections::HashMap<String, serde_json::Value>, renter_user_id: String, start_date: String, end_date: String, rent_cents: f32, claim_cents: f32, claim_photos: Vec<String>, claim_disputed: bool, deposit_refunded_cents: f32, condition_photos_out: Vec<String>, condition_photos_in: Vec<String>, unit_index: f32, charges: ::std::collections::HashMap<String, serde_json::Value>, damage_waiver: bool, cleaning_fee_cents: f32, damage_waiver_cents: f32, late_fee_cents: f32, rent_refunded_cents: f32, payout_timing: String, condition_photos_return: Vec<String>, inspection: Vec<crate::models::ItemOk>) -> RentalResponseData {
         RentalResponseData {
             id,
             created_at,
             status,
+            storefront_id: None,
             days,
             platform_listing_id,
-            storefront_id: None,
             shipped_at: None,
             delivered_at: None,
             cancelled_at: None,
             order_id: None,
-            inspected_at: None,
-            stripe_payment_intent_id: None,
+            shipping_cents,
             seller_user_id,
+            approved_at: None,
+            closed_at: None,
+            inspected_at: None,
+            return_label_url: None,
+            stripe_payment_intent_id: None,
             payout_account_id: None,
             crossly_fee_cents,
-            shipping_cents,
-            return_label_url: None,
-            closed_at: None,
-            approved_at: None,
             terms,
             deposit_cents,
             outbound_label_url: None,

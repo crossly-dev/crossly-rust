@@ -72,19 +72,19 @@ impl CreateBuyerIdentifyResponse {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Tier {
+    #[serde(rename = "vision")]
+    Vision,
     #[serde(rename = "none")]
     None,
     #[serde(rename = "identifier")]
     Identifier,
     #[serde(rename = "visual")]
     Visual,
-    #[serde(rename = "vision")]
-    Vision,
 }
 
 impl Default for Tier {
     fn default() -> Tier {
-        Self::None
+        Self::Vision
     }
 }
 /// 

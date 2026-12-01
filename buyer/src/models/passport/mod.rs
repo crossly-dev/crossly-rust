@@ -1,3 +1,5 @@
+pub mod create_buyer_passport_claim_request;
+pub use self::create_buyer_passport_claim_request::CreateBuyerPassportClaimRequest;
 pub mod get_buyer_passport_response;
 pub use self::get_buyer_passport_response::GetBuyerPassportResponse;
 pub mod get_buyer_passport_response_data;

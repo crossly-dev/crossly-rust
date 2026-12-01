@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,12 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`list_tcg_nfts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListTcgNftsParams {
+    pub game: String
+}
 
 
 /// struct for typed errors of method [`create_tcg_nft_reconcile`]
@@ -68,8 +74,11 @@ pub enum ListTcgNftsError {
 }
 
 
-pub async fn create_tcg_nft_reconcile(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateTcgNftReconcileResponse, Error<CreateTcgNftReconcileError>> {
+pub async fn create_tcg_nft_reconcile(configuration: &configuration::Configuration) -> Result<crate::models::CreateTcgNftReconcileResponse, Error<CreateTcgNftReconcileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -98,8 +107,11 @@ pub async fn create_tcg_nft_reconcile(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_wallet_crossly(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWalletCrosslyResponse, Error<CreateWalletCrosslyError>> {
+pub async fn create_wallet_crossly(configuration: &configuration::Configuration) -> Result<crate::models::GetWalletCrosslyResponse, Error<CreateWalletCrosslyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -128,8 +140,11 @@ pub async fn create_wallet_crossly(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_wallet_crossly(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWalletCrosslyResponse, Error<GetWalletCrosslyError>> {
+pub async fn get_wallet_crossly(configuration: &configuration::Configuration) -> Result<crate::models::GetWalletCrosslyResponse, Error<GetWalletCrosslyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -158,8 +173,12 @@ pub async fn get_wallet_crossly(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_tcg_nfts(configuration: &configuration::Configuration, game: &str) -> Result<crate::models::ListTcgNftsResponse, Error<ListTcgNftsError>> {
+pub async fn list_tcg_nfts(configuration: &configuration::Configuration, params: ListTcgNftsParams) -> Result<crate::models::ListTcgNftsResponse, Error<ListTcgNftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let game = params.game;
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -172,6 +172,9 @@ pub struct CreateListingByIdResponseItems {
     /// Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.
     #[serde(rename = "duplicateOfListingId", skip_serializing_if = "Option::is_none")]
     pub duplicate_of_listing_id: Option<String>,
+    /// The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.
+    #[serde(rename = "duplicatedFromId", skip_serializing_if = "Option::is_none")]
+    pub duplicated_from_id: Option<String>,
     /// UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.
     #[serde(rename = "clientDraftId", skip_serializing_if = "Option::is_none")]
     pub client_draft_id: Option<String>,
@@ -183,6 +186,21 @@ pub struct CreateListingByIdResponseItems {
     /// Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).
     #[serde(rename = "quotaBucket", skip_serializing_if = "Option::is_none")]
     pub quota_bucket: Option<String>,
+    /// The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
+    /// The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
+    /// When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.
+    #[serde(rename = "firstListedAt", skip_serializing_if = "Option::is_none")]
+    pub first_listed_at: Option<String>,
+    /// When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.
+    #[serde(rename = "lastPriceChangeAt", skip_serializing_if = "Option::is_none")]
+    pub last_price_change_at: Option<String>,
+    /// scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.
+    #[serde(rename = "qualityScore", skip_serializing_if = "Option::is_none")]
+    pub quality_score: Option<f32>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
     #[serde(rename = "updatedAt")]
@@ -261,10 +279,16 @@ impl CreateListingByIdResponseItems {
             ebay_attributes_enriched_at: None,
             source,
             duplicate_of_listing_id: None,
+            duplicated_from_id: None,
             client_draft_id: None,
             attributed_oauth_app_id: None,
             attributed_grant_id: None,
             quota_bucket: None,
+            storefront_id: None,
+            assignee_member_id: None,
+            first_listed_at: None,
+            last_price_change_at: None,
+            quality_score: None,
             created_at,
             updated_at,
         }

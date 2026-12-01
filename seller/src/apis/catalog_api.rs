@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,13 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_catalog_lookup`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCatalogLookupParams {
+    pub namespace: String,
+    pub value: String
+}
 
 
 /// struct for typed errors of method [`get_catalog_lookup`]
@@ -30,8 +37,13 @@ pub enum GetCatalogLookupError {
 
 
 /// Identifier-first: a GTIN is validated against its GS1 check digit and every length is normalised to 14 digits before lookup, so a UPC-A and its EAN-13 twin resolve to the same product. There is no fuzzy fallback — an identifier we cannot validate returns nothing rather than a guess.
-pub async fn get_catalog_lookup(configuration: &configuration::Configuration, namespace: &str, value: &str) -> Result<crate::models::GetCatalogLookupResponse, Error<GetCatalogLookupError>> {
+pub async fn get_catalog_lookup(configuration: &configuration::Configuration, params: GetCatalogLookupParams) -> Result<crate::models::GetCatalogLookupResponse, Error<GetCatalogLookupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let namespace = params.namespace;
+    let value = params.value;
+
 
     let local_var_client = &local_var_configuration.client;
 

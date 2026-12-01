@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -53,12 +53,12 @@ pub struct ListMeTemplatesItem {
     pub color: Option<String>,
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
+    #[serde(rename = "sortOrder")]
+    pub sort_order: f32,
     #[serde(rename = "weightOz", skip_serializing_if = "Option::is_none")]
     pub weight_oz: Option<f32>,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "sortOrder")]
-    pub sort_order: f32,
     #[serde(rename = "scope")]
     pub scope: String,
     #[serde(rename = "descriptionVariants", skip_serializing_if = "Option::is_none")]
@@ -67,12 +67,14 @@ pub struct ListMeTemplatesItem {
     pub title_variants: Option<Vec<String>>,
     #[serde(rename = "defaultForCategory", skip_serializing_if = "Option::is_none")]
     pub default_for_category: Option<String>,
+    #[serde(rename = "defaultForAll")]
+    pub default_for_all: bool,
     #[serde(rename = "shareToken", skip_serializing_if = "Option::is_none")]
     pub share_token: Option<String>,
 }
 
 impl ListMeTemplatesItem {
-    pub fn new(id: String, name: String, created_at: String, updated_at: String, user_id: String, is_default: bool, sort_order: f32, scope: String) -> ListMeTemplatesItem {
+    pub fn new(id: String, name: String, created_at: String, updated_at: String, user_id: String, is_default: bool, sort_order: f32, scope: String, default_for_all: bool) -> ListMeTemplatesItem {
         ListMeTemplatesItem {
             id,
             brand: None,
@@ -94,13 +96,14 @@ impl ListMeTemplatesItem {
             size_system: None,
             color: None,
             tags: None,
+            sort_order,
             weight_oz: None,
             title: None,
-            sort_order,
             scope,
             description_variants: None,
             title_variants: None,
             default_for_category: None,
+            default_for_all,
             share_token: None,
         }
     }

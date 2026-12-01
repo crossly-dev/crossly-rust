@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,20 +13,31 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct CreateListingBulkUpdateResponse {
-    #[serde(rename = "success")]
-    pub success: bool,
+    #[serde(rename = "skipped", skip_serializing_if = "Option::is_none")]
+    pub skipped: Option<Box<crate::models::CreateListingBulkUpdateResponseSkipped>>,
+    #[serde(rename = "rows")]
+    pub rows: Vec<crate::models::CreateListingBulkUpdateResponseRows>,
     #[serde(rename = "updated")]
     pub updated: f32,
-    #[serde(rename = "bulkJobId")]
-    pub bulk_job_id: String,
+    /// One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in).
+    #[serde(rename = "bulkJobIds")]
+    pub bulk_job_ids: Vec<String>,
+    /// The whole save's change set (one Undo), or null when none was recorded.
+    #[serde(rename = "changeSetId", skip_serializing_if = "Option::is_none")]
+    pub change_set_id: Option<String>,
+    #[serde(rename = "success")]
+    pub success: bool,
 }
 
 impl CreateListingBulkUpdateResponse {
-    pub fn new(success: bool, updated: f32, bulk_job_id: String) -> CreateListingBulkUpdateResponse {
+    pub fn new(rows: Vec<crate::models::CreateListingBulkUpdateResponseRows>, updated: f32, bulk_job_ids: Vec<String>, success: bool) -> CreateListingBulkUpdateResponse {
         CreateListingBulkUpdateResponse {
-            success,
+            skipped: None,
+            rows,
             updated,
-            bulk_job_id,
+            bulk_job_ids,
+            change_set_id: None,
+            success,
         }
     }
 }

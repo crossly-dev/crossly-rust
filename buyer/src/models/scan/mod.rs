@@ -1,9 +1,11 @@
+pub mod create_buyer_scan_request;
+pub use self::create_buyer_scan_request::CreateBuyerScanRequest;
 pub mod create_buyer_scan_response;
 pub use self::create_buyer_scan_response::CreateBuyerScanResponse;
-pub mod create_buyer_scan_response_identifier;
-pub use self::create_buyer_scan_response_identifier::CreateBuyerScanResponseIdentifier;
 pub mod create_buyer_scan_session_end_response;
 pub use self::create_buyer_scan_session_end_response::CreateBuyerScanSessionEndResponse;
+pub mod create_buyer_scan_session_request;
+pub use self::create_buyer_scan_session_request::CreateBuyerScanSessionRequest;
 pub mod create_buyer_scan_session_response;
 pub use self::create_buyer_scan_session_response::CreateBuyerScanSessionResponse;
 pub mod get_buyer_scan_session_response;

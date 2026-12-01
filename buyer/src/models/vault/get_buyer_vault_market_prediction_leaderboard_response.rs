@@ -43,17 +43,17 @@ impl GetBuyerVaultMarketPredictionLeaderboardResponse {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Period {
+    #[serde(rename = "all")]
+    All,
     #[serde(rename = "week")]
     Week,
     #[serde(rename = "month")]
     Month,
-    #[serde(rename = "all")]
-    All,
 }
 
 impl Default for Period {
     fn default() -> Period {
-        Self::Week
+        Self::All
     }
 }
 /// 

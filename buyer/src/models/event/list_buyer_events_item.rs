@@ -57,10 +57,10 @@ impl ListBuyerEventsItem {
 pub enum Phase {
     #[serde(rename = "live")]
     Live,
-    #[serde(rename = "ended")]
-    Ended,
     #[serde(rename = "upcoming")]
     Upcoming,
+    #[serde(rename = "ended")]
+    Ended,
 }
 
 impl Default for Phase {

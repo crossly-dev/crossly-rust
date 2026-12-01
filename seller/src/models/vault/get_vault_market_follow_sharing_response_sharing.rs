@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,10 +13,10 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetVaultMarketFollowSharingResponseSharing {
-    #[serde(rename = "orders")]
-    pub orders: bool,
     #[serde(rename = "sales")]
     pub sales: bool,
+    #[serde(rename = "orders")]
+    pub orders: bool,
     #[serde(rename = "leaderboard")]
     pub leaderboard: bool,
     #[serde(rename = "deposits")]
@@ -26,10 +26,10 @@ pub struct GetVaultMarketFollowSharingResponseSharing {
 }
 
 impl GetVaultMarketFollowSharingResponseSharing {
-    pub fn new(orders: bool, sales: bool, leaderboard: bool, deposits: bool, hall_loans: bool) -> GetVaultMarketFollowSharingResponseSharing {
+    pub fn new(sales: bool, orders: bool, leaderboard: bool, deposits: bool, hall_loans: bool) -> GetVaultMarketFollowSharingResponseSharing {
         GetVaultMarketFollowSharingResponseSharing {
-            orders,
             sales,
+            orders,
             leaderboard,
             deposits,
             hall_loans,

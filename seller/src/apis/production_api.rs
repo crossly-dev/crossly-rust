@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,97 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_production_candidate_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionCandidateAcceptParams {
+    pub id: String,
+    pub create_production_candidate_accept_request: crate::models::CreateProductionCandidateAcceptRequest
+}
+
+/// struct for passing parameters to the method [`create_production_candidate_po`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionCandidatePoParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_production_candidate_vote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionCandidateVoteParams {
+    pub id: String,
+    pub create_production_candidate_vote_request: Option<crate::models::CreateProductionCandidateVoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_production_design_brief`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionDesignBriefParams {
+    pub cosmetic_id: String,
+    pub create_production_design_brief_request: crate::models::CreateProductionDesignBriefRequest
+}
+
+/// struct for passing parameters to the method [`create_production_design_consent`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionDesignConsentParams {
+    pub cosmetic_id: String,
+    pub create_production_design_consent_request: crate::models::CreateProductionDesignConsentRequest
+}
+
+/// struct for passing parameters to the method [`create_production_design_spec`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionDesignSpecParams {
+    pub cosmetic_id: String,
+    pub create_production_design_spec_request: crate::models::CreateProductionDesignSpecRequest
+}
+
+/// struct for passing parameters to the method [`create_production_estimate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionEstimateParams {
+    pub create_production_estimate_request: crate::models::CreateProductionEstimateRequest
+}
+
+/// struct for passing parameters to the method [`create_production_run_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateProductionRunPurchaseParams {
+    pub id: String,
+    pub create_production_run_purchase_request: Option<crate::models::CreateProductionRunPurchaseRequest>
+}
+
+/// struct for passing parameters to the method [`create_receipt_relist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateReceiptRelistParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_production_design_pref`]
+#[derive(Clone, Debug, Default)]
+pub struct GetProductionDesignPrefParams {
+    pub cosmetic_id: String
+}
+
+/// struct for passing parameters to the method [`get_production_po`]
+#[derive(Clone, Debug, Default)]
+pub struct GetProductionPoParams {
+    pub candidate_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_production_po_reconcile`]
+#[derive(Clone, Debug, Default)]
+pub struct GetProductionPoReconcileParams {
+    pub po_id: String
+}
+
+/// struct for passing parameters to the method [`get_shop_listing_provenance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetShopListingProvenanceParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_production_po`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateProductionPoParams {
+    pub po_id: String,
+    pub update_production_po_request: crate::models::UpdateProductionPoRequest
+}
 
 
 /// struct for typed errors of method [`create_production_candidate_accept`]
@@ -276,8 +367,13 @@ pub enum UpdateProductionPoError {
 }
 
 
-pub async fn create_production_candidate_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateProductionCandidateAcceptResponse, Error<CreateProductionCandidateAcceptError>> {
+pub async fn create_production_candidate_accept(configuration: &configuration::Configuration, params: CreateProductionCandidateAcceptParams) -> Result<crate::models::CreateProductionCandidateAcceptResponse, Error<CreateProductionCandidateAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_production_candidate_accept_request = params.create_production_candidate_accept_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -290,6 +386,7 @@ pub async fn create_production_candidate_accept(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_candidate_accept_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -306,8 +403,12 @@ pub async fn create_production_candidate_accept(configuration: &configuration::C
     }
 }
 
-pub async fn create_production_candidate_po(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateProductionPoResponse, Error<CreateProductionCandidatePoError>> {
+pub async fn create_production_candidate_po(configuration: &configuration::Configuration, params: CreateProductionCandidatePoParams) -> Result<crate::models::UpdateProductionPoResponse, Error<CreateProductionCandidatePoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -336,8 +437,13 @@ pub async fn create_production_candidate_po(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_production_candidate_vote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateProductionCandidateVoteResponse, Error<CreateProductionCandidateVoteError>> {
+pub async fn create_production_candidate_vote(configuration: &configuration::Configuration, params: CreateProductionCandidateVoteParams) -> Result<crate::models::CreateProductionCandidateVoteResponse, Error<CreateProductionCandidateVoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_production_candidate_vote_request = params.create_production_candidate_vote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -350,6 +456,7 @@ pub async fn create_production_candidate_vote(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_candidate_vote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -366,8 +473,13 @@ pub async fn create_production_candidate_vote(configuration: &configuration::Con
     }
 }
 
-pub async fn create_production_design_brief(configuration: &configuration::Configuration, cosmetic_id: &str) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignBriefError>> {
+pub async fn create_production_design_brief(configuration: &configuration::Configuration, params: CreateProductionDesignBriefParams) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignBriefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+    let create_production_design_brief_request = params.create_production_design_brief_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -380,6 +492,7 @@ pub async fn create_production_design_brief(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_design_brief_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -396,8 +509,13 @@ pub async fn create_production_design_brief(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_production_design_consent(configuration: &configuration::Configuration, cosmetic_id: &str) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignConsentError>> {
+pub async fn create_production_design_consent(configuration: &configuration::Configuration, params: CreateProductionDesignConsentParams) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignConsentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+    let create_production_design_consent_request = params.create_production_design_consent_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -410,6 +528,7 @@ pub async fn create_production_design_consent(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_design_consent_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -426,8 +545,13 @@ pub async fn create_production_design_consent(configuration: &configuration::Con
     }
 }
 
-pub async fn create_production_design_spec(configuration: &configuration::Configuration, cosmetic_id: &str) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignSpecError>> {
+pub async fn create_production_design_spec(configuration: &configuration::Configuration, params: CreateProductionDesignSpecParams) -> Result<crate::models::CreateProductionDesignSpecResponse, Error<CreateProductionDesignSpecError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+    let create_production_design_spec_request = params.create_production_design_spec_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -440,6 +564,7 @@ pub async fn create_production_design_spec(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_design_spec_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -456,8 +581,12 @@ pub async fn create_production_design_spec(configuration: &configuration::Config
     }
 }
 
-pub async fn create_production_estimate(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateProductionEstimateResponse, Error<CreateProductionEstimateError>> {
+pub async fn create_production_estimate(configuration: &configuration::Configuration, params: CreateProductionEstimateParams) -> Result<crate::models::CreateProductionEstimateResponse, Error<CreateProductionEstimateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_production_estimate_request = params.create_production_estimate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -470,6 +599,7 @@ pub async fn create_production_estimate(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_estimate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -486,8 +616,13 @@ pub async fn create_production_estimate(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_production_run_purchase(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateProductionRunPurchaseResponse, Error<CreateProductionRunPurchaseError>> {
+pub async fn create_production_run_purchase(configuration: &configuration::Configuration, params: CreateProductionRunPurchaseParams) -> Result<crate::models::CreateProductionRunPurchaseResponse, Error<CreateProductionRunPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_production_run_purchase_request = params.create_production_run_purchase_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -500,6 +635,7 @@ pub async fn create_production_run_purchase(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_production_run_purchase_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -516,8 +652,12 @@ pub async fn create_production_run_purchase(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_receipt_relist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateReceiptRelistResponse, Error<CreateReceiptRelistError>> {
+pub async fn create_receipt_relist(configuration: &configuration::Configuration, params: CreateReceiptRelistParams) -> Result<crate::models::CreateReceiptRelistResponse, Error<CreateReceiptRelistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -546,8 +686,11 @@ pub async fn create_receipt_relist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_production_ballot(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionBallotResponse, Error<GetProductionBallotError>> {
+pub async fn get_production_ballot(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionBallotResponse, Error<GetProductionBallotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -576,8 +719,11 @@ pub async fn get_production_ballot(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_production_candidate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionCandidateResponse, Error<GetProductionCandidateError>> {
+pub async fn get_production_candidate(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionCandidateResponse, Error<GetProductionCandidateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -606,8 +752,12 @@ pub async fn get_production_candidate(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_production_design_pref(configuration: &configuration::Configuration, cosmetic_id: &str) -> Result<crate::models::GetProductionDesignPrefResponse, Error<GetProductionDesignPrefError>> {
+pub async fn get_production_design_pref(configuration: &configuration::Configuration, params: GetProductionDesignPrefParams) -> Result<crate::models::GetProductionDesignPrefResponse, Error<GetProductionDesignPrefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -636,8 +786,11 @@ pub async fn get_production_design_pref(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_production_drop(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionDropResponse, Error<GetProductionDropError>> {
+pub async fn get_production_drop(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionDropResponse, Error<GetProductionDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -666,8 +819,11 @@ pub async fn get_production_drop(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_production_earning(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionEarningResponse, Error<GetProductionEarningError>> {
+pub async fn get_production_earning(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionEarningResponse, Error<GetProductionEarningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -696,8 +852,11 @@ pub async fn get_production_earning(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_production_line(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionLineResponse, Error<GetProductionLineError>> {
+pub async fn get_production_line(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionLineResponse, Error<GetProductionLineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -726,8 +885,12 @@ pub async fn get_production_line(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_production_po(configuration: &configuration::Configuration, candidate_id: Option<&str>) -> Result<crate::models::GetProductionPoResponse, Error<GetProductionPoError>> {
+pub async fn get_production_po(configuration: &configuration::Configuration, params: GetProductionPoParams) -> Result<crate::models::GetProductionPoResponse, Error<GetProductionPoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let candidate_id = params.candidate_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -759,8 +922,12 @@ pub async fn get_production_po(configuration: &configuration::Configuration, can
     }
 }
 
-pub async fn get_production_po_reconcile(configuration: &configuration::Configuration, po_id: &str) -> Result<crate::models::GetProductionPoReconcileResponse, Error<GetProductionPoReconcileError>> {
+pub async fn get_production_po_reconcile(configuration: &configuration::Configuration, params: GetProductionPoReconcileParams) -> Result<crate::models::GetProductionPoReconcileResponse, Error<GetProductionPoReconcileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let po_id = params.po_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -789,8 +956,11 @@ pub async fn get_production_po_reconcile(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_production_run(configuration: &configuration::Configuration, ) -> Result<crate::models::GetProductionRunResponse, Error<GetProductionRunError>> {
+pub async fn get_production_run(configuration: &configuration::Configuration) -> Result<crate::models::GetProductionRunResponse, Error<GetProductionRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -819,8 +989,12 @@ pub async fn get_production_run(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_shop_listing_provenance(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetShopListingProvenanceResponse, Error<GetShopListingProvenanceError>> {
+pub async fn get_shop_listing_provenance(configuration: &configuration::Configuration, params: GetShopListingProvenanceParams) -> Result<crate::models::GetShopListingProvenanceResponse, Error<GetShopListingProvenanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -849,8 +1023,13 @@ pub async fn get_shop_listing_provenance(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_production_po(configuration: &configuration::Configuration, po_id: &str) -> Result<crate::models::UpdateProductionPoResponse, Error<UpdateProductionPoError>> {
+pub async fn update_production_po(configuration: &configuration::Configuration, params: UpdateProductionPoParams) -> Result<crate::models::UpdateProductionPoResponse, Error<UpdateProductionPoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let po_id = params.po_id;
+    let update_production_po_request = params.update_production_po_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -863,6 +1042,7 @@ pub async fn update_production_po(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_production_po_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

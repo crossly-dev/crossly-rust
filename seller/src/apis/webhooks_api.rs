@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,60 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_webhook`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWebhookParams {
+    pub create_webhook_request: crate::models::CreateWebhookRequest
+}
+
+/// struct for passing parameters to the method [`create_webhook_delivery_redeliver`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWebhookDeliveryRedeliverParams {
+    pub id: String,
+    pub delivery_id: String
+}
+
+/// struct for passing parameters to the method [`create_webhook_rotate_secret`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWebhookRotateSecretParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_webhook_test`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWebhookTestParams {
+    pub id: String,
+    pub create_webhook_test_request: Option<crate::models::CreateWebhookTestRequest>
+}
+
+/// struct for passing parameters to the method [`delete_webhook`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWebhookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_webhook_delivery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWebhookDeliveryParams {
+    pub id: String,
+    pub delivery_id: String
+}
+
+/// struct for passing parameters to the method [`list_webhook_deliveries`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWebhookDeliveriesParams {
+    pub id: String,
+    pub status: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_webhook`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWebhookParams {
+    pub id: String,
+    pub update_webhook_request: Option<crate::models::UpdateWebhookRequest>
+}
 
 
 /// struct for typed errors of method [`create_webhook`]
@@ -32,6 +86,19 @@ pub enum CreateWebhookError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateWebhookDeliveryRedeliverError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_webhook_rotate_secret`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateWebhookRotateSecretError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -67,6 +134,19 @@ pub enum DeleteWebhookError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_webhook_delivery`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetWebhookDeliveryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_webhook_stream`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -93,6 +173,32 @@ pub enum ListWebhookDeliveriesError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_webhook_events`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListWebhookEventsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_webhook_types`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListWebhookTypesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_webhooks`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -106,9 +212,26 @@ pub enum ListWebhooksError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_webhook`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateWebhookError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_webhook(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWebhookResponse, Error<CreateWebhookError>> {
+
+pub async fn create_webhook(configuration: &configuration::Configuration, params: CreateWebhookParams) -> Result<crate::models::CreateWebhookResponse, Error<CreateWebhookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_webhook_request = params.create_webhook_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -121,6 +244,7 @@ pub async fn create_webhook(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_webhook_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -137,8 +261,13 @@ pub async fn create_webhook(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn create_webhook_delivery_redeliver(configuration: &configuration::Configuration, id: &str, delivery_id: &str) -> Result<crate::models::CreateWebhookDeliveryRedeliverResponse, Error<CreateWebhookDeliveryRedeliverError>> {
+pub async fn create_webhook_delivery_redeliver(configuration: &configuration::Configuration, params: CreateWebhookDeliveryRedeliverParams) -> Result<crate::models::CreateWebhookDeliveryRedeliverResponse, Error<CreateWebhookDeliveryRedeliverError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let delivery_id = params.delivery_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -167,12 +296,16 @@ pub async fn create_webhook_delivery_redeliver(configuration: &configuration::Co
     }
 }
 
-pub async fn create_webhook_test(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWebhookTestResponse, Error<CreateWebhookTestError>> {
+pub async fn create_webhook_rotate_secret(configuration: &configuration::Configuration, params: CreateWebhookRotateSecretParams) -> Result<crate::models::CreateWebhookRotateSecretResponse, Error<CreateWebhookRotateSecretError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/webhooks/{id}/test", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let local_var_uri_str = format!("{}/v1/webhooks/{id}/rotate-secret", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -191,14 +324,54 @@ pub async fn create_webhook_test(configuration: &configuration::Configuration, i
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<CreateWebhookRotateSecretError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_webhook_test(configuration: &configuration::Configuration, params: CreateWebhookTestParams) -> Result<crate::models::CreateWebhookTestResponse, Error<CreateWebhookTestError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_webhook_test_request = params.create_webhook_test_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/webhooks/{id}/test", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_webhook_test_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<CreateWebhookTestError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn delete_webhook(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWebhookError>> {
+pub async fn delete_webhook(configuration: &configuration::Configuration, params: DeleteWebhookParams) -> Result<crate::models::OkResponse, Error<DeleteWebhookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -227,9 +400,47 @@ pub async fn delete_webhook(configuration: &configuration::Configuration, id: &s
     }
 }
 
-/// A long-lived text/event-stream. Each event is one `data:` line of JSON: {eventName, eventId, createdAt, payload}. Used by `crossly dev` to forward live events to a local URL without exposing the machine to the internet. Does not replay history — you see what happens from the moment you connect.
-pub async fn get_webhook_stream(configuration: &configuration::Configuration, ) -> Result<String, Error<GetWebhookStreamError>> {
+pub async fn get_webhook_delivery(configuration: &configuration::Configuration, params: GetWebhookDeliveryParams) -> Result<crate::models::GetWebhookDeliveryResponse, Error<GetWebhookDeliveryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let delivery_id = params.delivery_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/webhooks/{id}/deliveries/{deliveryId}", local_var_configuration.base_path, id=crate::apis::urlencode(id), deliveryId=crate::apis::urlencode(delivery_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetWebhookDeliveryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// A long-lived text/event-stream. Each event is one `data:` line of JSON: {eventName, eventId, createdAt, payload}. Used by `crossly dev` to forward live events to a local URL without exposing the machine to the internet. Does not replay history — you see what happens from the moment you connect.
+pub async fn get_webhook_stream(configuration: &configuration::Configuration) -> Result<String, Error<GetWebhookStreamError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -258,8 +469,14 @@ pub async fn get_webhook_stream(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_webhook_deliveries(configuration: &configuration::Configuration, id: &str, status: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListWebhookDeliveriesResponse, Error<ListWebhookDeliveriesError>> {
+pub async fn list_webhook_deliveries(configuration: &configuration::Configuration, params: ListWebhookDeliveriesParams) -> Result<crate::models::ListWebhookDeliveriesResponse, Error<ListWebhookDeliveriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let status = params.status;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -294,8 +511,77 @@ pub async fn list_webhook_deliveries(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_webhooks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWebhooksResponse, Error<ListWebhooksError>> {
+pub async fn list_webhook_events(configuration: &configuration::Configuration) -> Result<crate::models::ListWebhookEventsResponse, Error<ListWebhookEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/webhooks/events", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListWebhookEventsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_webhook_types(configuration: &configuration::Configuration) -> Result<crate::models::ListWebhookTypesResponse, Error<ListWebhookTypesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/webhooks/types", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListWebhookTypesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_webhooks(configuration: &configuration::Configuration) -> Result<crate::models::ListWebhooksResponse, Error<ListWebhooksError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -319,6 +605,42 @@ pub async fn list_webhooks(configuration: &configuration::Configuration, ) -> Re
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<ListWebhooksError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_webhook(configuration: &configuration::Configuration, params: UpdateWebhookParams) -> Result<crate::models::UpdateWebhookResponse, Error<UpdateWebhookError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_webhook_request = params.update_webhook_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/webhooks/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_webhook_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateWebhookError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

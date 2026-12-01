@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ pub struct GetVaultMarketNavResponseHoldings {
     #[serde(rename = "mark")]
     pub mark: Box<crate::models::GetVaultMarketNavResponseHoldingsMark>,
     #[serde(rename = "asc820")]
-    pub asc820: Box<crate::models::GetVaultMarketNavResponseHoldingsAsc820>,
+    pub asc820: Box<crate::models::ReasonRequest>,
     #[serde(rename = "markValueCents")]
     pub mark_value_cents: f32,
     #[serde(rename = "bid")]
@@ -46,7 +46,7 @@ pub struct GetVaultMarketNavResponseHoldings {
 }
 
 impl GetVaultMarketNavResponseHoldings {
-    pub fn new(book_key: String, title: String, units: f32, sellable_units: f32, pledged_units: f32, lent_units: f32, mark: crate::models::GetVaultMarketNavResponseHoldingsMark, asc820: crate::models::GetVaultMarketNavResponseHoldingsAsc820, mark_value_cents: f32, bid: crate::models::GetVaultMarketNavResponseHoldingsBid, liquidation: crate::models::GetVaultMarketNavResponseHoldingsLiquidation) -> GetVaultMarketNavResponseHoldings {
+    pub fn new(book_key: String, title: String, units: f32, sellable_units: f32, pledged_units: f32, lent_units: f32, mark: crate::models::GetVaultMarketNavResponseHoldingsMark, asc820: crate::models::ReasonRequest, mark_value_cents: f32, bid: crate::models::GetVaultMarketNavResponseHoldingsBid, liquidation: crate::models::GetVaultMarketNavResponseHoldingsLiquidation) -> GetVaultMarketNavResponseHoldings {
         GetVaultMarketNavResponseHoldings {
             book_key,
             title,

@@ -14,14 +14,17 @@ Method | HTTP request | Description
 
 ## create_buyer_monitor
 
-> crate::models::ListBuyerMonitorsItem create_buyer_monitor()
+> crate::models::ListBuyerMonitorsItem create_buyer_monitor(create_buyer_monitor_request)
 Watch a search, and be told when it matches.
 
 Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_buyer_monitor_request** | **CreateBuyerMonitorRequest** |  | [required] |
 
 ### Return type
 
@@ -33,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -124,7 +127,7 @@ This endpoint does not need any parameter.
 
 ## update_buyer_monitor
 
-> crate::models::ListBuyerMonitorsItem update_buyer_monitor(id)
+> crate::models::ListBuyerMonitorsItem update_buyer_monitor(id, update_buyer_monitor_request)
 Pause, resume or rename a monitor.
 
 ### Parameters
@@ -133,6 +136,7 @@ Pause, resume or rename a monitor.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_buyer_monitor_request** | Option<**UpdateBuyerMonitorRequest**> |  |  |
 
 ### Return type
 
@@ -144,7 +148,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

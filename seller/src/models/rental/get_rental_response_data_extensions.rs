@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,6 +19,8 @@ pub struct GetRentalResponseDataExtensions {
     pub days: f32,
     #[serde(rename = "cents")]
     pub cents: f32,
+    #[serde(rename = "freeDays")]
+    pub free_days: f32,
     #[serde(rename = "status")]
     pub status: String,
     #[serde(rename = "createdAt")]
@@ -28,11 +30,12 @@ pub struct GetRentalResponseDataExtensions {
 }
 
 impl GetRentalResponseDataExtensions {
-    pub fn new(id: String, days: f32, cents: f32, status: String, created_at: String) -> GetRentalResponseDataExtensions {
+    pub fn new(id: String, days: f32, cents: f32, free_days: f32, status: String, created_at: String) -> GetRentalResponseDataExtensions {
         GetRentalResponseDataExtensions {
             id,
             days,
             cents,
+            free_days,
             status,
             created_at,
             decided_at: None,

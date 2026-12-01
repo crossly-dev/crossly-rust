@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,140 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_ai_categorize`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiCategorizeParams {
+    pub create_ai_categorize_request: crate::models::CreateAiCategorizeRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_categorize_from_image`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiCategorizeFromImageParams {
+    pub create_ai_extract_receipt_request: crate::models::CreateAiExtractReceiptRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_copy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiCopyParams {
+    pub create_ai_copy_request: Option<crate::models::CreateAiCopyRequest>
+}
+
+/// struct for passing parameters to the method [`create_ai_enhance_description`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiEnhanceDescriptionParams {
+    pub create_ai_enhance_description_request: crate::models::CreateAiEnhanceDescriptionRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_enhance_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiEnhanceListingParams {
+    pub create_ai_enhance_listing_request: crate::models::CreateAiEnhanceListingRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_enhance_title`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiEnhanceTitleParams {
+    pub create_ai_enhance_title_request: crate::models::CreateAiEnhanceTitleRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_extract_receipt`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiExtractReceiptParams {
+    pub create_ai_extract_receipt_request: crate::models::CreateAiExtractReceiptRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_generate_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiGenerateListingParams {
+    pub create_ai_generate_listing_request: crate::models::CreateAiGenerateListingRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_help`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiHelpParams {
+    pub create_ai_help_request: crate::models::CreateAiHelpRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_key`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiKeyParams {
+    pub create_ai_key_request: Option<crate::models::CreateAiKeyRequest>
+}
+
+/// struct for passing parameters to the method [`create_ai_key_test`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiKeyTestParams {
+    pub create_ai_key_test_request: Option<crate::models::CreateAiKeyTestRequest>
+}
+
+/// struct for passing parameters to the method [`create_ai_key_test_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiKeyTestByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_ai_magic_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiMagicListingParams {
+    pub create_ai_magic_listing_request: crate::models::CreateAiMagicListingRequest
+}
+
+/// struct for passing parameters to the method [`create_ai_test_key`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiTestKeyParams {
+    pub update_ai_key_request: crate::models::UpdateAiKeyRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_ai_image`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAiImageParams {
+    pub create_listing_ai_image_request: Option<crate::models::CreateListingAiImageRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_ai_image_prompt`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAiImagePromptParams {
+    pub create_listing_ai_image_prompt_request: Option<crate::models::CreateListingAiImagePromptRequest>
+}
+
+/// struct for passing parameters to the method [`delete_ai_key`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAiKeyParams {
+    pub provider: Option<String>
+}
+
+/// struct for passing parameters to the method [`delete_ai_key_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAiKeyByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_ai_image_config`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAiImageConfigParams {
+    pub update_ai_image_config_request: Option<crate::models::UpdateAiImageConfigRequest>
+}
+
+/// struct for passing parameters to the method [`update_ai_key`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAiKeyParams {
+    pub update_ai_key_request: crate::models::UpdateAiKeyRequest
+}
+
+/// struct for passing parameters to the method [`update_ai_key_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAiKeyByIdParams {
+    pub id: String,
+    pub update_ai_key_by_id_request: Option<crate::models::UpdateAiKeyByIdRequest>
+}
+
+/// struct for passing parameters to the method [`update_ai_routing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAiRoutingParams {
+    pub scope: String,
+    pub update_ai_routing_request: Option<crate::models::UpdateAiRoutingRequest>
+}
 
 
 /// struct for typed errors of method [`create_ai_categorize`]
@@ -32,6 +166,19 @@ pub enum CreateAiCategorizeError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateAiCategorizeFromImageError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_ai_copy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAiCopyError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -119,6 +266,45 @@ pub enum CreateAiHelpError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_ai_key`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAiKeyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_ai_key_test`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAiKeyTestError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_ai_key_test_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAiKeyTestByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_ai_magic_listing`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -184,10 +370,62 @@ pub enum DeleteAiKeyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_ai_key_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteAiKeyByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_ai_key`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAiKeyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_ai_key_resolution`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAiKeyResolutionError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_ai_provider`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAiProviderError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_ai_routing`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAiRoutingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -236,9 +474,39 @@ pub enum UpdateAiKeyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_ai_key_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAiKeyByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_ai_categorize(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiCategorizeResponse, Error<CreateAiCategorizeError>> {
+/// struct for typed errors of method [`update_ai_routing`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAiRoutingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+pub async fn create_ai_categorize(configuration: &configuration::Configuration, params: CreateAiCategorizeParams) -> Result<crate::models::CreateAiCategorizeResponse, Error<CreateAiCategorizeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_categorize_request = params.create_ai_categorize_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -251,6 +519,7 @@ pub async fn create_ai_categorize(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_categorize_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -267,8 +536,12 @@ pub async fn create_ai_categorize(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_ai_categorize_from_image(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiCategorizeResponse, Error<CreateAiCategorizeFromImageError>> {
+pub async fn create_ai_categorize_from_image(configuration: &configuration::Configuration, params: CreateAiCategorizeFromImageParams) -> Result<crate::models::CreateAiCategorizeResponse, Error<CreateAiCategorizeFromImageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_extract_receipt_request = params.create_ai_extract_receipt_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -281,6 +554,7 @@ pub async fn create_ai_categorize_from_image(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_extract_receipt_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -297,8 +571,47 @@ pub async fn create_ai_categorize_from_image(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_ai_enhance_description(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiEnhanceDescriptionResponse, Error<CreateAiEnhanceDescriptionError>> {
+pub async fn create_ai_copy(configuration: &configuration::Configuration, params: CreateAiCopyParams) -> Result<crate::models::CreateAiCopyResponse, Error<CreateAiCopyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_copy_request = params.create_ai_copy_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/copy", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_copy_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAiCopyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_ai_enhance_description(configuration: &configuration::Configuration, params: CreateAiEnhanceDescriptionParams) -> Result<crate::models::CreateAiEnhanceDescriptionResponse, Error<CreateAiEnhanceDescriptionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_enhance_description_request = params.create_ai_enhance_description_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -311,6 +624,7 @@ pub async fn create_ai_enhance_description(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_enhance_description_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -327,8 +641,12 @@ pub async fn create_ai_enhance_description(configuration: &configuration::Config
     }
 }
 
-pub async fn create_ai_enhance_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiEnhanceListingResponse, Error<CreateAiEnhanceListingError>> {
+pub async fn create_ai_enhance_listing(configuration: &configuration::Configuration, params: CreateAiEnhanceListingParams) -> Result<crate::models::CreateAiEnhanceListingResponse, Error<CreateAiEnhanceListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_enhance_listing_request = params.create_ai_enhance_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -341,6 +659,7 @@ pub async fn create_ai_enhance_listing(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_enhance_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -357,8 +676,12 @@ pub async fn create_ai_enhance_listing(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_ai_enhance_title(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiEnhanceTitleResponse, Error<CreateAiEnhanceTitleError>> {
+pub async fn create_ai_enhance_title(configuration: &configuration::Configuration, params: CreateAiEnhanceTitleParams) -> Result<crate::models::CreateAiEnhanceTitleResponse, Error<CreateAiEnhanceTitleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_enhance_title_request = params.create_ai_enhance_title_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -371,6 +694,7 @@ pub async fn create_ai_enhance_title(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_enhance_title_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -387,8 +711,12 @@ pub async fn create_ai_enhance_title(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_ai_extract_receipt(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiExtractReceiptResponse, Error<CreateAiExtractReceiptError>> {
+pub async fn create_ai_extract_receipt(configuration: &configuration::Configuration, params: CreateAiExtractReceiptParams) -> Result<crate::models::CreateAiExtractReceiptResponse, Error<CreateAiExtractReceiptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_extract_receipt_request = params.create_ai_extract_receipt_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -401,6 +729,7 @@ pub async fn create_ai_extract_receipt(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_extract_receipt_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -417,8 +746,12 @@ pub async fn create_ai_extract_receipt(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_ai_generate_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiMagicListingResponse, Error<CreateAiGenerateListingError>> {
+pub async fn create_ai_generate_listing(configuration: &configuration::Configuration, params: CreateAiGenerateListingParams) -> Result<crate::models::CreateAiMagicListingResponse, Error<CreateAiGenerateListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_generate_listing_request = params.create_ai_generate_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -431,6 +764,7 @@ pub async fn create_ai_generate_listing(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_generate_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -447,8 +781,12 @@ pub async fn create_ai_generate_listing(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_ai_help(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiHelpResponse, Error<CreateAiHelpError>> {
+pub async fn create_ai_help(configuration: &configuration::Configuration, params: CreateAiHelpParams) -> Result<crate::models::CreateAiHelpResponse, Error<CreateAiHelpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_help_request = params.create_ai_help_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -461,6 +799,7 @@ pub async fn create_ai_help(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_help_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -477,8 +816,116 @@ pub async fn create_ai_help(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn create_ai_magic_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiMagicListingResponse, Error<CreateAiMagicListingError>> {
+pub async fn create_ai_key(configuration: &configuration::Configuration, params: CreateAiKeyParams) -> Result<crate::models::CreateAiKeyResponse, Error<CreateAiKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_key_request = params.create_ai_key_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_key_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAiKeyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_ai_key_test(configuration: &configuration::Configuration, params: CreateAiKeyTestParams) -> Result<crate::models::CreateAiKeyTestResponse, Error<CreateAiKeyTestError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_key_test_request = params.create_ai_key_test_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys/test", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_key_test_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAiKeyTestError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_ai_key_test_by_id(configuration: &configuration::Configuration, params: CreateAiKeyTestByIdParams) -> Result<crate::models::CreateAiKeyTestResponse, Error<CreateAiKeyTestByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys/{id}/test", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAiKeyTestByIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_ai_magic_listing(configuration: &configuration::Configuration, params: CreateAiMagicListingParams) -> Result<crate::models::CreateAiMagicListingResponse, Error<CreateAiMagicListingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ai_magic_listing_request = params.create_ai_magic_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -491,6 +938,7 @@ pub async fn create_ai_magic_listing(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ai_magic_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -507,8 +955,12 @@ pub async fn create_ai_magic_listing(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_ai_test_key(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAiTestKeyResponse, Error<CreateAiTestKeyError>> {
+pub async fn create_ai_test_key(configuration: &configuration::Configuration, params: CreateAiTestKeyParams) -> Result<crate::models::CreateAiTestKeyResponse, Error<CreateAiTestKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_ai_key_request = params.update_ai_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -521,6 +973,7 @@ pub async fn create_ai_test_key(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_ai_key_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -537,8 +990,12 @@ pub async fn create_ai_test_key(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_listing_ai_image(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingAiImageResponse, Error<CreateListingAiImageError>> {
+pub async fn create_listing_ai_image(configuration: &configuration::Configuration, params: CreateListingAiImageParams) -> Result<crate::models::CreateListingAiImageResponse, Error<CreateListingAiImageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_ai_image_request = params.create_listing_ai_image_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -551,6 +1008,7 @@ pub async fn create_listing_ai_image(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_ai_image_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -567,8 +1025,12 @@ pub async fn create_listing_ai_image(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_listing_ai_image_prompt(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingAiImagePromptResponse, Error<CreateListingAiImagePromptError>> {
+pub async fn create_listing_ai_image_prompt(configuration: &configuration::Configuration, params: CreateListingAiImagePromptParams) -> Result<crate::models::CreateListingAiImagePromptResponse, Error<CreateListingAiImagePromptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_ai_image_prompt_request = params.create_listing_ai_image_prompt_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -581,6 +1043,7 @@ pub async fn create_listing_ai_image_prompt(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_ai_image_prompt_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -597,14 +1060,21 @@ pub async fn create_listing_ai_image_prompt(configuration: &configuration::Confi
     }
 }
 
-pub async fn delete_ai_key(configuration: &configuration::Configuration, ) -> Result<crate::models::SuccessResponse, Error<DeleteAiKeyError>> {
+pub async fn delete_ai_key(configuration: &configuration::Configuration, params: DeleteAiKeyParams) -> Result<crate::models::SuccessResponse, Error<DeleteAiKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let provider = params.provider;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/ai/key", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = provider {
+        local_var_req_builder = local_var_req_builder.query(&[("provider", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -627,8 +1097,111 @@ pub async fn delete_ai_key(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn get_ai_provider(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAiProviderResponse, Error<GetAiProviderError>> {
+pub async fn delete_ai_key_by_id(configuration: &configuration::Configuration, params: DeleteAiKeyByIdParams) -> Result<crate::models::SuccessResponse, Error<DeleteAiKeyByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteAiKeyByIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_ai_key(configuration: &configuration::Configuration) -> Result<crate::models::GetAiKeyResponse, Error<GetAiKeyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAiKeyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_ai_key_resolution(configuration: &configuration::Configuration) -> Result<crate::models::GetAiKeyResolutionResponse, Error<GetAiKeyResolutionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys/resolution", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAiKeyResolutionError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_ai_provider(configuration: &configuration::Configuration) -> Result<crate::models::GetAiProviderResponse, Error<GetAiProviderError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -657,8 +1230,44 @@ pub async fn get_ai_provider(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_ai_status(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAiStatusResponse, Error<GetAiStatusError>> {
+pub async fn get_ai_routing(configuration: &configuration::Configuration) -> Result<crate::models::GetAiRoutingResponse, Error<GetAiRoutingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/routing", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAiRoutingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_ai_status(configuration: &configuration::Configuration) -> Result<crate::models::GetAiStatusResponse, Error<GetAiStatusError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -687,8 +1296,12 @@ pub async fn get_ai_status(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn update_ai_image_config(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateAiImageConfigResponse, Error<UpdateAiImageConfigError>> {
+pub async fn update_ai_image_config(configuration: &configuration::Configuration, params: UpdateAiImageConfigParams) -> Result<crate::models::UpdateAiImageConfigResponse, Error<UpdateAiImageConfigError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_ai_image_config_request = params.update_ai_image_config_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -701,6 +1314,7 @@ pub async fn update_ai_image_config(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_ai_image_config_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -717,8 +1331,12 @@ pub async fn update_ai_image_config(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_ai_key(configuration: &configuration::Configuration, ) -> Result<crate::models::SuccessResponse, Error<UpdateAiKeyError>> {
+pub async fn update_ai_key(configuration: &configuration::Configuration, params: UpdateAiKeyParams) -> Result<crate::models::SuccessResponse, Error<UpdateAiKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_ai_key_request = params.update_ai_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -731,6 +1349,7 @@ pub async fn update_ai_key(configuration: &configuration::Configuration, ) -> Re
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_ai_key_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -742,6 +1361,78 @@ pub async fn update_ai_key(configuration: &configuration::Configuration, ) -> Re
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateAiKeyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_ai_key_by_id(configuration: &configuration::Configuration, params: UpdateAiKeyByIdParams) -> Result<crate::models::CreateAiKeyResponse, Error<UpdateAiKeyByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_ai_key_by_id_request = params.update_ai_key_by_id_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/keys/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_ai_key_by_id_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAiKeyByIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_ai_routing(configuration: &configuration::Configuration, params: UpdateAiRoutingParams) -> Result<crate::models::UpdateAiRoutingResponse, Error<UpdateAiRoutingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scope = params.scope;
+    let update_ai_routing_request = params.update_ai_routing_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/ai/routing/{scope}", local_var_configuration.base_path, scope=crate::apis::urlencode(scope));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_ai_routing_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAiRoutingError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

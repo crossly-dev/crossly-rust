@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 ## create_production_candidate_accept
 
-> crate::models::CreateProductionCandidateAcceptResponse create_production_candidate_accept(id)
+> crate::models::CreateProductionCandidateAcceptResponse create_production_candidate_accept(id, create_production_candidate_accept_request)
 Accept a graduated design's production terms (edition size, cost, holder access).
 
 ### Parameters
@@ -38,6 +38,7 @@ Accept a graduated design's production terms (edition size, cost, holder access)
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_production_candidate_accept_request** | **CreateProductionCandidateAcceptRequest** |  | [required] |
 
 ### Return type
 
@@ -49,7 +50,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -85,7 +86,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_production_candidate_vote
 
-> crate::models::CreateProductionCandidateVoteResponse create_production_candidate_vote(id)
+> crate::models::CreateProductionCandidateVoteResponse create_production_candidate_vote(id, create_production_candidate_vote_request)
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
 
 ### Parameters
@@ -94,6 +95,7 @@ Back (support: true) or un-back a design on the production ballot. One vote per 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_production_candidate_vote_request** | Option<**CreateProductionCandidateVoteRequest**> |  |  |
 
 ### Return type
 
@@ -105,7 +107,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -113,7 +115,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_production_design_brief
 
-> crate::models::CreateProductionDesignSpecResponse create_production_design_brief(cosmetic_id)
+> crate::models::CreateProductionDesignSpecResponse create_production_design_brief(cosmetic_id, create_production_design_brief_request)
 Set a design's production brief (materials, finish, box, reference images).
 
 ### Parameters
@@ -122,6 +124,7 @@ Set a design's production brief (materials, finish, box, reference images).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **cosmetic_id** | **String** |  | [required] |
+**create_production_design_brief_request** | **CreateProductionDesignBriefRequest** |  | [required] |
 
 ### Return type
 
@@ -133,7 +136,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -141,7 +144,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_production_design_consent
 
-> crate::models::CreateProductionDesignSpecResponse create_production_design_consent(cosmetic_id)
+> crate::models::CreateProductionDesignSpecResponse create_production_design_consent(cosmetic_id, create_production_design_consent_request)
 Opt a design in or out of physical production.
 
 ### Parameters
@@ -150,6 +153,7 @@ Opt a design in or out of physical production.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **cosmetic_id** | **String** |  | [required] |
+**create_production_design_consent_request** | **CreateProductionDesignConsentRequest** |  | [required] |
 
 ### Return type
 
@@ -161,7 +165,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -169,7 +173,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_production_design_spec
 
-> crate::models::CreateProductionDesignSpecResponse create_production_design_spec(cosmetic_id)
+> crate::models::CreateProductionDesignSpecResponse create_production_design_spec(cosmetic_id, create_production_design_spec_request)
 Set a design's production spec (category, materials, complexity, packaging).
 
 ### Parameters
@@ -178,6 +182,7 @@ Set a design's production spec (category, materials, complexity, packaging).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **cosmetic_id** | **String** |  | [required] |
+**create_production_design_spec_request** | **CreateProductionDesignSpecRequest** |  | [required] |
 
 ### Return type
 
@@ -189,7 +194,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -197,12 +202,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_production_estimate
 
-> crate::models::CreateProductionEstimateResponse create_production_estimate()
+> crate::models::CreateProductionEstimateResponse create_production_estimate(create_production_estimate_request)
 Estimate a run's landed cost from a spec + edition size (overshoots for safety).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_production_estimate_request** | **CreateProductionEstimateRequest** |  | [required] |
 
 ### Return type
 
@@ -214,7 +222,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -222,7 +230,7 @@ This endpoint does not need any parameter.
 
 ## create_production_run_purchase
 
-> crate::models::CreateProductionRunPurchaseResponse create_production_run_purchase(id)
+> crate::models::CreateProductionRunPurchaseResponse create_production_run_purchase(id, create_production_run_purchase_request)
 Buy a limited-edition unit of a physical run (holder pricing applies).
 
 ### Parameters
@@ -231,6 +239,7 @@ Buy a limited-edition unit of a physical run (holder pricing applies).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_production_run_purchase_request** | Option<**CreateProductionRunPurchaseRequest**> |  |  |
 
 ### Return type
 
@@ -242,7 +251,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -540,7 +549,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_production_po
 
-> crate::models::UpdateProductionPoResponse update_production_po(po_id)
+> crate::models::UpdateProductionPoResponse update_production_po(po_id, update_production_po_request)
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
 ### Parameters
@@ -549,6 +558,7 @@ Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **po_id** | **String** |  | [required] |
+**update_production_po_request** | **UpdateProductionPoRequest** |  | [required] |
 
 ### Return type
 
@@ -560,7 +570,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

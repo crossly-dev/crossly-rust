@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,32 +13,17 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetConnectionEmailResponseData {
-    #[serde(rename = "id")]
-    pub id: String,
-    #[serde(rename = "type")]
-    pub _type: String,
-    #[serde(rename = "isConnected")]
-    pub is_connected: bool,
-    #[serde(rename = "email")]
-    pub email: String,
-    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
-    pub host: Option<String>,
-    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
-    pub port: Option<f32>,
-    #[serde(rename = "lastSyncedAt", skip_serializing_if = "Option::is_none")]
-    pub last_synced_at: Option<String>,
+    #[serde(rename = "mailbox")]
+    pub mailbox: Box<crate::models::ListConnectionEmailItem>,
+    #[serde(rename = "stats")]
+    pub stats: Box<crate::models::GetConnectionEmailResponseDataStats>,
 }
 
 impl GetConnectionEmailResponseData {
-    pub fn new(id: String, _type: String, is_connected: bool, email: String) -> GetConnectionEmailResponseData {
+    pub fn new(mailbox: crate::models::ListConnectionEmailItem, stats: crate::models::GetConnectionEmailResponseDataStats) -> GetConnectionEmailResponseData {
         GetConnectionEmailResponseData {
-            id,
-            _type,
-            is_connected,
-            email,
-            host: None,
-            port: None,
-            last_synced_at: None,
+            mailbox: Box::new(mailbox),
+            stats: Box::new(stats),
         }
     }
 }

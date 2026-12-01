@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,26 +15,26 @@
 pub struct ListNeighbourhoodsItemNextEvent {
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "title")]
-    pub title: String,
     #[serde(rename = "live")]
     pub live: bool,
-    #[serde(rename = "endsAt")]
-    pub ends_at: String,
     #[serde(rename = "kind")]
     pub kind: Kind,
+    #[serde(rename = "title")]
+    pub title: String,
+    #[serde(rename = "endsAt")]
+    pub ends_at: String,
     #[serde(rename = "startsAt")]
     pub starts_at: String,
 }
 
 impl ListNeighbourhoodsItemNextEvent {
-    pub fn new(id: String, title: String, live: bool, ends_at: String, kind: Kind, starts_at: String) -> ListNeighbourhoodsItemNextEvent {
+    pub fn new(id: String, live: bool, kind: Kind, title: String, ends_at: String, starts_at: String) -> ListNeighbourhoodsItemNextEvent {
         ListNeighbourhoodsItemNextEvent {
             id,
-            title,
             live,
-            ends_at,
             kind,
+            title,
+            ends_at,
             starts_at,
         }
     }

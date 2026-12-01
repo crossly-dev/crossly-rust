@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,124 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_listing_command_ack`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCommandAckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_listing_command_complete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCommandCompleteParams {
+    pub id: String,
+    pub create_listing_command_complete_request: Option<crate::models::CreateListingCommandCompleteRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_command_fail`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCommandFailParams {
+    pub id: String,
+    pub create_listing_command_fail_request: crate::models::CreateListingCommandFailRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_event`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingEventParams {
+    pub id: String,
+    pub create_listing_event_request: crate::models::CreateListingEventRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_event2`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingEvent2Params {
+    pub create_listing_event2_request: crate::models::CreateListingEvent2Request
+}
+
+/// struct for passing parameters to the method [`create_listing_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingLinkParams {
+    pub create_listing_link_request: crate::models::CreateListingLinkRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_link_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingLinkBulkParams {
+    pub create_listing_link_bulk_request: crate::models::CreateListingLinkBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_platform_reclone`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPlatformRecloneParams {
+    pub id: String,
+    pub platform: String,
+    pub create_listing_platform_reclone_request: Option<crate::models::CreateListingPlatformRecloneRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_platform_reclone_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPlatformRecloneCancelParams {
+    pub id: String,
+    pub platform: String
+}
+
+/// struct for passing parameters to the method [`create_listing_platform_reclone_seller_ended`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPlatformRecloneSellerEndedParams {
+    pub id: String,
+    pub platform: String
+}
+
+/// struct for passing parameters to the method [`create_listing_platform_take_over`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPlatformTakeOverParams {
+    pub id: String,
+    pub platform: String,
+    pub create_order_take_over_request: Option<crate::models::CreateOrderTakeOverRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_unlink`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingUnlinkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_order_event`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderEventParams {
+    pub create_order_event_request: crate::models::CreateOrderEventRequest
+}
+
+/// struct for passing parameters to the method [`create_order_take_over`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateOrderTakeOverParams {
+    pub id: String,
+    pub create_order_take_over_request: Option<crate::models::CreateOrderTakeOverRequest>
+}
+
+/// struct for passing parameters to the method [`get_listing_management`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingManagementParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_platform_reclone`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingPlatformRecloneParams {
+    pub id: String,
+    pub platform: String
+}
+
+/// struct for passing parameters to the method [`list_listing_commands`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingCommandsParams {
+    /// Comma-separated: pending, acked, completed, failed, expired, cancelled
+    pub state: Option<String>,
+    /// Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer
+    pub _type: Option<String>,
+    pub limit: Option<i32>,
+    pub page: Option<i32>
+}
 
 
 /// struct for typed errors of method [`create_listing_command_ack`]
@@ -237,8 +355,12 @@ pub enum ListListingCommandsError {
 }
 
 
-pub async fn create_listing_command_ack(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandAckError>> {
+pub async fn create_listing_command_ack(configuration: &configuration::Configuration, params: CreateListingCommandAckParams) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandAckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -267,8 +389,13 @@ pub async fn create_listing_command_ack(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_command_complete(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandCompleteError>> {
+pub async fn create_listing_command_complete(configuration: &configuration::Configuration, params: CreateListingCommandCompleteParams) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandCompleteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_command_complete_request = params.create_listing_command_complete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -281,6 +408,7 @@ pub async fn create_listing_command_complete(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_command_complete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -297,8 +425,13 @@ pub async fn create_listing_command_complete(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_listing_command_fail(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandFailError>> {
+pub async fn create_listing_command_fail(configuration: &configuration::Configuration, params: CreateListingCommandFailParams) -> Result<crate::models::ListListingCommandsItem, Error<CreateListingCommandFailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_command_fail_request = params.create_listing_command_fail_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -311,6 +444,7 @@ pub async fn create_listing_command_fail(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_command_fail_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -328,8 +462,13 @@ pub async fn create_listing_command_fail(configuration: &configuration::Configur
 }
 
 /// Idempotent on `eventId`. State events apply only when `sequence` is higher than the last applied one (else `stale`, ignored). `item.sold` runs Crossly's sale cascade (other channels delist) and is never dropped as stale.
-pub async fn create_listing_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateListingEventResponse, Error<CreateListingEventError>> {
+pub async fn create_listing_event(configuration: &configuration::Configuration, params: CreateListingEventParams) -> Result<crate::models::CreateListingEventResponse, Error<CreateListingEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_event_request = params.create_listing_event_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -342,6 +481,7 @@ pub async fn create_listing_event(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_event_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -358,8 +498,12 @@ pub async fn create_listing_event(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_listing_event2(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingEvent2Response, Error<CreateListingEvent2Error>> {
+pub async fn create_listing_event2(configuration: &configuration::Configuration, params: CreateListingEvent2Params) -> Result<crate::models::CreateListingEvent2Response, Error<CreateListingEvent2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_event2_request = params.create_listing_event2_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -372,6 +516,7 @@ pub async fn create_listing_event2(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_event2_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -389,8 +534,12 @@ pub async fn create_listing_event2(configuration: &configuration::Configuration,
 }
 
 /// Direct when Crossly holds the seller's own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus `snapshot`. The listing shows \"Managed by <your app>\". Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
-pub async fn create_listing_link(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingLinkResponse, Error<CreateListingLinkError>> {
+pub async fn create_listing_link(configuration: &configuration::Configuration, params: CreateListingLinkParams) -> Result<crate::models::CreateListingLinkResponse, Error<CreateListingLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_link_request = params.create_listing_link_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -403,6 +552,7 @@ pub async fn create_listing_link(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_link_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -419,8 +569,12 @@ pub async fn create_listing_link(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_listing_link_bulk(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingLinkBulkResponse, Error<CreateListingLinkBulkError>> {
+pub async fn create_listing_link_bulk(configuration: &configuration::Configuration, params: CreateListingLinkBulkParams) -> Result<crate::models::CreateListingLinkBulkResponse, Error<CreateListingLinkBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_link_bulk_request = params.create_listing_link_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -433,6 +587,7 @@ pub async fn create_listing_link_bulk(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_link_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -450,8 +605,14 @@ pub async fn create_listing_link_bulk(configuration: &configuration::Configurati
 }
 
 /// Loses the item's watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
-pub async fn create_listing_platform_reclone(configuration: &configuration::Configuration, id: &str, platform: &str) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneError>> {
+pub async fn create_listing_platform_reclone(configuration: &configuration::Configuration, params: CreateListingPlatformRecloneParams) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform = params.platform;
+    let create_listing_platform_reclone_request = params.create_listing_platform_reclone_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -464,6 +625,7 @@ pub async fn create_listing_platform_reclone(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_platform_reclone_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -480,8 +642,13 @@ pub async fn create_listing_platform_reclone(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_listing_platform_reclone_cancel(configuration: &configuration::Configuration, id: &str, platform: &str) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneCancelError>> {
+pub async fn create_listing_platform_reclone_cancel(configuration: &configuration::Configuration, params: CreateListingPlatformRecloneCancelParams) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -510,8 +677,13 @@ pub async fn create_listing_platform_reclone_cancel(configuration: &configuratio
     }
 }
 
-pub async fn create_listing_platform_reclone_seller_ended(configuration: &configuration::Configuration, id: &str, platform: &str) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneSellerEndedError>> {
+pub async fn create_listing_platform_reclone_seller_ended(configuration: &configuration::Configuration, params: CreateListingPlatformRecloneSellerEndedParams) -> Result<crate::models::CreateListingPlatformRecloneResponse, Error<CreateListingPlatformRecloneSellerEndedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -541,8 +713,14 @@ pub async fn create_listing_platform_reclone_seller_ended(configuration: &config
 }
 
 /// Verifies the item is on your connected account first. mode 'direct' (default) keeps the app as manager; 'full' also unlinks it (listing.unlinked reason 'taken_over'; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
-pub async fn create_listing_platform_take_over(configuration: &configuration::Configuration, id: &str, platform: &str) -> Result<crate::models::CreateListingPlatformTakeOverResponse, Error<CreateListingPlatformTakeOverError>> {
+pub async fn create_listing_platform_take_over(configuration: &configuration::Configuration, params: CreateListingPlatformTakeOverParams) -> Result<crate::models::CreateListingPlatformTakeOverResponse, Error<CreateListingPlatformTakeOverError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform = params.platform;
+    let create_order_take_over_request = params.create_order_take_over_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -555,6 +733,7 @@ pub async fn create_listing_platform_take_over(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_take_over_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -571,8 +750,12 @@ pub async fn create_listing_platform_take_over(configuration: &configuration::Co
     }
 }
 
-pub async fn create_listing_unlink(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateListingUnlinkResponse, Error<CreateListingUnlinkError>> {
+pub async fn create_listing_unlink(configuration: &configuration::Configuration, params: CreateListingUnlinkParams) -> Result<crate::models::CreateListingUnlinkResponse, Error<CreateListingUnlinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -601,8 +784,12 @@ pub async fn create_listing_unlink(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_order_event(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateOrderEventResponse, Error<CreateOrderEventError>> {
+pub async fn create_order_event(configuration: &configuration::Configuration, params: CreateOrderEventParams) -> Result<crate::models::CreateOrderEventResponse, Error<CreateOrderEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_event_request = params.create_order_event_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -615,6 +802,7 @@ pub async fn create_order_event(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_event_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -631,8 +819,13 @@ pub async fn create_order_event(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_order_take_over(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateOrderTakeOverResponse, Error<CreateOrderTakeOverError>> {
+pub async fn create_order_take_over(configuration: &configuration::Configuration, params: CreateOrderTakeOverParams) -> Result<crate::models::CreateOrderTakeOverResponse, Error<CreateOrderTakeOverError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_order_take_over_request = params.create_order_take_over_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -645,6 +838,7 @@ pub async fn create_order_take_over(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_take_over_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -661,8 +855,12 @@ pub async fn create_order_take_over(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_listing_management(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetListingManagementResponse, Error<GetListingManagementError>> {
+pub async fn get_listing_management(configuration: &configuration::Configuration, params: GetListingManagementParams) -> Result<crate::models::GetListingManagementResponse, Error<GetListingManagementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -691,8 +889,13 @@ pub async fn get_listing_management(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_listing_platform_reclone(configuration: &configuration::Configuration, id: &str, platform: &str) -> Result<crate::models::GetListingPlatformRecloneResponse, Error<GetListingPlatformRecloneError>> {
+pub async fn get_listing_platform_reclone(configuration: &configuration::Configuration, params: GetListingPlatformRecloneParams) -> Result<crate::models::GetListingPlatformRecloneResponse, Error<GetListingPlatformRecloneError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform = params.platform;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -721,8 +924,15 @@ pub async fn get_listing_platform_reclone(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_listing_commands(configuration: &configuration::Configuration, state: Option<&str>, _type: Option<&str>, limit: Option<i32>, page: Option<i32>) -> Result<crate::models::ListListingCommandsResponse, Error<ListListingCommandsError>> {
+pub async fn list_listing_commands(configuration: &configuration::Configuration, params: ListListingCommandsParams) -> Result<crate::models::ListListingCommandsResponse, Error<ListListingCommandsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let state = params.state;
+    let _type = params._type;
+    let limit = params.limit;
+    let page = params.page;
+
 
     let local_var_client = &local_var_configuration.client;
 

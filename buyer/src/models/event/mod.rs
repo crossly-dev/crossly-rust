@@ -1,3 +1,5 @@
+pub mod create_buyer_event_rsvp_request;
+pub use self::create_buyer_event_rsvp_request::CreateBuyerEventRsvpRequest;
 pub mod create_buyer_event_rsvp_response;
 pub use self::create_buyer_event_rsvp_response::CreateBuyerEventRsvpResponse;
 pub mod create_buyer_event_rsvp_response_data;

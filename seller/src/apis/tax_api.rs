@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,11 +14,140 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_mileage`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMileageParams {
+    pub create_mileage_request: crate::models::CreateMileageRequest
+}
+
+/// struct for passing parameters to the method [`create_mileage_from_sourcing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMileageFromSourcingParams {
+    pub create_mileage_from_sourcing_request: Option<crate::models::CreateMileageFromSourcingRequest>
+}
+
+/// struct for passing parameters to the method [`create_mileage_place`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMileagePlaceParams {
+    pub create_mileage_place_request: crate::models::CreateMileagePlaceRequest
+}
+
+/// struct for passing parameters to the method [`delete_mileage`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteMileageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_mileage_place`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteMileagePlaceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_mileage_place`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMileagePlaceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_mileage_place_route`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMileagePlaceRouteParams {
+    pub from_place_id: String,
+    pub to_place_id: String
+}
+
+/// struct for passing parameters to the method [`get_mileage_summary`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMileageSummaryParams {
+    /// Calendar tax year. Default the current year.
+    pub year: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_tax_sales_tax`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxSalesTaxParams {
+    /// YYYY-MM-DD, inclusive. Default 1 January this year.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive. Default now.
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_tax_schedule_c`]
+#[derive(Clone, Debug, Default)]
+pub struct GetTaxScheduleCParams {
+    pub year: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_mileage`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMileageParams {
+    /// Only trips dated in this calendar year.
+    pub year: Option<i32>,
+    /// YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year.
+    pub from: Option<String>,
+    /// YYYY-MM-DD, inclusive. Only trips on or before this date; from <= to.
+    pub to: Option<String>,
+    /// 1-indexed page. Default 1.
+    pub page: Option<i32>,
+    /// Rows per page, default 100, clamped to 500.
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_tax_sales_tax_not_collected`]
+#[derive(Clone, Debug, Default)]
+pub struct ListTaxSalesTaxNotCollectedParams {
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_mileage`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateMileageParams {
+    pub id: String,
+    pub update_mileage_request: crate::models::UpdateMileageRequest
+}
+
+/// struct for passing parameters to the method [`update_mileage_place`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateMileagePlaceParams {
+    pub id: String,
+    pub update_mileage_place_request: crate::models::UpdateMileagePlaceRequest
+}
+
 
 /// struct for typed errors of method [`create_mileage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateMileageError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_mileage_from_sourcing`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMileageFromSourcingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_mileage_place`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMileagePlaceError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -41,10 +170,36 @@ pub enum DeleteMileageError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`get_book_tax_profile`]
+/// struct for typed errors of method [`delete_mileage_place`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum GetBookTaxProfileError {
+pub enum DeleteMileagePlaceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_mileage_place`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMileagePlaceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_mileage_place_route`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMileagePlaceRouteError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -58,19 +213,6 @@ pub enum GetBookTaxProfileError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetMileageSummaryError {
-    Status400(crate::models::Error),
-    Status401(crate::models::Error),
-    Status403(crate::models::Error),
-    Status404(crate::models::Error),
-    Status429(crate::models::Error),
-    Status500(crate::models::Error),
-    UnknownValue(serde_json::Value),
-}
-
-/// struct for typed errors of method [`get_order_sales_tax`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum GetOrderSalesTaxError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -119,6 +261,19 @@ pub enum ListMileageError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_mileage_places`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMileagePlacesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_tax_crossly_collects`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -145,19 +300,6 @@ pub enum ListTaxSalesTaxNotCollectedError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`update_book_tax_profile`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum UpdateBookTaxProfileError {
-    Status400(crate::models::Error),
-    Status401(crate::models::Error),
-    Status403(crate::models::Error),
-    Status404(crate::models::Error),
-    Status429(crate::models::Error),
-    Status500(crate::models::Error),
-    UnknownValue(serde_json::Value),
-}
-
 /// struct for typed errors of method [`update_mileage`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -171,9 +313,26 @@ pub enum UpdateMileageError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_mileage_place`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMileagePlaceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_mileage(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateMileageResponse, Error<CreateMileageError>> {
+
+pub async fn create_mileage(configuration: &configuration::Configuration, params: CreateMileageParams) -> Result<crate::models::CreateMileageResponse, Error<CreateMileageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_mileage_request = params.create_mileage_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -186,6 +345,7 @@ pub async fn create_mileage(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_mileage_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -202,8 +362,82 @@ pub async fn create_mileage(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn delete_mileage(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteMileageError>> {
+pub async fn create_mileage_from_sourcing(configuration: &configuration::Configuration, params: CreateMileageFromSourcingParams) -> Result<crate::models::CreateMileageFromSourcingResponse, Error<CreateMileageFromSourcingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_mileage_from_sourcing_request = params.create_mileage_from_sourcing_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/from-sourcing", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_mileage_from_sourcing_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMileageFromSourcingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_mileage_place(configuration: &configuration::Configuration, params: CreateMileagePlaceParams) -> Result<crate::models::ListMileagePlacesItem, Error<CreateMileagePlaceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_mileage_place_request = params.create_mileage_place_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/places", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_mileage_place_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMileagePlaceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_mileage(configuration: &configuration::Configuration, params: DeleteMileageParams) -> Result<crate::models::OkResponse, Error<DeleteMileageError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -232,12 +466,50 @@ pub async fn delete_mileage(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn get_book_tax_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBookTaxProfileResponse, Error<GetBookTaxProfileError>> {
+pub async fn delete_mileage_place(configuration: &configuration::Configuration, params: DeleteMileagePlaceParams) -> Result<crate::models::OkResponse, Error<DeleteMileagePlaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/books/tax-profile", local_var_configuration.base_path);
+    let local_var_uri_str = format!("{}/v1/mileage/places/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteMileagePlaceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_mileage_place(configuration: &configuration::Configuration, params: GetMileagePlaceParams) -> Result<crate::models::ListMileagePlacesItem, Error<GetMileagePlaceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/places/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -256,14 +528,55 @@ pub async fn get_book_tax_profile(configuration: &configuration::Configuration, 
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<GetBookTaxProfileError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<GetMileagePlaceError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn get_mileage_summary(configuration: &configuration::Configuration, year: Option<i32>) -> Result<crate::models::GetMileageSummaryResponse, Error<GetMileageSummaryError>> {
+pub async fn get_mileage_place_route(configuration: &configuration::Configuration, params: GetMileagePlaceRouteParams) -> Result<crate::models::GetMileagePlaceRouteResponse, Error<GetMileagePlaceRouteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from_place_id = params.from_place_id;
+    let to_place_id = params.to_place_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/places/route", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("fromPlaceId", &from_place_id.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("toPlaceId", &to_place_id.to_string())]);
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetMileagePlaceRouteError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_mileage_summary(configuration: &configuration::Configuration, params: GetMileageSummaryParams) -> Result<crate::models::GetMileageSummaryResponse, Error<GetMileageSummaryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -295,38 +608,13 @@ pub async fn get_mileage_summary(configuration: &configuration::Configuration, y
     }
 }
 
-pub async fn get_order_sales_tax(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetOrderSalesTaxResponse, Error<GetOrderSalesTaxError>> {
+pub async fn get_tax_sales_tax(configuration: &configuration::Configuration, params: GetTaxSalesTaxParams) -> Result<crate::models::GetTaxSalesTaxResponse, Error<GetTaxSalesTaxError>> {
     let local_var_configuration = configuration;
 
-    let local_var_client = &local_var_configuration.client;
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
 
-    let local_var_uri_str = format!("{}/v1/orders/{id}/sales-tax", local_var_configuration.base_path, id=crate::apis::urlencode(id));
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
-
-    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
-        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
-    }
-    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
-        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
-    };
-
-    let local_var_req = local_var_req_builder.build()?;
-    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
-
-    let local_var_status = local_var_resp.status();
-    let local_var_content = local_var_resp.text().await?;
-
-    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
-        serde_json::from_str(&local_var_content).map_err(Error::from)
-    } else {
-        let local_var_entity: Option<GetOrderSalesTaxError> = serde_json::from_str(&local_var_content).ok();
-        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
-        Err(Error::ResponseError(local_var_error))
-    }
-}
-
-pub async fn get_tax_sales_tax(configuration: &configuration::Configuration, from: Option<&str>, to: Option<&str>) -> Result<crate::models::GetTaxSalesTaxResponse, Error<GetTaxSalesTaxError>> {
-    let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
 
@@ -361,14 +649,21 @@ pub async fn get_tax_sales_tax(configuration: &configuration::Configuration, fro
     }
 }
 
-pub async fn get_tax_schedule_c(configuration: &configuration::Configuration, ) -> Result<crate::models::GetTaxScheduleCResponse, Error<GetTaxScheduleCError>> {
+pub async fn get_tax_schedule_c(configuration: &configuration::Configuration, params: GetTaxScheduleCParams) -> Result<crate::models::GetTaxScheduleCResponse, Error<GetTaxScheduleCError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/tax/schedule-c", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = year {
+        local_var_req_builder = local_var_req_builder.query(&[("year", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -391,8 +686,16 @@ pub async fn get_tax_schedule_c(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_mileage(configuration: &configuration::Configuration, year: Option<i32>, from: Option<&str>, to: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListMileageResponse, Error<ListMileageError>> {
+pub async fn list_mileage(configuration: &configuration::Configuration, params: ListMileageParams) -> Result<crate::models::ListMileageResponse, Error<ListMileageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+    let from = params.from;
+    let to = params.to;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -436,8 +739,44 @@ pub async fn list_mileage(configuration: &configuration::Configuration, year: Op
     }
 }
 
-pub async fn list_tax_crossly_collects(configuration: &configuration::Configuration, ) -> Result<crate::models::ListTaxCrosslyCollectsResponse, Error<ListTaxCrosslyCollectsError>> {
+pub async fn list_mileage_places(configuration: &configuration::Configuration) -> Result<crate::models::ListMileagePlacesResponse, Error<ListMileagePlacesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/places", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListMileagePlacesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_tax_crossly_collects(configuration: &configuration::Configuration) -> Result<crate::models::ListTaxCrosslyCollectsResponse, Error<ListTaxCrosslyCollectsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -466,8 +805,15 @@ pub async fn list_tax_crossly_collects(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_tax_sales_tax_not_collected(configuration: &configuration::Configuration, from: Option<&str>, to: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListTaxSalesTaxNotCollectedResponse, Error<ListTaxSalesTaxNotCollectedError>> {
+pub async fn list_tax_sales_tax_not_collected(configuration: &configuration::Configuration, params: ListTaxSalesTaxNotCollectedParams) -> Result<crate::models::ListTaxSalesTaxNotCollectedResponse, Error<ListTaxSalesTaxNotCollectedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -508,38 +854,13 @@ pub async fn list_tax_sales_tax_not_collected(configuration: &configuration::Con
     }
 }
 
-pub async fn update_book_tax_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBookTaxProfileResponse, Error<UpdateBookTaxProfileError>> {
+pub async fn update_mileage(configuration: &configuration::Configuration, params: UpdateMileageParams) -> Result<crate::models::UpdateMileageResponse, Error<UpdateMileageError>> {
     let local_var_configuration = configuration;
 
-    let local_var_client = &local_var_configuration.client;
+    // unbox the parameters
+    let id = params.id;
+    let update_mileage_request = params.update_mileage_request;
 
-    let local_var_uri_str = format!("{}/v1/books/tax-profile", local_var_configuration.base_path);
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
-
-    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
-        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
-    }
-    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
-        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
-    };
-
-    let local_var_req = local_var_req_builder.build()?;
-    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
-
-    let local_var_status = local_var_resp.status();
-    let local_var_content = local_var_resp.text().await?;
-
-    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
-        serde_json::from_str(&local_var_content).map_err(Error::from)
-    } else {
-        let local_var_entity: Option<UpdateBookTaxProfileError> = serde_json::from_str(&local_var_content).ok();
-        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
-        Err(Error::ResponseError(local_var_error))
-    }
-}
-
-pub async fn update_mileage(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateMileageResponse, Error<UpdateMileageError>> {
-    let local_var_configuration = configuration;
 
     let local_var_client = &local_var_configuration.client;
 
@@ -552,6 +873,7 @@ pub async fn update_mileage(configuration: &configuration::Configuration, id: &s
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_mileage_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -563,6 +885,42 @@ pub async fn update_mileage(configuration: &configuration::Configuration, id: &s
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateMileageError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_mileage_place(configuration: &configuration::Configuration, params: UpdateMileagePlaceParams) -> Result<crate::models::ListMileagePlacesItem, Error<UpdateMileagePlaceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_mileage_place_request = params.update_mileage_place_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/mileage/places/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_mileage_place_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateMileagePlaceError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

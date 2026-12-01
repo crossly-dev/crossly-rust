@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,6 +25,8 @@ pub struct ListBulkBatchesItem {
     pub status: String,
     #[serde(rename = "lastError", skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
+    #[serde(rename = "stage")]
+    pub stage: String,
     #[serde(rename = "startedAt", skip_serializing_if = "Option::is_none")]
     pub started_at: Option<String>,
     #[serde(rename = "finishedAt", skip_serializing_if = "Option::is_none")]
@@ -43,8 +45,6 @@ pub struct ListBulkBatchesItem {
     pub preset: Option<String>,
     #[serde(rename = "identifyRoute")]
     pub identify_route: String,
-    #[serde(rename = "stage")]
-    pub stage: String,
     #[serde(rename = "destinations")]
     pub destinations: Vec<String>,
     #[serde(rename = "resolvedItems")]
@@ -52,7 +52,7 @@ pub struct ListBulkBatchesItem {
 }
 
 impl ListBulkBatchesItem {
-    pub fn new(id: String, mode: String, created_at: String, user_id: String, status: String, total_items: f32, failed_items: f32, vertical: String, identify_route: String, stage: String, destinations: Vec<String>, resolved_items: f32) -> ListBulkBatchesItem {
+    pub fn new(id: String, mode: String, created_at: String, user_id: String, status: String, stage: String, total_items: f32, failed_items: f32, vertical: String, identify_route: String, destinations: Vec<String>, resolved_items: f32) -> ListBulkBatchesItem {
         ListBulkBatchesItem {
             id,
             mode,
@@ -60,6 +60,7 @@ impl ListBulkBatchesItem {
             user_id,
             status,
             last_error: None,
+            stage,
             started_at: None,
             finished_at: None,
             total_items,
@@ -69,7 +70,6 @@ impl ListBulkBatchesItem {
             vertical,
             preset: None,
             identify_route,
-            stage,
             destinations,
             resolved_items,
         }

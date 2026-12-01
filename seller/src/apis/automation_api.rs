@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,201 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_automation_pause`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationPauseParams {
+    pub create_automation_pause_request: Option<crate::models::CreateAutomationPauseRequest>
+}
+
+/// struct for passing parameters to the method [`create_automation_rule_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationRuleImportParams {
+    pub create_automation_rule_import_request: crate::models::CreateAutomationRuleImportRequest,
+    pub activate: Option<bool>
+}
+
+/// struct for passing parameters to the method [`create_automation_rule_run_now`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationRuleRunNowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_automation_rule_toggle`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationRuleToggleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_automation_rule_validate_recipe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationRuleValidateRecipeParams {
+    pub create_automation_rule_validate_recipe_request: crate::models::CreateAutomationRuleValidateRecipeRequest
+}
+
+/// struct for passing parameters to the method [`create_automation_sharing_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationSharingScheduleParams {
+    pub create_automation_sharing_schedule_request: Option<crate::models::CreateAutomationSharingScheduleRequest>
+}
+
+/// struct for passing parameters to the method [`create_automation_sharing_schedule_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAutomationSharingScheduleRunParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_reprice_event_approve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRepriceEventApproveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_reprice_event_skip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRepriceEventSkipParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_repricing_assignment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRepricingAssignmentParams {
+    pub create_repricing_assignment_request: Option<crate::models::CreateRepricingAssignmentRequest>
+}
+
+/// struct for passing parameters to the method [`delete_automation_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAutomationRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_automation_sharing_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAutomationSharingScheduleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_repricing_assignment`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteRepricingAssignmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_automation_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAutomationActivityParams {
+    /// The window: last 24 hours, 7 days or 30 days.
+    pub range: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_automation_activity_outcome`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAutomationActivityOutcomeParams {
+    /// The window: last 24 hours, 7 days or 30 days.
+    pub range: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_automation_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAutomationRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_automation_rule_export_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAutomationRuleExportByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_automation_sharing_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAutomationSharingScheduleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_automation_activity_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListAutomationActivityEventsParams {
+    /// The window: last 24 hours, 7 days or 30 days.
+    pub range: Option<String>,
+    /// Only one family of actions.
+    pub view: Option<String>,
+    pub action: Option<String>,
+    /// A marketplace id, e.g. poshmark.
+    pub platform: Option<String>,
+    pub status: Option<String>,
+    pub workflow_id: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_automation_runs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListAutomationRunsParams {
+    pub rule_id: Option<String>,
+    pub chain_id: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_reprice_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListRepriceEventsParams {
+    pub pending: Option<String>,
+    pub listing_id: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_automation_guardrail`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAutomationGuardrailParams {
+    pub update_automation_guardrail_request: Option<crate::models::UpdateAutomationGuardrailRequest>
+}
+
+/// struct for passing parameters to the method [`update_automation_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAutomationRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_automation_sharing_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAutomationSharingScheduleParams {
+    pub id: String,
+    pub update_automation_sharing_schedule_request: Option<crate::models::UpdateAutomationSharingScheduleRequest>
+}
+
+/// struct for passing parameters to the method [`update_repricing_assignment`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateRepricingAssignmentParams {
+    pub id: String,
+    pub update_repricing_assignment_request: Option<crate::models::UpdateRepricingAssignmentRequest>
+}
+
+
+/// struct for typed errors of method [`create_automation_pause`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAutomationPauseError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_automation_resume`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAutomationResumeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`create_automation_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -80,6 +275,32 @@ pub enum CreateAutomationRuleValidateRecipeError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_automation_sharing_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAutomationSharingScheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_automation_sharing_schedule_run`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAutomationSharingScheduleRunError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_reprice_event_approve`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -106,6 +327,19 @@ pub enum CreateRepriceEventSkipError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_repricing_assignment`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateRepricingAssignmentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_automation_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -119,10 +353,88 @@ pub enum DeleteAutomationRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_automation_sharing_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteAutomationSharingScheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_repricing_assignment`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteRepricingAssignmentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_automation_activity`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAutomationActivityError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_automation_activity_outcome`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAutomationActivityOutcomeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_automation_catalog`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAutomationCatalogError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_automation_guardrail`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAutomationGuardrailError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_automation_guardrail_usage`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAutomationGuardrailUsageError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -171,6 +483,45 @@ pub enum GetAutomationRuleExportByIdError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_automation_sharing_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAutomationSharingScheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_repricing_strategy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetRepricingStrategyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_automation_activity_events`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListAutomationActivityEventsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_automation_rules`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -197,10 +548,62 @@ pub enum ListAutomationRunsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_automation_sharing_schedule_options`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListAutomationSharingScheduleOptionsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_automation_sharing_schedules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListAutomationSharingSchedulesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_reprice_events`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListRepriceEventsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_repricing_assignments`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListRepricingAssignmentsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_automation_guardrail`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAutomationGuardrailError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -223,10 +626,109 @@ pub enum UpdateAutomationRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_automation_sharing_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAutomationSharingScheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_repricing_assignment`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateRepricingAssignmentError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+/// Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \"Paused\". `until` (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+pub async fn create_automation_pause(configuration: &configuration::Configuration, params: CreateAutomationPauseParams) -> Result<crate::models::AutomationResponse, Error<CreateAutomationPauseError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automation_pause_request = params.create_automation_pause_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/pause", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_automation_pause_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAutomationPauseError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Lifts the pause.
+pub async fn create_automation_resume(configuration: &configuration::Configuration) -> Result<crate::models::AutomationResponse, Error<CreateAutomationResumeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/resume", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAutomationResumeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn create_automation_rule(configuration: &configuration::Configuration, ) -> Result<crate::models::ListAutomationRulesItem, Error<CreateAutomationRuleError>> {
+pub async fn create_automation_rule(configuration: &configuration::Configuration) -> Result<crate::models::ListAutomationRulesItem, Error<CreateAutomationRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -256,8 +758,13 @@ pub async fn create_automation_rule(configuration: &configuration::Configuration
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn create_automation_rule_import(configuration: &configuration::Configuration, activate: Option<bool>) -> Result<crate::models::CreateAutomationRuleImportResponse, Error<CreateAutomationRuleImportError>> {
+pub async fn create_automation_rule_import(configuration: &configuration::Configuration, params: CreateAutomationRuleImportParams) -> Result<crate::models::CreateAutomationRuleImportResponse, Error<CreateAutomationRuleImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automation_rule_import_request = params.create_automation_rule_import_request;
+    let activate = params.activate;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -273,6 +780,7 @@ pub async fn create_automation_rule_import(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_automation_rule_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -290,8 +798,12 @@ pub async fn create_automation_rule_import(configuration: &configuration::Config
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn create_automation_rule_run_now(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateAutomationRuleRunNowResponse, Error<CreateAutomationRuleRunNowError>> {
+pub async fn create_automation_rule_run_now(configuration: &configuration::Configuration, params: CreateAutomationRuleRunNowParams) -> Result<crate::models::CreateAutomationRuleRunNowResponse, Error<CreateAutomationRuleRunNowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -321,8 +833,12 @@ pub async fn create_automation_rule_run_now(configuration: &configuration::Confi
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn create_automation_rule_toggle(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAutomationRuleResponse, Error<CreateAutomationRuleToggleError>> {
+pub async fn create_automation_rule_toggle(configuration: &configuration::Configuration, params: CreateAutomationRuleToggleParams) -> Result<crate::models::GetAutomationRuleResponse, Error<CreateAutomationRuleToggleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -352,12 +868,86 @@ pub async fn create_automation_rule_toggle(configuration: &configuration::Config
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn create_automation_rule_validate_recipe(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAutomationRuleValidateRecipeResponse, Error<CreateAutomationRuleValidateRecipeError>> {
+pub async fn create_automation_rule_validate_recipe(configuration: &configuration::Configuration, params: CreateAutomationRuleValidateRecipeParams) -> Result<crate::models::CreateAutomationRuleValidateRecipeResponse, Error<CreateAutomationRuleValidateRecipeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automation_rule_validate_recipe_request = params.create_automation_rule_validate_recipe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/automation/rules/validate-recipe", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_automation_rule_validate_recipe_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAutomationRuleValidateRecipeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_automation_sharing_schedule(configuration: &configuration::Configuration, params: CreateAutomationSharingScheduleParams) -> Result<crate::models::AutomationSharingScheduleResponse, Error<CreateAutomationSharingScheduleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_automation_sharing_schedule_request = params.create_automation_sharing_schedule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_automation_sharing_schedule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAutomationSharingScheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_automation_sharing_schedule_run(configuration: &configuration::Configuration, params: CreateAutomationSharingScheduleRunParams) -> Result<crate::models::CreateAutomationSharingScheduleRunResponse, Error<CreateAutomationSharingScheduleRunError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules/{id}/run", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -376,14 +966,18 @@ pub async fn create_automation_rule_validate_recipe(configuration: &configuratio
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateAutomationRuleValidateRecipeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateAutomationSharingScheduleRunError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_reprice_event_approve(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateRepriceEventSkipResponse, Error<CreateRepriceEventApproveError>> {
+pub async fn create_reprice_event_approve(configuration: &configuration::Configuration, params: CreateRepriceEventApproveParams) -> Result<crate::models::CreateRepriceEventSkipResponse, Error<CreateRepriceEventApproveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -412,8 +1006,12 @@ pub async fn create_reprice_event_approve(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_reprice_event_skip(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateRepriceEventSkipResponse, Error<CreateRepriceEventSkipError>> {
+pub async fn create_reprice_event_skip(configuration: &configuration::Configuration, params: CreateRepriceEventSkipParams) -> Result<crate::models::CreateRepriceEventSkipResponse, Error<CreateRepriceEventSkipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -442,9 +1040,48 @@ pub async fn create_reprice_event_skip(configuration: &configuration::Configurat
     }
 }
 
-/// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn delete_automation_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteAutomationRuleError>> {
+pub async fn create_repricing_assignment(configuration: &configuration::Configuration, params: CreateRepricingAssignmentParams) -> Result<crate::models::CreateRepricingAssignmentResponse, Error<CreateRepricingAssignmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_repricing_assignment_request = params.create_repricing_assignment_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/repricing/assignments", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_repricing_assignment_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateRepricingAssignmentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Deprecated: automation rules are workflows now. Use /v1/workflows.
+pub async fn delete_automation_rule(configuration: &configuration::Configuration, params: DeleteAutomationRuleParams) -> Result<crate::models::OkResponse, Error<DeleteAutomationRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -473,8 +1110,155 @@ pub async fn delete_automation_rule(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_automation_catalog(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAutomationCatalogResponse, Error<GetAutomationCatalogError>> {
+pub async fn delete_automation_sharing_schedule(configuration: &configuration::Configuration, params: DeleteAutomationSharingScheduleParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteAutomationSharingScheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteAutomationSharingScheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_repricing_assignment(configuration: &configuration::Configuration, params: DeleteRepricingAssignmentParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteRepricingAssignmentError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/repricing/assignments/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteRepricingAssignmentError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `summary`: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (`counts`), with `failed` and `skipped`. `next`: the next scheduled fires of the workflows that take those actions. `caps`: today's counters against the daily limits (`used` / `cap`). `summary.partial` is true when the range held more steps than one read covers.
+pub async fn get_automation_activity(configuration: &configuration::Configuration, params: GetAutomationActivityParams) -> Result<crate::models::GetAutomationActivityResponse, Error<GetAutomationActivityError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/activity", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = range {
+        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAutomationActivityError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `treated`: listings shared, relisted or bumped in the range, with likes, offers and sales `per` action in the 72 hours after it (`byKind` splits share / relist / bump). `untreated`: listings live somewhere with none of those in the range, `per` listing per 72 hours. `lift` = treated ÷ untreated (null when there is nothing to compare).
+pub async fn get_automation_activity_outcome(configuration: &configuration::Configuration, params: GetAutomationActivityOutcomeParams) -> Result<crate::models::GetAutomationActivityOutcomeResponse, Error<GetAutomationActivityOutcomeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/activity/outcomes", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = range {
+        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAutomationActivityOutcomeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_automation_catalog(configuration: &configuration::Configuration) -> Result<crate::models::GetAutomationCatalogResponse, Error<GetAutomationCatalogError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -503,9 +1287,81 @@ pub async fn get_automation_catalog(configuration: &configuration::Configuration
     }
 }
 
-/// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn get_automation_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAutomationRuleResponse, Error<GetAutomationRuleError>> {
+/// `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
+pub async fn get_automation_guardrail(configuration: &configuration::Configuration) -> Result<crate::models::AutomationResponse, Error<GetAutomationGuardrailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/guardrails", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAutomationGuardrailError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+pub async fn get_automation_guardrail_usage(configuration: &configuration::Configuration) -> Result<crate::models::GetAutomationGuardrailUsageResponse, Error<GetAutomationGuardrailUsageError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/guardrails/usage", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAutomationGuardrailUsageError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Deprecated: automation rules are workflows now. Use /v1/workflows.
+pub async fn get_automation_rule(configuration: &configuration::Configuration, params: GetAutomationRuleParams) -> Result<crate::models::GetAutomationRuleResponse, Error<GetAutomationRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -535,8 +1391,11 @@ pub async fn get_automation_rule(configuration: &configuration::Configuration, i
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn get_automation_rule_export(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAutomationRuleExportResponse, Error<GetAutomationRuleExportError>> {
+pub async fn get_automation_rule_export(configuration: &configuration::Configuration) -> Result<crate::models::GetAutomationRuleExportResponse, Error<GetAutomationRuleExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -566,8 +1425,12 @@ pub async fn get_automation_rule_export(configuration: &configuration::Configura
 }
 
 /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn get_automation_rule_export_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAutomationRuleExportByIdResponse, Error<GetAutomationRuleExportByIdError>> {
+pub async fn get_automation_rule_export_by_id(configuration: &configuration::Configuration, params: GetAutomationRuleExportByIdParams) -> Result<crate::models::GetAutomationRuleExportByIdResponse, Error<GetAutomationRuleExportByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -596,9 +1459,145 @@ pub async fn get_automation_rule_export_by_id(configuration: &configuration::Con
     }
 }
 
-/// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn list_automation_rules(configuration: &configuration::Configuration, ) -> Result<crate::models::ListAutomationRulesResponse, Error<ListAutomationRulesError>> {
+pub async fn get_automation_sharing_schedule(configuration: &configuration::Configuration, params: GetAutomationSharingScheduleParams) -> Result<crate::models::AutomationSharingScheduleResponse, Error<GetAutomationSharingScheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAutomationSharingScheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_repricing_strategy(configuration: &configuration::Configuration) -> Result<crate::models::GetRepricingStrategyResponse, Error<GetRepricingStrategyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/repricing/strategies", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetRepricingStrategyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Newest first. Each row: `at`, `platform`, `action`, `status` (done | failed | skipped), the `listingId` and `listingTitle` (or the follow `target`), `reason` + `reasonLabel` when skipped (excluded by filter, daily cap reached, likers got an offer recently…), `error` when failed, and the workflow and run.
+pub async fn list_automation_activity_events(configuration: &configuration::Configuration, params: ListAutomationActivityEventsParams) -> Result<crate::models::ListAutomationActivityEventsResponse, Error<ListAutomationActivityEventsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let range = params.range;
+    let view = params.view;
+    let action = params.action;
+    let platform = params.platform;
+    let status = params.status;
+    let workflow_id = params.workflow_id;
+    let page = params.page;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/activity/events", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = range {
+        local_var_req_builder = local_var_req_builder.query(&[("range", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = view {
+        local_var_req_builder = local_var_req_builder.query(&[("view", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = action {
+        local_var_req_builder = local_var_req_builder.query(&[("action", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = workflow_id {
+        local_var_req_builder = local_var_req_builder.query(&[("workflowId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListAutomationActivityEventsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Deprecated: automation rules are workflows now. Use /v1/workflows.
+pub async fn list_automation_rules(configuration: &configuration::Configuration) -> Result<crate::models::ListAutomationRulesResponse, Error<ListAutomationRulesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -628,8 +1627,14 @@ pub async fn list_automation_rules(configuration: &configuration::Configuration,
 }
 
 /// Deprecated: use /v1/workflow-runs.
-pub async fn list_automation_runs(configuration: &configuration::Configuration, rule_id: Option<&str>, chain_id: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListAutomationRunsResponse, Error<ListAutomationRunsError>> {
+pub async fn list_automation_runs(configuration: &configuration::Configuration, params: ListAutomationRunsParams) -> Result<crate::models::ListAutomationRunsResponse, Error<ListAutomationRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let rule_id = params.rule_id;
+    let chain_id = params.chain_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -667,14 +1672,95 @@ pub async fn list_automation_runs(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_reprice_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListRepriceEventsResponse, Error<ListRepriceEventsError>> {
+pub async fn list_automation_sharing_schedule_options(configuration: &configuration::Configuration) -> Result<crate::models::ListAutomationSharingScheduleOptionsResponse, Error<ListAutomationSharingScheduleOptionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules/options", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListAutomationSharingScheduleOptionsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_automation_sharing_schedules(configuration: &configuration::Configuration) -> Result<crate::models::ListAutomationSharingSchedulesResponse, Error<ListAutomationSharingSchedulesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListAutomationSharingSchedulesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_reprice_events(configuration: &configuration::Configuration, params: ListRepriceEventsParams) -> Result<crate::models::ListRepriceEventsResponse, Error<ListRepriceEventsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let pending = params.pending;
+    let listing_id = params.listing_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/reprice-events", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = pending {
+        local_var_req_builder = local_var_req_builder.query(&[("pending", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -697,9 +1783,82 @@ pub async fn list_reprice_events(configuration: &configuration::Configuration, )
     }
 }
 
-/// Deprecated: automation rules are workflows now. Use /v1/workflows.
-pub async fn update_automation_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetAutomationRuleResponse, Error<UpdateAutomationRuleError>> {
+pub async fn list_repricing_assignments(configuration: &configuration::Configuration) -> Result<crate::models::ListRepricingAssignmentsResponse, Error<ListRepricingAssignmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/repricing/assignments", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListRepricingAssignmentsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Only the fields sent change. `platformCaps` replaces the seller's own daily limits (`{ poshmark: { shares: 6000 } }`; a missing action uses the recommended limit, max 100000). `quietHours` is `{ start: \"HH:MM\", end: \"HH:MM\", tz?, days? }` (days 0 = Sunday) or null. Price safety is in basis points (2500 = 25%), null = off. Returns the guardrails.
+pub async fn update_automation_guardrail(configuration: &configuration::Configuration, params: UpdateAutomationGuardrailParams) -> Result<crate::models::AutomationResponse, Error<UpdateAutomationGuardrailError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_automation_guardrail_request = params.update_automation_guardrail_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/guardrails", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_automation_guardrail_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAutomationGuardrailError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Deprecated: automation rules are workflows now. Use /v1/workflows.
+pub async fn update_automation_rule(configuration: &configuration::Configuration, params: UpdateAutomationRuleParams) -> Result<crate::models::GetAutomationRuleResponse, Error<UpdateAutomationRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -723,6 +1882,78 @@ pub async fn update_automation_rule(configuration: &configuration::Configuration
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<UpdateAutomationRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_automation_sharing_schedule(configuration: &configuration::Configuration, params: UpdateAutomationSharingScheduleParams) -> Result<crate::models::AutomationSharingScheduleResponse, Error<UpdateAutomationSharingScheduleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_automation_sharing_schedule_request = params.update_automation_sharing_schedule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/automation/sharing-schedules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_automation_sharing_schedule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAutomationSharingScheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_repricing_assignment(configuration: &configuration::Configuration, params: UpdateRepricingAssignmentParams) -> Result<crate::models::CreateRepricingAssignmentResponse, Error<UpdateRepricingAssignmentError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_repricing_assignment_request = params.update_repricing_assignment_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/repricing/assignments/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_repricing_assignment_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateRepricingAssignmentError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

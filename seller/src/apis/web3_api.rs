@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,668 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_web3_alert`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3AlertParams {
+    pub create_web3_alert_request: crate::models::CreateWeb3AlertRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3AuctionParams {
+    pub create_web3_auction_request: crate::models::CreateWeb3AuctionRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_auction_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3AuctionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_creator_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3CreatorClaimParams {
+    pub create_web3_creator_claim_request: crate::models::CreateWeb3CreatorClaimRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_crosslist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3CrosslistParams {
+    pub create_web3_crosslist_request: crate::models::CreateWeb3CrosslistRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_drop_remind`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3DropRemindParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_favorite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3FavoriteParams {
+    pub create_web3_favorite_request: crate::models::CreateWeb3FavoriteRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_launch`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchParams {
+    pub create_web3_launch_request: crate::models::CreateWeb3LaunchRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_launch_airdrop`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchAirdropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_launch_art`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchArtParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_launch_confirm_deploy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchConfirmDeployParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_launch_follow_creator`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchFollowCreatorParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_launch_reveal`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3LaunchRevealParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3OrderParams {
+    pub create_web3_order_request: crate::models::CreateWeb3OrderRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3OrderCancelParams {
+    pub chain: String,
+    pub hash: String
+}
+
+/// struct for passing parameters to the method [`create_web3_order_fulfillment_batch`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3OrderFulfillmentBatchParams {
+    pub create_web3_order_fulfillment_batch_request: crate::models::CreateWeb3OrderFulfillmentBatchRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_phygital`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3PhygitalParams {
+    pub create_web3_phygital_request: crate::models::CreateWeb3PhygitalRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_phygital_redeem`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3PhygitalRedeemParams {
+    pub id: String,
+    pub create_web3_phygital_redeem_request: crate::models::CreateWeb3PhygitalRedeemRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_phygital_redemption_ship`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3PhygitalRedemptionShipParams {
+    pub id: String,
+    pub create_web3_phygital_redemption_ship_request: crate::models::CreateWeb3PhygitalRedemptionShipRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_rarible_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3RaribleDraftParams {
+    pub create_web3_rarible_draft_request: crate::models::CreateWeb3RaribleDraftRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_rarible_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3RaribleListingParams {
+    pub create_web3_rarible_listing_request: crate::models::CreateWeb3RaribleListingRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_list_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaListTxParams {
+    pub marketplace: String,
+    pub create_web3_solana_list_tx_request: crate::models::CreateWeb3SolanaListTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaListingParams {
+    pub marketplace: String,
+    pub create_web3_solana_listing_request: crate::models::CreateWeb3SolanaListingRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOfferParams {
+    pub create_web3_solana_offer_request: crate::models::CreateWeb3SolanaOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_offer_accept_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOfferAcceptTxParams {
+    pub hash: String,
+    pub create_web3_solana_offer_accept_tx_request: crate::models::CreateWeb3SolanaOfferAcceptTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_offer_cancel_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOfferCancelTxParams {
+    pub hash: String,
+    pub create_web3_solana_offer_cancel_tx_request: crate::models::CreateWeb3SolanaOfferCancelTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_offer_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOfferConfirmParams {
+    pub hash: String,
+    pub create_web3_solana_offer_confirm_request: crate::models::CreateWeb3SolanaOfferConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_offer_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOfferTxParams {
+    pub create_web3_solana_offer_tx_request: crate::models::CreateWeb3SolanaOfferTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_order_buy_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOrderBuyTxParams {
+    pub hash: String,
+    pub create_web3_solana_order_buy_tx_request: crate::models::CreateWeb3SolanaOrderBuyTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_order_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOrderConfirmParams {
+    pub hash: String,
+    pub create_web3_solana_order_confirm_request: crate::models::CreateWeb3SolanaOrderConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_solana_order_delist_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3SolanaOrderDelistTxParams {
+    pub hash: String,
+    pub create_web3_solana_offer_cancel_tx_request: crate::models::CreateWeb3SolanaOfferCancelTxRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_store_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3StoreWalletParams {
+    pub create_web3_store_wallet_request: crate::models::CreateWeb3StoreWalletRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_store_wallet_challenge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3StoreWalletChallengeParams {
+    pub create_web3_wallet_challenge_request: crate::models::CreateWeb3WalletChallengeRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_store_wallet_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3StoreWalletImportParams {
+    pub wallet_id: String,
+    pub create_web3_store_wallet_import_request: crate::models::CreateWeb3StoreWalletImportRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_store_wallet_sync`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3StoreWalletSyncParams {
+    pub wallet_id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_store_wallet_verify`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3StoreWalletVerifyParams {
+    pub create_web3_store_wallet_verify_request: crate::models::CreateWeb3StoreWalletVerifyRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_token_refresh`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3TokenRefreshParams {
+    pub chain: String,
+    pub contract: String,
+    pub token_id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_transaction`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3TransactionParams {
+    pub create_web3_transaction_request: crate::models::CreateWeb3TransactionRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_wallet_challenge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3WalletChallengeParams {
+    pub create_web3_wallet_challenge_request: crate::models::CreateWeb3WalletChallengeRequest
+}
+
+/// struct for passing parameters to the method [`create_web3_wallet_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3WalletImportParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_wallet_sync`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3WalletSyncParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_web3_wallet_verify`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWeb3WalletVerifyParams {
+    pub create_web3_wallet_verify_request: crate::models::CreateWeb3WalletVerifyRequest
+}
+
+/// struct for passing parameters to the method [`delete_web3_alert`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3AlertParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_holder_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3HolderPerkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_launch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3LaunchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_launch_follow_creator`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3LaunchFollowCreatorParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_launch_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3LaunchPerkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_marketplace_key`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3MarketplaceKeyParams {
+    pub marketplace: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_store_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3StoreWalletParams {
+    pub wallet_id: String
+}
+
+/// struct for passing parameters to the method [`delete_web3_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWeb3WalletParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3AuctionParams {
+    pub chain: String,
+    pub contract: String,
+    pub token_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_browse`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3BrowseParams {
+    pub chain: Option<String>,
+    pub category: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_web3_collection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_web3_collection_depth`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionDepthParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_web3_collection_insight`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionInsightParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_web3_collection_item`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionItemParams {
+    pub chain: String,
+    pub contract: String,
+    pub offset: Option<f32>,
+    pub limit: Option<f32>,
+    pub q: Option<String>,
+    pub sort: Option<String>,
+    pub _trait: Option<String>,
+    pub listed: Option<bool>,
+    pub page_key: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_web3_collection_trait`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionTraitParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_web3_collection_trait_token`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CollectionTraitTokenParams {
+    pub chain: String,
+    pub contract: String,
+    pub _type: String,
+    pub value: String
+}
+
+/// struct for passing parameters to the method [`get_web3_creator`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CreatorParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_web3_crosslist_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3CrosslistQuoteParams {
+    pub chain: String,
+    pub contract: String,
+    pub token_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3InventoryParams {
+    pub item_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_launch_allowlist_root_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3LaunchAllowlistRootTxParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_launch_deploy_tx`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3LaunchDeployTxParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_launch_stat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3LaunchStatParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_launch_tool`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3LaunchToolParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_order_fulfillment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3OrderFulfillmentParams {
+    pub chain: String,
+    pub hash: String,
+    pub token_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_web3_phygital`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3PhygitalParams {
+    pub chain: String,
+    pub contract: String,
+    pub token_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_portfolio_tax`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3PortfolioTaxParams {
+    pub year: f32
+}
+
+/// struct for passing parameters to the method [`get_web3_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3ProfileParams {
+    pub address: String
+}
+
+/// struct for passing parameters to the method [`get_web3_resolve`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3ResolveParams {
+    pub chain: String,
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_web3_solana_collection_tensor_bid`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3SolanaCollectionTensorBidParams {
+    pub collection: String
+}
+
+/// struct for passing parameters to the method [`get_web3_store_wallet_holding`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3StoreWalletHoldingParams {
+    pub wallet_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_token`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3TokenParams {
+    pub chain: String,
+    pub contract: String,
+    pub token_id: String
+}
+
+/// struct for passing parameters to the method [`get_web3_wallet_holding`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWeb3WalletHoldingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_web3_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3ActivityParams {
+    pub chain: Option<String>,
+    pub contract: Option<String>,
+    pub token_id: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_auctions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3AuctionsParams {
+    pub chain: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_browse_collections`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3BrowseCollectionsParams {
+    pub chain: Option<String>,
+    pub category: Option<String>,
+    pub q: Option<String>,
+    pub sort: Option<String>,
+    pub listed: Option<bool>,
+    pub verified: Option<bool>,
+    /// Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+    pub floor_min: Option<String>,
+    pub floor_max: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_browse_tokens`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3BrowseTokensParams {
+    pub chain: Option<String>,
+    pub category: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_bundles`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3BundlesParams {
+    pub chain: Option<String>,
+    pub contract: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_collection_history`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3CollectionHistoryParams {
+    pub chain: String,
+    pub contract: String,
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_collections`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3CollectionsParams {
+    pub chain: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_launch_perks`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3LaunchPerksParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_web3_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3ListingsParams {
+    pub page: Option<f32>,
+    pub limit: Option<f32>,
+    pub chain: Option<String>,
+    pub contract: Option<String>,
+    pub sort: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_web3_nfts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3NftsParams {
+    pub chain: Option<String>,
+    pub wallet_id: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_web3_rankings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3RankingsParams {
+    pub window: Option<String>,
+    pub chain: Option<String>,
+    pub category: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_web3_sales`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3SalesParams {
+    pub chain: Option<String>,
+    pub category: Option<String>,
+    pub limit: Option<f32>,
+    pub before: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_web3_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3SearchParams {
+    pub q: String
+}
+
+/// struct for passing parameters to the method [`list_web3_search_tokens`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWeb3SearchTokensParams {
+    pub q: String
+}
+
+/// struct for passing parameters to the method [`update_web3_holder_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3HolderPerkParams {
+    pub update_web3_holder_perk_request: crate::models::UpdateWeb3HolderPerkRequest
+}
+
+/// struct for passing parameters to the method [`update_web3_launch`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3LaunchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_web3_launch_allowlist`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3LaunchAllowlistParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_web3_launch_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3LaunchPerkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_web3_marketplace_key`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3MarketplaceKeyParams {
+    pub marketplace: String,
+    pub update_web3_marketplace_key_request: crate::models::UpdateWeb3MarketplaceKeyRequest
+}
+
+/// struct for passing parameters to the method [`update_web3_store_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3StoreWalletParams {
+    pub wallet_id: String,
+    pub update_web3_store_wallet_request: crate::models::UpdateWeb3StoreWalletRequest
+}
+
+/// struct for passing parameters to the method [`update_web3_store_wallet_default`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3StoreWalletDefaultParams {
+    pub wallet_id: String
+}
+
+/// struct for passing parameters to the method [`update_web3_store_wallet_marketplace`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3StoreWalletMarketplaceParams {
+    pub wallet_id: String,
+    pub marketplace: String,
+    pub enabled_request: crate::models::EnabledRequest
+}
+
+/// struct for passing parameters to the method [`update_web3_wallet`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWeb3WalletParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_web3_alert`]
@@ -1471,6 +2133,19 @@ pub enum ListWeb3StoreWalletBalancesError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_web3_store_wallet_marketplaces`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListWeb3StoreWalletMarketplacesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_web3_store_wallets`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1601,6 +2276,19 @@ pub enum UpdateWeb3StoreWalletDefaultError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_web3_store_wallet_marketplace`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateWeb3StoreWalletMarketplaceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_web3_wallet`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1615,8 +2303,12 @@ pub enum UpdateWeb3WalletError {
 }
 
 
-pub async fn create_web3_alert(configuration: &configuration::Configuration, ) -> Result<crate::models::IdResponse, Error<CreateWeb3AlertError>> {
+pub async fn create_web3_alert(configuration: &configuration::Configuration, params: CreateWeb3AlertParams) -> Result<crate::models::IdResponse, Error<CreateWeb3AlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_alert_request = params.create_web3_alert_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1629,6 +2321,7 @@ pub async fn create_web3_alert(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_alert_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1645,8 +2338,12 @@ pub async fn create_web3_alert(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_web3_auction(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3AuctionResponse, Error<CreateWeb3AuctionError>> {
+pub async fn create_web3_auction(configuration: &configuration::Configuration, params: CreateWeb3AuctionParams) -> Result<crate::models::CreateWeb3AuctionResponse, Error<CreateWeb3AuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_auction_request = params.create_web3_auction_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1659,6 +2356,7 @@ pub async fn create_web3_auction(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_auction_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1675,8 +2373,12 @@ pub async fn create_web3_auction(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_web3_auction_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateWeb3AuctionCancelError>> {
+pub async fn create_web3_auction_cancel(configuration: &configuration::Configuration, params: CreateWeb3AuctionCancelParams) -> Result<crate::models::OkResponse, Error<CreateWeb3AuctionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1705,8 +2407,12 @@ pub async fn create_web3_auction_cancel(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_web3_creator_claim(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3CreatorClaimResponse, Error<CreateWeb3CreatorClaimError>> {
+pub async fn create_web3_creator_claim(configuration: &configuration::Configuration, params: CreateWeb3CreatorClaimParams) -> Result<crate::models::CreateWeb3CreatorClaimResponse, Error<CreateWeb3CreatorClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_creator_claim_request = params.create_web3_creator_claim_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1719,6 +2425,7 @@ pub async fn create_web3_creator_claim(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_creator_claim_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1735,8 +2442,12 @@ pub async fn create_web3_creator_claim(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_crosslist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3CrosslistResponse, Error<CreateWeb3CrosslistError>> {
+pub async fn create_web3_crosslist(configuration: &configuration::Configuration, params: CreateWeb3CrosslistParams) -> Result<crate::models::CreateWeb3CrosslistResponse, Error<CreateWeb3CrosslistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_crosslist_request = params.create_web3_crosslist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1749,6 +2460,7 @@ pub async fn create_web3_crosslist(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_crosslist_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1765,8 +2477,12 @@ pub async fn create_web3_crosslist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_web3_drop_remind(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3DropRemindResponse, Error<CreateWeb3DropRemindError>> {
+pub async fn create_web3_drop_remind(configuration: &configuration::Configuration, params: CreateWeb3DropRemindParams) -> Result<crate::models::CreateWeb3DropRemindResponse, Error<CreateWeb3DropRemindError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1795,8 +2511,12 @@ pub async fn create_web3_drop_remind(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_web3_favorite(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3FavoriteResponse, Error<CreateWeb3FavoriteError>> {
+pub async fn create_web3_favorite(configuration: &configuration::Configuration, params: CreateWeb3FavoriteParams) -> Result<crate::models::CreateWeb3FavoriteResponse, Error<CreateWeb3FavoriteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_favorite_request = params.create_web3_favorite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1809,6 +2529,7 @@ pub async fn create_web3_favorite(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_favorite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1825,8 +2546,12 @@ pub async fn create_web3_favorite(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_web3_launch(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3LaunchesItem, Error<CreateWeb3LaunchError>> {
+pub async fn create_web3_launch(configuration: &configuration::Configuration, params: CreateWeb3LaunchParams) -> Result<crate::models::ListWeb3LaunchesItem, Error<CreateWeb3LaunchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_launch_request = params.create_web3_launch_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1839,6 +2564,7 @@ pub async fn create_web3_launch(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_launch_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1855,8 +2581,12 @@ pub async fn create_web3_launch(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_web3_launch_airdrop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3LaunchAirdropResponse, Error<CreateWeb3LaunchAirdropError>> {
+pub async fn create_web3_launch_airdrop(configuration: &configuration::Configuration, params: CreateWeb3LaunchAirdropParams) -> Result<crate::models::CreateWeb3LaunchAirdropResponse, Error<CreateWeb3LaunchAirdropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1885,8 +2615,12 @@ pub async fn create_web3_launch_airdrop(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_web3_launch_art(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3LaunchArtResponse, Error<CreateWeb3LaunchArtError>> {
+pub async fn create_web3_launch_art(configuration: &configuration::Configuration, params: CreateWeb3LaunchArtParams) -> Result<crate::models::CreateWeb3LaunchArtResponse, Error<CreateWeb3LaunchArtError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1915,8 +2649,12 @@ pub async fn create_web3_launch_art(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_web3_launch_confirm_deploy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWeb3LaunchesItem, Error<CreateWeb3LaunchConfirmDeployError>> {
+pub async fn create_web3_launch_confirm_deploy(configuration: &configuration::Configuration, params: CreateWeb3LaunchConfirmDeployParams) -> Result<crate::models::ListWeb3LaunchesItem, Error<CreateWeb3LaunchConfirmDeployError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1945,8 +2683,12 @@ pub async fn create_web3_launch_confirm_deploy(configuration: &configuration::Co
     }
 }
 
-pub async fn create_web3_launch_follow_creator(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3LaunchFollowCreatorResponse, Error<CreateWeb3LaunchFollowCreatorError>> {
+pub async fn create_web3_launch_follow_creator(configuration: &configuration::Configuration, params: CreateWeb3LaunchFollowCreatorParams) -> Result<crate::models::CreateWeb3LaunchFollowCreatorResponse, Error<CreateWeb3LaunchFollowCreatorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1975,8 +2717,12 @@ pub async fn create_web3_launch_follow_creator(configuration: &configuration::Co
     }
 }
 
-pub async fn create_web3_launch_reveal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3LaunchRevealResponse, Error<CreateWeb3LaunchRevealError>> {
+pub async fn create_web3_launch_reveal(configuration: &configuration::Configuration, params: CreateWeb3LaunchRevealParams) -> Result<crate::models::CreateWeb3LaunchRevealResponse, Error<CreateWeb3LaunchRevealError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2005,8 +2751,12 @@ pub async fn create_web3_launch_reveal(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3OrderResponse, Error<CreateWeb3OrderError>> {
+pub async fn create_web3_order(configuration: &configuration::Configuration, params: CreateWeb3OrderParams) -> Result<crate::models::CreateWeb3OrderResponse, Error<CreateWeb3OrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_order_request = params.create_web3_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2019,6 +2769,7 @@ pub async fn create_web3_order(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2035,8 +2786,13 @@ pub async fn create_web3_order(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_web3_order_cancel(configuration: &configuration::Configuration, chain: &str, hash: &str) -> Result<crate::models::OkResponse, Error<CreateWeb3OrderCancelError>> {
+pub async fn create_web3_order_cancel(configuration: &configuration::Configuration, params: CreateWeb3OrderCancelParams) -> Result<crate::models::OkResponse, Error<CreateWeb3OrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let hash = params.hash;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2065,8 +2821,12 @@ pub async fn create_web3_order_cancel(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_web3_order_fulfillment_batch(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3OrderFulfillmentBatchResponse, Error<CreateWeb3OrderFulfillmentBatchError>> {
+pub async fn create_web3_order_fulfillment_batch(configuration: &configuration::Configuration, params: CreateWeb3OrderFulfillmentBatchParams) -> Result<crate::models::CreateWeb3OrderFulfillmentBatchResponse, Error<CreateWeb3OrderFulfillmentBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_order_fulfillment_batch_request = params.create_web3_order_fulfillment_batch_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2079,6 +2839,7 @@ pub async fn create_web3_order_fulfillment_batch(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_order_fulfillment_batch_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2095,8 +2856,12 @@ pub async fn create_web3_order_fulfillment_batch(configuration: &configuration::
     }
 }
 
-pub async fn create_web3_phygital(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3PhygitalResponse, Error<CreateWeb3PhygitalError>> {
+pub async fn create_web3_phygital(configuration: &configuration::Configuration, params: CreateWeb3PhygitalParams) -> Result<crate::models::CreateWeb3PhygitalResponse, Error<CreateWeb3PhygitalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_phygital_request = params.create_web3_phygital_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2109,6 +2874,7 @@ pub async fn create_web3_phygital(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_phygital_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2125,8 +2891,13 @@ pub async fn create_web3_phygital(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_web3_phygital_redeem(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3PhygitalRedeemResponse, Error<CreateWeb3PhygitalRedeemError>> {
+pub async fn create_web3_phygital_redeem(configuration: &configuration::Configuration, params: CreateWeb3PhygitalRedeemParams) -> Result<crate::models::CreateWeb3PhygitalRedeemResponse, Error<CreateWeb3PhygitalRedeemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_web3_phygital_redeem_request = params.create_web3_phygital_redeem_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2139,6 +2910,7 @@ pub async fn create_web3_phygital_redeem(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_phygital_redeem_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2155,8 +2927,13 @@ pub async fn create_web3_phygital_redeem(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_web3_phygital_redemption_ship(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateWeb3PhygitalRedemptionShipError>> {
+pub async fn create_web3_phygital_redemption_ship(configuration: &configuration::Configuration, params: CreateWeb3PhygitalRedemptionShipParams) -> Result<crate::models::OkResponse, Error<CreateWeb3PhygitalRedemptionShipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_web3_phygital_redemption_ship_request = params.create_web3_phygital_redemption_ship_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2169,6 +2946,7 @@ pub async fn create_web3_phygital_redemption_ship(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_phygital_redemption_ship_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2185,8 +2963,12 @@ pub async fn create_web3_phygital_redemption_ship(configuration: &configuration:
     }
 }
 
-pub async fn create_web3_rarible_draft(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3RaribleDraftResponse, Error<CreateWeb3RaribleDraftError>> {
+pub async fn create_web3_rarible_draft(configuration: &configuration::Configuration, params: CreateWeb3RaribleDraftParams) -> Result<crate::models::CreateWeb3RaribleDraftResponse, Error<CreateWeb3RaribleDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_rarible_draft_request = params.create_web3_rarible_draft_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2199,6 +2981,7 @@ pub async fn create_web3_rarible_draft(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_rarible_draft_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2215,8 +2998,12 @@ pub async fn create_web3_rarible_draft(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_rarible_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3RaribleListingError>> {
+pub async fn create_web3_rarible_listing(configuration: &configuration::Configuration, params: CreateWeb3RaribleListingParams) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3RaribleListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_rarible_listing_request = params.create_web3_rarible_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2229,6 +3016,7 @@ pub async fn create_web3_rarible_listing(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_rarible_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2245,8 +3033,13 @@ pub async fn create_web3_rarible_listing(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_web3_solana_list_tx(configuration: &configuration::Configuration, marketplace: &str) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaListTxError>> {
+pub async fn create_web3_solana_list_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaListTxParams) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaListTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let marketplace = params.marketplace;
+    let create_web3_solana_list_tx_request = params.create_web3_solana_list_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2259,6 +3052,7 @@ pub async fn create_web3_solana_list_tx(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_list_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2275,8 +3069,13 @@ pub async fn create_web3_solana_list_tx(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_web3_solana_listing(configuration: &configuration::Configuration, marketplace: &str) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3SolanaListingError>> {
+pub async fn create_web3_solana_listing(configuration: &configuration::Configuration, params: CreateWeb3SolanaListingParams) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3SolanaListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let marketplace = params.marketplace;
+    let create_web3_solana_listing_request = params.create_web3_solana_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2289,6 +3088,7 @@ pub async fn create_web3_solana_listing(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2305,8 +3105,12 @@ pub async fn create_web3_solana_listing(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_web3_solana_offer(configuration: &configuration::Configuration, ) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3SolanaOfferError>> {
+pub async fn create_web3_solana_offer(configuration: &configuration::Configuration, params: CreateWeb3SolanaOfferParams) -> Result<crate::models::OrderHashResponse, Error<CreateWeb3SolanaOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_solana_offer_request = params.create_web3_solana_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2319,6 +3123,7 @@ pub async fn create_web3_solana_offer(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2335,8 +3140,13 @@ pub async fn create_web3_solana_offer(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_web3_solana_offer_accept_tx(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOfferAcceptTxError>> {
+pub async fn create_web3_solana_offer_accept_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaOfferAcceptTxParams) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOfferAcceptTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_offer_accept_tx_request = params.create_web3_solana_offer_accept_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2349,6 +3159,7 @@ pub async fn create_web3_solana_offer_accept_tx(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_accept_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2365,8 +3176,13 @@ pub async fn create_web3_solana_offer_accept_tx(configuration: &configuration::C
     }
 }
 
-pub async fn create_web3_solana_offer_cancel_tx(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOfferCancelTxError>> {
+pub async fn create_web3_solana_offer_cancel_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaOfferCancelTxParams) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOfferCancelTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_offer_cancel_tx_request = params.create_web3_solana_offer_cancel_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2379,6 +3195,7 @@ pub async fn create_web3_solana_offer_cancel_tx(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_cancel_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2395,8 +3212,13 @@ pub async fn create_web3_solana_offer_cancel_tx(configuration: &configuration::C
     }
 }
 
-pub async fn create_web3_solana_offer_confirm(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaOfferConfirmResponse, Error<CreateWeb3SolanaOfferConfirmError>> {
+pub async fn create_web3_solana_offer_confirm(configuration: &configuration::Configuration, params: CreateWeb3SolanaOfferConfirmParams) -> Result<crate::models::CreateWeb3SolanaOfferConfirmResponse, Error<CreateWeb3SolanaOfferConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_offer_confirm_request = params.create_web3_solana_offer_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2409,6 +3231,7 @@ pub async fn create_web3_solana_offer_confirm(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2425,8 +3248,12 @@ pub async fn create_web3_solana_offer_confirm(configuration: &configuration::Con
     }
 }
 
-pub async fn create_web3_solana_offer_tx(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3SolanaOfferTxResponse, Error<CreateWeb3SolanaOfferTxError>> {
+pub async fn create_web3_solana_offer_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaOfferTxParams) -> Result<crate::models::CreateWeb3SolanaOfferTxResponse, Error<CreateWeb3SolanaOfferTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_solana_offer_tx_request = params.create_web3_solana_offer_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2439,6 +3266,7 @@ pub async fn create_web3_solana_offer_tx(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2455,8 +3283,13 @@ pub async fn create_web3_solana_offer_tx(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_web3_solana_order_buy_tx(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaOrderBuyTxResponse, Error<CreateWeb3SolanaOrderBuyTxError>> {
+pub async fn create_web3_solana_order_buy_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaOrderBuyTxParams) -> Result<crate::models::CreateWeb3SolanaOrderBuyTxResponse, Error<CreateWeb3SolanaOrderBuyTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_order_buy_tx_request = params.create_web3_solana_order_buy_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2469,6 +3302,7 @@ pub async fn create_web3_solana_order_buy_tx(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_order_buy_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2485,8 +3319,13 @@ pub async fn create_web3_solana_order_buy_tx(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_web3_solana_order_confirm(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaOfferConfirmResponse, Error<CreateWeb3SolanaOrderConfirmError>> {
+pub async fn create_web3_solana_order_confirm(configuration: &configuration::Configuration, params: CreateWeb3SolanaOrderConfirmParams) -> Result<crate::models::CreateWeb3SolanaOfferConfirmResponse, Error<CreateWeb3SolanaOrderConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_order_confirm_request = params.create_web3_solana_order_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2499,6 +3338,7 @@ pub async fn create_web3_solana_order_confirm(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_order_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2515,8 +3355,13 @@ pub async fn create_web3_solana_order_confirm(configuration: &configuration::Con
     }
 }
 
-pub async fn create_web3_solana_order_delist_tx(configuration: &configuration::Configuration, hash: &str) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOrderDelistTxError>> {
+pub async fn create_web3_solana_order_delist_tx(configuration: &configuration::Configuration, params: CreateWeb3SolanaOrderDelistTxParams) -> Result<crate::models::CreateWeb3SolanaListTxResponse, Error<CreateWeb3SolanaOrderDelistTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let hash = params.hash;
+    let create_web3_solana_offer_cancel_tx_request = params.create_web3_solana_offer_cancel_tx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2529,6 +3374,7 @@ pub async fn create_web3_solana_order_delist_tx(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_solana_offer_cancel_tx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2545,8 +3391,11 @@ pub async fn create_web3_solana_order_delist_tx(configuration: &configuration::C
     }
 }
 
-pub async fn create_web3_solana_tensor_bid_accept_tx(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidAcceptTxError>> {
+pub async fn create_web3_solana_tensor_bid_accept_tx(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidAcceptTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2575,8 +3424,11 @@ pub async fn create_web3_solana_tensor_bid_accept_tx(configuration: &configurati
     }
 }
 
-pub async fn create_web3_solana_tensor_bid_cancel_tx(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidCancelTxError>> {
+pub async fn create_web3_solana_tensor_bid_cancel_tx(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidCancelTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2605,8 +3457,11 @@ pub async fn create_web3_solana_tensor_bid_cancel_tx(configuration: &configurati
     }
 }
 
-pub async fn create_web3_solana_tensor_bid_confirm(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3SolanaTensorBidConfirmResponse, Error<CreateWeb3SolanaTensorBidConfirmError>> {
+pub async fn create_web3_solana_tensor_bid_confirm(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3SolanaTensorBidConfirmResponse, Error<CreateWeb3SolanaTensorBidConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2635,8 +3490,11 @@ pub async fn create_web3_solana_tensor_bid_confirm(configuration: &configuration
     }
 }
 
-pub async fn create_web3_solana_tensor_bid_place_tx(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidPlaceTxError>> {
+pub async fn create_web3_solana_tensor_bid_place_tx(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3SolanaTensorBidPlaceTxResponse, Error<CreateWeb3SolanaTensorBidPlaceTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2665,8 +3523,11 @@ pub async fn create_web3_solana_tensor_bid_place_tx(configuration: &configuratio
     }
 }
 
-pub async fn create_web3_staking_stake(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3StakingStakeResponse, Error<CreateWeb3StakingStakeError>> {
+pub async fn create_web3_staking_stake(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3StakingStakeResponse, Error<CreateWeb3StakingStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2695,8 +3556,11 @@ pub async fn create_web3_staking_stake(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_staking_unstake(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3StakingUnstakeResponse, Error<CreateWeb3StakingUnstakeError>> {
+pub async fn create_web3_staking_unstake(configuration: &configuration::Configuration) -> Result<crate::models::CreateWeb3StakingUnstakeResponse, Error<CreateWeb3StakingUnstakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2725,8 +3589,12 @@ pub async fn create_web3_staking_unstake(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_web3_store_wallet(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3StoreWalletResponse, Error<CreateWeb3StoreWalletError>> {
+pub async fn create_web3_store_wallet(configuration: &configuration::Configuration, params: CreateWeb3StoreWalletParams) -> Result<crate::models::CreateWeb3StoreWalletResponse, Error<CreateWeb3StoreWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_store_wallet_request = params.create_web3_store_wallet_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2739,6 +3607,7 @@ pub async fn create_web3_store_wallet(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_store_wallet_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2755,8 +3624,12 @@ pub async fn create_web3_store_wallet(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_web3_store_wallet_challenge(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3WalletChallengeResponse, Error<CreateWeb3StoreWalletChallengeError>> {
+pub async fn create_web3_store_wallet_challenge(configuration: &configuration::Configuration, params: CreateWeb3StoreWalletChallengeParams) -> Result<crate::models::CreateWeb3WalletChallengeResponse, Error<CreateWeb3StoreWalletChallengeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_wallet_challenge_request = params.create_web3_wallet_challenge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2769,6 +3642,7 @@ pub async fn create_web3_store_wallet_challenge(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_wallet_challenge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2785,8 +3659,13 @@ pub async fn create_web3_store_wallet_challenge(configuration: &configuration::C
     }
 }
 
-pub async fn create_web3_store_wallet_import(configuration: &configuration::Configuration, wallet_id: &str) -> Result<crate::models::CreateWeb3WalletImportResponse, Error<CreateWeb3StoreWalletImportError>> {
+pub async fn create_web3_store_wallet_import(configuration: &configuration::Configuration, params: CreateWeb3StoreWalletImportParams) -> Result<crate::models::CreateWeb3WalletImportResponse, Error<CreateWeb3StoreWalletImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+    let create_web3_store_wallet_import_request = params.create_web3_store_wallet_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2799,6 +3678,7 @@ pub async fn create_web3_store_wallet_import(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_store_wallet_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2815,8 +3695,12 @@ pub async fn create_web3_store_wallet_import(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_web3_store_wallet_sync(configuration: &configuration::Configuration, wallet_id: &str) -> Result<crate::models::CreateWeb3StoreWalletSyncResponse, Error<CreateWeb3StoreWalletSyncError>> {
+pub async fn create_web3_store_wallet_sync(configuration: &configuration::Configuration, params: CreateWeb3StoreWalletSyncParams) -> Result<crate::models::CreateWeb3StoreWalletSyncResponse, Error<CreateWeb3StoreWalletSyncError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2845,8 +3729,12 @@ pub async fn create_web3_store_wallet_sync(configuration: &configuration::Config
     }
 }
 
-pub async fn create_web3_store_wallet_verify(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3StoreWalletResponse, Error<CreateWeb3StoreWalletVerifyError>> {
+pub async fn create_web3_store_wallet_verify(configuration: &configuration::Configuration, params: CreateWeb3StoreWalletVerifyParams) -> Result<crate::models::CreateWeb3StoreWalletResponse, Error<CreateWeb3StoreWalletVerifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_store_wallet_verify_request = params.create_web3_store_wallet_verify_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2859,6 +3747,7 @@ pub async fn create_web3_store_wallet_verify(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_store_wallet_verify_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2875,8 +3764,14 @@ pub async fn create_web3_store_wallet_verify(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_web3_token_refresh(configuration: &configuration::Configuration, chain: &str, contract: &str, token_id: &str) -> Result<crate::models::CreateWeb3TokenRefreshResponse, Error<CreateWeb3TokenRefreshError>> {
+pub async fn create_web3_token_refresh(configuration: &configuration::Configuration, params: CreateWeb3TokenRefreshParams) -> Result<crate::models::CreateWeb3TokenRefreshResponse, Error<CreateWeb3TokenRefreshError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2905,8 +3800,12 @@ pub async fn create_web3_token_refresh(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_transaction(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3TransactionResponse, Error<CreateWeb3TransactionError>> {
+pub async fn create_web3_transaction(configuration: &configuration::Configuration, params: CreateWeb3TransactionParams) -> Result<crate::models::CreateWeb3TransactionResponse, Error<CreateWeb3TransactionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_transaction_request = params.create_web3_transaction_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2919,6 +3818,7 @@ pub async fn create_web3_transaction(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_transaction_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2935,8 +3835,12 @@ pub async fn create_web3_transaction(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_web3_wallet_challenge(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3WalletChallengeResponse, Error<CreateWeb3WalletChallengeError>> {
+pub async fn create_web3_wallet_challenge(configuration: &configuration::Configuration, params: CreateWeb3WalletChallengeParams) -> Result<crate::models::CreateWeb3WalletChallengeResponse, Error<CreateWeb3WalletChallengeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_wallet_challenge_request = params.create_web3_wallet_challenge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2949,6 +3853,7 @@ pub async fn create_web3_wallet_challenge(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_wallet_challenge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2965,8 +3870,12 @@ pub async fn create_web3_wallet_challenge(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_web3_wallet_import(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3WalletImportResponse, Error<CreateWeb3WalletImportError>> {
+pub async fn create_web3_wallet_import(configuration: &configuration::Configuration, params: CreateWeb3WalletImportParams) -> Result<crate::models::CreateWeb3WalletImportResponse, Error<CreateWeb3WalletImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2995,8 +3904,12 @@ pub async fn create_web3_wallet_import(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_web3_wallet_sync(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3WalletSyncResponse, Error<CreateWeb3WalletSyncError>> {
+pub async fn create_web3_wallet_sync(configuration: &configuration::Configuration, params: CreateWeb3WalletSyncParams) -> Result<crate::models::CreateWeb3WalletSyncResponse, Error<CreateWeb3WalletSyncError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3025,8 +3938,12 @@ pub async fn create_web3_wallet_sync(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_web3_wallet_verify(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWeb3WalletVerifyResponse, Error<CreateWeb3WalletVerifyError>> {
+pub async fn create_web3_wallet_verify(configuration: &configuration::Configuration, params: CreateWeb3WalletVerifyParams) -> Result<crate::models::CreateWeb3WalletVerifyResponse, Error<CreateWeb3WalletVerifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_web3_wallet_verify_request = params.create_web3_wallet_verify_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3039,6 +3956,7 @@ pub async fn create_web3_wallet_verify(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_web3_wallet_verify_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3055,8 +3973,12 @@ pub async fn create_web3_wallet_verify(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_web3_alert(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWeb3AlertError>> {
+pub async fn delete_web3_alert(configuration: &configuration::Configuration, params: DeleteWeb3AlertParams) -> Result<crate::models::OkResponse, Error<DeleteWeb3AlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3085,8 +4007,12 @@ pub async fn delete_web3_alert(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn delete_web3_holder_perk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWeb3HolderPerkError>> {
+pub async fn delete_web3_holder_perk(configuration: &configuration::Configuration, params: DeleteWeb3HolderPerkParams) -> Result<crate::models::OkResponse, Error<DeleteWeb3HolderPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3115,8 +4041,12 @@ pub async fn delete_web3_holder_perk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_web3_launch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWeb3LaunchError>> {
+pub async fn delete_web3_launch(configuration: &configuration::Configuration, params: DeleteWeb3LaunchParams) -> Result<crate::models::OkResponse, Error<DeleteWeb3LaunchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3145,8 +4075,12 @@ pub async fn delete_web3_launch(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn delete_web3_launch_follow_creator(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWeb3LaunchFollowCreatorResponse, Error<DeleteWeb3LaunchFollowCreatorError>> {
+pub async fn delete_web3_launch_follow_creator(configuration: &configuration::Configuration, params: DeleteWeb3LaunchFollowCreatorParams) -> Result<crate::models::CreateWeb3LaunchFollowCreatorResponse, Error<DeleteWeb3LaunchFollowCreatorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3175,8 +4109,12 @@ pub async fn delete_web3_launch_follow_creator(configuration: &configuration::Co
     }
 }
 
-pub async fn delete_web3_launch_perk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWeb3LaunchPerkError>> {
+pub async fn delete_web3_launch_perk(configuration: &configuration::Configuration, params: DeleteWeb3LaunchPerkParams) -> Result<crate::models::OkResponse, Error<DeleteWeb3LaunchPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3205,8 +4143,12 @@ pub async fn delete_web3_launch_perk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_web3_marketplace_key(configuration: &configuration::Configuration, marketplace: &str) -> Result<(), Error<DeleteWeb3MarketplaceKeyError>> {
+pub async fn delete_web3_marketplace_key(configuration: &configuration::Configuration, params: DeleteWeb3MarketplaceKeyParams) -> Result<(), Error<DeleteWeb3MarketplaceKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let marketplace = params.marketplace;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3235,8 +4177,12 @@ pub async fn delete_web3_marketplace_key(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_web3_store_wallet(configuration: &configuration::Configuration, wallet_id: &str) -> Result<(), Error<DeleteWeb3StoreWalletError>> {
+pub async fn delete_web3_store_wallet(configuration: &configuration::Configuration, params: DeleteWeb3StoreWalletParams) -> Result<(), Error<DeleteWeb3StoreWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3265,8 +4211,12 @@ pub async fn delete_web3_store_wallet(configuration: &configuration::Configurati
     }
 }
 
-pub async fn delete_web3_wallet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWeb3WalletError>> {
+pub async fn delete_web3_wallet(configuration: &configuration::Configuration, params: DeleteWeb3WalletParams) -> Result<crate::models::OkResponse, Error<DeleteWeb3WalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3295,8 +4245,14 @@ pub async fn delete_web3_wallet(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_web3_auction(configuration: &configuration::Configuration, chain: &str, contract: &str, token_id: &str) -> Result<crate::models::GetWeb3AuctionResponse, Error<GetWeb3AuctionError>> {
+pub async fn get_web3_auction(configuration: &configuration::Configuration, params: GetWeb3AuctionParams) -> Result<crate::models::GetWeb3AuctionResponse, Error<GetWeb3AuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3326,8 +4282,11 @@ pub async fn get_web3_auction(configuration: &configuration::Configuration, chai
 }
 
 /// `credit`: EARNED (withdrawable once matured; `withdrawableBaseUnits` is earned minus anything staked) and GRANTED (in-platform spend only, never withdrawable). `connected`: headroom on your connected-wallet delegation, a ceiling on what Crossly may pull, never a balance. `wallets`: each linked wallet with its own on-chain CBX (`status` read / not_solana / not_live / unavailable). `totals.allBaseUnits` is credit + wallets and never adds the delegation headroom. Amounts are base-unit strings (`decimals`).
-pub async fn get_web3_balance(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3BalanceResponse, Error<GetWeb3BalanceError>> {
+pub async fn get_web3_balance(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3BalanceResponse, Error<GetWeb3BalanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3356,14 +4315,25 @@ pub async fn get_web3_balance(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_web3_browse(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3BrowseResponse, Error<GetWeb3BrowseError>> {
+pub async fn get_web3_browse(configuration: &configuration::Configuration, params: GetWeb3BrowseParams) -> Result<crate::models::GetWeb3BrowseResponse, Error<GetWeb3BrowseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let category = params.category;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/browse", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3386,8 +4356,13 @@ pub async fn get_web3_browse(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_web3_collection(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionResponse, Error<GetWeb3CollectionError>> {
+pub async fn get_web3_collection(configuration: &configuration::Configuration, params: GetWeb3CollectionParams) -> Result<crate::models::GetWeb3CollectionResponse, Error<GetWeb3CollectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3416,8 +4391,13 @@ pub async fn get_web3_collection(configuration: &configuration::Configuration, c
     }
 }
 
-pub async fn get_web3_collection_depth(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionDepthResponse, Error<GetWeb3CollectionDepthError>> {
+pub async fn get_web3_collection_depth(configuration: &configuration::Configuration, params: GetWeb3CollectionDepthParams) -> Result<crate::models::GetWeb3CollectionDepthResponse, Error<GetWeb3CollectionDepthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3446,8 +4426,13 @@ pub async fn get_web3_collection_depth(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_web3_collection_insight(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionInsightResponse, Error<GetWeb3CollectionInsightError>> {
+pub async fn get_web3_collection_insight(configuration: &configuration::Configuration, params: GetWeb3CollectionInsightParams) -> Result<crate::models::GetWeb3CollectionInsightResponse, Error<GetWeb3CollectionInsightError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3476,14 +4461,47 @@ pub async fn get_web3_collection_insight(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_web3_collection_item(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionItemResponse, Error<GetWeb3CollectionItemError>> {
+pub async fn get_web3_collection_item(configuration: &configuration::Configuration, params: GetWeb3CollectionItemParams) -> Result<crate::models::GetWeb3CollectionItemResponse, Error<GetWeb3CollectionItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let offset = params.offset;
+    let limit = params.limit;
+    let q = params.q;
+    let sort = params.sort;
+    let _trait = params._trait;
+    let listed = params.listed;
+    let page_key = params.page_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/collections/{chain}/{contract}/items", local_var_configuration.base_path, chain=crate::apis::urlencode(chain), contract=crate::apis::urlencode(contract));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = _trait {
+        local_var_req_builder = local_var_req_builder.query(&[("trait", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed {
+        local_var_req_builder = local_var_req_builder.query(&[("listed", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_key {
+        local_var_req_builder = local_var_req_builder.query(&[("pageKey", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3506,8 +4524,13 @@ pub async fn get_web3_collection_item(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_web3_collection_trait(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionTraitResponse, Error<GetWeb3CollectionTraitError>> {
+pub async fn get_web3_collection_trait(configuration: &configuration::Configuration, params: GetWeb3CollectionTraitParams) -> Result<crate::models::GetWeb3CollectionTraitResponse, Error<GetWeb3CollectionTraitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3536,14 +4559,23 @@ pub async fn get_web3_collection_trait(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_web3_collection_trait_token(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CollectionTraitTokenResponse, Error<GetWeb3CollectionTraitTokenError>> {
+pub async fn get_web3_collection_trait_token(configuration: &configuration::Configuration, params: GetWeb3CollectionTraitTokenParams) -> Result<crate::models::GetWeb3CollectionTraitTokenResponse, Error<GetWeb3CollectionTraitTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let _type = params._type;
+    let value = params.value;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/collections/{chain}/{contract}/trait-tokens", local_var_configuration.base_path, chain=crate::apis::urlencode(chain), contract=crate::apis::urlencode(contract));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("type", &_type.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("value", &value.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3566,8 +4598,11 @@ pub async fn get_web3_collection_trait_token(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_web3_collector(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3CollectorResponse, Error<GetWeb3CollectorError>> {
+pub async fn get_web3_collector(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3CollectorResponse, Error<GetWeb3CollectorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3596,8 +4631,13 @@ pub async fn get_web3_collector(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_web3_creator(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWeb3CreatorResponse, Error<GetWeb3CreatorError>> {
+pub async fn get_web3_creator(configuration: &configuration::Configuration, params: GetWeb3CreatorParams) -> Result<crate::models::GetWeb3CreatorResponse, Error<GetWeb3CreatorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3626,14 +4666,23 @@ pub async fn get_web3_creator(configuration: &configuration::Configuration, chai
     }
 }
 
-pub async fn get_web3_crosslist_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3CrosslistQuoteResponse, Error<GetWeb3CrosslistQuoteError>> {
+pub async fn get_web3_crosslist_quote(configuration: &configuration::Configuration, params: GetWeb3CrosslistQuoteParams) -> Result<crate::models::GetWeb3CrosslistQuoteResponse, Error<GetWeb3CrosslistQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/crosslist/quote", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("chain", &chain.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("contract", &contract.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("tokenId", &token_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3656,8 +4705,11 @@ pub async fn get_web3_crosslist_quote(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_web3_featured(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3FeaturedResponse, Error<GetWeb3FeaturedError>> {
+pub async fn get_web3_featured(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3FeaturedResponse, Error<GetWeb3FeaturedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3686,8 +4738,12 @@ pub async fn get_web3_featured(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_web3_inventory(configuration: &configuration::Configuration, item_id: &str) -> Result<crate::models::GetWeb3InventoryResponse, Error<GetWeb3InventoryError>> {
+pub async fn get_web3_inventory(configuration: &configuration::Configuration, params: GetWeb3InventoryParams) -> Result<crate::models::GetWeb3InventoryResponse, Error<GetWeb3InventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let item_id = params.item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3716,8 +4772,12 @@ pub async fn get_web3_inventory(configuration: &configuration::Configuration, it
     }
 }
 
-pub async fn get_web3_launch_allowlist_root_tx(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWeb3LaunchAllowlistRootTxResponse, Error<GetWeb3LaunchAllowlistRootTxError>> {
+pub async fn get_web3_launch_allowlist_root_tx(configuration: &configuration::Configuration, params: GetWeb3LaunchAllowlistRootTxParams) -> Result<crate::models::GetWeb3LaunchAllowlistRootTxResponse, Error<GetWeb3LaunchAllowlistRootTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3746,8 +4806,12 @@ pub async fn get_web3_launch_allowlist_root_tx(configuration: &configuration::Co
     }
 }
 
-pub async fn get_web3_launch_deploy_tx(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWeb3LaunchDeployTxResponse, Error<GetWeb3LaunchDeployTxError>> {
+pub async fn get_web3_launch_deploy_tx(configuration: &configuration::Configuration, params: GetWeb3LaunchDeployTxParams) -> Result<crate::models::GetWeb3LaunchDeployTxResponse, Error<GetWeb3LaunchDeployTxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3776,8 +4840,12 @@ pub async fn get_web3_launch_deploy_tx(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_web3_launch_stat(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWeb3LaunchStatResponse, Error<GetWeb3LaunchStatError>> {
+pub async fn get_web3_launch_stat(configuration: &configuration::Configuration, params: GetWeb3LaunchStatParams) -> Result<crate::models::GetWeb3LaunchStatResponse, Error<GetWeb3LaunchStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3806,8 +4874,12 @@ pub async fn get_web3_launch_stat(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_web3_launch_tool(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWeb3LaunchToolResponse, Error<GetWeb3LaunchToolError>> {
+pub async fn get_web3_launch_tool(configuration: &configuration::Configuration, params: GetWeb3LaunchToolParams) -> Result<crate::models::GetWeb3LaunchToolResponse, Error<GetWeb3LaunchToolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3836,14 +4908,23 @@ pub async fn get_web3_launch_tool(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_web3_order_fulfillment(configuration: &configuration::Configuration, chain: &str, hash: &str) -> Result<crate::models::GetWeb3OrderFulfillmentResponse, Error<GetWeb3OrderFulfillmentError>> {
+pub async fn get_web3_order_fulfillment(configuration: &configuration::Configuration, params: GetWeb3OrderFulfillmentParams) -> Result<crate::models::GetWeb3OrderFulfillmentResponse, Error<GetWeb3OrderFulfillmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let hash = params.hash;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/orders/{chain}/{hash}/fulfillment", local_var_configuration.base_path, chain=crate::apis::urlencode(chain), hash=crate::apis::urlencode(hash));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = token_id {
+        local_var_req_builder = local_var_req_builder.query(&[("tokenId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3866,8 +4947,14 @@ pub async fn get_web3_order_fulfillment(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_web3_phygital(configuration: &configuration::Configuration, chain: &str, contract: &str, token_id: &str) -> Result<crate::models::GetWeb3PhygitalResponse, Error<GetWeb3PhygitalError>> {
+pub async fn get_web3_phygital(configuration: &configuration::Configuration, params: GetWeb3PhygitalParams) -> Result<crate::models::GetWeb3PhygitalResponse, Error<GetWeb3PhygitalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3896,8 +4983,11 @@ pub async fn get_web3_phygital(configuration: &configuration::Configuration, cha
     }
 }
 
-pub async fn get_web3_phygital2(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3Phygital2Response, Error<GetWeb3Phygital2Error>> {
+pub async fn get_web3_phygital2(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3Phygital2Response, Error<GetWeb3Phygital2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3926,8 +5016,11 @@ pub async fn get_web3_phygital2(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_web3_portfolio(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3PortfolioResponse, Error<GetWeb3PortfolioError>> {
+pub async fn get_web3_portfolio(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3PortfolioResponse, Error<GetWeb3PortfolioError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3956,14 +5049,19 @@ pub async fn get_web3_portfolio(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_web3_portfolio_tax(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3PortfolioTaxResponse, Error<GetWeb3PortfolioTaxError>> {
+pub async fn get_web3_portfolio_tax(configuration: &configuration::Configuration, params: GetWeb3PortfolioTaxParams) -> Result<crate::models::GetWeb3PortfolioTaxResponse, Error<GetWeb3PortfolioTaxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let year = params.year;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/portfolio/tax", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("year", &year.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3986,8 +5084,12 @@ pub async fn get_web3_portfolio_tax(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_web3_profile(configuration: &configuration::Configuration, address: &str) -> Result<crate::models::GetWeb3ProfileResponse, Error<GetWeb3ProfileError>> {
+pub async fn get_web3_profile(configuration: &configuration::Configuration, params: GetWeb3ProfileParams) -> Result<crate::models::GetWeb3ProfileResponse, Error<GetWeb3ProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let address = params.address;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4016,8 +5118,13 @@ pub async fn get_web3_profile(configuration: &configuration::Configuration, addr
     }
 }
 
-pub async fn get_web3_resolve(configuration: &configuration::Configuration, chain: &str, slug: &str) -> Result<crate::models::GetWeb3ResolveResponse, Error<GetWeb3ResolveError>> {
+pub async fn get_web3_resolve(configuration: &configuration::Configuration, params: GetWeb3ResolveParams) -> Result<crate::models::GetWeb3ResolveResponse, Error<GetWeb3ResolveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4046,8 +5153,12 @@ pub async fn get_web3_resolve(configuration: &configuration::Configuration, chai
     }
 }
 
-pub async fn get_web3_solana_collection_tensor_bid(configuration: &configuration::Configuration, collection: &str) -> Result<crate::models::GetWeb3SolanaCollectionTensorBidResponse, Error<GetWeb3SolanaCollectionTensorBidError>> {
+pub async fn get_web3_solana_collection_tensor_bid(configuration: &configuration::Configuration, params: GetWeb3SolanaCollectionTensorBidParams) -> Result<crate::models::GetWeb3SolanaCollectionTensorBidResponse, Error<GetWeb3SolanaCollectionTensorBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let collection = params.collection;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4077,8 +5188,11 @@ pub async fn get_web3_solana_collection_tensor_bid(configuration: &configuration
 }
 
 /// A stake locks EARNED CBX; it moves nothing and pays no yield. Each tier buys a withdrawal-fee discount and an earn-rate boost on future purchases, and has a cooldown before an unstake releases.
-pub async fn get_web3_staking(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3StakingResponse, Error<GetWeb3StakingError>> {
+pub async fn get_web3_staking(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3StakingResponse, Error<GetWeb3StakingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4107,8 +5221,12 @@ pub async fn get_web3_staking(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_web3_store_wallet_holding(configuration: &configuration::Configuration, wallet_id: &str) -> Result<crate::models::GetWeb3WalletHoldingResponse, Error<GetWeb3StoreWalletHoldingError>> {
+pub async fn get_web3_store_wallet_holding(configuration: &configuration::Configuration, params: GetWeb3StoreWalletHoldingParams) -> Result<crate::models::GetWeb3WalletHoldingResponse, Error<GetWeb3StoreWalletHoldingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4137,8 +5255,11 @@ pub async fn get_web3_store_wallet_holding(configuration: &configuration::Config
     }
 }
 
-pub async fn get_web3_store_wallet_nft(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWeb3StoreWalletNftResponse, Error<GetWeb3StoreWalletNftError>> {
+pub async fn get_web3_store_wallet_nft(configuration: &configuration::Configuration) -> Result<crate::models::GetWeb3StoreWalletNftResponse, Error<GetWeb3StoreWalletNftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4167,8 +5288,14 @@ pub async fn get_web3_store_wallet_nft(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_web3_token(configuration: &configuration::Configuration, chain: &str, contract: &str, token_id: &str) -> Result<crate::models::GetWeb3TokenResponse, Error<GetWeb3TokenError>> {
+pub async fn get_web3_token(configuration: &configuration::Configuration, params: GetWeb3TokenParams) -> Result<crate::models::GetWeb3TokenResponse, Error<GetWeb3TokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4197,8 +5324,12 @@ pub async fn get_web3_token(configuration: &configuration::Configuration, chain:
     }
 }
 
-pub async fn get_web3_wallet_holding(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWeb3WalletHoldingResponse, Error<GetWeb3WalletHoldingError>> {
+pub async fn get_web3_wallet_holding(configuration: &configuration::Configuration, params: GetWeb3WalletHoldingParams) -> Result<crate::models::GetWeb3WalletHoldingResponse, Error<GetWeb3WalletHoldingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4227,14 +5358,33 @@ pub async fn get_web3_wallet_holding(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_web3_activity(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3ActivityResponse, Error<ListWeb3ActivityError>> {
+pub async fn list_web3_activity(configuration: &configuration::Configuration, params: ListWeb3ActivityParams) -> Result<crate::models::ListWeb3ActivityResponse, Error<ListWeb3ActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let token_id = params.token_id;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/activity", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = contract {
+        local_var_req_builder = local_var_req_builder.query(&[("contract", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = token_id {
+        local_var_req_builder = local_var_req_builder.query(&[("tokenId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4257,8 +5407,11 @@ pub async fn list_web3_activity(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_alerts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3AlertsResponse, Error<ListWeb3AlertsError>> {
+pub async fn list_web3_alerts(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3AlertsResponse, Error<ListWeb3AlertsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4287,8 +5440,11 @@ pub async fn list_web3_alerts(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_web3_approvals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3ApprovalsResponse, Error<ListWeb3ApprovalsError>> {
+pub async fn list_web3_approvals(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3ApprovalsResponse, Error<ListWeb3ApprovalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4317,14 +5473,25 @@ pub async fn list_web3_approvals(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_web3_auctions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3AuctionsResponse, Error<ListWeb3AuctionsError>> {
+pub async fn list_web3_auctions(configuration: &configuration::Configuration, params: ListWeb3AuctionsParams) -> Result<crate::models::ListWeb3AuctionsResponse, Error<ListWeb3AuctionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/auctions", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4347,14 +5514,57 @@ pub async fn list_web3_auctions(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_browse_collections(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3BrowseCollectionsResponse, Error<ListWeb3BrowseCollectionsError>> {
+pub async fn list_web3_browse_collections(configuration: &configuration::Configuration, params: ListWeb3BrowseCollectionsParams) -> Result<crate::models::ListWeb3BrowseCollectionsResponse, Error<ListWeb3BrowseCollectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let category = params.category;
+    let q = params.q;
+    let sort = params.sort;
+    let listed = params.listed;
+    let verified = params.verified;
+    let floor_min = params.floor_min;
+    let floor_max = params.floor_max;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/browse/collections", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed {
+        local_var_req_builder = local_var_req_builder.query(&[("listed", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = verified {
+        local_var_req_builder = local_var_req_builder.query(&[("verified", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = floor_min {
+        local_var_req_builder = local_var_req_builder.query(&[("floorMin", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = floor_max {
+        local_var_req_builder = local_var_req_builder.query(&[("floorMax", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4377,14 +5587,29 @@ pub async fn list_web3_browse_collections(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_web3_browse_tokens(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3BrowseTokensResponse, Error<ListWeb3BrowseTokensError>> {
+pub async fn list_web3_browse_tokens(configuration: &configuration::Configuration, params: ListWeb3BrowseTokensParams) -> Result<crate::models::ListWeb3BrowseTokensResponse, Error<ListWeb3BrowseTokensError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let category = params.category;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/browse/tokens", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4407,14 +5632,29 @@ pub async fn list_web3_browse_tokens(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_web3_bundles(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3BundlesResponse, Error<ListWeb3BundlesError>> {
+pub async fn list_web3_bundles(configuration: &configuration::Configuration, params: ListWeb3BundlesParams) -> Result<crate::models::ListWeb3BundlesResponse, Error<ListWeb3BundlesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/bundles", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = contract {
+        local_var_req_builder = local_var_req_builder.query(&[("contract", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4437,14 +5677,23 @@ pub async fn list_web3_bundles(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_web3_collection_history(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::ListWeb3CollectionHistoryResponse, Error<ListWeb3CollectionHistoryError>> {
+pub async fn list_web3_collection_history(configuration: &configuration::Configuration, params: ListWeb3CollectionHistoryParams) -> Result<crate::models::ListWeb3CollectionHistoryResponse, Error<ListWeb3CollectionHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/collections/{chain}/{contract}/history", local_var_configuration.base_path, chain=crate::apis::urlencode(chain), contract=crate::apis::urlencode(contract));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4467,14 +5716,25 @@ pub async fn list_web3_collection_history(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_web3_collections(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3CollectionsResponse, Error<ListWeb3CollectionsError>> {
+pub async fn list_web3_collections(configuration: &configuration::Configuration, params: ListWeb3CollectionsParams) -> Result<crate::models::ListWeb3CollectionsResponse, Error<ListWeb3CollectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/collections", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4497,8 +5757,11 @@ pub async fn list_web3_collections(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_web3_creator_collections(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3CreatorCollectionsResponse, Error<ListWeb3CreatorCollectionsError>> {
+pub async fn list_web3_creator_collections(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3CreatorCollectionsResponse, Error<ListWeb3CreatorCollectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4527,8 +5790,11 @@ pub async fn list_web3_creator_collections(configuration: &configuration::Config
     }
 }
 
-pub async fn list_web3_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3DropsResponse, Error<ListWeb3DropsError>> {
+pub async fn list_web3_drops(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3DropsResponse, Error<ListWeb3DropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4557,8 +5823,11 @@ pub async fn list_web3_drops(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn list_web3_holder_perks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3HolderPerksResponse, Error<ListWeb3HolderPerksError>> {
+pub async fn list_web3_holder_perks(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3HolderPerksResponse, Error<ListWeb3HolderPerksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4587,8 +5856,12 @@ pub async fn list_web3_holder_perks(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_web3_launch_perks(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWeb3LaunchPerksResponse, Error<ListWeb3LaunchPerksError>> {
+pub async fn list_web3_launch_perks(configuration: &configuration::Configuration, params: ListWeb3LaunchPerksParams) -> Result<crate::models::ListWeb3LaunchPerksResponse, Error<ListWeb3LaunchPerksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4617,8 +5890,11 @@ pub async fn list_web3_launch_perks(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_web3_launches(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3LaunchesResponse, Error<ListWeb3LaunchesError>> {
+pub async fn list_web3_launches(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3LaunchesResponse, Error<ListWeb3LaunchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4647,14 +5923,37 @@ pub async fn list_web3_launches(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_listings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3ListingsResponse, Error<ListWeb3ListingsError>> {
+pub async fn list_web3_listings(configuration: &configuration::Configuration, params: ListWeb3ListingsParams) -> Result<crate::models::ListWeb3ListingsResponse, Error<ListWeb3ListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let chain = params.chain;
+    let contract = params.contract;
+    let sort = params.sort;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/listings", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = contract {
+        local_var_req_builder = local_var_req_builder.query(&[("contract", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4677,8 +5976,11 @@ pub async fn list_web3_listings(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_marketplace_keys(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3MarketplaceKeysResponse, Error<ListWeb3MarketplaceKeysError>> {
+pub async fn list_web3_marketplace_keys(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3MarketplaceKeysResponse, Error<ListWeb3MarketplaceKeysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4707,8 +6009,15 @@ pub async fn list_web3_marketplace_keys(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_web3_nfts(configuration: &configuration::Configuration, chain: Option<&str>, wallet_id: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListWeb3NftsResponse, Error<ListWeb3NftsError>> {
+pub async fn list_web3_nfts(configuration: &configuration::Configuration, params: ListWeb3NftsParams) -> Result<crate::models::ListWeb3NftsResponse, Error<ListWeb3NftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let wallet_id = params.wallet_id;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4749,8 +6058,11 @@ pub async fn list_web3_nfts(configuration: &configuration::Configuration, chain:
     }
 }
 
-pub async fn list_web3_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3OrdersResponse, Error<ListWeb3OrdersError>> {
+pub async fn list_web3_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3OrdersResponse, Error<ListWeb3OrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4779,8 +6091,11 @@ pub async fn list_web3_orders(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_web3_purchases(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3PurchasesResponse, Error<ListWeb3PurchasesError>> {
+pub async fn list_web3_purchases(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3PurchasesResponse, Error<ListWeb3PurchasesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4809,14 +6124,33 @@ pub async fn list_web3_purchases(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_web3_rankings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3RankingsResponse, Error<ListWeb3RankingsError>> {
+pub async fn list_web3_rankings(configuration: &configuration::Configuration, params: ListWeb3RankingsParams) -> Result<crate::models::ListWeb3RankingsResponse, Error<ListWeb3RankingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let window = params.window;
+    let chain = params.chain;
+    let category = params.category;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/rankings", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = window {
+        local_var_req_builder = local_var_req_builder.query(&[("window", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4839,8 +6173,11 @@ pub async fn list_web3_rankings(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_reserved(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3BundlesResponse, Error<ListWeb3ReservedError>> {
+pub async fn list_web3_reserved(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3BundlesResponse, Error<ListWeb3ReservedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4869,14 +6206,33 @@ pub async fn list_web3_reserved(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_web3_sales(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3SalesResponse, Error<ListWeb3SalesError>> {
+pub async fn list_web3_sales(configuration: &configuration::Configuration, params: ListWeb3SalesParams) -> Result<crate::models::ListWeb3SalesResponse, Error<ListWeb3SalesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let category = params.category;
+    let limit = params.limit;
+    let before = params.before;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/sales", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = chain {
+        local_var_req_builder = local_var_req_builder.query(&[("chain", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4899,14 +6255,19 @@ pub async fn list_web3_sales(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn list_web3_search(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3SearchResponse, Error<ListWeb3SearchError>> {
+pub async fn list_web3_search(configuration: &configuration::Configuration, params: ListWeb3SearchParams) -> Result<crate::models::ListWeb3SearchResponse, Error<ListWeb3SearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/search", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4929,14 +6290,19 @@ pub async fn list_web3_search(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_web3_search_tokens(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3SearchTokensResponse, Error<ListWeb3SearchTokensError>> {
+pub async fn list_web3_search_tokens(configuration: &configuration::Configuration, params: ListWeb3SearchTokensParams) -> Result<crate::models::ListWeb3SearchTokensResponse, Error<ListWeb3SearchTokensError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/web3/search/tokens", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -4959,8 +6325,11 @@ pub async fn list_web3_search_tokens(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_web3_store_wallet_balances(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3StoreWalletBalancesResponse, Error<ListWeb3StoreWalletBalancesError>> {
+pub async fn list_web3_store_wallet_balances(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3StoreWalletBalancesResponse, Error<ListWeb3StoreWalletBalancesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4989,8 +6358,44 @@ pub async fn list_web3_store_wallet_balances(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_web3_store_wallets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3StoreWalletsResponse, Error<ListWeb3StoreWalletsError>> {
+pub async fn list_web3_store_wallet_marketplaces(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3StoreWalletMarketplacesResponse, Error<ListWeb3StoreWalletMarketplacesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/web3/store-wallets/marketplaces", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListWeb3StoreWalletMarketplacesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_web3_store_wallets(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3StoreWalletsResponse, Error<ListWeb3StoreWalletsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5019,8 +6424,11 @@ pub async fn list_web3_store_wallets(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_web3_wallets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3WalletsResponse, Error<ListWeb3WalletsError>> {
+pub async fn list_web3_wallets(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3WalletsResponse, Error<ListWeb3WalletsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5049,8 +6457,11 @@ pub async fn list_web3_wallets(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_web3_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWeb3WatchlistResponse, Error<ListWeb3WatchlistError>> {
+pub async fn list_web3_watchlist(configuration: &configuration::Configuration) -> Result<crate::models::ListWeb3WatchlistResponse, Error<ListWeb3WatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5079,8 +6490,12 @@ pub async fn list_web3_watchlist(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_web3_holder_perk(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWeb3HolderPerkResponse, Error<UpdateWeb3HolderPerkError>> {
+pub async fn update_web3_holder_perk(configuration: &configuration::Configuration, params: UpdateWeb3HolderPerkParams) -> Result<crate::models::UpdateWeb3HolderPerkResponse, Error<UpdateWeb3HolderPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_web3_holder_perk_request = params.update_web3_holder_perk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5093,6 +6508,7 @@ pub async fn update_web3_holder_perk(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_web3_holder_perk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5109,8 +6525,12 @@ pub async fn update_web3_holder_perk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn update_web3_launch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWeb3LaunchResponse, Error<UpdateWeb3LaunchError>> {
+pub async fn update_web3_launch(configuration: &configuration::Configuration, params: UpdateWeb3LaunchParams) -> Result<crate::models::UpdateWeb3LaunchResponse, Error<UpdateWeb3LaunchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5139,8 +6559,12 @@ pub async fn update_web3_launch(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn update_web3_launch_allowlist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWeb3LaunchAllowlistResponse, Error<UpdateWeb3LaunchAllowlistError>> {
+pub async fn update_web3_launch_allowlist(configuration: &configuration::Configuration, params: UpdateWeb3LaunchAllowlistParams) -> Result<crate::models::UpdateWeb3LaunchAllowlistResponse, Error<UpdateWeb3LaunchAllowlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5169,8 +6593,12 @@ pub async fn update_web3_launch_allowlist(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_web3_launch_perk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWeb3LaunchPerksResponse, Error<UpdateWeb3LaunchPerkError>> {
+pub async fn update_web3_launch_perk(configuration: &configuration::Configuration, params: UpdateWeb3LaunchPerkParams) -> Result<crate::models::ListWeb3LaunchPerksResponse, Error<UpdateWeb3LaunchPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5199,8 +6627,13 @@ pub async fn update_web3_launch_perk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn update_web3_marketplace_key(configuration: &configuration::Configuration, marketplace: &str) -> Result<crate::models::ListWeb3MarketplaceKeysItem, Error<UpdateWeb3MarketplaceKeyError>> {
+pub async fn update_web3_marketplace_key(configuration: &configuration::Configuration, params: UpdateWeb3MarketplaceKeyParams) -> Result<crate::models::ListWeb3MarketplaceKeysItem, Error<UpdateWeb3MarketplaceKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let marketplace = params.marketplace;
+    let update_web3_marketplace_key_request = params.update_web3_marketplace_key_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5213,6 +6646,7 @@ pub async fn update_web3_marketplace_key(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_web3_marketplace_key_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5229,8 +6663,13 @@ pub async fn update_web3_marketplace_key(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_web3_store_wallet(configuration: &configuration::Configuration, wallet_id: &str) -> Result<crate::models::UpdateWeb3StoreWalletResponse, Error<UpdateWeb3StoreWalletError>> {
+pub async fn update_web3_store_wallet(configuration: &configuration::Configuration, params: UpdateWeb3StoreWalletParams) -> Result<crate::models::UpdateWeb3StoreWalletResponse, Error<UpdateWeb3StoreWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+    let update_web3_store_wallet_request = params.update_web3_store_wallet_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5243,6 +6682,7 @@ pub async fn update_web3_store_wallet(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_web3_store_wallet_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5259,8 +6699,12 @@ pub async fn update_web3_store_wallet(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_web3_store_wallet_default(configuration: &configuration::Configuration, wallet_id: &str) -> Result<crate::models::ListWeb3StoreWalletsResponse, Error<UpdateWeb3StoreWalletDefaultError>> {
+pub async fn update_web3_store_wallet_default(configuration: &configuration::Configuration, params: UpdateWeb3StoreWalletDefaultParams) -> Result<crate::models::ListWeb3StoreWalletsResponse, Error<UpdateWeb3StoreWalletDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5289,8 +6733,49 @@ pub async fn update_web3_store_wallet_default(configuration: &configuration::Con
     }
 }
 
-pub async fn update_web3_wallet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWeb3WalletResponse, Error<UpdateWeb3WalletError>> {
+pub async fn update_web3_store_wallet_marketplace(configuration: &configuration::Configuration, params: UpdateWeb3StoreWalletMarketplaceParams) -> Result<crate::models::UpdateWeb3StoreWalletResponse, Error<UpdateWeb3StoreWalletMarketplaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let wallet_id = params.wallet_id;
+    let marketplace = params.marketplace;
+    let enabled_request = params.enabled_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}", local_var_configuration.base_path, walletId=crate::apis::urlencode(wallet_id), marketplace=crate::apis::urlencode(marketplace));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&enabled_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateWeb3StoreWalletMarketplaceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_web3_wallet(configuration: &configuration::Configuration, params: UpdateWeb3WalletParams) -> Result<crate::models::UpdateWeb3WalletResponse, Error<UpdateWeb3WalletError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,6 +24,11 @@ pub struct GetTaxScheduleCResponseCents {
     pub line4: f32,
     #[serde(rename = "line5")]
     pub line5: f32,
+    #[serde(rename = "line6")]
+    pub line6: f32,
+    /// Line 5 + line 6.
+    #[serde(rename = "line7")]
+    pub line7: f32,
     #[serde(rename = "line28")]
     pub line28: f32,
     #[serde(rename = "line31")]
@@ -32,13 +37,15 @@ pub struct GetTaxScheduleCResponseCents {
 
 impl GetTaxScheduleCResponseCents {
     /// The same figures in integer cents.
-    pub fn new(line1: f32, line2: f32, line3: f32, line4: f32, line5: f32, line28: f32, line31: f32) -> GetTaxScheduleCResponseCents {
+    pub fn new(line1: f32, line2: f32, line3: f32, line4: f32, line5: f32, line6: f32, line7: f32, line28: f32, line31: f32) -> GetTaxScheduleCResponseCents {
         GetTaxScheduleCResponseCents {
             line1,
             line2,
             line3,
             line4,
             line5,
+            line6,
+            line7,
             line28,
             line31,
         }

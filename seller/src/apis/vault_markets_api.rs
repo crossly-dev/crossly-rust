@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,1959 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_vault_lend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultLendParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_advance_relist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketAdvanceRelistParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_agent_draft_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketAgentDraftCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_auction_lot_bid`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketAuctionLotBidParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_auction_lot_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketAuctionLotWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_block`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketBlockParams {
+    pub create_vault_market_block_request: crate::models::CreateVaultMarketBlockRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_block_allocate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketBlockAllocateParams {
+    pub order_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_creator_cohost_invite_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketCreatorCohostInviteRespondParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_credit_repay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketCreditRepayParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_dcm_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketDcmLinkParams {
+    pub create_vault_market_dcm_link_request: crate::models::CreateVaultMarketDcmLinkRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_dcm_unlink`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketDcmUnlinkParams {
+    pub create_vault_market_dcm_unlink_request: Option<crate::models::CreateVaultMarketDcmUnlinkRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_dealer_pool_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketDealerPoolCloseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityParams {
+    pub create_vault_market_entity_request: crate::models::CreateVaultMarketEntityRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_ecp`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityEcpParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_halt`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityHaltParams {
+    pub id: String,
+    pub create_vault_market_entity_halt_request: crate::models::CreateVaultMarketEntityHaltRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_halt_clear`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityHaltClearParams {
+    pub id: String,
+    pub halt_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_invitation`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityInvitationParams {
+    pub id: String,
+    pub create_world_space_request_by_user_id_request: crate::models::CreateWorldSpaceRequestByUserIdRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_kyb`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityKybParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_member`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntityMemberParams {
+    pub id: String,
+    pub create_vault_market_entity_member_request: crate::models::CreateVaultMarketEntityMemberRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_subaccount`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntitySubaccountParams {
+    pub id: String,
+    pub create_vault_market_entity_subaccount_request: crate::models::CreateVaultMarketEntitySubaccountRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_entity_subaccount_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketEntitySubaccountCloseParams {
+    pub id: String,
+    pub sub_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_gift_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGiftAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_gift_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGiftCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_gift_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGiftDeclineParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultParams {
+    pub create_vault_market_grade_to_vault_request: Option<crate::models::CreateVaultMarketGradeToVaultRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault_book`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultBookParams {
+    pub id: String,
+    pub create_vault_market_grade_to_vault_book_request: Option<crate::models::CreateVaultMarketGradeToVaultBookRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault_keep`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultKeepParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault_list`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultListParams {
+    pub id: String,
+    pub create_vault_market_grade_to_vault_list_request: Option<crate::models::CreateVaultMarketGradeToVaultListRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grade_to_vault_shipped`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradeToVaultShippedParams {
+    pub id: String,
+    pub create_grading_submission_shipped_request: Option<crate::models::CreateGradingSubmissionShippedRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grading_pull`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradingPullParams {
+    pub submission_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_hall_loan_credit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketHallLoanCreditParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_hall_loan_opt_out`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketHallLoanOptOutParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_index_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketIndexBuyParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_index_consultation_comment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketIndexConsultationCommentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointCloseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointInviteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_member_remove`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointMemberRemoveParams {
+    pub id: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_member_right`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointMemberRightParams {
+    pub id: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointRespondParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_term`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointTermParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_trade`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointTradeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_trade_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointTradeCancelParams {
+    pub id: String,
+    pub trade_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_unit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointUnitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_joint_unit_remove`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketJointUnitRemoveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_large_trader_report_file`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLargeTraderReportFileParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_learn_quiz`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLearnQuizParams {
+    pub concept: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_live_stream_featured_lot`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLiveStreamFeaturedLotParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_loan_recall`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLoanRecallParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_loan_unit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLoanUnitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_loan_unit_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLoanUnitReleaseParams {
+    pub id: String,
+    pub vault_item_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_loan_unit_sell`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketLoanUnitSellParams {
+    pub id: String,
+    pub vault_item_id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_midpoint_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketMidpointCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_mm_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketMmLeaveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_opening_waitlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOpeningWaitlistParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboParams {
+    pub create_vault_market_option_combo_request: crate::models::CreateVaultMarketOptionComboRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo_rfq_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboRfqAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo_rfq_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboRfqCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo_rfq_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboRfqRespondParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_combo_rfq_response_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionComboRfqResponseWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_covered_call`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionCoveredCallParams {
+    pub create_vault_market_option_covered_call_request: crate::models::CreateVaultMarketOptionCoveredCallRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_covered_call_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionCoveredCallReleaseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionOrderParams {
+    pub create_vault_market_option_order_request: crate::models::CreateVaultMarketOptionOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_practice_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionPracticeOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionQuoteParams {
+    pub create_vault_market_option_quote_request: crate::models::CreateVaultMarketOptionQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_rfq_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionRfqAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_rfq_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionRfqCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_rfq_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionRfqRespondParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_rfq_response_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionRfqResponseWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_option_roll`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketOptionRollParams {
+    pub create_vault_market_option_roll_request: crate::models::CreateVaultMarketOptionRollRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_call`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanCallParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_cancel_call`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanCancelCallParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_refi_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanRefiAuctionParams {
+    pub id: String,
+    pub create_vault_market_p2p_loan_refi_auction_request: Option<crate::models::CreateVaultMarketP2pLoanRefiAuctionRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_refi_auction_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanRefiAuctionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_refinance`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanRefinanceParams {
+    pub id: String,
+    pub create_vault_market_p2p_loan_refinance_request: Option<crate::models::CreateVaultMarketP2pLoanRefinanceRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_loan_repay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pLoanRepayParams {
+    pub id: String,
+    pub create_vault_market_p2p_loan_repay_request: Option<crate::models::CreateVaultMarketP2pLoanRepayRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pOfferParams {
+    pub create_vault_market_p2p_offer_request: crate::models::CreateVaultMarketP2pOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_offer_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pOfferCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_p2p_offer_take`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketP2pOfferTakeParams {
+    pub id: String,
+    pub create_vault_market_p2p_offer_take_request: crate::models::CreateVaultMarketP2pOfferTakeRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_paper_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPaperOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pool_stake_unstake`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPoolStakeUnstakeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_portfolio_margin_enroll`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPortfolioMarginEnrollParams {
+    pub create_vault_market_portfolio_margin_leave_request: crate::models::CreateVaultMarketPortfolioMarginLeaveRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_portfolio_margin_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPortfolioMarginLeaveParams {
+    pub create_vault_market_portfolio_margin_leave_request: crate::models::CreateVaultMarketPortfolioMarginLeaveRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_position_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPositionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_position_close`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPositionCloseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_position_collateral`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPositionCollateralParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_position_cover`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPositionCoverParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_combo_rfq_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionComboRfqAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_combo_rfq_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionComboRfqCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_combo_rfq_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionComboRfqQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_comment_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionCommentReportParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_forecaster_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionForecasterFollowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_order_amend`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionOrderAmendParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_proposal_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionProposalWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_prediction_settlement_dispute`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketPredictionSettlementDisputeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pro_link_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProLinkCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pro_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProOrderParams {
+    pub create_vault_market_pro_order_request: crate::models::CreateVaultMarketProOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pro_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pro_order_cancel_all`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProOrderCancelAllParams {
+    pub create_vault_market_pro_order_cancel_all_request: Option<crate::models::CreateVaultMarketProOrderCancelAllRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_pro_order_replace`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProOrderReplaceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_profile_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketProfileFollowParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_rfq_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketRfqAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_rfq_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketRfqCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_rfq_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketRfqRespondParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_rfq_response_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketRfqResponseWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_set_goal_basket`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSetGoalBasketParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_set_goal_basket_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSetGoalBasketCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_auto_invest`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareAutoInvestParams {
+    pub create_vault_market_share_auto_invest_request: crate::models::CreateVaultMarketShareAutoInvestRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_auto_invest_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareAutoInvestRunParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_auto_invest_update`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareAutoInvestUpdateParams {
+    pub id: String,
+    pub create_vault_market_share_auto_invest_update_request: crate::models::CreateVaultMarketShareAutoInvestUpdateRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_basket_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareBasketBuyParams {
+    pub id: String,
+    pub create_vault_market_share_basket_buy_request: crate::models::CreateVaultMarketShareBasketBuyRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_buyout_fund`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareBuyoutFundParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_buyout_vote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareBuyoutVoteParams {
+    pub id: String,
+    pub create_vault_market_share_buyout_vote_request: crate::models::CreateVaultMarketShareBuyoutVoteRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_buyout_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareBuyoutWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_gift_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareGiftAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_gift_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareGiftCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_gift_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareGiftDeclineParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_investor`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareInvestorParams {
+    pub create_vault_market_share_investor_request: crate::models::CreateVaultMarketShareInvestorRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_paper_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSharePaperOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_paper_sery_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSharePaperSeryOrderParams {
+    pub id: String,
+    pub create_vault_market_share_sery_order_request: crate::models::CreateVaultMarketShareSeryOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_paper_sery_subscribe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSharePaperSerySubscribeParams {
+    pub id: String,
+    pub create_vault_market_share_paper_sery_subscribe_request: crate::models::CreateVaultMarketSharePaperSerySubscribeRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_room_hide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareRoomHideParams {
+    pub id: String,
+    pub reason_request: crate::models::ReasonRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryParams {
+    pub create_vault_market_share_sery_request: crate::models::CreateVaultMarketShareSeryRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_buyout`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryBuyoutParams {
+    pub id: String,
+    pub create_vault_market_share_sery_buyout_request: crate::models::CreateVaultMarketShareSeryBuyoutRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_gift`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryGiftParams {
+    pub id: String,
+    pub create_vault_market_share_sery_gift_request: crate::models::CreateVaultMarketShareSeryGiftRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryOrderParams {
+    pub id: String,
+    pub create_vault_market_share_sery_order_request: crate::models::CreateVaultMarketShareSeryOrderRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_recombine`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryRecombineParams {
+    pub id: String,
+    pub create_vault_market_share_sery_recombine_request: Option<crate::models::CreateVaultMarketShareSeryRecombineRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_room`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryRoomParams {
+    pub id: String,
+    pub body_request: crate::models::BodyRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_subscribe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSerySubscribeParams {
+    pub id: String,
+    pub create_vault_market_share_sery_subscribe_request: crate::models::CreateVaultMarketShareSerySubscribeRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_unwatch`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryUnwatchParams {
+    pub id: String,
+    pub create_vault_market_share_sery_unwatch_request: Option<crate::models::CreateVaultMarketShareSeryUnwatchRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_update`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryUpdateParams {
+    pub id: String,
+    pub create_vault_market_share_sery_update_request: crate::models::CreateVaultMarketShareSeryUpdateRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_watch`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryWatchParams {
+    pub id: String,
+    pub create_vault_market_share_sery_watch_request: crate::models::CreateVaultMarketShareSeryWatchRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_sery_withdraw_proposal`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSeryWithdrawProposalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_subscription_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareSubscriptionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_viewing_book`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareViewingBookParams {
+    pub id: String,
+    pub create_vault_market_share_viewing_book_request: Option<crate::models::CreateVaultMarketShareViewingBookRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_share_viewing_booking_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketShareViewingBookingCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_supply_batch_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSupplyBatchLabelParams {
+    pub id: String,
+    pub create_vault_market_supply_batch_label_request: Option<crate::models::CreateVaultMarketSupplyBatchLabelRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_supply_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSupplyInviteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_supply_send`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSupplySendParams {
+    pub create_vault_market_supply_send_request: crate::models::CreateVaultMarketSupplySendRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_supply_send_in`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketSupplySendInParams {
+    pub create_vault_market_supply_send_in_request: crate::models::CreateVaultMarketSupplySendInRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_tod_claim_object`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketTodClaimObjectParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_tod_my_claim_document`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketTodMyClaimDocumentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_tod_my_claim_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketTodMyClaimSubmitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_tod_my_claim_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketTodMyClaimWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_unit_evidence_scan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketUnitEvidenceScanParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_unit_sell_now`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketUnitSellNowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_valuation_statement`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketValuationStatementParams {
+    pub create_vault_market_valuation_statement_request: crate::models::CreateVaultMarketValuationStatementRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_market_widget_token`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketWidgetTokenParams {
+    pub create_vault_market_widget_token_request: Option<crate::models::CreateVaultMarketWidgetTokenRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_receipt_token_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultReceiptTokenConfirmParams {
+    pub id: String,
+    pub create_vault_receipt_token_confirm_request: Option<crate::models::CreateVaultReceiptTokenConfirmRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_receipt_token_export`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultReceiptTokenExportParams {
+    pub create_vault_receipt_token_export_request: crate::models::CreateVaultReceiptTokenExportRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_receipt_token_redeem`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultReceiptTokenRedeemParams {
+    pub id: String,
+    pub create_vault_receipt_token_redeem_request: crate::models::CreateVaultReceiptTokenRedeemRequest
+}
+
+/// struct for passing parameters to the method [`create_vault_receipt_token_redeem_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultReceiptTokenRedeemConfirmParams {
+    pub id: String,
+    pub create_vault_receipt_token_confirm_request: Option<crate::models::CreateVaultReceiptTokenConfirmRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_receipt_token_wallet_allow`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultReceiptTokenWalletAllowParams {
+    pub create_vault_receipt_token_redeem_request: crate::models::CreateVaultReceiptTokenRedeemRequest
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_agent_watch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketAgentWatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_alert`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketAlertParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_bullion_family_peg`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketBullionFamilyPegParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_bullion_peg`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketBullionPegParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_entity_member`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketEntityMemberParams {
+    pub id: String,
+    pub member_id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_follow_copy_watch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketFollowCopyWatchParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_index`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketIndexParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_locate`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketLocateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_opening_waitlist`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketOpeningWaitlistParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_prediction_alert`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketPredictionAlertParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_prediction_card`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketPredictionCardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_prediction_comment`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketPredictionCommentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_prediction_forecaster_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketPredictionForecasterFollowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_price_widget`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketPriceWidgetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_profile_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketProfileFollowParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_recurring`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketRecurringParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_set_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketSetGoalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_share_card`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketShareCardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_unit_evidence`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketUnitEvidenceParams {
+    pub id: String,
+    pub evidence_id: String
+}
+
+/// struct for passing parameters to the method [`delete_vault_market_widget_token_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVaultMarketWidgetTokenByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_adl_position`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketAdlPositionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_agent_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketAgentDraftParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_auction_lot`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketAuctionLotParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_block`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketBlockParams {
+    pub order_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_bullion_key`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketBullionKeyParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_call`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketCallParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_confirmation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketConfirmationParams {
+    pub trade_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_confirmation_pdf`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketConfirmationPdfParams {
+    pub trade_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_credit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketCreditParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_dcm_contract`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketDcmContractParams {
+    pub symbol: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_dcm_contract_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketDcmContractBookParams {
+    pub symbol: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_dcm_options_input`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketDcmOptionsInputParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_dealer_pool`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketDealerPoolParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_entity_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketEntityByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_estimate`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketEstimateParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_gem_rate`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketGemRateParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_grade_to_vault`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketGradeToVaultParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_health_what_if`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketHealthWhatIfParams {
+    pub book_key: String,
+    pub move_bps: i32
+}
+
+/// struct for passing parameters to the method [`get_vault_market_holding_inventory_item`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketHoldingInventoryItemParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_holding_withdraw_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketHoldingWithdrawQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index_consultation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexConsultationParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index_feed`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexFeedParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index_feed_funding`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexFeedFundingParams {
+    pub slug: String,
+    pub premium_bps: f32,
+    pub interest_bps: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index_feed_settlement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexFeedSettlementParams {
+    pub slug: String,
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_vault_market_index_level`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketIndexLevelParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_item_location`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketItemLocationParams {
+    pub inventory_item_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_joint_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketJointByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_key_stat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketKeyStatParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_learn_by_concept`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketLearnByConceptParams {
+    pub concept: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_liquidity`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketLiquidityParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_loan_unit_sale_floor`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketLoanUnitSaleFloorParams {
+    pub id: String,
+    pub vault_item_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_mark`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketMarkParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_market_model`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketMarketModelParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_nav_file`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketNavFileParams {
+    pub format: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_opening`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOpeningParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_analytic`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionAnalyticParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionChainParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_combo_rfq`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionComboRfqParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_contract`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionContractParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_contract_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionContractBookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_contract_settlement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionContractSettlementParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_iv`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionIvParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_option_rfq`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOptionRfqParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_oracle_by_slug`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketOracleBySlugParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_p2p_loan`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketP2pLoanParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_pop_report`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPopReportParams {
+    /// variantId:condition:gradeKey, grade \"-\" when ungraded.
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_position`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPositionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_position_exit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPositionExitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_position_risk`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPositionRiskParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_combo`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionComboParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_combo_rfq`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionComboRfqParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_forecaster_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionForecasterByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_market`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionMarketParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_market_forecast`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionMarketForecastParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_market_history`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionMarketHistoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_market_stream`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionMarketStreamParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_market_trade`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionMarketTradeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_prediction_stream`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPredictionStreamParams {
+    pub markets: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_price_widget`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketPriceWidgetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_pro_order`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketProOrderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_pro_stream`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketProStreamParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_profile_by_handle`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketProfileByHandleParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_proof_of_reserve_by_day`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketProofOfReserveByDayParams {
+    pub day: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_rfq`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketRfqParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_risk_stat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketRiskStatParams {
+    pub book_key: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_set_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketSetGoalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_set_goal_basket_plan`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketSetGoalBasketPlanParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_basket`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareBasketParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_card`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareCardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_paper_sery_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketSharePaperSeryBookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_sery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareSeryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_sery_book`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareSeryBookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_sery_history`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareSeryHistoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_sery_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareSeryPerkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_share_sery_room`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketShareSeryRoomParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_statement_by_month`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketStatementByMonthParams {
+    pub month: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_statement_file`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketStatementFileParams {
+    pub month: String,
+    pub format: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_supply_batch`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketSupplyBatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_supply_shipment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketSupplyShipmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_tca_by_order_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketTcaByOrderIdParams {
+    pub order_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_unit_ar`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketUnitArParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_unit_evidence`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketUnitEvidenceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_unit_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketUnitQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_unit_story`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketUnitStoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_valuation_statement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketValuationStatementParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_valuation_statement_pdf`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketValuationStatementPdfParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_valuation_statement_verify`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketValuationStatementVerifyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_vault_suggestion_item`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketVaultSuggestionItemParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_widget_index`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketWidgetIndexParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_world_place_vault_gate`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketWorldPlaceVaultGateParams {
+    pub place: String
+}
+
+/// struct for passing parameters to the method [`get_vault_receipt`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultReceiptParams {
+    pub receipt_no: String
+}
+
+/// struct for passing parameters to the method [`get_vault_receipt_token`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultReceiptTokenParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_receipt_token_by_mint`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultReceiptTokenByMintParams {
+    pub mint: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_dealer_pool_fills`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketDealerPoolFillsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_entity_audit`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketEntityAuditParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_entity_conversions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketEntityConversionsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_follow_profile_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketFollowProfileActivityParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_grade_to_vault`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketGradeToVaultParams {
+    pub live: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_index_constituents`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketIndexConstituentsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_index_events_by_slug`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketIndexEventsBySlugParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_index_level_series`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketIndexLevelSeriesParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_index_members`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketIndexMembersParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_joint_trades`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketJointTradesParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_option_contract_daily`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketOptionContractDailyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_oracle_history`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketOracleHistoryParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_partner_finder`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketPartnerFinderParams {
+    pub postal_code: Option<String>,
+    pub service: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_position_units`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketPositionUnitsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_proof_of_reserve_leaves`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketProofOfReserveLeavesParams {
+    pub day: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_recurring_runs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketRecurringRunsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_set_goal_baskets`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketSetGoalBasketsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_share_auto_invest_runs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketShareAutoInvestRunsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_share_sery_appraisals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketShareSeryAppraisalsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_share_sery_tape`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketShareSeryTapeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_share_sery_updates`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketShareSeryUpdatesParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_vault_market_supply_declared_values`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketSupplyDeclaredValuesParams {
+    pub inventory_item_ids: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_supply_deposits`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketSupplyDepositsParams {
+    pub inventory_item_ids: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_supply_eligibility`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketSupplyEligibilityParams {
+    pub inventory_item_ids: Option<String>,
+    pub listing_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_vault_market_auto_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketAutoBuyParams {
+    pub update_vault_market_auto_buy_request: crate::models::UpdateVaultMarketAutoBuyRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_block_allocation`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketBlockAllocationParams {
+    pub order_id: String,
+    pub update_vault_market_block_allocation_request: crate::models::UpdateVaultMarketBlockAllocationRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_dealer_pool`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketDealerPoolParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_entity_member`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketEntityMemberParams {
+    pub id: String,
+    pub member_id: String,
+    pub update_vault_market_entity_member_request: Option<crate::models::UpdateVaultMarketEntityMemberRequest>
+}
+
+/// struct for passing parameters to the method [`update_vault_market_entity_subaccount_limit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketEntitySubaccountLimitParams {
+    pub id: String,
+    pub sub_id: String,
+    pub update_vault_market_entity_subaccount_limit_request: crate::models::UpdateVaultMarketEntitySubaccountLimitRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_entity_usd_election`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketEntityUsdElectionParams {
+    pub id: String,
+    pub update_vault_market_entity_usd_election_request: crate::models::UpdateVaultMarketEntityUsdElectionRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_follow_copy_watch`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketFollowCopyWatchParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_index`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketIndexParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_item_sell_from`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketItemSellFromParams {
+    pub inventory_item_id: String,
+    pub update_vault_market_item_sell_from_request: crate::models::UpdateVaultMarketItemSellFromRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_partner_me`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketPartnerMeParams {
+    pub update_vault_market_partner_me_request: Option<crate::models::UpdateVaultMarketPartnerMeRequest>
+}
+
+/// struct for passing parameters to the method [`update_vault_market_position_exit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketPositionExitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_prediction_comment`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketPredictionCommentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_price_widget`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketPriceWidgetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_recurring`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketRecurringParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_set_goal`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketSetGoalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketSettingParams {
+    pub update_vault_market_setting_request: Option<crate::models::UpdateVaultMarketSettingRequest>
+}
+
+/// struct for passing parameters to the method [`update_vault_market_share_card`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketShareCardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_supply_deposit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketSupplyDepositParams {
+    pub id: String,
+    pub update_vault_market_supply_deposit_request: crate::models::UpdateVaultMarketSupplyDepositRequest
+}
+
+/// struct for passing parameters to the method [`update_vault_market_world_room_vault_gate`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketWorldRoomVaultGateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_vault_market_world_space_vault_gate`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVaultMarketWorldSpaceVaultGateParams {
+    pub slug: String
+}
 
 
 /// struct for typed errors of method [`create_vault_lend`]
@@ -6775,6 +8728,19 @@ pub enum ListVaultMarketHallLendersError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_vault_market_holding_sell_sources`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListVaultMarketHoldingSellSourcesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_vault_market_holdings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -8778,8 +10744,12 @@ pub enum UpdateVaultMarketWorldSpaceVaultGateError {
 }
 
 
-pub async fn create_vault_lend(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultLendResponse, Error<CreateVaultLendError>> {
+pub async fn create_vault_lend(configuration: &configuration::Configuration, params: CreateVaultLendParams) -> Result<crate::models::CreateVaultLendResponse, Error<CreateVaultLendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8808,8 +10778,11 @@ pub async fn create_vault_lend(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn create_vault_market_account(configuration: &configuration::Configuration, ) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketAccountError>> {
+pub async fn create_vault_market_account(configuration: &configuration::Configuration) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8838,8 +10811,11 @@ pub async fn create_vault_market_account(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_vault_market_admin_mark(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAdminMarkResponse, Error<CreateVaultMarketAdminMarkError>> {
+pub async fn create_vault_market_admin_mark(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAdminMarkResponse, Error<CreateVaultMarketAdminMarkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8868,8 +10844,11 @@ pub async fn create_vault_market_admin_mark(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_advance(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketAdvanceError>> {
+pub async fn create_vault_market_advance(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketAdvanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8898,8 +10877,12 @@ pub async fn create_vault_market_advance(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_vault_market_advance_relist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketAdvanceRelistResponse, Error<CreateVaultMarketAdvanceRelistError>> {
+pub async fn create_vault_market_advance_relist(configuration: &configuration::Configuration, params: CreateVaultMarketAdvanceRelistParams) -> Result<crate::models::CreateVaultMarketAdvanceRelistResponse, Error<CreateVaultMarketAdvanceRelistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8928,8 +10911,12 @@ pub async fn create_vault_market_advance_relist(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_agent_draft_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketAgentDraftCancelResponse, Error<CreateVaultMarketAgentDraftCancelError>> {
+pub async fn create_vault_market_agent_draft_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketAgentDraftCancelParams) -> Result<crate::models::CreateVaultMarketAgentDraftCancelResponse, Error<CreateVaultMarketAgentDraftCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8958,8 +10945,11 @@ pub async fn create_vault_market_agent_draft_cancel(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_agent_watch(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAgentWatchResponse, Error<CreateVaultMarketAgentWatchError>> {
+pub async fn create_vault_market_agent_watch(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAgentWatchResponse, Error<CreateVaultMarketAgentWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8988,8 +10978,11 @@ pub async fn create_vault_market_agent_watch(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_alert(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAlertsItem, Error<CreateVaultMarketAlertError>> {
+pub async fn create_vault_market_alert(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAlertsItem, Error<CreateVaultMarketAlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9018,8 +11011,11 @@ pub async fn create_vault_market_alert(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_alert_pref_test(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAlertPrefTestResponse, Error<CreateVaultMarketAlertPrefTestError>> {
+pub async fn create_vault_market_alert_pref_test(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAlertPrefTestResponse, Error<CreateVaultMarketAlertPrefTestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9048,8 +11044,11 @@ pub async fn create_vault_market_alert_pref_test(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_auction_lot(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAuctionLotResponse, Error<CreateVaultMarketAuctionLotError>> {
+pub async fn create_vault_market_auction_lot(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAuctionLotResponse, Error<CreateVaultMarketAuctionLotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9078,8 +11077,12 @@ pub async fn create_vault_market_auction_lot(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_auction_lot_bid(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketAuctionLotBidResponse, Error<CreateVaultMarketAuctionLotBidError>> {
+pub async fn create_vault_market_auction_lot_bid(configuration: &configuration::Configuration, params: CreateVaultMarketAuctionLotBidParams) -> Result<crate::models::CreateVaultMarketAuctionLotBidResponse, Error<CreateVaultMarketAuctionLotBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9108,8 +11111,12 @@ pub async fn create_vault_market_auction_lot_bid(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_auction_lot_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateVaultMarketAuctionLotWithdrawError>> {
+pub async fn create_vault_market_auction_lot_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketAuctionLotWithdrawParams) -> Result<crate::models::OkResponse, Error<CreateVaultMarketAuctionLotWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9138,8 +11145,11 @@ pub async fn create_vault_market_auction_lot_withdraw(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_auto_buy_pause(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAutoBuyPauseResponse, Error<CreateVaultMarketAutoBuyPauseError>> {
+pub async fn create_vault_market_auto_buy_pause(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAutoBuyPauseResponse, Error<CreateVaultMarketAutoBuyPauseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9168,8 +11178,11 @@ pub async fn create_vault_market_auto_buy_pause(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_auto_buy_resume(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketAutoBuyResumeResponse, Error<CreateVaultMarketAutoBuyResumeError>> {
+pub async fn create_vault_market_auto_buy_resume(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketAutoBuyResumeResponse, Error<CreateVaultMarketAutoBuyResumeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9198,8 +11211,12 @@ pub async fn create_vault_market_auto_buy_resume(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_block(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBlocksItem, Error<CreateVaultMarketBlockError>> {
+pub async fn create_vault_market_block(configuration: &configuration::Configuration, params: CreateVaultMarketBlockParams) -> Result<crate::models::ListVaultMarketBlocksItem, Error<CreateVaultMarketBlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_block_request = params.create_vault_market_block_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9212,6 +11229,7 @@ pub async fn create_vault_market_block(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_block_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9228,8 +11246,12 @@ pub async fn create_vault_market_block(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_block_allocate(configuration: &configuration::Configuration, order_id: &str) -> Result<crate::models::CreateVaultMarketBlockAllocateResponse, Error<CreateVaultMarketBlockAllocateError>> {
+pub async fn create_vault_market_block_allocate(configuration: &configuration::Configuration, params: CreateVaultMarketBlockAllocateParams) -> Result<crate::models::CreateVaultMarketBlockAllocateResponse, Error<CreateVaultMarketBlockAllocateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_id = params.order_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9258,8 +11280,11 @@ pub async fn create_vault_market_block_allocate(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_bullion_family_peg(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBullionFamilyPegsItem, Error<CreateVaultMarketBullionFamilyPegError>> {
+pub async fn create_vault_market_bullion_family_peg(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBullionFamilyPegsItem, Error<CreateVaultMarketBullionFamilyPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9288,8 +11313,11 @@ pub async fn create_vault_market_bullion_family_peg(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_bullion_peg(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBullionPegsItem, Error<CreateVaultMarketBullionPegError>> {
+pub async fn create_vault_market_bullion_peg(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBullionPegsItem, Error<CreateVaultMarketBullionPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9318,8 +11346,11 @@ pub async fn create_vault_market_bullion_peg(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_collection_worth_watch(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketCollectionWorthWatchResponse, Error<CreateVaultMarketCollectionWorthWatchError>> {
+pub async fn create_vault_market_collection_worth_watch(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketCollectionWorthWatchResponse, Error<CreateVaultMarketCollectionWorthWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9348,8 +11379,11 @@ pub async fn create_vault_market_collection_worth_watch(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_creator_attribution(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketCreatorAttributionResponse, Error<CreateVaultMarketCreatorAttributionError>> {
+pub async fn create_vault_market_creator_attribution(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketCreatorAttributionResponse, Error<CreateVaultMarketCreatorAttributionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9378,8 +11412,12 @@ pub async fn create_vault_market_creator_attribution(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_creator_cohost_invite_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketCreatorCohostInviteRespondResponse, Error<CreateVaultMarketCreatorCohostInviteRespondError>> {
+pub async fn create_vault_market_creator_cohost_invite_respond(configuration: &configuration::Configuration, params: CreateVaultMarketCreatorCohostInviteRespondParams) -> Result<crate::models::CreateVaultMarketCreatorCohostInviteRespondResponse, Error<CreateVaultMarketCreatorCohostInviteRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9408,8 +11446,12 @@ pub async fn create_vault_market_creator_cohost_invite_respond(configuration: &c
     }
 }
 
-pub async fn create_vault_market_credit_repay(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketCreditRepayResponse, Error<CreateVaultMarketCreditRepayError>> {
+pub async fn create_vault_market_credit_repay(configuration: &configuration::Configuration, params: CreateVaultMarketCreditRepayParams) -> Result<crate::models::CreateVaultMarketCreditRepayResponse, Error<CreateVaultMarketCreditRepayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9438,8 +11480,12 @@ pub async fn create_vault_market_credit_repay(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_dcm_link(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDcmLinkResponse, Error<CreateVaultMarketDcmLinkError>> {
+pub async fn create_vault_market_dcm_link(configuration: &configuration::Configuration, params: CreateVaultMarketDcmLinkParams) -> Result<crate::models::CreateVaultMarketDcmLinkResponse, Error<CreateVaultMarketDcmLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_dcm_link_request = params.create_vault_market_dcm_link_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9452,6 +11498,7 @@ pub async fn create_vault_market_dcm_link(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_dcm_link_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9468,8 +11515,12 @@ pub async fn create_vault_market_dcm_link(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_dcm_unlink(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDcmUnlinkResponse, Error<CreateVaultMarketDcmUnlinkError>> {
+pub async fn create_vault_market_dcm_unlink(configuration: &configuration::Configuration, params: CreateVaultMarketDcmUnlinkParams) -> Result<crate::models::CreateVaultMarketDcmUnlinkResponse, Error<CreateVaultMarketDcmUnlinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_dcm_unlink_request = params.create_vault_market_dcm_unlink_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9482,6 +11533,7 @@ pub async fn create_vault_market_dcm_unlink(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_dcm_unlink_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9498,8 +11550,11 @@ pub async fn create_vault_market_dcm_unlink(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_dealer_apply(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDealerApplyResponse, Error<CreateVaultMarketDealerApplyError>> {
+pub async fn create_vault_market_dealer_apply(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketDealerApplyResponse, Error<CreateVaultMarketDealerApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9528,8 +11583,11 @@ pub async fn create_vault_market_dealer_apply(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_dealer_bid(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketDealerBidError>> {
+pub async fn create_vault_market_dealer_bid(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketDealerBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9558,8 +11616,11 @@ pub async fn create_vault_market_dealer_bid(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_dealer_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<CreateVaultMarketDealerPoolError>> {
+pub async fn create_vault_market_dealer_pool(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<CreateVaultMarketDealerPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9588,8 +11649,12 @@ pub async fn create_vault_market_dealer_pool(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_dealer_pool_close(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<CreateVaultMarketDealerPoolCloseError>> {
+pub async fn create_vault_market_dealer_pool_close(configuration: &configuration::Configuration, params: CreateVaultMarketDealerPoolCloseParams) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<CreateVaultMarketDealerPoolCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9618,8 +11683,11 @@ pub async fn create_vault_market_dealer_pool_close(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_dealer_pool_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDealerPoolPreviewResponse, Error<CreateVaultMarketDealerPoolPreviewError>> {
+pub async fn create_vault_market_dealer_pool_preview(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketDealerPoolPreviewResponse, Error<CreateVaultMarketDealerPoolPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9648,8 +11716,11 @@ pub async fn create_vault_market_dealer_pool_preview(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_deposit(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDepositResponse, Error<CreateVaultMarketDepositError>> {
+pub async fn create_vault_market_deposit(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketDepositResponse, Error<CreateVaultMarketDepositError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9678,8 +11749,11 @@ pub async fn create_vault_market_deposit(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_vault_market_donation(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketDonationResponse, Error<CreateVaultMarketDonationError>> {
+pub async fn create_vault_market_donation(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketDonationResponse, Error<CreateVaultMarketDonationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9708,8 +11782,12 @@ pub async fn create_vault_market_donation(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_entity(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketEntityResponse, Error<CreateVaultMarketEntityError>> {
+pub async fn create_vault_market_entity(configuration: &configuration::Configuration, params: CreateVaultMarketEntityParams) -> Result<crate::models::CreateVaultMarketEntityResponse, Error<CreateVaultMarketEntityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_entity_request = params.create_vault_market_entity_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9722,6 +11800,7 @@ pub async fn create_vault_market_entity(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_entity_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9738,8 +11817,12 @@ pub async fn create_vault_market_entity(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_vault_market_entity_ecp(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityEcpError>> {
+pub async fn create_vault_market_entity_ecp(configuration: &configuration::Configuration, params: CreateVaultMarketEntityEcpParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityEcpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9768,8 +11851,13 @@ pub async fn create_vault_market_entity_ecp(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_entity_halt(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketEntityHaltResponse, Error<CreateVaultMarketEntityHaltError>> {
+pub async fn create_vault_market_entity_halt(configuration: &configuration::Configuration, params: CreateVaultMarketEntityHaltParams) -> Result<crate::models::CreateVaultMarketEntityHaltResponse, Error<CreateVaultMarketEntityHaltError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_entity_halt_request = params.create_vault_market_entity_halt_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9782,6 +11870,7 @@ pub async fn create_vault_market_entity_halt(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_entity_halt_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9798,8 +11887,13 @@ pub async fn create_vault_market_entity_halt(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_entity_halt_clear(configuration: &configuration::Configuration, id: &str, halt_id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityHaltClearError>> {
+pub async fn create_vault_market_entity_halt_clear(configuration: &configuration::Configuration, params: CreateVaultMarketEntityHaltClearParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityHaltClearError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let halt_id = params.halt_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9828,8 +11922,13 @@ pub async fn create_vault_market_entity_halt_clear(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_entity_invitation(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityResponse, Error<CreateVaultMarketEntityInvitationError>> {
+pub async fn create_vault_market_entity_invitation(configuration: &configuration::Configuration, params: CreateVaultMarketEntityInvitationParams) -> Result<crate::models::GetVaultMarketEntityResponse, Error<CreateVaultMarketEntityInvitationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_space_request_by_user_id_request = params.create_world_space_request_by_user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9842,6 +11941,7 @@ pub async fn create_vault_market_entity_invitation(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_request_by_user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9858,8 +11958,12 @@ pub async fn create_vault_market_entity_invitation(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_entity_kyb(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketEntityKybResponse, Error<CreateVaultMarketEntityKybError>> {
+pub async fn create_vault_market_entity_kyb(configuration: &configuration::Configuration, params: CreateVaultMarketEntityKybParams) -> Result<crate::models::CreateVaultMarketEntityKybResponse, Error<CreateVaultMarketEntityKybError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9888,8 +11992,13 @@ pub async fn create_vault_market_entity_kyb(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_entity_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityMemberError>> {
+pub async fn create_vault_market_entity_member(configuration: &configuration::Configuration, params: CreateVaultMarketEntityMemberParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntityMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_entity_member_request = params.create_vault_market_entity_member_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9902,6 +12011,7 @@ pub async fn create_vault_market_entity_member(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_entity_member_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9918,8 +12028,13 @@ pub async fn create_vault_market_entity_member(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_entity_subaccount(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntitySubaccountError>> {
+pub async fn create_vault_market_entity_subaccount(configuration: &configuration::Configuration, params: CreateVaultMarketEntitySubaccountParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntitySubaccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_entity_subaccount_request = params.create_vault_market_entity_subaccount_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9932,6 +12047,7 @@ pub async fn create_vault_market_entity_subaccount(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_entity_subaccount_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -9948,8 +12064,13 @@ pub async fn create_vault_market_entity_subaccount(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_entity_subaccount_close(configuration: &configuration::Configuration, id: &str, sub_id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntitySubaccountCloseError>> {
+pub async fn create_vault_market_entity_subaccount_close(configuration: &configuration::Configuration, params: CreateVaultMarketEntitySubaccountCloseParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<CreateVaultMarketEntitySubaccountCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let sub_id = params.sub_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9978,8 +12099,11 @@ pub async fn create_vault_market_entity_subaccount_close(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_follow_copy_watch_alert_read(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketFollowCopyWatchAlertReadResponse, Error<CreateVaultMarketFollowCopyWatchAlertReadError>> {
+pub async fn create_vault_market_follow_copy_watch_alert_read(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketFollowCopyWatchAlertReadResponse, Error<CreateVaultMarketFollowCopyWatchAlertReadError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10008,8 +12132,11 @@ pub async fn create_vault_market_follow_copy_watch_alert_read(configuration: &co
     }
 }
 
-pub async fn create_vault_market_gift(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketGiftResponse, Error<CreateVaultMarketGiftError>> {
+pub async fn create_vault_market_gift(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketGiftResponse, Error<CreateVaultMarketGiftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10038,8 +12165,12 @@ pub async fn create_vault_market_gift(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_vault_market_gift_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftAcceptError>> {
+pub async fn create_vault_market_gift_accept(configuration: &configuration::Configuration, params: CreateVaultMarketGiftAcceptParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10068,8 +12199,12 @@ pub async fn create_vault_market_gift_accept(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_gift_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftCancelError>> {
+pub async fn create_vault_market_gift_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketGiftCancelParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10098,8 +12233,12 @@ pub async fn create_vault_market_gift_cancel(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_gift_decline(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftDeclineError>> {
+pub async fn create_vault_market_gift_decline(configuration: &configuration::Configuration, params: CreateVaultMarketGiftDeclineParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGiftDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10128,8 +12267,12 @@ pub async fn create_vault_market_gift_decline(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_grade_to_vault(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultError>> {
+pub async fn create_vault_market_grade_to_vault(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_grade_to_vault_request = params.create_vault_market_grade_to_vault_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10142,6 +12285,7 @@ pub async fn create_vault_market_grade_to_vault(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grade_to_vault_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -10158,8 +12302,13 @@ pub async fn create_vault_market_grade_to_vault(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_grade_to_vault_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultBookError>> {
+pub async fn create_vault_market_grade_to_vault_book(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultBookParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_grade_to_vault_book_request = params.create_vault_market_grade_to_vault_book_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10172,6 +12321,7 @@ pub async fn create_vault_market_grade_to_vault_book(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grade_to_vault_book_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -10188,8 +12338,12 @@ pub async fn create_vault_market_grade_to_vault_book(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_grade_to_vault_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultCancelError>> {
+pub async fn create_vault_market_grade_to_vault_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultCancelParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10218,8 +12372,12 @@ pub async fn create_vault_market_grade_to_vault_cancel(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_grade_to_vault_keep(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultKeepError>> {
+pub async fn create_vault_market_grade_to_vault_keep(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultKeepParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultKeepError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10248,8 +12406,13 @@ pub async fn create_vault_market_grade_to_vault_keep(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_grade_to_vault_list(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultListError>> {
+pub async fn create_vault_market_grade_to_vault_list(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultListParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultListError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_grade_to_vault_list_request = params.create_vault_market_grade_to_vault_list_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10262,6 +12425,7 @@ pub async fn create_vault_market_grade_to_vault_list(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grade_to_vault_list_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -10278,8 +12442,13 @@ pub async fn create_vault_market_grade_to_vault_list(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_grade_to_vault_shipped(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultShippedError>> {
+pub async fn create_vault_market_grade_to_vault_shipped(configuration: &configuration::Configuration, params: CreateVaultMarketGradeToVaultShippedParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<CreateVaultMarketGradeToVaultShippedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_grading_submission_shipped_request = params.create_grading_submission_shipped_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10292,6 +12461,7 @@ pub async fn create_vault_market_grade_to_vault_shipped(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_grading_submission_shipped_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -10308,8 +12478,11 @@ pub async fn create_vault_market_grade_to_vault_shipped(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_grading(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketGradingResponse, Error<CreateVaultMarketGradingError>> {
+pub async fn create_vault_market_grading(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketGradingResponse, Error<CreateVaultMarketGradingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10338,8 +12511,12 @@ pub async fn create_vault_market_grading(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_vault_market_grading_pull(configuration: &configuration::Configuration, submission_id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingPullError>> {
+pub async fn create_vault_market_grading_pull(configuration: &configuration::Configuration, params: CreateVaultMarketGradingPullParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingPullError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let submission_id = params.submission_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10368,8 +12545,11 @@ pub async fn create_vault_market_grading_pull(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_hall_loan(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketHallLoanResponse, Error<CreateVaultMarketHallLoanError>> {
+pub async fn create_vault_market_hall_loan(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketHallLoanResponse, Error<CreateVaultMarketHallLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10398,8 +12578,12 @@ pub async fn create_vault_market_hall_loan(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_hall_loan_credit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketHallLoanCreditResponse, Error<CreateVaultMarketHallLoanCreditError>> {
+pub async fn create_vault_market_hall_loan_credit(configuration: &configuration::Configuration, params: CreateVaultMarketHallLoanCreditParams) -> Result<crate::models::CreateVaultMarketHallLoanCreditResponse, Error<CreateVaultMarketHallLoanCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10428,8 +12612,12 @@ pub async fn create_vault_market_hall_loan_credit(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_hall_loan_opt_out(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketHallLoanOptOutResponse, Error<CreateVaultMarketHallLoanOptOutError>> {
+pub async fn create_vault_market_hall_loan_opt_out(configuration: &configuration::Configuration, params: CreateVaultMarketHallLoanOptOutParams) -> Result<crate::models::CreateVaultMarketHallLoanOptOutResponse, Error<CreateVaultMarketHallLoanOptOutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10458,8 +12646,11 @@ pub async fn create_vault_market_hall_loan_opt_out(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_identity_start(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketIdentityStartResponse, Error<CreateVaultMarketIdentityStartError>> {
+pub async fn create_vault_market_identity_start(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketIdentityStartResponse, Error<CreateVaultMarketIdentityStartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10488,8 +12679,11 @@ pub async fn create_vault_market_identity_start(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_index(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketIndexResponse, Error<CreateVaultMarketIndexError>> {
+pub async fn create_vault_market_index(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketIndexResponse, Error<CreateVaultMarketIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10518,8 +12712,12 @@ pub async fn create_vault_market_index(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_index_buy(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateVaultMarketIndexBuyResponse, Error<CreateVaultMarketIndexBuyError>> {
+pub async fn create_vault_market_index_buy(configuration: &configuration::Configuration, params: CreateVaultMarketIndexBuyParams) -> Result<crate::models::CreateVaultMarketIndexBuyResponse, Error<CreateVaultMarketIndexBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10548,8 +12746,11 @@ pub async fn create_vault_market_index_buy(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_index_complaint(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketIndexComplaintResponse, Error<CreateVaultMarketIndexComplaintError>> {
+pub async fn create_vault_market_index_complaint(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketIndexComplaintResponse, Error<CreateVaultMarketIndexComplaintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10578,8 +12779,12 @@ pub async fn create_vault_market_index_complaint(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_index_consultation_comment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateVaultMarketIndexConsultationCommentError>> {
+pub async fn create_vault_market_index_consultation_comment(configuration: &configuration::Configuration, params: CreateVaultMarketIndexConsultationCommentParams) -> Result<crate::models::OkResponse, Error<CreateVaultMarketIndexConsultationCommentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10608,8 +12813,11 @@ pub async fn create_vault_market_index_consultation_comment(configuration: &conf
     }
 }
 
-pub async fn create_vault_market_instant_exit(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketInstantExitResponse, Error<CreateVaultMarketInstantExitError>> {
+pub async fn create_vault_market_instant_exit(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketInstantExitResponse, Error<CreateVaultMarketInstantExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10638,8 +12846,11 @@ pub async fn create_vault_market_instant_exit(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_joint(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketJointResponse, Error<CreateVaultMarketJointError>> {
+pub async fn create_vault_market_joint(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketJointResponse, Error<CreateVaultMarketJointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10668,8 +12879,12 @@ pub async fn create_vault_market_joint(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_joint_close(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointCloseResponse, Error<CreateVaultMarketJointCloseError>> {
+pub async fn create_vault_market_joint_close(configuration: &configuration::Configuration, params: CreateVaultMarketJointCloseParams) -> Result<crate::models::CreateVaultMarketJointCloseResponse, Error<CreateVaultMarketJointCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10698,8 +12913,12 @@ pub async fn create_vault_market_joint_close(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_joint_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointInviteResponse, Error<CreateVaultMarketJointInviteError>> {
+pub async fn create_vault_market_joint_invite(configuration: &configuration::Configuration, params: CreateVaultMarketJointInviteParams) -> Result<crate::models::CreateVaultMarketJointInviteResponse, Error<CreateVaultMarketJointInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10728,8 +12947,13 @@ pub async fn create_vault_market_joint_invite(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_joint_member_remove(configuration: &configuration::Configuration, id: &str, user_id: &str) -> Result<crate::models::CreateVaultMarketJointMemberRemoveResponse, Error<CreateVaultMarketJointMemberRemoveError>> {
+pub async fn create_vault_market_joint_member_remove(configuration: &configuration::Configuration, params: CreateVaultMarketJointMemberRemoveParams) -> Result<crate::models::CreateVaultMarketJointMemberRemoveResponse, Error<CreateVaultMarketJointMemberRemoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10758,8 +12982,13 @@ pub async fn create_vault_market_joint_member_remove(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_joint_member_right(configuration: &configuration::Configuration, id: &str, user_id: &str) -> Result<crate::models::CreateVaultMarketJointMemberRightResponse, Error<CreateVaultMarketJointMemberRightError>> {
+pub async fn create_vault_market_joint_member_right(configuration: &configuration::Configuration, params: CreateVaultMarketJointMemberRightParams) -> Result<crate::models::CreateVaultMarketJointMemberRightResponse, Error<CreateVaultMarketJointMemberRightError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10788,8 +13017,12 @@ pub async fn create_vault_market_joint_member_right(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_joint_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointRespondResponse, Error<CreateVaultMarketJointRespondError>> {
+pub async fn create_vault_market_joint_respond(configuration: &configuration::Configuration, params: CreateVaultMarketJointRespondParams) -> Result<crate::models::CreateVaultMarketJointRespondResponse, Error<CreateVaultMarketJointRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10818,8 +13051,12 @@ pub async fn create_vault_market_joint_respond(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_joint_term(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketJointTermError>> {
+pub async fn create_vault_market_joint_term(configuration: &configuration::Configuration, params: CreateVaultMarketJointTermParams) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketJointTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10848,8 +13085,12 @@ pub async fn create_vault_market_joint_term(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_joint_trade(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointTradeResponse, Error<CreateVaultMarketJointTradeError>> {
+pub async fn create_vault_market_joint_trade(configuration: &configuration::Configuration, params: CreateVaultMarketJointTradeParams) -> Result<crate::models::CreateVaultMarketJointTradeResponse, Error<CreateVaultMarketJointTradeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10878,8 +13119,13 @@ pub async fn create_vault_market_joint_trade(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_joint_trade_cancel(configuration: &configuration::Configuration, id: &str, trade_id: &str) -> Result<crate::models::CreateVaultMarketJointTradeCancelResponse, Error<CreateVaultMarketJointTradeCancelError>> {
+pub async fn create_vault_market_joint_trade_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketJointTradeCancelParams) -> Result<crate::models::CreateVaultMarketJointTradeCancelResponse, Error<CreateVaultMarketJointTradeCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let trade_id = params.trade_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10908,8 +13154,12 @@ pub async fn create_vault_market_joint_trade_cancel(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_joint_unit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointUnitResponse, Error<CreateVaultMarketJointUnitError>> {
+pub async fn create_vault_market_joint_unit(configuration: &configuration::Configuration, params: CreateVaultMarketJointUnitParams) -> Result<crate::models::CreateVaultMarketJointUnitResponse, Error<CreateVaultMarketJointUnitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10938,8 +13188,12 @@ pub async fn create_vault_market_joint_unit(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_joint_unit_remove(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketJointUnitRemoveResponse, Error<CreateVaultMarketJointUnitRemoveError>> {
+pub async fn create_vault_market_joint_unit_remove(configuration: &configuration::Configuration, params: CreateVaultMarketJointUnitRemoveParams) -> Result<crate::models::CreateVaultMarketJointUnitRemoveResponse, Error<CreateVaultMarketJointUnitRemoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10968,8 +13222,12 @@ pub async fn create_vault_market_joint_unit_remove(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_large_trader_report_file(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketLargeTraderReportsItem, Error<CreateVaultMarketLargeTraderReportFileError>> {
+pub async fn create_vault_market_large_trader_report_file(configuration: &configuration::Configuration, params: CreateVaultMarketLargeTraderReportFileParams) -> Result<crate::models::ListVaultMarketLargeTraderReportsItem, Error<CreateVaultMarketLargeTraderReportFileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10998,8 +13256,12 @@ pub async fn create_vault_market_large_trader_report_file(configuration: &config
     }
 }
 
-pub async fn create_vault_market_learn_quiz(configuration: &configuration::Configuration, concept: &str) -> Result<crate::models::CreateVaultMarketLearnQuizResponse, Error<CreateVaultMarketLearnQuizError>> {
+pub async fn create_vault_market_learn_quiz(configuration: &configuration::Configuration, params: CreateVaultMarketLearnQuizParams) -> Result<crate::models::CreateVaultMarketLearnQuizResponse, Error<CreateVaultMarketLearnQuizError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let concept = params.concept;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11028,8 +13290,12 @@ pub async fn create_vault_market_learn_quiz(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_live_stream_featured_lot(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateVaultMarketLiveStreamFeaturedLotError>> {
+pub async fn create_vault_market_live_stream_featured_lot(configuration: &configuration::Configuration, params: CreateVaultMarketLiveStreamFeaturedLotParams) -> Result<crate::models::OkResponse, Error<CreateVaultMarketLiveStreamFeaturedLotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11058,8 +13324,11 @@ pub async fn create_vault_market_live_stream_featured_lot(configuration: &config
     }
 }
 
-pub async fn create_vault_market_loan(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanError>> {
+pub async fn create_vault_market_loan(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11088,8 +13357,12 @@ pub async fn create_vault_market_loan(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_vault_market_loan_recall(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketLoanRecallResponse, Error<CreateVaultMarketLoanRecallError>> {
+pub async fn create_vault_market_loan_recall(configuration: &configuration::Configuration, params: CreateVaultMarketLoanRecallParams) -> Result<crate::models::CreateVaultMarketLoanRecallResponse, Error<CreateVaultMarketLoanRecallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11118,8 +13391,12 @@ pub async fn create_vault_market_loan_recall(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_loan_unit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanUnitError>> {
+pub async fn create_vault_market_loan_unit(configuration: &configuration::Configuration, params: CreateVaultMarketLoanUnitParams) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanUnitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11148,8 +13425,13 @@ pub async fn create_vault_market_loan_unit(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_loan_unit_release(configuration: &configuration::Configuration, id: &str, vault_item_id: &str) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanUnitReleaseError>> {
+pub async fn create_vault_market_loan_unit_release(configuration: &configuration::Configuration, params: CreateVaultMarketLoanUnitReleaseParams) -> Result<crate::models::GetVaultMarketCreditResponse, Error<CreateVaultMarketLoanUnitReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let vault_item_id = params.vault_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11178,8 +13460,13 @@ pub async fn create_vault_market_loan_unit_release(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_loan_unit_sell(configuration: &configuration::Configuration, id: &str, vault_item_id: &str) -> Result<crate::models::CreateVaultMarketLoanUnitSellResponse, Error<CreateVaultMarketLoanUnitSellError>> {
+pub async fn create_vault_market_loan_unit_sell(configuration: &configuration::Configuration, params: CreateVaultMarketLoanUnitSellParams) -> Result<crate::models::CreateVaultMarketLoanUnitSellResponse, Error<CreateVaultMarketLoanUnitSellError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let vault_item_id = params.vault_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11208,8 +13495,11 @@ pub async fn create_vault_market_loan_unit_sell(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_locate(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketLocateMineItem, Error<CreateVaultMarketLocateError>> {
+pub async fn create_vault_market_locate(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketLocateMineItem, Error<CreateVaultMarketLocateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11238,8 +13528,11 @@ pub async fn create_vault_market_locate(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_vault_market_long(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketLongResponse, Error<CreateVaultMarketLongError>> {
+pub async fn create_vault_market_long(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketLongResponse, Error<CreateVaultMarketLongError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11268,8 +13561,11 @@ pub async fn create_vault_market_long(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_vault_market_midpoint(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketMidpointItem, Error<CreateVaultMarketMidpointError>> {
+pub async fn create_vault_market_midpoint(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketMidpointItem, Error<CreateVaultMarketMidpointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11298,8 +13594,12 @@ pub async fn create_vault_market_midpoint(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_midpoint_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketMidpointItem, Error<CreateVaultMarketMidpointCancelError>> {
+pub async fn create_vault_market_midpoint_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketMidpointCancelParams) -> Result<crate::models::ListVaultMarketMidpointItem, Error<CreateVaultMarketMidpointCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11328,8 +13628,11 @@ pub async fn create_vault_market_midpoint_cancel(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_mm_dmm(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmDmmError>> {
+pub async fn create_vault_market_mm_dmm(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmDmmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11358,8 +13661,12 @@ pub async fn create_vault_market_mm_dmm(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_vault_market_mm_leave(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmLeaveError>> {
+pub async fn create_vault_market_mm_leave(configuration: &configuration::Configuration, params: CreateVaultMarketMmLeaveParams) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11388,8 +13695,11 @@ pub async fn create_vault_market_mm_leave(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_mm_lp(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmLpError>> {
+pub async fn create_vault_market_mm_lp(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketMmLpResponse, Error<CreateVaultMarketMmLpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11418,8 +13728,11 @@ pub async fn create_vault_market_mm_lp(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_mm_mass_cancel(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketMmMassCancelResponse, Error<CreateVaultMarketMmMassCancelError>> {
+pub async fn create_vault_market_mm_mass_cancel(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketMmMassCancelResponse, Error<CreateVaultMarketMmMassCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11448,8 +13761,11 @@ pub async fn create_vault_market_mm_mass_cancel(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_mm_mmp_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<CreateVaultMarketMmMmpResetError>> {
+pub async fn create_vault_market_mm_mmp_reset(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<CreateVaultMarketMmMmpResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11478,8 +13794,12 @@ pub async fn create_vault_market_mm_mmp_reset(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_opening_waitlist(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateVaultMarketOpeningWaitlistResponse, Error<CreateVaultMarketOpeningWaitlistError>> {
+pub async fn create_vault_market_opening_waitlist(configuration: &configuration::Configuration, params: CreateVaultMarketOpeningWaitlistParams) -> Result<crate::models::CreateVaultMarketOpeningWaitlistResponse, Error<CreateVaultMarketOpeningWaitlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11508,8 +13828,12 @@ pub async fn create_vault_market_opening_waitlist(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_option_combo(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionComboResponse, Error<CreateVaultMarketOptionComboError>> {
+pub async fn create_vault_market_option_combo(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboParams) -> Result<crate::models::CreateVaultMarketOptionComboResponse, Error<CreateVaultMarketOptionComboError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_option_combo_request = params.create_vault_market_option_combo_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11522,6 +13846,7 @@ pub async fn create_vault_market_option_combo(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_option_combo_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -11538,8 +13863,12 @@ pub async fn create_vault_market_option_combo(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_option_combo_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketOptionCombosItem, Error<CreateVaultMarketOptionComboCancelError>> {
+pub async fn create_vault_market_option_combo_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboCancelParams) -> Result<crate::models::ListVaultMarketOptionCombosItem, Error<CreateVaultMarketOptionComboCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11568,8 +13897,11 @@ pub async fn create_vault_market_option_combo_cancel(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_option_combo_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionComboRfqResponse, Error<CreateVaultMarketOptionComboRfqError>> {
+pub async fn create_vault_market_option_combo_rfq(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionComboRfqResponse, Error<CreateVaultMarketOptionComboRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11598,8 +13930,12 @@ pub async fn create_vault_market_option_combo_rfq(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_option_combo_rfq_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionComboRfqAcceptResponse, Error<CreateVaultMarketOptionComboRfqAcceptError>> {
+pub async fn create_vault_market_option_combo_rfq_accept(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboRfqAcceptParams) -> Result<crate::models::CreateVaultMarketOptionComboRfqAcceptResponse, Error<CreateVaultMarketOptionComboRfqAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11628,8 +13964,12 @@ pub async fn create_vault_market_option_combo_rfq_accept(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_option_combo_rfq_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionComboRfqCancelError>> {
+pub async fn create_vault_market_option_combo_rfq_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboRfqCancelParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionComboRfqCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11658,8 +13998,12 @@ pub async fn create_vault_market_option_combo_rfq_cancel(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_option_combo_rfq_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionRfqRespondResponse, Error<CreateVaultMarketOptionComboRfqRespondError>> {
+pub async fn create_vault_market_option_combo_rfq_respond(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboRfqRespondParams) -> Result<crate::models::CreateVaultMarketOptionRfqRespondResponse, Error<CreateVaultMarketOptionComboRfqRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11688,8 +14032,12 @@ pub async fn create_vault_market_option_combo_rfq_respond(configuration: &config
     }
 }
 
-pub async fn create_vault_market_option_combo_rfq_response_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionComboRfqResponseWithdrawError>> {
+pub async fn create_vault_market_option_combo_rfq_response_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketOptionComboRfqResponseWithdrawParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionComboRfqResponseWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11718,8 +14066,12 @@ pub async fn create_vault_market_option_combo_rfq_response_withdraw(configuratio
     }
 }
 
-pub async fn create_vault_market_option_covered_call(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionCoveredCallResponse, Error<CreateVaultMarketOptionCoveredCallError>> {
+pub async fn create_vault_market_option_covered_call(configuration: &configuration::Configuration, params: CreateVaultMarketOptionCoveredCallParams) -> Result<crate::models::CreateVaultMarketOptionCoveredCallResponse, Error<CreateVaultMarketOptionCoveredCallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_option_covered_call_request = params.create_vault_market_option_covered_call_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11732,6 +14084,7 @@ pub async fn create_vault_market_option_covered_call(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_option_covered_call_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -11748,8 +14101,12 @@ pub async fn create_vault_market_option_covered_call(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_option_covered_call_release(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionCoveredCallReleaseResponse, Error<CreateVaultMarketOptionCoveredCallReleaseError>> {
+pub async fn create_vault_market_option_covered_call_release(configuration: &configuration::Configuration, params: CreateVaultMarketOptionCoveredCallReleaseParams) -> Result<crate::models::CreateVaultMarketOptionCoveredCallReleaseResponse, Error<CreateVaultMarketOptionCoveredCallReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11778,8 +14135,11 @@ pub async fn create_vault_market_option_covered_call_release(configuration: &con
     }
 }
 
-pub async fn create_vault_market_option_mm_heartbeat(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionMmHeartbeatResponse, Error<CreateVaultMarketOptionMmHeartbeatError>> {
+pub async fn create_vault_market_option_mm_heartbeat(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionMmHeartbeatResponse, Error<CreateVaultMarketOptionMmHeartbeatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11808,8 +14168,11 @@ pub async fn create_vault_market_option_mm_heartbeat(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_option_mm_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionMmQuoteResponse, Error<CreateVaultMarketOptionMmQuoteError>> {
+pub async fn create_vault_market_option_mm_quote(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionMmQuoteResponse, Error<CreateVaultMarketOptionMmQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11838,8 +14201,11 @@ pub async fn create_vault_market_option_mm_quote(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_option_mm_quote_pull(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteVaultMarketProQuoteResponse, Error<CreateVaultMarketOptionMmQuotePullError>> {
+pub async fn create_vault_market_option_mm_quote_pull(configuration: &configuration::Configuration) -> Result<crate::models::DeleteVaultMarketProQuoteResponse, Error<CreateVaultMarketOptionMmQuotePullError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11868,8 +14234,12 @@ pub async fn create_vault_market_option_mm_quote_pull(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_option_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionOrderResponse, Error<CreateVaultMarketOptionOrderError>> {
+pub async fn create_vault_market_option_order(configuration: &configuration::Configuration, params: CreateVaultMarketOptionOrderParams) -> Result<crate::models::CreateVaultMarketOptionOrderResponse, Error<CreateVaultMarketOptionOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_option_order_request = params.create_vault_market_option_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11882,6 +14252,7 @@ pub async fn create_vault_market_option_order(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_option_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -11898,8 +14269,12 @@ pub async fn create_vault_market_option_order(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_option_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionOrderCancelResponse, Error<CreateVaultMarketOptionOrderCancelError>> {
+pub async fn create_vault_market_option_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketOptionOrderCancelParams) -> Result<crate::models::CreateVaultMarketOptionOrderCancelResponse, Error<CreateVaultMarketOptionOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11928,8 +14303,11 @@ pub async fn create_vault_market_option_order_cancel(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_option_practice_combo(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionPracticeComboResponse, Error<CreateVaultMarketOptionPracticeComboError>> {
+pub async fn create_vault_market_option_practice_combo(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionPracticeComboResponse, Error<CreateVaultMarketOptionPracticeComboError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11958,8 +14336,11 @@ pub async fn create_vault_market_option_practice_combo(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_option_practice_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionPracticeOrderResponse, Error<CreateVaultMarketOptionPracticeOrderError>> {
+pub async fn create_vault_market_option_practice_order(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionPracticeOrderResponse, Error<CreateVaultMarketOptionPracticeOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11988,8 +14369,12 @@ pub async fn create_vault_market_option_practice_order(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_option_practice_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketOptionPracticeOrdersItem, Error<CreateVaultMarketOptionPracticeOrderCancelError>> {
+pub async fn create_vault_market_option_practice_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketOptionPracticeOrderCancelParams) -> Result<crate::models::ListVaultMarketOptionPracticeOrdersItem, Error<CreateVaultMarketOptionPracticeOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12018,8 +14403,11 @@ pub async fn create_vault_market_option_practice_order_cancel(configuration: &co
     }
 }
 
-pub async fn create_vault_market_option_practice_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionPracticeResponse, Error<CreateVaultMarketOptionPracticeResetError>> {
+pub async fn create_vault_market_option_practice_reset(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionPracticeResponse, Error<CreateVaultMarketOptionPracticeResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12048,8 +14436,12 @@ pub async fn create_vault_market_option_practice_reset(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_option_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionQuoteResponse, Error<CreateVaultMarketOptionQuoteError>> {
+pub async fn create_vault_market_option_quote(configuration: &configuration::Configuration, params: CreateVaultMarketOptionQuoteParams) -> Result<crate::models::CreateVaultMarketOptionQuoteResponse, Error<CreateVaultMarketOptionQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_option_quote_request = params.create_vault_market_option_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12062,6 +14454,7 @@ pub async fn create_vault_market_option_quote(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_option_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12078,8 +14471,11 @@ pub async fn create_vault_market_option_quote(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_option_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketRfqResponse, Error<CreateVaultMarketOptionRfqError>> {
+pub async fn create_vault_market_option_rfq(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketRfqResponse, Error<CreateVaultMarketOptionRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12108,8 +14504,12 @@ pub async fn create_vault_market_option_rfq(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_option_rfq_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionRfqAcceptResponse, Error<CreateVaultMarketOptionRfqAcceptError>> {
+pub async fn create_vault_market_option_rfq_accept(configuration: &configuration::Configuration, params: CreateVaultMarketOptionRfqAcceptParams) -> Result<crate::models::CreateVaultMarketOptionRfqAcceptResponse, Error<CreateVaultMarketOptionRfqAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12138,8 +14538,12 @@ pub async fn create_vault_market_option_rfq_accept(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_option_rfq_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionRfqCancelError>> {
+pub async fn create_vault_market_option_rfq_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketOptionRfqCancelParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionRfqCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12168,8 +14572,12 @@ pub async fn create_vault_market_option_rfq_cancel(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_option_rfq_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketOptionRfqRespondResponse, Error<CreateVaultMarketOptionRfqRespondError>> {
+pub async fn create_vault_market_option_rfq_respond(configuration: &configuration::Configuration, params: CreateVaultMarketOptionRfqRespondParams) -> Result<crate::models::CreateVaultMarketOptionRfqRespondResponse, Error<CreateVaultMarketOptionRfqRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12198,8 +14606,12 @@ pub async fn create_vault_market_option_rfq_respond(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_option_rfq_response_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionRfqResponseWithdrawError>> {
+pub async fn create_vault_market_option_rfq_response_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketOptionRfqResponseWithdrawParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketOptionRfqResponseWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12228,8 +14640,12 @@ pub async fn create_vault_market_option_rfq_response_withdraw(configuration: &co
     }
 }
 
-pub async fn create_vault_market_option_roll(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionRollResponse, Error<CreateVaultMarketOptionRollError>> {
+pub async fn create_vault_market_option_roll(configuration: &configuration::Configuration, params: CreateVaultMarketOptionRollParams) -> Result<crate::models::CreateVaultMarketOptionRollResponse, Error<CreateVaultMarketOptionRollError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_option_roll_request = params.create_vault_market_option_roll_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12242,6 +14658,7 @@ pub async fn create_vault_market_option_roll(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_option_roll_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12258,8 +14675,11 @@ pub async fn create_vault_market_option_roll(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_option_strategy_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionStrategyPreviewResponse, Error<CreateVaultMarketOptionStrategyPreviewError>> {
+pub async fn create_vault_market_option_strategy_preview(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionStrategyPreviewResponse, Error<CreateVaultMarketOptionStrategyPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12288,8 +14708,12 @@ pub async fn create_vault_market_option_strategy_preview(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_p2p_loan_call(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanCallError>> {
+pub async fn create_vault_market_p2p_loan_call(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanCallParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanCallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12318,8 +14742,12 @@ pub async fn create_vault_market_p2p_loan_call(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_p2p_loan_cancel_call(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanCancelCallError>> {
+pub async fn create_vault_market_p2p_loan_cancel_call(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanCancelCallParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanCancelCallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12348,8 +14776,13 @@ pub async fn create_vault_market_p2p_loan_cancel_call(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_p2p_loan_refi_auction(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefiAuctionError>> {
+pub async fn create_vault_market_p2p_loan_refi_auction(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanRefiAuctionParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefiAuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_p2p_loan_refi_auction_request = params.create_vault_market_p2p_loan_refi_auction_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12362,6 +14795,7 @@ pub async fn create_vault_market_p2p_loan_refi_auction(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_p2p_loan_refi_auction_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12378,8 +14812,12 @@ pub async fn create_vault_market_p2p_loan_refi_auction(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_p2p_loan_refi_auction_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefiAuctionCancelError>> {
+pub async fn create_vault_market_p2p_loan_refi_auction_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanRefiAuctionCancelParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefiAuctionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12408,8 +14846,13 @@ pub async fn create_vault_market_p2p_loan_refi_auction_cancel(configuration: &co
     }
 }
 
-pub async fn create_vault_market_p2p_loan_refinance(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefinanceError>> {
+pub async fn create_vault_market_p2p_loan_refinance(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanRefinanceParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRefinanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_p2p_loan_refinance_request = params.create_vault_market_p2p_loan_refinance_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12422,6 +14865,7 @@ pub async fn create_vault_market_p2p_loan_refinance(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_p2p_loan_refinance_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12438,8 +14882,13 @@ pub async fn create_vault_market_p2p_loan_refinance(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_p2p_loan_repay(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRepayError>> {
+pub async fn create_vault_market_p2p_loan_repay(configuration: &configuration::Configuration, params: CreateVaultMarketP2pLoanRepayParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pLoanRepayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_p2p_loan_repay_request = params.create_vault_market_p2p_loan_repay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12452,6 +14901,7 @@ pub async fn create_vault_market_p2p_loan_repay(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_p2p_loan_repay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12468,8 +14918,12 @@ pub async fn create_vault_market_p2p_loan_repay(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_p2p_offer(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pOffersItem, Error<CreateVaultMarketP2pOfferError>> {
+pub async fn create_vault_market_p2p_offer(configuration: &configuration::Configuration, params: CreateVaultMarketP2pOfferParams) -> Result<crate::models::ListVaultMarketP2pOffersItem, Error<CreateVaultMarketP2pOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_p2p_offer_request = params.create_vault_market_p2p_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12482,6 +14936,7 @@ pub async fn create_vault_market_p2p_offer(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_p2p_offer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12498,8 +14953,12 @@ pub async fn create_vault_market_p2p_offer(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_p2p_offer_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketP2pOffersItem, Error<CreateVaultMarketP2pOfferCancelError>> {
+pub async fn create_vault_market_p2p_offer_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketP2pOfferCancelParams) -> Result<crate::models::ListVaultMarketP2pOffersItem, Error<CreateVaultMarketP2pOfferCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12528,8 +14987,13 @@ pub async fn create_vault_market_p2p_offer_cancel(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_p2p_offer_take(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pOfferTakeError>> {
+pub async fn create_vault_market_p2p_offer_take(configuration: &configuration::Configuration, params: CreateVaultMarketP2pOfferTakeParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<CreateVaultMarketP2pOfferTakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_p2p_offer_take_request = params.create_vault_market_p2p_offer_take_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12542,6 +15006,7 @@ pub async fn create_vault_market_p2p_offer_take(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_p2p_offer_take_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12558,8 +15023,11 @@ pub async fn create_vault_market_p2p_offer_take(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_paper_mission_mark_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPaperMissionMarkCheckResponse, Error<CreateVaultMarketPaperMissionMarkCheckError>> {
+pub async fn create_vault_market_paper_mission_mark_check(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPaperMissionMarkCheckResponse, Error<CreateVaultMarketPaperMissionMarkCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12588,8 +15056,11 @@ pub async fn create_vault_market_paper_mission_mark_check(configuration: &config
     }
 }
 
-pub async fn create_vault_market_paper_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPaperOrderResponse, Error<CreateVaultMarketPaperOrderError>> {
+pub async fn create_vault_market_paper_order(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPaperOrderResponse, Error<CreateVaultMarketPaperOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12618,8 +15089,12 @@ pub async fn create_vault_market_paper_order(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_paper_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPaperOrderCancelResponse, Error<CreateVaultMarketPaperOrderCancelError>> {
+pub async fn create_vault_market_paper_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketPaperOrderCancelParams) -> Result<crate::models::CreateVaultMarketPaperOrderCancelResponse, Error<CreateVaultMarketPaperOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12648,8 +15123,11 @@ pub async fn create_vault_market_paper_order_cancel(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_paper_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPaperResetResponse, Error<CreateVaultMarketPaperResetError>> {
+pub async fn create_vault_market_paper_reset(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPaperResetResponse, Error<CreateVaultMarketPaperResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12678,8 +15156,11 @@ pub async fn create_vault_market_paper_reset(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_partner_apply(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPartnerApplyResponse, Error<CreateVaultMarketPartnerApplyError>> {
+pub async fn create_vault_market_partner_apply(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPartnerApplyResponse, Error<CreateVaultMarketPartnerApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12708,8 +15189,11 @@ pub async fn create_vault_market_partner_apply(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_partner_batch(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPartnerBatchResponse, Error<CreateVaultMarketPartnerBatchError>> {
+pub async fn create_vault_market_partner_batch(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPartnerBatchResponse, Error<CreateVaultMarketPartnerBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12738,8 +15222,11 @@ pub async fn create_vault_market_partner_batch(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_pool_stake(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPoolStakeResponse, Error<CreateVaultMarketPoolStakeError>> {
+pub async fn create_vault_market_pool_stake(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPoolStakeResponse, Error<CreateVaultMarketPoolStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12768,8 +15255,12 @@ pub async fn create_vault_market_pool_stake(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_pool_stake_unstake(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPoolStakeUnstakeResponse, Error<CreateVaultMarketPoolStakeUnstakeError>> {
+pub async fn create_vault_market_pool_stake_unstake(configuration: &configuration::Configuration, params: CreateVaultMarketPoolStakeUnstakeParams) -> Result<crate::models::CreateVaultMarketPoolStakeUnstakeResponse, Error<CreateVaultMarketPoolStakeUnstakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12798,8 +15289,12 @@ pub async fn create_vault_market_pool_stake_unstake(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_portfolio_margin_enroll(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPortfolioMarginEnrollResponse, Error<CreateVaultMarketPortfolioMarginEnrollError>> {
+pub async fn create_vault_market_portfolio_margin_enroll(configuration: &configuration::Configuration, params: CreateVaultMarketPortfolioMarginEnrollParams) -> Result<crate::models::CreateVaultMarketPortfolioMarginEnrollResponse, Error<CreateVaultMarketPortfolioMarginEnrollError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_portfolio_margin_leave_request = params.create_vault_market_portfolio_margin_leave_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12812,6 +15307,7 @@ pub async fn create_vault_market_portfolio_margin_enroll(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_portfolio_margin_leave_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12828,8 +15324,12 @@ pub async fn create_vault_market_portfolio_margin_enroll(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_portfolio_margin_leave(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPortfolioMarginLeaveResponse, Error<CreateVaultMarketPortfolioMarginLeaveError>> {
+pub async fn create_vault_market_portfolio_margin_leave(configuration: &configuration::Configuration, params: CreateVaultMarketPortfolioMarginLeaveParams) -> Result<crate::models::CreateVaultMarketPortfolioMarginLeaveResponse, Error<CreateVaultMarketPortfolioMarginLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_portfolio_margin_leave_request = params.create_vault_market_portfolio_margin_leave_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12842,6 +15342,7 @@ pub async fn create_vault_market_portfolio_margin_leave(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_portfolio_margin_leave_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -12858,8 +15359,11 @@ pub async fn create_vault_market_portfolio_margin_leave(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_portfolio_margin_what_if(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPortfolioMarginWhatIfResponse, Error<CreateVaultMarketPortfolioMarginWhatIfError>> {
+pub async fn create_vault_market_portfolio_margin_what_if(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPortfolioMarginWhatIfResponse, Error<CreateVaultMarketPortfolioMarginWhatIfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12888,8 +15392,12 @@ pub async fn create_vault_market_portfolio_margin_what_if(configuration: &config
     }
 }
 
-pub async fn create_vault_market_position_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateVaultMarketPositionCancelError>> {
+pub async fn create_vault_market_position_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketPositionCancelParams) -> Result<crate::models::OkResponse, Error<CreateVaultMarketPositionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12918,8 +15426,12 @@ pub async fn create_vault_market_position_cancel(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_position_close(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPositionCloseResponse, Error<CreateVaultMarketPositionCloseError>> {
+pub async fn create_vault_market_position_close(configuration: &configuration::Configuration, params: CreateVaultMarketPositionCloseParams) -> Result<crate::models::CreateVaultMarketPositionCloseResponse, Error<CreateVaultMarketPositionCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12948,8 +15460,12 @@ pub async fn create_vault_market_position_close(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_position_collateral(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPositionCollateralResponse, Error<CreateVaultMarketPositionCollateralError>> {
+pub async fn create_vault_market_position_collateral(configuration: &configuration::Configuration, params: CreateVaultMarketPositionCollateralParams) -> Result<crate::models::CreateVaultMarketPositionCollateralResponse, Error<CreateVaultMarketPositionCollateralError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12978,8 +15494,12 @@ pub async fn create_vault_market_position_collateral(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_position_cover(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPositionCloseResponse, Error<CreateVaultMarketPositionCoverError>> {
+pub async fn create_vault_market_position_cover(configuration: &configuration::Configuration, params: CreateVaultMarketPositionCoverParams) -> Result<crate::models::CreateVaultMarketPositionCloseResponse, Error<CreateVaultMarketPositionCoverError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13008,8 +15528,11 @@ pub async fn create_vault_market_position_cover(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_prediction_account(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionAccountResponse, Error<CreateVaultMarketPredictionAccountError>> {
+pub async fn create_vault_market_prediction_account(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionAccountResponse, Error<CreateVaultMarketPredictionAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13038,8 +15561,11 @@ pub async fn create_vault_market_prediction_account(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_prediction_alert(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionAlertResponse, Error<CreateVaultMarketPredictionAlertError>> {
+pub async fn create_vault_market_prediction_alert(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionAlertResponse, Error<CreateVaultMarketPredictionAlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13068,8 +15594,11 @@ pub async fn create_vault_market_prediction_alert(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_prediction_card(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionCardResponse, Error<CreateVaultMarketPredictionCardError>> {
+pub async fn create_vault_market_prediction_card(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionCardResponse, Error<CreateVaultMarketPredictionCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13098,8 +15627,11 @@ pub async fn create_vault_market_prediction_card(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_prediction_combo_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionComboRfqResponse, Error<CreateVaultMarketPredictionComboRfqError>> {
+pub async fn create_vault_market_prediction_combo_rfq(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionComboRfqResponse, Error<CreateVaultMarketPredictionComboRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13128,8 +15660,12 @@ pub async fn create_vault_market_prediction_combo_rfq(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_prediction_combo_rfq_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPredictionCombosItem, Error<CreateVaultMarketPredictionComboRfqAcceptError>> {
+pub async fn create_vault_market_prediction_combo_rfq_accept(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionComboRfqAcceptParams) -> Result<crate::models::ListVaultMarketPredictionCombosItem, Error<CreateVaultMarketPredictionComboRfqAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13158,8 +15694,12 @@ pub async fn create_vault_market_prediction_combo_rfq_accept(configuration: &con
     }
 }
 
-pub async fn create_vault_market_prediction_combo_rfq_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPredictionComboRfqsItem, Error<CreateVaultMarketPredictionComboRfqCancelError>> {
+pub async fn create_vault_market_prediction_combo_rfq_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionComboRfqCancelParams) -> Result<crate::models::ListVaultMarketPredictionComboRfqsItem, Error<CreateVaultMarketPredictionComboRfqCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13188,8 +15728,12 @@ pub async fn create_vault_market_prediction_combo_rfq_cancel(configuration: &con
     }
 }
 
-pub async fn create_vault_market_prediction_combo_rfq_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionComboRfqQuoteResponse, Error<CreateVaultMarketPredictionComboRfqQuoteError>> {
+pub async fn create_vault_market_prediction_combo_rfq_quote(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionComboRfqQuoteParams) -> Result<crate::models::CreateVaultMarketPredictionComboRfqQuoteResponse, Error<CreateVaultMarketPredictionComboRfqQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13218,8 +15762,11 @@ pub async fn create_vault_market_prediction_combo_rfq_quote(configuration: &conf
     }
 }
 
-pub async fn create_vault_market_prediction_comment(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionCommentResponse, Error<CreateVaultMarketPredictionCommentError>> {
+pub async fn create_vault_market_prediction_comment(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionCommentResponse, Error<CreateVaultMarketPredictionCommentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13248,8 +15795,12 @@ pub async fn create_vault_market_prediction_comment(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_prediction_comment_report(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionCommentReportResponse, Error<CreateVaultMarketPredictionCommentReportError>> {
+pub async fn create_vault_market_prediction_comment_report(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionCommentReportParams) -> Result<crate::models::CreateVaultMarketPredictionCommentReportResponse, Error<CreateVaultMarketPredictionCommentReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13278,8 +15829,11 @@ pub async fn create_vault_market_prediction_comment_report(configuration: &confi
     }
 }
 
-pub async fn create_vault_market_prediction_conversion(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionConversionResponse, Error<CreateVaultMarketPredictionConversionError>> {
+pub async fn create_vault_market_prediction_conversion(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionConversionResponse, Error<CreateVaultMarketPredictionConversionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13308,8 +15862,11 @@ pub async fn create_vault_market_prediction_conversion(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_prediction_forecast(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionForecastResponse, Error<CreateVaultMarketPredictionForecastError>> {
+pub async fn create_vault_market_prediction_forecast(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionForecastResponse, Error<CreateVaultMarketPredictionForecastError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13338,8 +15895,12 @@ pub async fn create_vault_market_prediction_forecast(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_prediction_forecaster_follow(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionForecasterFollowResponse, Error<CreateVaultMarketPredictionForecasterFollowError>> {
+pub async fn create_vault_market_prediction_forecaster_follow(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionForecasterFollowParams) -> Result<crate::models::CreateVaultMarketPredictionForecasterFollowResponse, Error<CreateVaultMarketPredictionForecasterFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13368,8 +15929,11 @@ pub async fn create_vault_market_prediction_forecaster_follow(configuration: &co
     }
 }
 
-pub async fn create_vault_market_prediction_maker(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionMakersItem, Error<CreateVaultMarketPredictionMakerError>> {
+pub async fn create_vault_market_prediction_maker(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionMakersItem, Error<CreateVaultMarketPredictionMakerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13398,8 +15962,11 @@ pub async fn create_vault_market_prediction_maker(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_prediction_maker_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionMakerQuoteResponse, Error<CreateVaultMarketPredictionMakerQuoteError>> {
+pub async fn create_vault_market_prediction_maker_quote(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionMakerQuoteResponse, Error<CreateVaultMarketPredictionMakerQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13428,8 +15995,11 @@ pub async fn create_vault_market_prediction_maker_quote(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_prediction_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionOrderError>> {
+pub async fn create_vault_market_prediction_order(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13458,8 +16028,12 @@ pub async fn create_vault_market_prediction_order(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_prediction_order_amend(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionOrderAmendResponse, Error<CreateVaultMarketPredictionOrderAmendError>> {
+pub async fn create_vault_market_prediction_order_amend(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionOrderAmendParams) -> Result<crate::models::CreateVaultMarketPredictionOrderAmendResponse, Error<CreateVaultMarketPredictionOrderAmendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13488,8 +16062,11 @@ pub async fn create_vault_market_prediction_order_amend(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_prediction_order_batch(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionOrderBatchResponse, Error<CreateVaultMarketPredictionOrderBatchError>> {
+pub async fn create_vault_market_prediction_order_batch(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionOrderBatchResponse, Error<CreateVaultMarketPredictionOrderBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13518,8 +16095,11 @@ pub async fn create_vault_market_prediction_order_batch(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_prediction_order_batch_cancel(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionOrderBatchCancelResponse, Error<CreateVaultMarketPredictionOrderBatchCancelError>> {
+pub async fn create_vault_market_prediction_order_batch_cancel(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionOrderBatchCancelResponse, Error<CreateVaultMarketPredictionOrderBatchCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13548,8 +16128,12 @@ pub async fn create_vault_market_prediction_order_batch_cancel(configuration: &c
     }
 }
 
-pub async fn create_vault_market_prediction_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionOrderCancelError>> {
+pub async fn create_vault_market_prediction_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionOrderCancelParams) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13578,8 +16162,11 @@ pub async fn create_vault_market_prediction_order_cancel(configuration: &configu
     }
 }
 
-pub async fn create_vault_market_prediction_order_cancel_all(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProOrderCancelAllResponse, Error<CreateVaultMarketPredictionOrderCancelAllError>> {
+pub async fn create_vault_market_prediction_order_cancel_all(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProOrderCancelAllResponse, Error<CreateVaultMarketPredictionOrderCancelAllError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13608,8 +16195,11 @@ pub async fn create_vault_market_prediction_order_cancel_all(configuration: &con
     }
 }
 
-pub async fn create_vault_market_prediction_paper_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionPaperResetResponse, Error<CreateVaultMarketPredictionPaperResetError>> {
+pub async fn create_vault_market_prediction_paper_reset(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionPaperResetResponse, Error<CreateVaultMarketPredictionPaperResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13638,8 +16228,11 @@ pub async fn create_vault_market_prediction_paper_reset(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_prediction_position_close(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionPositionCloseError>> {
+pub async fn create_vault_market_prediction_position_close(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionOrderResponse, Error<CreateVaultMarketPredictionPositionCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13668,8 +16261,11 @@ pub async fn create_vault_market_prediction_position_close(configuration: &confi
     }
 }
 
-pub async fn create_vault_market_prediction_position_close_all(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionPositionCloseAllResponse, Error<CreateVaultMarketPredictionPositionCloseAllError>> {
+pub async fn create_vault_market_prediction_position_close_all(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionPositionCloseAllResponse, Error<CreateVaultMarketPredictionPositionCloseAllError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13698,8 +16294,11 @@ pub async fn create_vault_market_prediction_position_close_all(configuration: &c
     }
 }
 
-pub async fn create_vault_market_prediction_proposal(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionProposalsItem, Error<CreateVaultMarketPredictionProposalError>> {
+pub async fn create_vault_market_prediction_proposal(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionProposalsItem, Error<CreateVaultMarketPredictionProposalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13728,8 +16327,11 @@ pub async fn create_vault_market_prediction_proposal(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_prediction_proposal_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionProposalCheckResponse, Error<CreateVaultMarketPredictionProposalCheckError>> {
+pub async fn create_vault_market_prediction_proposal_check(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionProposalCheckResponse, Error<CreateVaultMarketPredictionProposalCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13758,8 +16360,12 @@ pub async fn create_vault_market_prediction_proposal_check(configuration: &confi
     }
 }
 
-pub async fn create_vault_market_prediction_proposal_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPredictionProposalsItem, Error<CreateVaultMarketPredictionProposalWithdrawError>> {
+pub async fn create_vault_market_prediction_proposal_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionProposalWithdrawParams) -> Result<crate::models::ListVaultMarketPredictionProposalsItem, Error<CreateVaultMarketPredictionProposalWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13788,8 +16394,12 @@ pub async fn create_vault_market_prediction_proposal_withdraw(configuration: &co
     }
 }
 
-pub async fn create_vault_market_prediction_settlement_dispute(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionSettlementDisputeResponse, Error<CreateVaultMarketPredictionSettlementDisputeError>> {
+pub async fn create_vault_market_prediction_settlement_dispute(configuration: &configuration::Configuration, params: CreateVaultMarketPredictionSettlementDisputeParams) -> Result<crate::models::CreateVaultMarketPredictionSettlementDisputeResponse, Error<CreateVaultMarketPredictionSettlementDisputeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13818,8 +16428,11 @@ pub async fn create_vault_market_prediction_settlement_dispute(configuration: &c
     }
 }
 
-pub async fn create_vault_market_prediction_term(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPredictionTermResponse, Error<CreateVaultMarketPredictionTermError>> {
+pub async fn create_vault_market_prediction_term(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPredictionTermResponse, Error<CreateVaultMarketPredictionTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13848,8 +16461,11 @@ pub async fn create_vault_market_prediction_term(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_price_widget(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<CreateVaultMarketPriceWidgetError>> {
+pub async fn create_vault_market_price_widget(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<CreateVaultMarketPriceWidgetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13878,8 +16494,11 @@ pub async fn create_vault_market_price_widget(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_price_widget_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketPriceWidgetPreviewResponse, Error<CreateVaultMarketPriceWidgetPreviewError>> {
+pub async fn create_vault_market_price_widget_preview(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketPriceWidgetPreviewResponse, Error<CreateVaultMarketPriceWidgetPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13908,8 +16527,11 @@ pub async fn create_vault_market_price_widget_preview(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_pro_bracket(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProBracketResponse, Error<CreateVaultMarketProBracketError>> {
+pub async fn create_vault_market_pro_bracket(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProBracketResponse, Error<CreateVaultMarketProBracketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13938,8 +16560,12 @@ pub async fn create_vault_market_pro_bracket(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_pro_link_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketProLinksItem, Error<CreateVaultMarketProLinkCancelError>> {
+pub async fn create_vault_market_pro_link_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketProLinkCancelParams) -> Result<crate::models::ListVaultMarketProLinksItem, Error<CreateVaultMarketProLinkCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13968,8 +16594,11 @@ pub async fn create_vault_market_pro_link_cancel(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_pro_oco(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProOcoResponse, Error<CreateVaultMarketProOcoError>> {
+pub async fn create_vault_market_pro_oco(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProOcoResponse, Error<CreateVaultMarketProOcoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13998,8 +16627,12 @@ pub async fn create_vault_market_pro_oco(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_vault_market_pro_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderError>> {
+pub async fn create_vault_market_pro_order(configuration: &configuration::Configuration, params: CreateVaultMarketProOrderParams) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_pro_order_request = params.create_vault_market_pro_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14012,6 +16645,7 @@ pub async fn create_vault_market_pro_order(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_pro_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14028,8 +16662,12 @@ pub async fn create_vault_market_pro_order(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_pro_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderCancelError>> {
+pub async fn create_vault_market_pro_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketProOrderCancelParams) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14058,8 +16696,12 @@ pub async fn create_vault_market_pro_order_cancel(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_pro_order_cancel_all(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProOrderCancelAllResponse, Error<CreateVaultMarketProOrderCancelAllError>> {
+pub async fn create_vault_market_pro_order_cancel_all(configuration: &configuration::Configuration, params: CreateVaultMarketProOrderCancelAllParams) -> Result<crate::models::CreateVaultMarketProOrderCancelAllResponse, Error<CreateVaultMarketProOrderCancelAllError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_pro_order_cancel_all_request = params.create_vault_market_pro_order_cancel_all_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14072,6 +16714,7 @@ pub async fn create_vault_market_pro_order_cancel_all(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_pro_order_cancel_all_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14088,8 +16731,12 @@ pub async fn create_vault_market_pro_order_cancel_all(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_pro_order_replace(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderReplaceError>> {
+pub async fn create_vault_market_pro_order_replace(configuration: &configuration::Configuration, params: CreateVaultMarketProOrderReplaceParams) -> Result<crate::models::CreateVaultMarketProOrderResponse, Error<CreateVaultMarketProOrderReplaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14118,8 +16765,11 @@ pub async fn create_vault_market_pro_order_replace(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_pro_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProQuoteResponse, Error<CreateVaultMarketProQuoteError>> {
+pub async fn create_vault_market_pro_quote(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProQuoteResponse, Error<CreateVaultMarketProQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14148,8 +16798,11 @@ pub async fn create_vault_market_pro_quote(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_pro_quote_heartbeat(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketOptionMmHeartbeatResponse, Error<CreateVaultMarketProQuoteHeartbeatError>> {
+pub async fn create_vault_market_pro_quote_heartbeat(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketOptionMmHeartbeatResponse, Error<CreateVaultMarketProQuoteHeartbeatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14178,8 +16831,11 @@ pub async fn create_vault_market_pro_quote_heartbeat(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_pro_trailing_stop(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketProTrailingStopResponse, Error<CreateVaultMarketProTrailingStopError>> {
+pub async fn create_vault_market_pro_trailing_stop(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketProTrailingStopResponse, Error<CreateVaultMarketProTrailingStopError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14208,8 +16864,12 @@ pub async fn create_vault_market_pro_trailing_stop(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_profile_follow(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::CreateVaultMarketProfileFollowResponse, Error<CreateVaultMarketProfileFollowError>> {
+pub async fn create_vault_market_profile_follow(configuration: &configuration::Configuration, params: CreateVaultMarketProfileFollowParams) -> Result<crate::models::CreateVaultMarketProfileFollowResponse, Error<CreateVaultMarketProfileFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14238,8 +16898,11 @@ pub async fn create_vault_market_profile_follow(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_recurring(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRecurringItem, Error<CreateVaultMarketRecurringError>> {
+pub async fn create_vault_market_recurring(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRecurringItem, Error<CreateVaultMarketRecurringError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14268,8 +16931,11 @@ pub async fn create_vault_market_recurring(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketRfqResponse, Error<CreateVaultMarketRfqError>> {
+pub async fn create_vault_market_rfq(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketRfqResponse, Error<CreateVaultMarketRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14298,8 +16964,12 @@ pub async fn create_vault_market_rfq(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_vault_market_rfq_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketRfqAcceptResponse, Error<CreateVaultMarketRfqAcceptError>> {
+pub async fn create_vault_market_rfq_accept(configuration: &configuration::Configuration, params: CreateVaultMarketRfqAcceptParams) -> Result<crate::models::CreateVaultMarketRfqAcceptResponse, Error<CreateVaultMarketRfqAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14328,8 +16998,12 @@ pub async fn create_vault_market_rfq_accept(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_rfq_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketRfqItem, Error<CreateVaultMarketRfqCancelError>> {
+pub async fn create_vault_market_rfq_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketRfqCancelParams) -> Result<crate::models::ListVaultMarketRfqItem, Error<CreateVaultMarketRfqCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14358,8 +17032,12 @@ pub async fn create_vault_market_rfq_cancel(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_rfq_respond(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketRfqRespondResponse, Error<CreateVaultMarketRfqRespondError>> {
+pub async fn create_vault_market_rfq_respond(configuration: &configuration::Configuration, params: CreateVaultMarketRfqRespondParams) -> Result<crate::models::CreateVaultMarketRfqRespondResponse, Error<CreateVaultMarketRfqRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14388,8 +17066,12 @@ pub async fn create_vault_market_rfq_respond(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_rfq_response_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketRfqRespondResponse, Error<CreateVaultMarketRfqResponseWithdrawError>> {
+pub async fn create_vault_market_rfq_response_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketRfqResponseWithdrawParams) -> Result<crate::models::CreateVaultMarketRfqRespondResponse, Error<CreateVaultMarketRfqResponseWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14418,8 +17100,11 @@ pub async fn create_vault_market_rfq_response_withdraw(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_set_goal(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<CreateVaultMarketSetGoalError>> {
+pub async fn create_vault_market_set_goal(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<CreateVaultMarketSetGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14448,8 +17133,12 @@ pub async fn create_vault_market_set_goal(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_set_goal_basket(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketSetGoalBasketsItem, Error<CreateVaultMarketSetGoalBasketError>> {
+pub async fn create_vault_market_set_goal_basket(configuration: &configuration::Configuration, params: CreateVaultMarketSetGoalBasketParams) -> Result<crate::models::ListVaultMarketSetGoalBasketsItem, Error<CreateVaultMarketSetGoalBasketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14478,8 +17167,12 @@ pub async fn create_vault_market_set_goal_basket(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_set_goal_basket_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketSetGoalBasketsItem, Error<CreateVaultMarketSetGoalBasketCancelError>> {
+pub async fn create_vault_market_set_goal_basket_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketSetGoalBasketCancelParams) -> Result<crate::models::ListVaultMarketSetGoalBasketsItem, Error<CreateVaultMarketSetGoalBasketCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14508,8 +17201,12 @@ pub async fn create_vault_market_set_goal_basket_cancel(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_share_auto_invest(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareAutoInvestItem, Error<CreateVaultMarketShareAutoInvestError>> {
+pub async fn create_vault_market_share_auto_invest(configuration: &configuration::Configuration, params: CreateVaultMarketShareAutoInvestParams) -> Result<crate::models::ListVaultMarketShareAutoInvestItem, Error<CreateVaultMarketShareAutoInvestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_share_auto_invest_request = params.create_vault_market_share_auto_invest_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14522,6 +17219,7 @@ pub async fn create_vault_market_share_auto_invest(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_auto_invest_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14538,8 +17236,12 @@ pub async fn create_vault_market_share_auto_invest(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_auto_invest_run(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareAutoInvestRunResponse, Error<CreateVaultMarketShareAutoInvestRunError>> {
+pub async fn create_vault_market_share_auto_invest_run(configuration: &configuration::Configuration, params: CreateVaultMarketShareAutoInvestRunParams) -> Result<crate::models::CreateVaultMarketShareAutoInvestRunResponse, Error<CreateVaultMarketShareAutoInvestRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14568,8 +17270,13 @@ pub async fn create_vault_market_share_auto_invest_run(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_share_auto_invest_update(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareAutoInvestItem, Error<CreateVaultMarketShareAutoInvestUpdateError>> {
+pub async fn create_vault_market_share_auto_invest_update(configuration: &configuration::Configuration, params: CreateVaultMarketShareAutoInvestUpdateParams) -> Result<crate::models::ListVaultMarketShareAutoInvestItem, Error<CreateVaultMarketShareAutoInvestUpdateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_auto_invest_update_request = params.create_vault_market_share_auto_invest_update_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14582,6 +17289,7 @@ pub async fn create_vault_market_share_auto_invest_update(configuration: &config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_auto_invest_update_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14598,8 +17306,13 @@ pub async fn create_vault_market_share_auto_invest_update(configuration: &config
     }
 }
 
-pub async fn create_vault_market_share_basket_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareBasketBuyResponse, Error<CreateVaultMarketShareBasketBuyError>> {
+pub async fn create_vault_market_share_basket_buy(configuration: &configuration::Configuration, params: CreateVaultMarketShareBasketBuyParams) -> Result<crate::models::CreateVaultMarketShareBasketBuyResponse, Error<CreateVaultMarketShareBasketBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_basket_buy_request = params.create_vault_market_share_basket_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14612,6 +17325,7 @@ pub async fn create_vault_market_share_basket_buy(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_basket_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14628,8 +17342,12 @@ pub async fn create_vault_market_share_basket_buy(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_share_buyout_fund(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutFundError>> {
+pub async fn create_vault_market_share_buyout_fund(configuration: &configuration::Configuration, params: CreateVaultMarketShareBuyoutFundParams) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutFundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14658,8 +17376,13 @@ pub async fn create_vault_market_share_buyout_fund(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_buyout_vote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutVoteError>> {
+pub async fn create_vault_market_share_buyout_vote(configuration: &configuration::Configuration, params: CreateVaultMarketShareBuyoutVoteParams) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutVoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_buyout_vote_request = params.create_vault_market_share_buyout_vote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14672,6 +17395,7 @@ pub async fn create_vault_market_share_buyout_vote(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_buyout_vote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14688,8 +17412,12 @@ pub async fn create_vault_market_share_buyout_vote(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_buyout_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutWithdrawError>> {
+pub async fn create_vault_market_share_buyout_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketShareBuyoutWithdrawParams) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareBuyoutWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14718,8 +17446,11 @@ pub async fn create_vault_market_share_buyout_withdraw(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_share_card(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<CreateVaultMarketShareCardError>> {
+pub async fn create_vault_market_share_card(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<CreateVaultMarketShareCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14748,8 +17479,12 @@ pub async fn create_vault_market_share_card(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_share_gift_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftAcceptError>> {
+pub async fn create_vault_market_share_gift_accept(configuration: &configuration::Configuration, params: CreateVaultMarketShareGiftAcceptParams) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14778,8 +17513,12 @@ pub async fn create_vault_market_share_gift_accept(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_gift_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftCancelError>> {
+pub async fn create_vault_market_share_gift_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketShareGiftCancelParams) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14808,8 +17547,12 @@ pub async fn create_vault_market_share_gift_cancel(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_gift_decline(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftDeclineError>> {
+pub async fn create_vault_market_share_gift_decline(configuration: &configuration::Configuration, params: CreateVaultMarketShareGiftDeclineParams) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareGiftDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14838,8 +17581,12 @@ pub async fn create_vault_market_share_gift_decline(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_share_investor(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketShareInvestorResponse, Error<CreateVaultMarketShareInvestorError>> {
+pub async fn create_vault_market_share_investor(configuration: &configuration::Configuration, params: CreateVaultMarketShareInvestorParams) -> Result<crate::models::GetVaultMarketShareInvestorResponse, Error<CreateVaultMarketShareInvestorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_share_investor_request = params.create_vault_market_share_investor_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14852,6 +17599,7 @@ pub async fn create_vault_market_share_investor(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_investor_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14868,8 +17616,12 @@ pub async fn create_vault_market_share_investor(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_share_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareOrdersItem, Error<CreateVaultMarketShareOrderCancelError>> {
+pub async fn create_vault_market_share_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketShareOrderCancelParams) -> Result<crate::models::ListVaultMarketShareOrdersItem, Error<CreateVaultMarketShareOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14898,8 +17650,12 @@ pub async fn create_vault_market_share_order_cancel(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_share_paper_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketSharePaperSeryOrderResponse, Error<CreateVaultMarketSharePaperOrderCancelError>> {
+pub async fn create_vault_market_share_paper_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketSharePaperOrderCancelParams) -> Result<crate::models::CreateVaultMarketSharePaperSeryOrderResponse, Error<CreateVaultMarketSharePaperOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14928,8 +17684,11 @@ pub async fn create_vault_market_share_paper_order_cancel(configuration: &config
     }
 }
 
-pub async fn create_vault_market_share_paper_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<CreateVaultMarketSharePaperResetError>> {
+pub async fn create_vault_market_share_paper_reset(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<CreateVaultMarketSharePaperResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14958,8 +17717,13 @@ pub async fn create_vault_market_share_paper_reset(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_paper_sery_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketSharePaperSeryOrderResponse, Error<CreateVaultMarketSharePaperSeryOrderError>> {
+pub async fn create_vault_market_share_paper_sery_order(configuration: &configuration::Configuration, params: CreateVaultMarketSharePaperSeryOrderParams) -> Result<crate::models::CreateVaultMarketSharePaperSeryOrderResponse, Error<CreateVaultMarketSharePaperSeryOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_order_request = params.create_vault_market_share_sery_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14972,6 +17736,7 @@ pub async fn create_vault_market_share_paper_sery_order(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14988,8 +17753,13 @@ pub async fn create_vault_market_share_paper_sery_order(configuration: &configur
     }
 }
 
-pub async fn create_vault_market_share_paper_sery_subscribe(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<CreateVaultMarketSharePaperSerySubscribeError>> {
+pub async fn create_vault_market_share_paper_sery_subscribe(configuration: &configuration::Configuration, params: CreateVaultMarketSharePaperSerySubscribeParams) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<CreateVaultMarketSharePaperSerySubscribeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_paper_sery_subscribe_request = params.create_vault_market_share_paper_sery_subscribe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15002,6 +17772,7 @@ pub async fn create_vault_market_share_paper_sery_subscribe(configuration: &conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_paper_sery_subscribe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15018,8 +17789,13 @@ pub async fn create_vault_market_share_paper_sery_subscribe(configuration: &conf
     }
 }
 
-pub async fn create_vault_market_share_room_hide(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareRoomHideResponse, Error<CreateVaultMarketShareRoomHideError>> {
+pub async fn create_vault_market_share_room_hide(configuration: &configuration::Configuration, params: CreateVaultMarketShareRoomHideParams) -> Result<crate::models::CreateVaultMarketShareRoomHideResponse, Error<CreateVaultMarketShareRoomHideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let reason_request = params.reason_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15032,6 +17808,7 @@ pub async fn create_vault_market_share_room_hide(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&reason_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15048,8 +17825,12 @@ pub async fn create_vault_market_share_room_hide(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_share_sery(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareSeriesItem, Error<CreateVaultMarketShareSeryError>> {
+pub async fn create_vault_market_share_sery(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryParams) -> Result<crate::models::ListVaultMarketShareSeriesItem, Error<CreateVaultMarketShareSeryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_share_sery_request = params.create_vault_market_share_sery_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15062,6 +17843,7 @@ pub async fn create_vault_market_share_sery(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15078,8 +17860,13 @@ pub async fn create_vault_market_share_sery(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_vault_market_share_sery_buyout(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareSeryBuyoutError>> {
+pub async fn create_vault_market_share_sery_buyout(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryBuyoutParams) -> Result<crate::models::CreateVaultMarketShareBuyoutFundResponse, Error<CreateVaultMarketShareSeryBuyoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_buyout_request = params.create_vault_market_share_sery_buyout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15092,6 +17879,7 @@ pub async fn create_vault_market_share_sery_buyout(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_buyout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15108,8 +17896,13 @@ pub async fn create_vault_market_share_sery_buyout(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_sery_gift(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareSeryGiftError>> {
+pub async fn create_vault_market_share_sery_gift(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryGiftParams) -> Result<crate::models::ListVaultMarketShareGiftsItem, Error<CreateVaultMarketShareSeryGiftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_gift_request = params.create_vault_market_share_sery_gift_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15122,6 +17915,7 @@ pub async fn create_vault_market_share_sery_gift(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_gift_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15138,8 +17932,13 @@ pub async fn create_vault_market_share_sery_gift(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_share_sery_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareOrdersItem, Error<CreateVaultMarketShareSeryOrderError>> {
+pub async fn create_vault_market_share_sery_order(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryOrderParams) -> Result<crate::models::ListVaultMarketShareOrdersItem, Error<CreateVaultMarketShareSeryOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_order_request = params.create_vault_market_share_sery_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15152,6 +17951,7 @@ pub async fn create_vault_market_share_sery_order(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15168,8 +17968,13 @@ pub async fn create_vault_market_share_sery_order(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_share_sery_recombine(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareSeryRecombineResponse, Error<CreateVaultMarketShareSeryRecombineError>> {
+pub async fn create_vault_market_share_sery_recombine(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryRecombineParams) -> Result<crate::models::CreateVaultMarketShareSeryRecombineResponse, Error<CreateVaultMarketShareSeryRecombineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_recombine_request = params.create_vault_market_share_sery_recombine_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15182,6 +17987,7 @@ pub async fn create_vault_market_share_sery_recombine(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_recombine_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15198,8 +18004,13 @@ pub async fn create_vault_market_share_sery_recombine(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_share_sery_room(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareSeryRoomResponse, Error<CreateVaultMarketShareSeryRoomError>> {
+pub async fn create_vault_market_share_sery_room(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryRoomParams) -> Result<crate::models::CreateVaultMarketShareSeryRoomResponse, Error<CreateVaultMarketShareSeryRoomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let body_request = params.body_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15212,6 +18023,7 @@ pub async fn create_vault_market_share_sery_room(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&body_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15228,8 +18040,13 @@ pub async fn create_vault_market_share_sery_room(configuration: &configuration::
     }
 }
 
-pub async fn create_vault_market_share_sery_subscribe(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSubscriptionsItem, Error<CreateVaultMarketShareSerySubscribeError>> {
+pub async fn create_vault_market_share_sery_subscribe(configuration: &configuration::Configuration, params: CreateVaultMarketShareSerySubscribeParams) -> Result<crate::models::ListVaultMarketShareSubscriptionsItem, Error<CreateVaultMarketShareSerySubscribeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_subscribe_request = params.create_vault_market_share_sery_subscribe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15242,6 +18059,7 @@ pub async fn create_vault_market_share_sery_subscribe(configuration: &configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_subscribe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15258,8 +18076,13 @@ pub async fn create_vault_market_share_sery_subscribe(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_share_sery_unwatch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareSeryWatchResponse, Error<CreateVaultMarketShareSeryUnwatchError>> {
+pub async fn create_vault_market_share_sery_unwatch(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryUnwatchParams) -> Result<crate::models::CreateVaultMarketShareSeryWatchResponse, Error<CreateVaultMarketShareSeryUnwatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_unwatch_request = params.create_vault_market_share_sery_unwatch_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15272,6 +18095,7 @@ pub async fn create_vault_market_share_sery_unwatch(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_unwatch_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15288,8 +18112,13 @@ pub async fn create_vault_market_share_sery_unwatch(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_share_sery_update(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdResponse, Error<CreateVaultMarketShareSeryUpdateError>> {
+pub async fn create_vault_market_share_sery_update(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryUpdateParams) -> Result<crate::models::IdResponse, Error<CreateVaultMarketShareSeryUpdateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_update_request = params.create_vault_market_share_sery_update_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15302,6 +18131,7 @@ pub async fn create_vault_market_share_sery_update(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_update_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15318,8 +18148,13 @@ pub async fn create_vault_market_share_sery_update(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_share_sery_watch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareSeryWatchResponse, Error<CreateVaultMarketShareSeryWatchError>> {
+pub async fn create_vault_market_share_sery_watch(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryWatchParams) -> Result<crate::models::CreateVaultMarketShareSeryWatchResponse, Error<CreateVaultMarketShareSeryWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_sery_watch_request = params.create_vault_market_share_sery_watch_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15332,6 +18167,7 @@ pub async fn create_vault_market_share_sery_watch(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_sery_watch_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15348,8 +18184,12 @@ pub async fn create_vault_market_share_sery_watch(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_share_sery_withdraw_proposal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSeriesItem, Error<CreateVaultMarketShareSeryWithdrawProposalError>> {
+pub async fn create_vault_market_share_sery_withdraw_proposal(configuration: &configuration::Configuration, params: CreateVaultMarketShareSeryWithdrawProposalParams) -> Result<crate::models::ListVaultMarketShareSeriesItem, Error<CreateVaultMarketShareSeryWithdrawProposalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15378,8 +18218,12 @@ pub async fn create_vault_market_share_sery_withdraw_proposal(configuration: &co
     }
 }
 
-pub async fn create_vault_market_share_subscription_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSubscriptionsItem, Error<CreateVaultMarketShareSubscriptionCancelError>> {
+pub async fn create_vault_market_share_subscription_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketShareSubscriptionCancelParams) -> Result<crate::models::ListVaultMarketShareSubscriptionsItem, Error<CreateVaultMarketShareSubscriptionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15408,8 +18252,13 @@ pub async fn create_vault_market_share_subscription_cancel(configuration: &confi
     }
 }
 
-pub async fn create_vault_market_share_viewing_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareViewingBookResponse, Error<CreateVaultMarketShareViewingBookError>> {
+pub async fn create_vault_market_share_viewing_book(configuration: &configuration::Configuration, params: CreateVaultMarketShareViewingBookParams) -> Result<crate::models::CreateVaultMarketShareViewingBookResponse, Error<CreateVaultMarketShareViewingBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_share_viewing_book_request = params.create_vault_market_share_viewing_book_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15422,6 +18271,7 @@ pub async fn create_vault_market_share_viewing_book(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_share_viewing_book_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15438,8 +18288,12 @@ pub async fn create_vault_market_share_viewing_book(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_share_viewing_booking_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketShareViewingBookingCancelResponse, Error<CreateVaultMarketShareViewingBookingCancelError>> {
+pub async fn create_vault_market_share_viewing_booking_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketShareViewingBookingCancelParams) -> Result<crate::models::CreateVaultMarketShareViewingBookingCancelResponse, Error<CreateVaultMarketShareViewingBookingCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15468,8 +18322,11 @@ pub async fn create_vault_market_share_viewing_booking_cancel(configuration: &co
     }
 }
 
-pub async fn create_vault_market_short(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketLongResponse, Error<CreateVaultMarketShortError>> {
+pub async fn create_vault_market_short(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketLongResponse, Error<CreateVaultMarketShortError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15498,8 +18355,13 @@ pub async fn create_vault_market_short(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_vault_market_supply_batch_label(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSupplyBatchResponse, Error<CreateVaultMarketSupplyBatchLabelError>> {
+pub async fn create_vault_market_supply_batch_label(configuration: &configuration::Configuration, params: CreateVaultMarketSupplyBatchLabelParams) -> Result<crate::models::GetVaultMarketSupplyBatchResponse, Error<CreateVaultMarketSupplyBatchLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_supply_batch_label_request = params.create_vault_market_supply_batch_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15512,6 +18374,7 @@ pub async fn create_vault_market_supply_batch_label(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_supply_batch_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15528,8 +18391,12 @@ pub async fn create_vault_market_supply_batch_label(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_supply_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketSupplyInviteError>> {
+pub async fn create_vault_market_supply_invite(configuration: &configuration::Configuration, params: CreateVaultMarketSupplyInviteParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketSupplyInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15558,8 +18425,12 @@ pub async fn create_vault_market_supply_invite(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_supply_send(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketSupplySendResponse, Error<CreateVaultMarketSupplySendError>> {
+pub async fn create_vault_market_supply_send(configuration: &configuration::Configuration, params: CreateVaultMarketSupplySendParams) -> Result<crate::models::CreateVaultMarketSupplySendResponse, Error<CreateVaultMarketSupplySendError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_supply_send_request = params.create_vault_market_supply_send_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15572,6 +18443,7 @@ pub async fn create_vault_market_supply_send(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_supply_send_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15588,8 +18460,12 @@ pub async fn create_vault_market_supply_send(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_vault_market_supply_send_in(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketSupplySendInResponse, Error<CreateVaultMarketSupplySendInError>> {
+pub async fn create_vault_market_supply_send_in(configuration: &configuration::Configuration, params: CreateVaultMarketSupplySendInParams) -> Result<crate::models::CreateVaultMarketSupplySendInResponse, Error<CreateVaultMarketSupplySendInError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_supply_send_in_request = params.create_vault_market_supply_send_in_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15602,6 +18478,7 @@ pub async fn create_vault_market_supply_send_in(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_supply_send_in_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15618,8 +18495,11 @@ pub async fn create_vault_market_supply_send_in(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_market_term(configuration: &configuration::Configuration, ) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketTermError>> {
+pub async fn create_vault_market_term(configuration: &configuration::Configuration) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15648,8 +18528,12 @@ pub async fn create_vault_market_term(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_vault_market_tod_claim_object(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketTodClaimObjectResponse, Error<CreateVaultMarketTodClaimObjectError>> {
+pub async fn create_vault_market_tod_claim_object(configuration: &configuration::Configuration, params: CreateVaultMarketTodClaimObjectParams) -> Result<crate::models::CreateVaultMarketTodClaimObjectResponse, Error<CreateVaultMarketTodClaimObjectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15678,8 +18562,11 @@ pub async fn create_vault_market_tod_claim_object(configuration: &configuration:
     }
 }
 
-pub async fn create_vault_market_tod_my_claim(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketTodMyClaimResponse, Error<CreateVaultMarketTodMyClaimError>> {
+pub async fn create_vault_market_tod_my_claim(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketTodMyClaimResponse, Error<CreateVaultMarketTodMyClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15708,8 +18595,12 @@ pub async fn create_vault_market_tod_my_claim(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_market_tod_my_claim_document(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketTodMyClaimDocumentResponse, Error<CreateVaultMarketTodMyClaimDocumentError>> {
+pub async fn create_vault_market_tod_my_claim_document(configuration: &configuration::Configuration, params: CreateVaultMarketTodMyClaimDocumentParams) -> Result<crate::models::CreateVaultMarketTodMyClaimDocumentResponse, Error<CreateVaultMarketTodMyClaimDocumentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15738,8 +18629,12 @@ pub async fn create_vault_market_tod_my_claim_document(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_tod_my_claim_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketTodMyClaimSubmitError>> {
+pub async fn create_vault_market_tod_my_claim_submit(configuration: &configuration::Configuration, params: CreateVaultMarketTodMyClaimSubmitParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketTodMyClaimSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15768,8 +18663,12 @@ pub async fn create_vault_market_tod_my_claim_submit(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_tod_my_claim_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketTodMyClaimWithdrawError>> {
+pub async fn create_vault_market_tod_my_claim_withdraw(configuration: &configuration::Configuration, params: CreateVaultMarketTodMyClaimWithdrawParams) -> Result<crate::models::IdStatusResponse, Error<CreateVaultMarketTodMyClaimWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15798,8 +18697,11 @@ pub async fn create_vault_market_tod_my_claim_withdraw(configuration: &configura
     }
 }
 
-pub async fn create_vault_market_tod_term(configuration: &configuration::Configuration, ) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketTodTermError>> {
+pub async fn create_vault_market_tod_term(configuration: &configuration::Configuration) -> Result<crate::models::TermsVersionResponse, Error<CreateVaultMarketTodTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15828,8 +18730,12 @@ pub async fn create_vault_market_tod_term(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_vault_market_unit_evidence_scan(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<CreateVaultMarketUnitEvidenceScanError>> {
+pub async fn create_vault_market_unit_evidence_scan(configuration: &configuration::Configuration, params: CreateVaultMarketUnitEvidenceScanParams) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<CreateVaultMarketUnitEvidenceScanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15858,8 +18764,12 @@ pub async fn create_vault_market_unit_evidence_scan(configuration: &configuratio
     }
 }
 
-pub async fn create_vault_market_unit_sell_now(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketInstantExitResponse, Error<CreateVaultMarketUnitSellNowError>> {
+pub async fn create_vault_market_unit_sell_now(configuration: &configuration::Configuration, params: CreateVaultMarketUnitSellNowParams) -> Result<crate::models::CreateVaultMarketInstantExitResponse, Error<CreateVaultMarketUnitSellNowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15888,8 +18798,12 @@ pub async fn create_vault_market_unit_sell_now(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_valuation_statement(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketValuationStatementResponse, Error<CreateVaultMarketValuationStatementError>> {
+pub async fn create_vault_market_valuation_statement(configuration: &configuration::Configuration, params: CreateVaultMarketValuationStatementParams) -> Result<crate::models::CreateVaultMarketValuationStatementResponse, Error<CreateVaultMarketValuationStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_valuation_statement_request = params.create_vault_market_valuation_statement_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15902,6 +18816,7 @@ pub async fn create_vault_market_valuation_statement(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_valuation_statement_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15918,8 +18833,11 @@ pub async fn create_vault_market_valuation_statement(configuration: &configurati
     }
 }
 
-pub async fn create_vault_market_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketWatchlistResponse, Error<CreateVaultMarketWatchlistError>> {
+pub async fn create_vault_market_watchlist(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketWatchlistResponse, Error<CreateVaultMarketWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15948,8 +18866,12 @@ pub async fn create_vault_market_watchlist(configuration: &configuration::Config
     }
 }
 
-pub async fn create_vault_market_widget_token(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketWidgetTokenResponse, Error<CreateVaultMarketWidgetTokenError>> {
+pub async fn create_vault_market_widget_token(configuration: &configuration::Configuration, params: CreateVaultMarketWidgetTokenParams) -> Result<crate::models::CreateVaultMarketWidgetTokenResponse, Error<CreateVaultMarketWidgetTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_widget_token_request = params.create_vault_market_widget_token_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15962,6 +18884,7 @@ pub async fn create_vault_market_widget_token(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_widget_token_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -15978,8 +18901,13 @@ pub async fn create_vault_market_widget_token(configuration: &configuration::Con
     }
 }
 
-pub async fn create_vault_receipt_token_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultReceiptTokenConfirmResponse, Error<CreateVaultReceiptTokenConfirmError>> {
+pub async fn create_vault_receipt_token_confirm(configuration: &configuration::Configuration, params: CreateVaultReceiptTokenConfirmParams) -> Result<crate::models::CreateVaultReceiptTokenConfirmResponse, Error<CreateVaultReceiptTokenConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_receipt_token_confirm_request = params.create_vault_receipt_token_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -15992,6 +18920,7 @@ pub async fn create_vault_receipt_token_confirm(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_receipt_token_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -16008,8 +18937,12 @@ pub async fn create_vault_receipt_token_confirm(configuration: &configuration::C
     }
 }
 
-pub async fn create_vault_receipt_token_export(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultReceiptTokenExportResponse, Error<CreateVaultReceiptTokenExportError>> {
+pub async fn create_vault_receipt_token_export(configuration: &configuration::Configuration, params: CreateVaultReceiptTokenExportParams) -> Result<crate::models::CreateVaultReceiptTokenExportResponse, Error<CreateVaultReceiptTokenExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_receipt_token_export_request = params.create_vault_receipt_token_export_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16022,6 +18955,7 @@ pub async fn create_vault_receipt_token_export(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_receipt_token_export_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -16038,8 +18972,13 @@ pub async fn create_vault_receipt_token_export(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_receipt_token_redeem(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultReceiptTokenRedeemResponse, Error<CreateVaultReceiptTokenRedeemError>> {
+pub async fn create_vault_receipt_token_redeem(configuration: &configuration::Configuration, params: CreateVaultReceiptTokenRedeemParams) -> Result<crate::models::CreateVaultReceiptTokenRedeemResponse, Error<CreateVaultReceiptTokenRedeemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_receipt_token_redeem_request = params.create_vault_receipt_token_redeem_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16052,6 +18991,7 @@ pub async fn create_vault_receipt_token_redeem(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_receipt_token_redeem_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -16068,8 +19008,13 @@ pub async fn create_vault_receipt_token_redeem(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_receipt_token_redeem_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultReceiptTokenRedeemConfirmResponse, Error<CreateVaultReceiptTokenRedeemConfirmError>> {
+pub async fn create_vault_receipt_token_redeem_confirm(configuration: &configuration::Configuration, params: CreateVaultReceiptTokenRedeemConfirmParams) -> Result<crate::models::CreateVaultReceiptTokenRedeemConfirmResponse, Error<CreateVaultReceiptTokenRedeemConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_receipt_token_confirm_request = params.create_vault_receipt_token_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16082,6 +19027,7 @@ pub async fn create_vault_receipt_token_redeem_confirm(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_receipt_token_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -16098,8 +19044,12 @@ pub async fn create_vault_receipt_token_redeem_confirm(configuration: &configura
     }
 }
 
-pub async fn create_vault_receipt_token_wallet_allow(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultReceiptTokenWalletAllowResponse, Error<CreateVaultReceiptTokenWalletAllowError>> {
+pub async fn create_vault_receipt_token_wallet_allow(configuration: &configuration::Configuration, params: CreateVaultReceiptTokenWalletAllowParams) -> Result<crate::models::CreateVaultReceiptTokenWalletAllowResponse, Error<CreateVaultReceiptTokenWalletAllowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_receipt_token_redeem_request = params.create_vault_receipt_token_redeem_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16112,6 +19062,7 @@ pub async fn create_vault_receipt_token_wallet_allow(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_receipt_token_redeem_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -16128,8 +19079,12 @@ pub async fn create_vault_receipt_token_wallet_allow(configuration: &configurati
     }
 }
 
-pub async fn delete_vault_market_agent_watch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketAgentWatchesItem, Error<DeleteVaultMarketAgentWatchError>> {
+pub async fn delete_vault_market_agent_watch(configuration: &configuration::Configuration, params: DeleteVaultMarketAgentWatchParams) -> Result<crate::models::ListVaultMarketAgentWatchesItem, Error<DeleteVaultMarketAgentWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16158,8 +19113,12 @@ pub async fn delete_vault_market_agent_watch(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_vault_market_alert(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketAlertError>> {
+pub async fn delete_vault_market_alert(configuration: &configuration::Configuration, params: DeleteVaultMarketAlertParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketAlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16188,8 +19147,11 @@ pub async fn delete_vault_market_alert(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_vault_market_auto_buy(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteVaultMarketAutoBuyResponse, Error<DeleteVaultMarketAutoBuyError>> {
+pub async fn delete_vault_market_auto_buy(configuration: &configuration::Configuration) -> Result<crate::models::DeleteVaultMarketAutoBuyResponse, Error<DeleteVaultMarketAutoBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16218,8 +19180,12 @@ pub async fn delete_vault_market_auto_buy(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_vault_market_bullion_family_peg(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketBullionFamilyPegsItem, Error<DeleteVaultMarketBullionFamilyPegError>> {
+pub async fn delete_vault_market_bullion_family_peg(configuration: &configuration::Configuration, params: DeleteVaultMarketBullionFamilyPegParams) -> Result<crate::models::ListVaultMarketBullionFamilyPegsItem, Error<DeleteVaultMarketBullionFamilyPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16248,8 +19214,12 @@ pub async fn delete_vault_market_bullion_family_peg(configuration: &configuratio
     }
 }
 
-pub async fn delete_vault_market_bullion_peg(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketBullionPegsItem, Error<DeleteVaultMarketBullionPegError>> {
+pub async fn delete_vault_market_bullion_peg(configuration: &configuration::Configuration, params: DeleteVaultMarketBullionPegParams) -> Result<crate::models::ListVaultMarketBullionPegsItem, Error<DeleteVaultMarketBullionPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16278,8 +19248,11 @@ pub async fn delete_vault_market_bullion_peg(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_vault_market_dealer_band(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerBandsItem, Error<DeleteVaultMarketDealerBandError>> {
+pub async fn delete_vault_market_dealer_band(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerBandsItem, Error<DeleteVaultMarketDealerBandError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16308,8 +19281,13 @@ pub async fn delete_vault_market_dealer_band(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_vault_market_entity_member(configuration: &configuration::Configuration, id: &str, member_id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketEntityMemberError>> {
+pub async fn delete_vault_market_entity_member(configuration: &configuration::Configuration, params: DeleteVaultMarketEntityMemberParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketEntityMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let member_id = params.member_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16338,8 +19316,12 @@ pub async fn delete_vault_market_entity_member(configuration: &configuration::Co
     }
 }
 
-pub async fn delete_vault_market_follow_copy_watch(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::DeleteVaultMarketFollowCopyWatchResponse, Error<DeleteVaultMarketFollowCopyWatchError>> {
+pub async fn delete_vault_market_follow_copy_watch(configuration: &configuration::Configuration, params: DeleteVaultMarketFollowCopyWatchParams) -> Result<crate::models::DeleteVaultMarketFollowCopyWatchResponse, Error<DeleteVaultMarketFollowCopyWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16368,8 +19350,12 @@ pub async fn delete_vault_market_follow_copy_watch(configuration: &configuration
     }
 }
 
-pub async fn delete_vault_market_index(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketIndexError>> {
+pub async fn delete_vault_market_index(configuration: &configuration::Configuration, params: DeleteVaultMarketIndexParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16398,8 +19384,12 @@ pub async fn delete_vault_market_index(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_vault_market_locate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketLocateMineItem, Error<DeleteVaultMarketLocateError>> {
+pub async fn delete_vault_market_locate(configuration: &configuration::Configuration, params: DeleteVaultMarketLocateParams) -> Result<crate::models::ListVaultMarketLocateMineItem, Error<DeleteVaultMarketLocateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16428,8 +19418,12 @@ pub async fn delete_vault_market_locate(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_vault_market_opening_waitlist(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::DeleteVaultMarketOpeningWaitlistResponse, Error<DeleteVaultMarketOpeningWaitlistError>> {
+pub async fn delete_vault_market_opening_waitlist(configuration: &configuration::Configuration, params: DeleteVaultMarketOpeningWaitlistParams) -> Result<crate::models::DeleteVaultMarketOpeningWaitlistResponse, Error<DeleteVaultMarketOpeningWaitlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16458,8 +19452,12 @@ pub async fn delete_vault_market_opening_waitlist(configuration: &configuration:
     }
 }
 
-pub async fn delete_vault_market_prediction_alert(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionAlertError>> {
+pub async fn delete_vault_market_prediction_alert(configuration: &configuration::Configuration, params: DeleteVaultMarketPredictionAlertParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionAlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16488,8 +19486,12 @@ pub async fn delete_vault_market_prediction_alert(configuration: &configuration:
     }
 }
 
-pub async fn delete_vault_market_prediction_card(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionCardError>> {
+pub async fn delete_vault_market_prediction_card(configuration: &configuration::Configuration, params: DeleteVaultMarketPredictionCardParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16518,8 +19520,12 @@ pub async fn delete_vault_market_prediction_card(configuration: &configuration::
     }
 }
 
-pub async fn delete_vault_market_prediction_comment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionCommentError>> {
+pub async fn delete_vault_market_prediction_comment(configuration: &configuration::Configuration, params: DeleteVaultMarketPredictionCommentParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketPredictionCommentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16548,8 +19554,12 @@ pub async fn delete_vault_market_prediction_comment(configuration: &configuratio
     }
 }
 
-pub async fn delete_vault_market_prediction_forecaster_follow(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionForecasterFollowResponse, Error<DeleteVaultMarketPredictionForecasterFollowError>> {
+pub async fn delete_vault_market_prediction_forecaster_follow(configuration: &configuration::Configuration, params: DeleteVaultMarketPredictionForecasterFollowParams) -> Result<crate::models::CreateVaultMarketPredictionForecasterFollowResponse, Error<DeleteVaultMarketPredictionForecasterFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16578,8 +19588,12 @@ pub async fn delete_vault_market_prediction_forecaster_follow(configuration: &co
     }
 }
 
-pub async fn delete_vault_market_price_widget(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteVaultMarketPriceWidgetResponse, Error<DeleteVaultMarketPriceWidgetError>> {
+pub async fn delete_vault_market_price_widget(configuration: &configuration::Configuration, params: DeleteVaultMarketPriceWidgetParams) -> Result<crate::models::DeleteVaultMarketPriceWidgetResponse, Error<DeleteVaultMarketPriceWidgetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16608,8 +19622,11 @@ pub async fn delete_vault_market_price_widget(configuration: &configuration::Con
     }
 }
 
-pub async fn delete_vault_market_pro_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteVaultMarketProQuoteResponse, Error<DeleteVaultMarketProQuoteError>> {
+pub async fn delete_vault_market_pro_quote(configuration: &configuration::Configuration) -> Result<crate::models::DeleteVaultMarketProQuoteResponse, Error<DeleteVaultMarketProQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16638,8 +19655,12 @@ pub async fn delete_vault_market_pro_quote(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_vault_market_profile_follow(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::CreateVaultMarketProfileFollowResponse, Error<DeleteVaultMarketProfileFollowError>> {
+pub async fn delete_vault_market_profile_follow(configuration: &configuration::Configuration, params: DeleteVaultMarketProfileFollowParams) -> Result<crate::models::CreateVaultMarketProfileFollowResponse, Error<DeleteVaultMarketProfileFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16668,8 +19689,12 @@ pub async fn delete_vault_market_profile_follow(configuration: &configuration::C
     }
 }
 
-pub async fn delete_vault_market_recurring(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketRecurringItem, Error<DeleteVaultMarketRecurringError>> {
+pub async fn delete_vault_market_recurring(configuration: &configuration::Configuration, params: DeleteVaultMarketRecurringParams) -> Result<crate::models::ListVaultMarketRecurringItem, Error<DeleteVaultMarketRecurringError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16698,8 +19723,12 @@ pub async fn delete_vault_market_recurring(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_vault_market_set_goal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteVaultMarketSetGoalResponse, Error<DeleteVaultMarketSetGoalError>> {
+pub async fn delete_vault_market_set_goal(configuration: &configuration::Configuration, params: DeleteVaultMarketSetGoalParams) -> Result<crate::models::DeleteVaultMarketSetGoalResponse, Error<DeleteVaultMarketSetGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16728,8 +19757,12 @@ pub async fn delete_vault_market_set_goal(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_vault_market_share_card(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketShareCardError>> {
+pub async fn delete_vault_market_share_card(configuration: &configuration::Configuration, params: DeleteVaultMarketShareCardParams) -> Result<crate::models::OkResponse, Error<DeleteVaultMarketShareCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16758,8 +19791,11 @@ pub async fn delete_vault_market_share_card(configuration: &configuration::Confi
     }
 }
 
-pub async fn delete_vault_market_supply_round_up(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<DeleteVaultMarketSupplyRoundUpError>> {
+pub async fn delete_vault_market_supply_round_up(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<DeleteVaultMarketSupplyRoundUpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16788,8 +19824,13 @@ pub async fn delete_vault_market_supply_round_up(configuration: &configuration::
     }
 }
 
-pub async fn delete_vault_market_unit_evidence(configuration: &configuration::Configuration, id: &str, evidence_id: &str) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<DeleteVaultMarketUnitEvidenceError>> {
+pub async fn delete_vault_market_unit_evidence(configuration: &configuration::Configuration, params: DeleteVaultMarketUnitEvidenceParams) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<DeleteVaultMarketUnitEvidenceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let evidence_id = params.evidence_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16818,8 +19859,11 @@ pub async fn delete_vault_market_unit_evidence(configuration: &configuration::Co
     }
 }
 
-pub async fn delete_vault_market_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketWatchlistResponse, Error<DeleteVaultMarketWatchlistError>> {
+pub async fn delete_vault_market_watchlist(configuration: &configuration::Configuration) -> Result<crate::models::CreateVaultMarketWatchlistResponse, Error<DeleteVaultMarketWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16848,8 +19892,11 @@ pub async fn delete_vault_market_watchlist(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_vault_market_widget_token(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteVaultMarketWidgetTokenResponse, Error<DeleteVaultMarketWidgetTokenError>> {
+pub async fn delete_vault_market_widget_token(configuration: &configuration::Configuration) -> Result<crate::models::DeleteVaultMarketWidgetTokenResponse, Error<DeleteVaultMarketWidgetTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16878,8 +19925,12 @@ pub async fn delete_vault_market_widget_token(configuration: &configuration::Con
     }
 }
 
-pub async fn delete_vault_market_widget_token_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteVaultMarketWidgetTokenByIdResponse, Error<DeleteVaultMarketWidgetTokenByIdError>> {
+pub async fn delete_vault_market_widget_token_by_id(configuration: &configuration::Configuration, params: DeleteVaultMarketWidgetTokenByIdParams) -> Result<crate::models::DeleteVaultMarketWidgetTokenByIdResponse, Error<DeleteVaultMarketWidgetTokenByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16908,8 +19959,11 @@ pub async fn delete_vault_market_widget_token_by_id(configuration: &configuratio
     }
 }
 
-pub async fn get_vault_attestation(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultAttestationResponse, Error<GetVaultAttestationError>> {
+pub async fn get_vault_attestation(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultAttestationResponse, Error<GetVaultAttestationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16938,8 +19992,11 @@ pub async fn get_vault_attestation(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_account(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAccountResponse, Error<GetVaultMarketAccountError>> {
+pub async fn get_vault_market_account(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAccountResponse, Error<GetVaultMarketAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16968,8 +20025,11 @@ pub async fn get_vault_market_account(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_adl(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAdlResponse, Error<GetVaultMarketAdlError>> {
+pub async fn get_vault_market_adl(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAdlResponse, Error<GetVaultMarketAdlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -16998,8 +20058,12 @@ pub async fn get_vault_market_adl(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_adl_position(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketAdlPositionsItem, Error<GetVaultMarketAdlPositionError>> {
+pub async fn get_vault_market_adl_position(configuration: &configuration::Configuration, params: GetVaultMarketAdlPositionParams) -> Result<crate::models::ListVaultMarketAdlPositionsItem, Error<GetVaultMarketAdlPositionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17028,8 +20092,11 @@ pub async fn get_vault_market_adl_position(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_advance_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAdvanceQuoteResponse, Error<GetVaultMarketAdvanceQuoteError>> {
+pub async fn get_vault_market_advance_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAdvanceQuoteResponse, Error<GetVaultMarketAdvanceQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17058,8 +20125,12 @@ pub async fn get_vault_market_advance_quote(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_agent_draft(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketAgentDraftsItem, Error<GetVaultMarketAgentDraftError>> {
+pub async fn get_vault_market_agent_draft(configuration: &configuration::Configuration, params: GetVaultMarketAgentDraftParams) -> Result<crate::models::ListVaultMarketAgentDraftsItem, Error<GetVaultMarketAgentDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17088,8 +20159,11 @@ pub async fn get_vault_market_agent_draft(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_alert_pref(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAlertPrefResponse, Error<GetVaultMarketAlertPrefError>> {
+pub async fn get_vault_market_alert_pref(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAlertPrefResponse, Error<GetVaultMarketAlertPrefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17118,8 +20192,12 @@ pub async fn get_vault_market_alert_pref(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_auction_lot(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketAuctionLotResponse, Error<GetVaultMarketAuctionLotError>> {
+pub async fn get_vault_market_auction_lot(configuration: &configuration::Configuration, params: GetVaultMarketAuctionLotParams) -> Result<crate::models::GetVaultMarketAuctionLotResponse, Error<GetVaultMarketAuctionLotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17148,8 +20226,11 @@ pub async fn get_vault_market_auction_lot(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_auction_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAuctionMineResponse, Error<GetVaultMarketAuctionMineError>> {
+pub async fn get_vault_market_auction_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAuctionMineResponse, Error<GetVaultMarketAuctionMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17178,8 +20259,11 @@ pub async fn get_vault_market_auction_mine(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_auto_buy(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAutoBuyResponse, Error<GetVaultMarketAutoBuyError>> {
+pub async fn get_vault_market_auto_buy(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAutoBuyResponse, Error<GetVaultMarketAutoBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17208,8 +20292,12 @@ pub async fn get_vault_market_auto_buy(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_block(configuration: &configuration::Configuration, order_id: &str) -> Result<crate::models::ListVaultMarketBlocksItem, Error<GetVaultMarketBlockError>> {
+pub async fn get_vault_market_block(configuration: &configuration::Configuration, params: GetVaultMarketBlockParams) -> Result<crate::models::ListVaultMarketBlocksItem, Error<GetVaultMarketBlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_id = params.order_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17238,8 +20326,11 @@ pub async fn get_vault_market_block(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_bullion_for(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketBullionForResponse, Error<GetVaultMarketBullionForError>> {
+pub async fn get_vault_market_bullion_for(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketBullionForResponse, Error<GetVaultMarketBullionForError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17268,8 +20359,12 @@ pub async fn get_vault_market_bullion_for(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_bullion_key(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketBullionKeyResponse, Error<GetVaultMarketBullionKeyError>> {
+pub async fn get_vault_market_bullion_key(configuration: &configuration::Configuration, params: GetVaultMarketBullionKeyParams) -> Result<crate::models::GetVaultMarketBullionKeyResponse, Error<GetVaultMarketBullionKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17298,8 +20393,11 @@ pub async fn get_vault_market_bullion_key(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_bullion_peg_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketBullionPegPreviewResponse, Error<GetVaultMarketBullionPegPreviewError>> {
+pub async fn get_vault_market_bullion_peg_preview(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketBullionPegPreviewResponse, Error<GetVaultMarketBullionPegPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17328,8 +20426,12 @@ pub async fn get_vault_market_bullion_peg_preview(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_call(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketCallResponse, Error<GetVaultMarketCallError>> {
+pub async fn get_vault_market_call(configuration: &configuration::Configuration, params: GetVaultMarketCallParams) -> Result<crate::models::GetVaultMarketCallResponse, Error<GetVaultMarketCallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17358,8 +20460,11 @@ pub async fn get_vault_market_call(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_capacity(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCapacityResponse, Error<GetVaultMarketCapacityError>> {
+pub async fn get_vault_market_capacity(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCapacityResponse, Error<GetVaultMarketCapacityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17388,8 +20493,11 @@ pub async fn get_vault_market_capacity(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_channel(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketChannelResponse, Error<GetVaultMarketChannelError>> {
+pub async fn get_vault_market_channel(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketChannelResponse, Error<GetVaultMarketChannelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17418,8 +20526,11 @@ pub async fn get_vault_market_channel(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_compare(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCompareResponse, Error<GetVaultMarketCompareError>> {
+pub async fn get_vault_market_compare(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCompareResponse, Error<GetVaultMarketCompareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17448,8 +20559,12 @@ pub async fn get_vault_market_compare(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_confirmation(configuration: &configuration::Configuration, trade_id: &str) -> Result<crate::models::GetVaultMarketConfirmationResponse, Error<GetVaultMarketConfirmationError>> {
+pub async fn get_vault_market_confirmation(configuration: &configuration::Configuration, params: GetVaultMarketConfirmationParams) -> Result<crate::models::GetVaultMarketConfirmationResponse, Error<GetVaultMarketConfirmationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let trade_id = params.trade_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17478,8 +20593,12 @@ pub async fn get_vault_market_confirmation(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_confirmation_pdf(configuration: &configuration::Configuration, trade_id: &str) -> Result<std::path::PathBuf, Error<GetVaultMarketConfirmationPdfError>> {
+pub async fn get_vault_market_confirmation_pdf(configuration: &configuration::Configuration, params: GetVaultMarketConfirmationPdfParams) -> Result<std::path::PathBuf, Error<GetVaultMarketConfirmationPdfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let trade_id = params.trade_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17508,8 +20627,11 @@ pub async fn get_vault_market_confirmation_pdf(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_correlation(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCorrelationResponse, Error<GetVaultMarketCorrelationError>> {
+pub async fn get_vault_market_correlation(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCorrelationResponse, Error<GetVaultMarketCorrelationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17538,8 +20660,11 @@ pub async fn get_vault_market_correlation(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_creator_attribution(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreatorAttributionResponse, Error<GetVaultMarketCreatorAttributionError>> {
+pub async fn get_vault_market_creator_attribution(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreatorAttributionResponse, Error<GetVaultMarketCreatorAttributionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17568,8 +20693,11 @@ pub async fn get_vault_market_creator_attribution(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_creator_dashboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreatorDashboardResponse, Error<GetVaultMarketCreatorDashboardError>> {
+pub async fn get_vault_market_creator_dashboard(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreatorDashboardResponse, Error<GetVaultMarketCreatorDashboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17598,8 +20726,11 @@ pub async fn get_vault_market_creator_dashboard(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_creator_programme(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreatorProgrammeResponse, Error<GetVaultMarketCreatorProgrammeError>> {
+pub async fn get_vault_market_creator_programme(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreatorProgrammeResponse, Error<GetVaultMarketCreatorProgrammeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17628,8 +20759,11 @@ pub async fn get_vault_market_creator_programme(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_creator_room(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketCreatorRoomResponse, Error<GetVaultMarketCreatorRoomError>> {
+pub async fn get_vault_market_creator_room(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketCreatorRoomResponse, Error<GetVaultMarketCreatorRoomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17658,8 +20792,12 @@ pub async fn get_vault_market_creator_room(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_credit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketCreditResponse, Error<GetVaultMarketCreditError>> {
+pub async fn get_vault_market_credit(configuration: &configuration::Configuration, params: GetVaultMarketCreditParams) -> Result<crate::models::GetVaultMarketCreditResponse, Error<GetVaultMarketCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17688,8 +20826,11 @@ pub async fn get_vault_market_credit(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_dcm(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketDcmResponse, Error<GetVaultMarketDcmError>> {
+pub async fn get_vault_market_dcm(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketDcmResponse, Error<GetVaultMarketDcmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17718,8 +20859,12 @@ pub async fn get_vault_market_dcm(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_dcm_contract(configuration: &configuration::Configuration, symbol: &str) -> Result<crate::models::GetVaultMarketDcmContractResponse, Error<GetVaultMarketDcmContractError>> {
+pub async fn get_vault_market_dcm_contract(configuration: &configuration::Configuration, params: GetVaultMarketDcmContractParams) -> Result<crate::models::GetVaultMarketDcmContractResponse, Error<GetVaultMarketDcmContractError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let symbol = params.symbol;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17748,8 +20893,12 @@ pub async fn get_vault_market_dcm_contract(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_dcm_contract_book(configuration: &configuration::Configuration, symbol: &str) -> Result<crate::models::GetVaultMarketDcmContractBookResponse, Error<GetVaultMarketDcmContractBookError>> {
+pub async fn get_vault_market_dcm_contract_book(configuration: &configuration::Configuration, params: GetVaultMarketDcmContractBookParams) -> Result<crate::models::GetVaultMarketDcmContractBookResponse, Error<GetVaultMarketDcmContractBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let symbol = params.symbol;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17778,8 +20927,12 @@ pub async fn get_vault_market_dcm_contract_book(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_dcm_options_input(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketDcmOptionsInputResponse, Error<GetVaultMarketDcmOptionsInputError>> {
+pub async fn get_vault_market_dcm_options_input(configuration: &configuration::Configuration, params: GetVaultMarketDcmOptionsInputParams) -> Result<crate::models::GetVaultMarketDcmOptionsInputResponse, Error<GetVaultMarketDcmOptionsInputError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17808,8 +20961,11 @@ pub async fn get_vault_market_dcm_options_input(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_dcm_position(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketDcmPositionResponse, Error<GetVaultMarketDcmPositionError>> {
+pub async fn get_vault_market_dcm_position(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketDcmPositionResponse, Error<GetVaultMarketDcmPositionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17838,8 +20994,11 @@ pub async fn get_vault_market_dcm_position(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_dealer(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketDealerResponse, Error<GetVaultMarketDealerError>> {
+pub async fn get_vault_market_dealer(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketDealerResponse, Error<GetVaultMarketDealerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17868,8 +21027,12 @@ pub async fn get_vault_market_dealer(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_dealer_pool(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<GetVaultMarketDealerPoolError>> {
+pub async fn get_vault_market_dealer_pool(configuration: &configuration::Configuration, params: GetVaultMarketDealerPoolParams) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<GetVaultMarketDealerPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17898,8 +21061,11 @@ pub async fn get_vault_market_dealer_pool(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_digest_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketDigestPreviewResponse, Error<GetVaultMarketDigestPreviewError>> {
+pub async fn get_vault_market_digest_preview(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketDigestPreviewResponse, Error<GetVaultMarketDigestPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17928,8 +21094,11 @@ pub async fn get_vault_market_digest_preview(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_entity(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketEntityResponse, Error<GetVaultMarketEntityError>> {
+pub async fn get_vault_market_entity(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketEntityResponse, Error<GetVaultMarketEntityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17958,8 +21127,12 @@ pub async fn get_vault_market_entity(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_entity_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<GetVaultMarketEntityByIdError>> {
+pub async fn get_vault_market_entity_by_id(configuration: &configuration::Configuration, params: GetVaultMarketEntityByIdParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<GetVaultMarketEntityByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -17988,8 +21161,12 @@ pub async fn get_vault_market_entity_by_id(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_estimate(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketEstimateResponse, Error<GetVaultMarketEstimateError>> {
+pub async fn get_vault_market_estimate(configuration: &configuration::Configuration, params: GetVaultMarketEstimateParams) -> Result<crate::models::GetVaultMarketEstimateResponse, Error<GetVaultMarketEstimateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18018,8 +21195,11 @@ pub async fn get_vault_market_estimate(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_execution_quality(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketExecutionQualityResponse, Error<GetVaultMarketExecutionQualityError>> {
+pub async fn get_vault_market_execution_quality(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketExecutionQualityResponse, Error<GetVaultMarketExecutionQualityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18048,8 +21228,11 @@ pub async fn get_vault_market_execution_quality(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_fee_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketFeeQuoteResponse, Error<GetVaultMarketFeeQuoteError>> {
+pub async fn get_vault_market_fee_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketFeeQuoteResponse, Error<GetVaultMarketFeeQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18078,8 +21261,11 @@ pub async fn get_vault_market_fee_quote(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_fee_schedule(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketFeeScheduleResponse, Error<GetVaultMarketFeeScheduleError>> {
+pub async fn get_vault_market_fee_schedule(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketFeeScheduleResponse, Error<GetVaultMarketFeeScheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18108,8 +21294,11 @@ pub async fn get_vault_market_fee_schedule(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_follow_sharing(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketFollowSharingResponse, Error<GetVaultMarketFollowSharingError>> {
+pub async fn get_vault_market_follow_sharing(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketFollowSharingResponse, Error<GetVaultMarketFollowSharingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18138,8 +21327,12 @@ pub async fn get_vault_market_follow_sharing(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_gem_rate(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketGemRateResponse, Error<GetVaultMarketGemRateError>> {
+pub async fn get_vault_market_gem_rate(configuration: &configuration::Configuration, params: GetVaultMarketGemRateParams) -> Result<crate::models::GetVaultMarketGemRateResponse, Error<GetVaultMarketGemRateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18168,8 +21361,12 @@ pub async fn get_vault_market_gem_rate(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_grade_to_vault(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<GetVaultMarketGradeToVaultError>> {
+pub async fn get_vault_market_grade_to_vault(configuration: &configuration::Configuration, params: GetVaultMarketGradeToVaultParams) -> Result<crate::models::ListVaultMarketGradeToVaultItem, Error<GetVaultMarketGradeToVaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18198,8 +21395,11 @@ pub async fn get_vault_market_grade_to_vault(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_grade_to_vault_candidate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketGradeToVaultCandidateResponse, Error<GetVaultMarketGradeToVaultCandidateError>> {
+pub async fn get_vault_market_grade_to_vault_candidate(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketGradeToVaultCandidateResponse, Error<GetVaultMarketGradeToVaultCandidateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18228,8 +21428,11 @@ pub async fn get_vault_market_grade_to_vault_candidate(configuration: &configura
     }
 }
 
-pub async fn get_vault_market_grading_signal(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketGradingSignalResponse, Error<GetVaultMarketGradingSignalError>> {
+pub async fn get_vault_market_grading_signal(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketGradingSignalResponse, Error<GetVaultMarketGradingSignalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18258,8 +21461,11 @@ pub async fn get_vault_market_grading_signal(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_hall_loan(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketHallLoanResponse, Error<GetVaultMarketHallLoanError>> {
+pub async fn get_vault_market_hall_loan(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketHallLoanResponse, Error<GetVaultMarketHallLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18288,8 +21494,11 @@ pub async fn get_vault_market_hall_loan(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_health(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketHealthResponse, Error<GetVaultMarketHealthError>> {
+pub async fn get_vault_market_health(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketHealthResponse, Error<GetVaultMarketHealthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18318,8 +21527,13 @@ pub async fn get_vault_market_health(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_health_what_if(configuration: &configuration::Configuration, book_key: &str, move_bps: i32) -> Result<crate::models::GetVaultMarketHealthWhatIfResponse, Error<GetVaultMarketHealthWhatIfError>> {
+pub async fn get_vault_market_health_what_if(configuration: &configuration::Configuration, params: GetVaultMarketHealthWhatIfParams) -> Result<crate::models::GetVaultMarketHealthWhatIfResponse, Error<GetVaultMarketHealthWhatIfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+    let move_bps = params.move_bps;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18350,8 +21564,12 @@ pub async fn get_vault_market_health_what_if(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_holding_inventory_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketHoldingInventoryItemResponse, Error<GetVaultMarketHoldingInventoryItemError>> {
+pub async fn get_vault_market_holding_inventory_item(configuration: &configuration::Configuration, params: GetVaultMarketHoldingInventoryItemParams) -> Result<crate::models::GetVaultMarketHoldingInventoryItemResponse, Error<GetVaultMarketHoldingInventoryItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18380,8 +21598,12 @@ pub async fn get_vault_market_holding_inventory_item(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_holding_withdraw_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketHoldingWithdrawQuoteResponse, Error<GetVaultMarketHoldingWithdrawQuoteError>> {
+pub async fn get_vault_market_holding_withdraw_quote(configuration: &configuration::Configuration, params: GetVaultMarketHoldingWithdrawQuoteParams) -> Result<crate::models::GetVaultMarketHoldingWithdrawQuoteResponse, Error<GetVaultMarketHoldingWithdrawQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18410,8 +21632,11 @@ pub async fn get_vault_market_holding_withdraw_quote(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_home_unit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketHomeUnitResponse, Error<GetVaultMarketHomeUnitError>> {
+pub async fn get_vault_market_home_unit(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketHomeUnitResponse, Error<GetVaultMarketHomeUnitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18440,8 +21665,12 @@ pub async fn get_vault_market_home_unit(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_index(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexResponse, Error<GetVaultMarketIndexError>> {
+pub async fn get_vault_market_index(configuration: &configuration::Configuration, params: GetVaultMarketIndexParams) -> Result<crate::models::GetVaultMarketIndexResponse, Error<GetVaultMarketIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18470,8 +21699,11 @@ pub async fn get_vault_market_index(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_index_calendar(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketIndexCalendarResponse, Error<GetVaultMarketIndexCalendarError>> {
+pub async fn get_vault_market_index_calendar(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketIndexCalendarResponse, Error<GetVaultMarketIndexCalendarError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18500,8 +21732,12 @@ pub async fn get_vault_market_index_calendar(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_index_consultation(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketIndexConsultationsItem, Error<GetVaultMarketIndexConsultationError>> {
+pub async fn get_vault_market_index_consultation(configuration: &configuration::Configuration, params: GetVaultMarketIndexConsultationParams) -> Result<crate::models::ListVaultMarketIndexConsultationsItem, Error<GetVaultMarketIndexConsultationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18530,8 +21766,12 @@ pub async fn get_vault_market_index_consultation(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_index_feed(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexFeedResponse, Error<GetVaultMarketIndexFeedError>> {
+pub async fn get_vault_market_index_feed(configuration: &configuration::Configuration, params: GetVaultMarketIndexFeedParams) -> Result<crate::models::GetVaultMarketIndexFeedResponse, Error<GetVaultMarketIndexFeedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18560,14 +21800,24 @@ pub async fn get_vault_market_index_feed(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_index_feed_funding(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexFeedFundingResponse, Error<GetVaultMarketIndexFeedFundingError>> {
+pub async fn get_vault_market_index_feed_funding(configuration: &configuration::Configuration, params: GetVaultMarketIndexFeedFundingParams) -> Result<crate::models::GetVaultMarketIndexFeedFundingResponse, Error<GetVaultMarketIndexFeedFundingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let premium_bps = params.premium_bps;
+    let interest_bps = params.interest_bps;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/index-feed/{slug}/funding", local_var_configuration.base_path, slug=crate::apis::urlencode(slug));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("premiumBps", &premium_bps.to_string())]);
+    if let Some(ref local_var_str) = interest_bps {
+        local_var_req_builder = local_var_req_builder.query(&[("interestBps", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -18590,14 +21840,22 @@ pub async fn get_vault_market_index_feed_funding(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_index_feed_settlement(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexFeedSettlementResponse, Error<GetVaultMarketIndexFeedSettlementError>> {
+pub async fn get_vault_market_index_feed_settlement(configuration: &configuration::Configuration, params: GetVaultMarketIndexFeedSettlementParams) -> Result<crate::models::GetVaultMarketIndexFeedSettlementResponse, Error<GetVaultMarketIndexFeedSettlementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/index-feed/{slug}/settlement", local_var_configuration.base_path, slug=crate::apis::urlencode(slug));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -18620,8 +21878,12 @@ pub async fn get_vault_market_index_feed_settlement(configuration: &configuratio
     }
 }
 
-pub async fn get_vault_market_index_level(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexLevelResponse, Error<GetVaultMarketIndexLevelError>> {
+pub async fn get_vault_market_index_level(configuration: &configuration::Configuration, params: GetVaultMarketIndexLevelParams) -> Result<crate::models::GetVaultMarketIndexLevelResponse, Error<GetVaultMarketIndexLevelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18650,8 +21912,11 @@ pub async fn get_vault_market_index_level(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_index_licence_usage(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketIndexLicenceUsageResponse, Error<GetVaultMarketIndexLicenceUsageError>> {
+pub async fn get_vault_market_index_licence_usage(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketIndexLicenceUsageResponse, Error<GetVaultMarketIndexLicenceUsageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18680,8 +21945,11 @@ pub async fn get_vault_market_index_licence_usage(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_index_methodology(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketIndexMethodologyResponse, Error<GetVaultMarketIndexMethodologyError>> {
+pub async fn get_vault_market_index_methodology(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketIndexMethodologyResponse, Error<GetVaultMarketIndexMethodologyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18710,8 +21978,11 @@ pub async fn get_vault_market_index_methodology(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_instant_exit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketInstantExitResponse, Error<GetVaultMarketInstantExitError>> {
+pub async fn get_vault_market_instant_exit(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketInstantExitResponse, Error<GetVaultMarketInstantExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18740,8 +22011,12 @@ pub async fn get_vault_market_instant_exit(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_item_location(configuration: &configuration::Configuration, inventory_item_id: &str) -> Result<crate::models::GetVaultMarketItemLocationResponse, Error<GetVaultMarketItemLocationError>> {
+pub async fn get_vault_market_item_location(configuration: &configuration::Configuration, params: GetVaultMarketItemLocationParams) -> Result<crate::models::GetVaultMarketItemLocationResponse, Error<GetVaultMarketItemLocationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18770,8 +22045,11 @@ pub async fn get_vault_market_item_location(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_joint(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketJointResponse, Error<GetVaultMarketJointError>> {
+pub async fn get_vault_market_joint(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketJointResponse, Error<GetVaultMarketJointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18800,8 +22078,12 @@ pub async fn get_vault_market_joint(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_joint_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketJointByIdResponse, Error<GetVaultMarketJointByIdError>> {
+pub async fn get_vault_market_joint_by_id(configuration: &configuration::Configuration, params: GetVaultMarketJointByIdParams) -> Result<crate::models::GetVaultMarketJointByIdResponse, Error<GetVaultMarketJointByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18830,8 +22112,12 @@ pub async fn get_vault_market_joint_by_id(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_key_stat(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketKeyStatResponse, Error<GetVaultMarketKeyStatError>> {
+pub async fn get_vault_market_key_stat(configuration: &configuration::Configuration, params: GetVaultMarketKeyStatParams) -> Result<crate::models::GetVaultMarketKeyStatResponse, Error<GetVaultMarketKeyStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18860,8 +22146,11 @@ pub async fn get_vault_market_key_stat(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_learn(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLearnResponse, Error<GetVaultMarketLearnError>> {
+pub async fn get_vault_market_learn(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLearnResponse, Error<GetVaultMarketLearnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18890,8 +22179,12 @@ pub async fn get_vault_market_learn(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_learn_by_concept(configuration: &configuration::Configuration, concept: &str) -> Result<crate::models::GetVaultMarketLearnByConceptResponse, Error<GetVaultMarketLearnByConceptError>> {
+pub async fn get_vault_market_learn_by_concept(configuration: &configuration::Configuration, params: GetVaultMarketLearnByConceptParams) -> Result<crate::models::GetVaultMarketLearnByConceptResponse, Error<GetVaultMarketLearnByConceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let concept = params.concept;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18920,8 +22213,11 @@ pub async fn get_vault_market_learn_by_concept(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_lending_election(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLendingElectionResponse, Error<GetVaultMarketLendingElectionError>> {
+pub async fn get_vault_market_lending_election(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLendingElectionResponse, Error<GetVaultMarketLendingElectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18950,8 +22246,11 @@ pub async fn get_vault_market_lending_election(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_lending_programme(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLendingProgrammeResponse, Error<GetVaultMarketLendingProgrammeError>> {
+pub async fn get_vault_market_lending_programme(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLendingProgrammeResponse, Error<GetVaultMarketLendingProgrammeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -18980,8 +22279,11 @@ pub async fn get_vault_market_lending_programme(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_lending_statement(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLendingStatementResponse, Error<GetVaultMarketLendingStatementError>> {
+pub async fn get_vault_market_lending_statement(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLendingStatementResponse, Error<GetVaultMarketLendingStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19010,8 +22312,12 @@ pub async fn get_vault_market_lending_statement(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_liquidity(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketLiquidityResponse, Error<GetVaultMarketLiquidityError>> {
+pub async fn get_vault_market_liquidity(configuration: &configuration::Configuration, params: GetVaultMarketLiquidityParams) -> Result<crate::models::GetVaultMarketLiquidityResponse, Error<GetVaultMarketLiquidityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19040,8 +22346,11 @@ pub async fn get_vault_market_liquidity(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_loan_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLoanQuoteResponse, Error<GetVaultMarketLoanQuoteError>> {
+pub async fn get_vault_market_loan_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLoanQuoteResponse, Error<GetVaultMarketLoanQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19070,8 +22379,13 @@ pub async fn get_vault_market_loan_quote(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_loan_unit_sale_floor(configuration: &configuration::Configuration, id: &str, vault_item_id: &str) -> Result<crate::models::GetVaultMarketLoanUnitSaleFloorResponse, Error<GetVaultMarketLoanUnitSaleFloorError>> {
+pub async fn get_vault_market_loan_unit_sale_floor(configuration: &configuration::Configuration, params: GetVaultMarketLoanUnitSaleFloorParams) -> Result<crate::models::GetVaultMarketLoanUnitSaleFloorResponse, Error<GetVaultMarketLoanUnitSaleFloorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let vault_item_id = params.vault_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19100,8 +22414,11 @@ pub async fn get_vault_market_loan_unit_sale_floor(configuration: &configuration
     }
 }
 
-pub async fn get_vault_market_locate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLocateResponse, Error<GetVaultMarketLocateError>> {
+pub async fn get_vault_market_locate(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLocateResponse, Error<GetVaultMarketLocateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19130,8 +22447,12 @@ pub async fn get_vault_market_locate(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_mark(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketMarkResponse, Error<GetVaultMarketMarkError>> {
+pub async fn get_vault_market_mark(configuration: &configuration::Configuration, params: GetVaultMarketMarkParams) -> Result<crate::models::GetVaultMarketMarkResponse, Error<GetVaultMarketMarkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19160,8 +22481,11 @@ pub async fn get_vault_market_mark(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_market(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMarketResponse, Error<GetVaultMarketMarketError>> {
+pub async fn get_vault_market_market(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMarketResponse, Error<GetVaultMarketMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19190,8 +22514,12 @@ pub async fn get_vault_market_market(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_market_model(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketMarketModelResponse, Error<GetVaultMarketMarketModelError>> {
+pub async fn get_vault_market_market_model(configuration: &configuration::Configuration, params: GetVaultMarketMarketModelParams) -> Result<crate::models::GetVaultMarketMarketModelResponse, Error<GetVaultMarketMarketModelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19220,8 +22548,11 @@ pub async fn get_vault_market_market_model(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_mm(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMmResponse, Error<GetVaultMarketMmError>> {
+pub async fn get_vault_market_mm(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMmResponse, Error<GetVaultMarketMmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19250,8 +22581,11 @@ pub async fn get_vault_market_mm(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_vault_market_mm_key(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMmKeyResponse, Error<GetVaultMarketMmKeyError>> {
+pub async fn get_vault_market_mm_key(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMmKeyResponse, Error<GetVaultMarketMmKeyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19280,8 +22614,11 @@ pub async fn get_vault_market_mm_key(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_mm_mmp(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<GetVaultMarketMmMmpError>> {
+pub async fn get_vault_market_mm_mmp(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<GetVaultMarketMmMmpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19310,8 +22647,11 @@ pub async fn get_vault_market_mm_mmp(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_mode(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketModeResponse, Error<GetVaultMarketModeError>> {
+pub async fn get_vault_market_mode(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketModeResponse, Error<GetVaultMarketModeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19340,8 +22680,11 @@ pub async fn get_vault_market_mode(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_nav(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketNavResponse, Error<GetVaultMarketNavError>> {
+pub async fn get_vault_market_nav(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketNavResponse, Error<GetVaultMarketNavError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19370,8 +22713,12 @@ pub async fn get_vault_market_nav(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_nav_file(configuration: &configuration::Configuration, format: &str) -> Result<String, Error<GetVaultMarketNavFileError>> {
+pub async fn get_vault_market_nav_file(configuration: &configuration::Configuration, params: GetVaultMarketNavFileParams) -> Result<String, Error<GetVaultMarketNavFileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19400,8 +22747,12 @@ pub async fn get_vault_market_nav_file(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_opening(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketOpeningItem, Error<GetVaultMarketOpeningError>> {
+pub async fn get_vault_market_opening(configuration: &configuration::Configuration, params: GetVaultMarketOpeningParams) -> Result<crate::models::ListVaultMarketOpeningItem, Error<GetVaultMarketOpeningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19430,8 +22781,11 @@ pub async fn get_vault_market_opening(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_option(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionResponse, Error<GetVaultMarketOptionError>> {
+pub async fn get_vault_market_option(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionResponse, Error<GetVaultMarketOptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19460,8 +22814,12 @@ pub async fn get_vault_market_option(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_option_analytic(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetVaultMarketOptionAnalyticResponse, Error<GetVaultMarketOptionAnalyticError>> {
+pub async fn get_vault_market_option_analytic(configuration: &configuration::Configuration, params: GetVaultMarketOptionAnalyticParams) -> Result<crate::models::GetVaultMarketOptionAnalyticResponse, Error<GetVaultMarketOptionAnalyticError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19490,8 +22848,11 @@ pub async fn get_vault_market_option_analytic(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_option_auto_close(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionAutoCloseResponse, Error<GetVaultMarketOptionAutoCloseError>> {
+pub async fn get_vault_market_option_auto_close(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionAutoCloseResponse, Error<GetVaultMarketOptionAutoCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19520,8 +22881,12 @@ pub async fn get_vault_market_option_auto_close(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_option_chain(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetVaultMarketOptionChainResponse, Error<GetVaultMarketOptionChainError>> {
+pub async fn get_vault_market_option_chain(configuration: &configuration::Configuration, params: GetVaultMarketOptionChainParams) -> Result<crate::models::GetVaultMarketOptionChainResponse, Error<GetVaultMarketOptionChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19550,8 +22915,11 @@ pub async fn get_vault_market_option_chain(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_option_combo_book(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionComboBookResponse, Error<GetVaultMarketOptionComboBookError>> {
+pub async fn get_vault_market_option_combo_book(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionComboBookResponse, Error<GetVaultMarketOptionComboBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19580,8 +22948,12 @@ pub async fn get_vault_market_option_combo_book(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_option_combo_rfq(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketOptionComboRfqResponse, Error<GetVaultMarketOptionComboRfqError>> {
+pub async fn get_vault_market_option_combo_rfq(configuration: &configuration::Configuration, params: GetVaultMarketOptionComboRfqParams) -> Result<crate::models::GetVaultMarketOptionComboRfqResponse, Error<GetVaultMarketOptionComboRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19610,8 +22982,12 @@ pub async fn get_vault_market_option_combo_rfq(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_option_contract(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketOptionContractResponse, Error<GetVaultMarketOptionContractError>> {
+pub async fn get_vault_market_option_contract(configuration: &configuration::Configuration, params: GetVaultMarketOptionContractParams) -> Result<crate::models::GetVaultMarketOptionContractResponse, Error<GetVaultMarketOptionContractError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19640,8 +23016,12 @@ pub async fn get_vault_market_option_contract(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_option_contract_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketOptionContractBookResponse, Error<GetVaultMarketOptionContractBookError>> {
+pub async fn get_vault_market_option_contract_book(configuration: &configuration::Configuration, params: GetVaultMarketOptionContractBookParams) -> Result<crate::models::GetVaultMarketOptionContractBookResponse, Error<GetVaultMarketOptionContractBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19670,8 +23050,12 @@ pub async fn get_vault_market_option_contract_book(configuration: &configuration
     }
 }
 
-pub async fn get_vault_market_option_contract_settlement(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketOptionContractSettlementResponse, Error<GetVaultMarketOptionContractSettlementError>> {
+pub async fn get_vault_market_option_contract_settlement(configuration: &configuration::Configuration, params: GetVaultMarketOptionContractSettlementParams) -> Result<crate::models::GetVaultMarketOptionContractSettlementResponse, Error<GetVaultMarketOptionContractSettlementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19700,8 +23084,11 @@ pub async fn get_vault_market_option_contract_settlement(configuration: &configu
     }
 }
 
-pub async fn get_vault_market_option_hedge(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionHedgeResponse, Error<GetVaultMarketOptionHedgeError>> {
+pub async fn get_vault_market_option_hedge(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionHedgeResponse, Error<GetVaultMarketOptionHedgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19730,8 +23117,12 @@ pub async fn get_vault_market_option_hedge(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_option_iv(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetVaultMarketOptionIvResponse, Error<GetVaultMarketOptionIvError>> {
+pub async fn get_vault_market_option_iv(configuration: &configuration::Configuration, params: GetVaultMarketOptionIvParams) -> Result<crate::models::GetVaultMarketOptionIvResponse, Error<GetVaultMarketOptionIvError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19760,8 +23151,11 @@ pub async fn get_vault_market_option_iv(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_option_margin(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionMarginResponse, Error<GetVaultMarketOptionMarginError>> {
+pub async fn get_vault_market_option_margin(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionMarginResponse, Error<GetVaultMarketOptionMarginError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19790,8 +23184,11 @@ pub async fn get_vault_market_option_margin(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_option_payoff(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionPayoffResponse, Error<GetVaultMarketOptionPayoffError>> {
+pub async fn get_vault_market_option_payoff(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionPayoffResponse, Error<GetVaultMarketOptionPayoffError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19820,8 +23217,11 @@ pub async fn get_vault_market_option_payoff(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_option_position(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionPositionResponse, Error<GetVaultMarketOptionPositionError>> {
+pub async fn get_vault_market_option_position(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionPositionResponse, Error<GetVaultMarketOptionPositionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19850,8 +23250,11 @@ pub async fn get_vault_market_option_position(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_option_practice(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionPracticeResponse, Error<GetVaultMarketOptionPracticeError>> {
+pub async fn get_vault_market_option_practice(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionPracticeResponse, Error<GetVaultMarketOptionPracticeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19880,8 +23283,12 @@ pub async fn get_vault_market_option_practice(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_option_rfq(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketOptionRfqResponse, Error<GetVaultMarketOptionRfqError>> {
+pub async fn get_vault_market_option_rfq(configuration: &configuration::Configuration, params: GetVaultMarketOptionRfqParams) -> Result<crate::models::GetVaultMarketOptionRfqResponse, Error<GetVaultMarketOptionRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19910,8 +23317,11 @@ pub async fn get_vault_market_option_rfq(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_option_risk(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionRiskResponse, Error<GetVaultMarketOptionRiskError>> {
+pub async fn get_vault_market_option_risk(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionRiskResponse, Error<GetVaultMarketOptionRiskError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19940,8 +23350,11 @@ pub async fn get_vault_market_option_risk(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_oracle(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOracleResponse, Error<GetVaultMarketOracleError>> {
+pub async fn get_vault_market_oracle(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOracleResponse, Error<GetVaultMarketOracleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -19970,8 +23383,12 @@ pub async fn get_vault_market_oracle(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_oracle_by_slug(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketOracleBySlugResponse, Error<GetVaultMarketOracleBySlugError>> {
+pub async fn get_vault_market_oracle_by_slug(configuration: &configuration::Configuration, params: GetVaultMarketOracleBySlugParams) -> Result<crate::models::GetVaultMarketOracleBySlugResponse, Error<GetVaultMarketOracleBySlugError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20000,8 +23417,11 @@ pub async fn get_vault_market_oracle_by_slug(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_order_handling(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOrderHandlingResponse, Error<GetVaultMarketOrderHandlingError>> {
+pub async fn get_vault_market_order_handling(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOrderHandlingResponse, Error<GetVaultMarketOrderHandlingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20030,8 +23450,11 @@ pub async fn get_vault_market_order_handling(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_p2p_dashboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketP2pDashboardResponse, Error<GetVaultMarketP2pDashboardError>> {
+pub async fn get_vault_market_p2p_dashboard(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketP2pDashboardResponse, Error<GetVaultMarketP2pDashboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20060,8 +23483,12 @@ pub async fn get_vault_market_p2p_dashboard(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_p2p_loan(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<GetVaultMarketP2pLoanError>> {
+pub async fn get_vault_market_p2p_loan(configuration: &configuration::Configuration, params: GetVaultMarketP2pLoanParams) -> Result<crate::models::GetVaultMarketP2pLoanResponse, Error<GetVaultMarketP2pLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20090,8 +23517,11 @@ pub async fn get_vault_market_p2p_loan(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_paper(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPaperResponse, Error<GetVaultMarketPaperError>> {
+pub async fn get_vault_market_paper(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPaperResponse, Error<GetVaultMarketPaperError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20120,8 +23550,11 @@ pub async fn get_vault_market_paper(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_paper_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPaperQuoteResponse, Error<GetVaultMarketPaperQuoteError>> {
+pub async fn get_vault_market_paper_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPaperQuoteResponse, Error<GetVaultMarketPaperQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20150,8 +23583,11 @@ pub async fn get_vault_market_paper_quote(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_partner_me(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPartnerMeResponse, Error<GetVaultMarketPartnerMeError>> {
+pub async fn get_vault_market_partner_me(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPartnerMeResponse, Error<GetVaultMarketPartnerMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20180,8 +23616,11 @@ pub async fn get_vault_market_partner_me(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPoolResponse, Error<GetVaultMarketPoolError>> {
+pub async fn get_vault_market_pool(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPoolResponse, Error<GetVaultMarketPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20210,8 +23649,12 @@ pub async fn get_vault_market_pool(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_pop_report(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketPopReportResponse, Error<GetVaultMarketPopReportError>> {
+pub async fn get_vault_market_pop_report(configuration: &configuration::Configuration, params: GetVaultMarketPopReportParams) -> Result<crate::models::GetVaultMarketPopReportResponse, Error<GetVaultMarketPopReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20241,8 +23684,11 @@ pub async fn get_vault_market_pop_report(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_portfolio(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPortfolioResponse, Error<GetVaultMarketPortfolioError>> {
+pub async fn get_vault_market_portfolio(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPortfolioResponse, Error<GetVaultMarketPortfolioError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20271,8 +23717,11 @@ pub async fn get_vault_market_portfolio(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_portfolio_history(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPortfolioHistoryResponse, Error<GetVaultMarketPortfolioHistoryError>> {
+pub async fn get_vault_market_portfolio_history(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPortfolioHistoryResponse, Error<GetVaultMarketPortfolioHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20301,8 +23750,11 @@ pub async fn get_vault_market_portfolio_history(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_portfolio_margin(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPortfolioMarginResponse, Error<GetVaultMarketPortfolioMarginError>> {
+pub async fn get_vault_market_portfolio_margin(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPortfolioMarginResponse, Error<GetVaultMarketPortfolioMarginError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20331,8 +23783,12 @@ pub async fn get_vault_market_portfolio_margin(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_position(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPositionResponse, Error<GetVaultMarketPositionError>> {
+pub async fn get_vault_market_position(configuration: &configuration::Configuration, params: GetVaultMarketPositionParams) -> Result<crate::models::GetVaultMarketPositionResponse, Error<GetVaultMarketPositionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20361,8 +23817,12 @@ pub async fn get_vault_market_position(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_position_exit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPositionExitResponse, Error<GetVaultMarketPositionExitError>> {
+pub async fn get_vault_market_position_exit(configuration: &configuration::Configuration, params: GetVaultMarketPositionExitParams) -> Result<crate::models::GetVaultMarketPositionExitResponse, Error<GetVaultMarketPositionExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20391,8 +23851,12 @@ pub async fn get_vault_market_position_exit(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_position_risk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPositionsRiskItem, Error<GetVaultMarketPositionRiskError>> {
+pub async fn get_vault_market_position_risk(configuration: &configuration::Configuration, params: GetVaultMarketPositionRiskParams) -> Result<crate::models::ListVaultMarketPositionsRiskItem, Error<GetVaultMarketPositionRiskError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20421,8 +23885,11 @@ pub async fn get_vault_market_position_risk(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_prediction(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionResponse, Error<GetVaultMarketPredictionError>> {
+pub async fn get_vault_market_prediction(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionResponse, Error<GetVaultMarketPredictionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20451,8 +23918,11 @@ pub async fn get_vault_market_prediction(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_prediction_account(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionAccountResponse, Error<GetVaultMarketPredictionAccountError>> {
+pub async fn get_vault_market_prediction_account(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionAccountResponse, Error<GetVaultMarketPredictionAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20481,8 +23951,11 @@ pub async fn get_vault_market_prediction_account(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_prediction_board(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionBoardResponse, Error<GetVaultMarketPredictionBoardError>> {
+pub async fn get_vault_market_prediction_board(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionBoardResponse, Error<GetVaultMarketPredictionBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20511,8 +23984,12 @@ pub async fn get_vault_market_prediction_board(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_combo(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPredictionCombosItem, Error<GetVaultMarketPredictionComboError>> {
+pub async fn get_vault_market_prediction_combo(configuration: &configuration::Configuration, params: GetVaultMarketPredictionComboParams) -> Result<crate::models::ListVaultMarketPredictionCombosItem, Error<GetVaultMarketPredictionComboError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20541,8 +24018,12 @@ pub async fn get_vault_market_prediction_combo(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_combo_rfq(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPredictionComboRfqsItem, Error<GetVaultMarketPredictionComboRfqError>> {
+pub async fn get_vault_market_prediction_combo_rfq(configuration: &configuration::Configuration, params: GetVaultMarketPredictionComboRfqParams) -> Result<crate::models::ListVaultMarketPredictionComboRfqsItem, Error<GetVaultMarketPredictionComboRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20571,8 +24052,11 @@ pub async fn get_vault_market_prediction_combo_rfq(configuration: &configuration
     }
 }
 
-pub async fn get_vault_market_prediction_daily_price(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionDailyPriceResponse, Error<GetVaultMarketPredictionDailyPriceError>> {
+pub async fn get_vault_market_prediction_daily_price(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionDailyPriceResponse, Error<GetVaultMarketPredictionDailyPriceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20601,8 +24085,12 @@ pub async fn get_vault_market_prediction_daily_price(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_prediction_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionEventResponse, Error<GetVaultMarketPredictionEventError>> {
+pub async fn get_vault_market_prediction_event(configuration: &configuration::Configuration, params: GetVaultMarketPredictionEventParams) -> Result<crate::models::GetVaultMarketPredictionEventResponse, Error<GetVaultMarketPredictionEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20631,8 +24119,11 @@ pub async fn get_vault_market_prediction_event(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_forecaster(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionForecasterResponse, Error<GetVaultMarketPredictionForecasterError>> {
+pub async fn get_vault_market_prediction_forecaster(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionForecasterResponse, Error<GetVaultMarketPredictionForecasterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20661,8 +24152,12 @@ pub async fn get_vault_market_prediction_forecaster(configuration: &configuratio
     }
 }
 
-pub async fn get_vault_market_prediction_forecaster_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionForecasterByIdResponse, Error<GetVaultMarketPredictionForecasterByIdError>> {
+pub async fn get_vault_market_prediction_forecaster_by_id(configuration: &configuration::Configuration, params: GetVaultMarketPredictionForecasterByIdParams) -> Result<crate::models::GetVaultMarketPredictionForecasterByIdResponse, Error<GetVaultMarketPredictionForecasterByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20691,8 +24186,11 @@ pub async fn get_vault_market_prediction_forecaster_by_id(configuration: &config
     }
 }
 
-pub async fn get_vault_market_prediction_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionLeaderboardResponse, Error<GetVaultMarketPredictionLeaderboardError>> {
+pub async fn get_vault_market_prediction_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionLeaderboardResponse, Error<GetVaultMarketPredictionLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20721,8 +24219,11 @@ pub async fn get_vault_market_prediction_leaderboard(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_prediction_limit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionLimitResponse, Error<GetVaultMarketPredictionLimitError>> {
+pub async fn get_vault_market_prediction_limit(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionLimitResponse, Error<GetVaultMarketPredictionLimitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20751,8 +24252,12 @@ pub async fn get_vault_market_prediction_limit(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_market(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionMarketResponse, Error<GetVaultMarketPredictionMarketError>> {
+pub async fn get_vault_market_prediction_market(configuration: &configuration::Configuration, params: GetVaultMarketPredictionMarketParams) -> Result<crate::models::GetVaultMarketPredictionMarketResponse, Error<GetVaultMarketPredictionMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20781,8 +24286,12 @@ pub async fn get_vault_market_prediction_market(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_prediction_market_forecast(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionMarketForecastResponse, Error<GetVaultMarketPredictionMarketForecastError>> {
+pub async fn get_vault_market_prediction_market_forecast(configuration: &configuration::Configuration, params: GetVaultMarketPredictionMarketForecastParams) -> Result<crate::models::GetVaultMarketPredictionMarketForecastResponse, Error<GetVaultMarketPredictionMarketForecastError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20811,8 +24320,12 @@ pub async fn get_vault_market_prediction_market_forecast(configuration: &configu
     }
 }
 
-pub async fn get_vault_market_prediction_market_history(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionMarketHistoryResponse, Error<GetVaultMarketPredictionMarketHistoryError>> {
+pub async fn get_vault_market_prediction_market_history(configuration: &configuration::Configuration, params: GetVaultMarketPredictionMarketHistoryParams) -> Result<crate::models::GetVaultMarketPredictionMarketHistoryResponse, Error<GetVaultMarketPredictionMarketHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20841,8 +24354,12 @@ pub async fn get_vault_market_prediction_market_history(configuration: &configur
     }
 }
 
-pub async fn get_vault_market_prediction_market_stream(configuration: &configuration::Configuration, id: &str) -> Result<String, Error<GetVaultMarketPredictionMarketStreamError>> {
+pub async fn get_vault_market_prediction_market_stream(configuration: &configuration::Configuration, params: GetVaultMarketPredictionMarketStreamParams) -> Result<String, Error<GetVaultMarketPredictionMarketStreamError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20871,8 +24388,12 @@ pub async fn get_vault_market_prediction_market_stream(configuration: &configura
     }
 }
 
-pub async fn get_vault_market_prediction_market_trade(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketPredictionMarketTradeResponse, Error<GetVaultMarketPredictionMarketTradeError>> {
+pub async fn get_vault_market_prediction_market_trade(configuration: &configuration::Configuration, params: GetVaultMarketPredictionMarketTradeParams) -> Result<crate::models::GetVaultMarketPredictionMarketTradeResponse, Error<GetVaultMarketPredictionMarketTradeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20901,8 +24422,11 @@ pub async fn get_vault_market_prediction_market_trade(configuration: &configurat
     }
 }
 
-pub async fn get_vault_market_prediction_me_stream(configuration: &configuration::Configuration, ) -> Result<String, Error<GetVaultMarketPredictionMeStreamError>> {
+pub async fn get_vault_market_prediction_me_stream(configuration: &configuration::Configuration) -> Result<String, Error<GetVaultMarketPredictionMeStreamError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20931,8 +24455,11 @@ pub async fn get_vault_market_prediction_me_stream(configuration: &configuration
     }
 }
 
-pub async fn get_vault_market_prediction_mission(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionMissionResponse, Error<GetVaultMarketPredictionMissionError>> {
+pub async fn get_vault_market_prediction_mission(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionMissionResponse, Error<GetVaultMarketPredictionMissionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20961,8 +24488,11 @@ pub async fn get_vault_market_prediction_mission(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_prediction_paper(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionPaperResponse, Error<GetVaultMarketPredictionPaperError>> {
+pub async fn get_vault_market_prediction_paper(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionPaperResponse, Error<GetVaultMarketPredictionPaperError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -20991,8 +24521,11 @@ pub async fn get_vault_market_prediction_paper(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionQuoteResponse, Error<GetVaultMarketPredictionQuoteError>> {
+pub async fn get_vault_market_prediction_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionQuoteResponse, Error<GetVaultMarketPredictionQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21021,8 +24554,11 @@ pub async fn get_vault_market_prediction_quote(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_rulebook(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionRulebookResponse, Error<GetVaultMarketPredictionRulebookError>> {
+pub async fn get_vault_market_prediction_rulebook(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionRulebookResponse, Error<GetVaultMarketPredictionRulebookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21051,14 +24587,19 @@ pub async fn get_vault_market_prediction_rulebook(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_prediction_stream(configuration: &configuration::Configuration, ) -> Result<String, Error<GetVaultMarketPredictionStreamError>> {
+pub async fn get_vault_market_prediction_stream(configuration: &configuration::Configuration, params: GetVaultMarketPredictionStreamParams) -> Result<String, Error<GetVaultMarketPredictionStreamError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let markets = params.markets;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/predictions/stream", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("markets", &markets.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -21081,8 +24622,11 @@ pub async fn get_vault_market_prediction_stream(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_prediction_venue(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionVenueResponse, Error<GetVaultMarketPredictionVenueError>> {
+pub async fn get_vault_market_prediction_venue(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionVenueResponse, Error<GetVaultMarketPredictionVenueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21111,8 +24655,11 @@ pub async fn get_vault_market_prediction_venue(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_prediction_will_it_hit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionWillItHitResponse, Error<GetVaultMarketPredictionWillItHitError>> {
+pub async fn get_vault_market_prediction_will_it_hit(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionWillItHitResponse, Error<GetVaultMarketPredictionWillItHitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21141,8 +24688,11 @@ pub async fn get_vault_market_prediction_will_it_hit(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_press(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPressResponse, Error<GetVaultMarketPressError>> {
+pub async fn get_vault_market_press(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPressResponse, Error<GetVaultMarketPressError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21171,8 +24721,12 @@ pub async fn get_vault_market_press(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_price_widget(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<GetVaultMarketPriceWidgetError>> {
+pub async fn get_vault_market_price_widget(configuration: &configuration::Configuration, params: GetVaultMarketPriceWidgetParams) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<GetVaultMarketPriceWidgetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21201,8 +24755,11 @@ pub async fn get_vault_market_price_widget(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_pro_depth(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProDepthResponse, Error<GetVaultMarketProDepthError>> {
+pub async fn get_vault_market_pro_depth(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProDepthResponse, Error<GetVaultMarketProDepthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21231,8 +24788,12 @@ pub async fn get_vault_market_pro_depth(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_pro_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketProOrderResponse, Error<GetVaultMarketProOrderError>> {
+pub async fn get_vault_market_pro_order(configuration: &configuration::Configuration, params: GetVaultMarketProOrderParams) -> Result<crate::models::GetVaultMarketProOrderResponse, Error<GetVaultMarketProOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21261,8 +24822,11 @@ pub async fn get_vault_market_pro_order(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_pro_snapshot(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProSnapshotResponse, Error<GetVaultMarketProSnapshotError>> {
+pub async fn get_vault_market_pro_snapshot(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProSnapshotResponse, Error<GetVaultMarketProSnapshotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21291,8 +24855,11 @@ pub async fn get_vault_market_pro_snapshot(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_pro_stat(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProStatResponse, Error<GetVaultMarketProStatError>> {
+pub async fn get_vault_market_pro_stat(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProStatResponse, Error<GetVaultMarketProStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21321,14 +24888,19 @@ pub async fn get_vault_market_pro_stat(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_pro_stream(configuration: &configuration::Configuration, ) -> Result<String, Error<GetVaultMarketProStreamError>> {
+pub async fn get_vault_market_pro_stream(configuration: &configuration::Configuration, params: GetVaultMarketProStreamParams) -> Result<String, Error<GetVaultMarketProStreamError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/pro/stream", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("bookKey", &book_key.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -21351,8 +24923,11 @@ pub async fn get_vault_market_pro_stream(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProfileResponse, Error<GetVaultMarketProfileError>> {
+pub async fn get_vault_market_profile(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProfileResponse, Error<GetVaultMarketProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21381,8 +24956,12 @@ pub async fn get_vault_market_profile(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_profile_by_handle(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::GetVaultMarketProfileByHandleResponse, Error<GetVaultMarketProfileByHandleError>> {
+pub async fn get_vault_market_profile_by_handle(configuration: &configuration::Configuration, params: GetVaultMarketProfileByHandleParams) -> Result<crate::models::GetVaultMarketProfileByHandleResponse, Error<GetVaultMarketProfileByHandleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21411,8 +24990,11 @@ pub async fn get_vault_market_profile_by_handle(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_proof_of_reserve(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProofOfReserveResponse, Error<GetVaultMarketProofOfReserveError>> {
+pub async fn get_vault_market_proof_of_reserve(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProofOfReserveResponse, Error<GetVaultMarketProofOfReserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21441,8 +25023,12 @@ pub async fn get_vault_market_proof_of_reserve(configuration: &configuration::Co
     }
 }
 
-pub async fn get_vault_market_proof_of_reserve_by_day(configuration: &configuration::Configuration, day: &str) -> Result<crate::models::GetVaultMarketProofOfReserveByDayResponse, Error<GetVaultMarketProofOfReserveByDayError>> {
+pub async fn get_vault_market_proof_of_reserve_by_day(configuration: &configuration::Configuration, params: GetVaultMarketProofOfReserveByDayParams) -> Result<crate::models::GetVaultMarketProofOfReserveByDayResponse, Error<GetVaultMarketProofOfReserveByDayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let day = params.day;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21471,8 +25057,11 @@ pub async fn get_vault_market_proof_of_reserve_by_day(configuration: &configurat
     }
 }
 
-pub async fn get_vault_market_proof_of_reserve_me(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProofOfReserveMeResponse, Error<GetVaultMarketProofOfReserveMeError>> {
+pub async fn get_vault_market_proof_of_reserve_me(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProofOfReserveMeResponse, Error<GetVaultMarketProofOfReserveMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21501,8 +25090,11 @@ pub async fn get_vault_market_proof_of_reserve_me(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_rate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketRateResponse, Error<GetVaultMarketRateError>> {
+pub async fn get_vault_market_rate(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketRateResponse, Error<GetVaultMarketRateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21531,8 +25123,11 @@ pub async fn get_vault_market_rate(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_vault_market_report(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketReportResponse, Error<GetVaultMarketReportError>> {
+pub async fn get_vault_market_report(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketReportResponse, Error<GetVaultMarketReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21561,8 +25156,12 @@ pub async fn get_vault_market_report(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_rfq(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketRfqResponse, Error<GetVaultMarketRfqError>> {
+pub async fn get_vault_market_rfq(configuration: &configuration::Configuration, params: GetVaultMarketRfqParams) -> Result<crate::models::GetVaultMarketRfqResponse, Error<GetVaultMarketRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21591,8 +25190,11 @@ pub async fn get_vault_market_rfq(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_risk_report(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketRiskReportResponse, Error<GetVaultMarketRiskReportError>> {
+pub async fn get_vault_market_risk_report(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketRiskReportResponse, Error<GetVaultMarketRiskReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21621,8 +25223,12 @@ pub async fn get_vault_market_risk_report(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_risk_stat(configuration: &configuration::Configuration, book_key: &str) -> Result<crate::models::GetVaultMarketRiskStatResponse, Error<GetVaultMarketRiskStatError>> {
+pub async fn get_vault_market_risk_stat(configuration: &configuration::Configuration, params: GetVaultMarketRiskStatParams) -> Result<crate::models::GetVaultMarketRiskStatResponse, Error<GetVaultMarketRiskStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let book_key = params.book_key;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21651,8 +25257,12 @@ pub async fn get_vault_market_risk_stat(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_set_goal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<GetVaultMarketSetGoalError>> {
+pub async fn get_vault_market_set_goal(configuration: &configuration::Configuration, params: GetVaultMarketSetGoalParams) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<GetVaultMarketSetGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21681,8 +25291,12 @@ pub async fn get_vault_market_set_goal(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_set_goal_basket_plan(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSetGoalBasketPlanResponse, Error<GetVaultMarketSetGoalBasketPlanError>> {
+pub async fn get_vault_market_set_goal_basket_plan(configuration: &configuration::Configuration, params: GetVaultMarketSetGoalBasketPlanParams) -> Result<crate::models::GetVaultMarketSetGoalBasketPlanResponse, Error<GetVaultMarketSetGoalBasketPlanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21711,8 +25325,11 @@ pub async fn get_vault_market_set_goal_basket_plan(configuration: &configuration
     }
 }
 
-pub async fn get_vault_market_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSettingResponse, Error<GetVaultMarketSettingError>> {
+pub async fn get_vault_market_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSettingResponse, Error<GetVaultMarketSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21741,8 +25358,11 @@ pub async fn get_vault_market_setting(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_share(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketShareResponse, Error<GetVaultMarketShareError>> {
+pub async fn get_vault_market_share(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketShareResponse, Error<GetVaultMarketShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21771,8 +25391,12 @@ pub async fn get_vault_market_share(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_share_basket(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareBasketResponse, Error<GetVaultMarketShareBasketError>> {
+pub async fn get_vault_market_share_basket(configuration: &configuration::Configuration, params: GetVaultMarketShareBasketParams) -> Result<crate::models::GetVaultMarketShareBasketResponse, Error<GetVaultMarketShareBasketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21801,8 +25425,12 @@ pub async fn get_vault_market_share_basket(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_share_card(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<GetVaultMarketShareCardError>> {
+pub async fn get_vault_market_share_card(configuration: &configuration::Configuration, params: GetVaultMarketShareCardParams) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<GetVaultMarketShareCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21831,8 +25459,11 @@ pub async fn get_vault_market_share_card(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_share_investor(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketShareInvestorResponse, Error<GetVaultMarketShareInvestorError>> {
+pub async fn get_vault_market_share_investor(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketShareInvestorResponse, Error<GetVaultMarketShareInvestorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21861,8 +25492,11 @@ pub async fn get_vault_market_share_investor(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_share_me(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketShareMeResponse, Error<GetVaultMarketShareMeError>> {
+pub async fn get_vault_market_share_me(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketShareMeResponse, Error<GetVaultMarketShareMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21891,8 +25525,11 @@ pub async fn get_vault_market_share_me(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_vault_market_share_paper(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<GetVaultMarketSharePaperError>> {
+pub async fn get_vault_market_share_paper(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSharePaperResponse, Error<GetVaultMarketSharePaperError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21921,8 +25558,12 @@ pub async fn get_vault_market_share_paper(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_share_paper_sery_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSharePaperSeryBookResponse, Error<GetVaultMarketSharePaperSeryBookError>> {
+pub async fn get_vault_market_share_paper_sery_book(configuration: &configuration::Configuration, params: GetVaultMarketSharePaperSeryBookParams) -> Result<crate::models::GetVaultMarketSharePaperSeryBookResponse, Error<GetVaultMarketSharePaperSeryBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21951,8 +25592,11 @@ pub async fn get_vault_market_share_paper_sery_book(configuration: &configuratio
     }
 }
 
-pub async fn get_vault_market_share_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSharePreviewResponse, Error<GetVaultMarketSharePreviewError>> {
+pub async fn get_vault_market_share_preview(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSharePreviewResponse, Error<GetVaultMarketSharePreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -21981,8 +25625,12 @@ pub async fn get_vault_market_share_preview(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_share_sery(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareSeryResponse, Error<GetVaultMarketShareSeryError>> {
+pub async fn get_vault_market_share_sery(configuration: &configuration::Configuration, params: GetVaultMarketShareSeryParams) -> Result<crate::models::GetVaultMarketShareSeryResponse, Error<GetVaultMarketShareSeryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22011,8 +25659,12 @@ pub async fn get_vault_market_share_sery(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_share_sery_book(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareSeryBookResponse, Error<GetVaultMarketShareSeryBookError>> {
+pub async fn get_vault_market_share_sery_book(configuration: &configuration::Configuration, params: GetVaultMarketShareSeryBookParams) -> Result<crate::models::GetVaultMarketShareSeryBookResponse, Error<GetVaultMarketShareSeryBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22041,8 +25693,12 @@ pub async fn get_vault_market_share_sery_book(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_share_sery_history(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareSeryHistoryResponse, Error<GetVaultMarketShareSeryHistoryError>> {
+pub async fn get_vault_market_share_sery_history(configuration: &configuration::Configuration, params: GetVaultMarketShareSeryHistoryParams) -> Result<crate::models::GetVaultMarketShareSeryHistoryResponse, Error<GetVaultMarketShareSeryHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22071,8 +25727,12 @@ pub async fn get_vault_market_share_sery_history(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_share_sery_perk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareSeryPerkResponse, Error<GetVaultMarketShareSeryPerkError>> {
+pub async fn get_vault_market_share_sery_perk(configuration: &configuration::Configuration, params: GetVaultMarketShareSeryPerkParams) -> Result<crate::models::GetVaultMarketShareSeryPerkResponse, Error<GetVaultMarketShareSeryPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22101,8 +25761,12 @@ pub async fn get_vault_market_share_sery_perk(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_share_sery_room(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketShareSeryRoomResponse, Error<GetVaultMarketShareSeryRoomError>> {
+pub async fn get_vault_market_share_sery_room(configuration: &configuration::Configuration, params: GetVaultMarketShareSeryRoomParams) -> Result<crate::models::GetVaultMarketShareSeryRoomResponse, Error<GetVaultMarketShareSeryRoomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22131,8 +25795,11 @@ pub async fn get_vault_market_share_sery_room(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_statement(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketStatementResponse, Error<GetVaultMarketStatementError>> {
+pub async fn get_vault_market_statement(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketStatementResponse, Error<GetVaultMarketStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22161,8 +25828,12 @@ pub async fn get_vault_market_statement(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_statement_by_month(configuration: &configuration::Configuration, month: &str) -> Result<crate::models::GetVaultMarketStatementByMonthResponse, Error<GetVaultMarketStatementByMonthError>> {
+pub async fn get_vault_market_statement_by_month(configuration: &configuration::Configuration, params: GetVaultMarketStatementByMonthParams) -> Result<crate::models::GetVaultMarketStatementByMonthResponse, Error<GetVaultMarketStatementByMonthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let month = params.month;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22191,8 +25862,13 @@ pub async fn get_vault_market_statement_by_month(configuration: &configuration::
     }
 }
 
-pub async fn get_vault_market_statement_file(configuration: &configuration::Configuration, month: &str, format: &str) -> Result<String, Error<GetVaultMarketStatementFileError>> {
+pub async fn get_vault_market_statement_file(configuration: &configuration::Configuration, params: GetVaultMarketStatementFileParams) -> Result<String, Error<GetVaultMarketStatementFileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let month = params.month;
+    let format = params.format;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22221,8 +25897,11 @@ pub async fn get_vault_market_statement_file(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_supply(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSupplyResponse, Error<GetVaultMarketSupplyError>> {
+pub async fn get_vault_market_supply(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSupplyResponse, Error<GetVaultMarketSupplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22251,8 +25930,12 @@ pub async fn get_vault_market_supply(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_market_supply_batch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSupplyBatchResponse, Error<GetVaultMarketSupplyBatchError>> {
+pub async fn get_vault_market_supply_batch(configuration: &configuration::Configuration, params: GetVaultMarketSupplyBatchParams) -> Result<crate::models::GetVaultMarketSupplyBatchResponse, Error<GetVaultMarketSupplyBatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22281,8 +25964,11 @@ pub async fn get_vault_market_supply_batch(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_supply_round_up(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<GetVaultMarketSupplyRoundUpError>> {
+pub async fn get_vault_market_supply_round_up(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<GetVaultMarketSupplyRoundUpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22311,8 +25997,12 @@ pub async fn get_vault_market_supply_round_up(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_supply_shipment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSupplyShipmentResponse, Error<GetVaultMarketSupplyShipmentError>> {
+pub async fn get_vault_market_supply_shipment(configuration: &configuration::Configuration, params: GetVaultMarketSupplyShipmentParams) -> Result<crate::models::GetVaultMarketSupplyShipmentResponse, Error<GetVaultMarketSupplyShipmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22341,8 +26031,11 @@ pub async fn get_vault_market_supply_shipment(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_tax(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTaxResponse, Error<GetVaultMarketTaxError>> {
+pub async fn get_vault_market_tax(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTaxResponse, Error<GetVaultMarketTaxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22371,8 +26064,11 @@ pub async fn get_vault_market_tax(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_tax_csv(configuration: &configuration::Configuration, ) -> Result<String, Error<GetVaultMarketTaxCsvError>> {
+pub async fn get_vault_market_tax_csv(configuration: &configuration::Configuration) -> Result<String, Error<GetVaultMarketTaxCsvError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22401,8 +26097,11 @@ pub async fn get_vault_market_tax_csv(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_tax_loss_suggestion(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTaxLossSuggestionResponse, Error<GetVaultMarketTaxLossSuggestionError>> {
+pub async fn get_vault_market_tax_loss_suggestion(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTaxLossSuggestionResponse, Error<GetVaultMarketTaxLossSuggestionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22431,8 +26130,11 @@ pub async fn get_vault_market_tax_loss_suggestion(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_tax_option(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTaxOptionResponse, Error<GetVaultMarketTaxOptionError>> {
+pub async fn get_vault_market_tax_option(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTaxOptionResponse, Error<GetVaultMarketTaxOptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22461,8 +26163,11 @@ pub async fn get_vault_market_tax_option(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_tax_pdf(configuration: &configuration::Configuration, ) -> Result<std::path::PathBuf, Error<GetVaultMarketTaxPdfError>> {
+pub async fn get_vault_market_tax_pdf(configuration: &configuration::Configuration) -> Result<std::path::PathBuf, Error<GetVaultMarketTaxPdfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22491,8 +26196,11 @@ pub async fn get_vault_market_tax_pdf(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_tax_prediction(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTaxPredictionResponse, Error<GetVaultMarketTaxPredictionError>> {
+pub async fn get_vault_market_tax_prediction(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTaxPredictionResponse, Error<GetVaultMarketTaxPredictionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22521,8 +26229,11 @@ pub async fn get_vault_market_tax_prediction(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_tax_share(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTaxShareResponse, Error<GetVaultMarketTaxShareError>> {
+pub async fn get_vault_market_tax_share(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTaxShareResponse, Error<GetVaultMarketTaxShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22551,8 +26262,11 @@ pub async fn get_vault_market_tax_share(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_vault_market_tca(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTcaResponse, Error<GetVaultMarketTcaError>> {
+pub async fn get_vault_market_tca(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTcaResponse, Error<GetVaultMarketTcaError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22581,8 +26295,12 @@ pub async fn get_vault_market_tca(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_tca_by_order_id(configuration: &configuration::Configuration, order_id: &str) -> Result<crate::models::GetVaultMarketTcaByOrderIdResponse, Error<GetVaultMarketTcaByOrderIdError>> {
+pub async fn get_vault_market_tca_by_order_id(configuration: &configuration::Configuration, params: GetVaultMarketTcaByOrderIdParams) -> Result<crate::models::GetVaultMarketTcaByOrderIdResponse, Error<GetVaultMarketTcaByOrderIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_id = params.order_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22611,8 +26329,11 @@ pub async fn get_vault_market_tca_by_order_id(configuration: &configuration::Con
     }
 }
 
-pub async fn get_vault_market_tod(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTodResponse, Error<GetVaultMarketTodError>> {
+pub async fn get_vault_market_tod(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTodResponse, Error<GetVaultMarketTodError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22641,8 +26362,11 @@ pub async fn get_vault_market_tod(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_vault_market_tod_my_claim(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketTodMyClaimResponse, Error<GetVaultMarketTodMyClaimError>> {
+pub async fn get_vault_market_tod_my_claim(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketTodMyClaimResponse, Error<GetVaultMarketTodMyClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22671,8 +26395,12 @@ pub async fn get_vault_market_tod_my_claim(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_unit_ar(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketUnitArResponse, Error<GetVaultMarketUnitArError>> {
+pub async fn get_vault_market_unit_ar(configuration: &configuration::Configuration, params: GetVaultMarketUnitArParams) -> Result<crate::models::GetVaultMarketUnitArResponse, Error<GetVaultMarketUnitArError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22701,8 +26429,12 @@ pub async fn get_vault_market_unit_ar(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_vault_market_unit_evidence(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<GetVaultMarketUnitEvidenceError>> {
+pub async fn get_vault_market_unit_evidence(configuration: &configuration::Configuration, params: GetVaultMarketUnitEvidenceParams) -> Result<crate::models::GetVaultMarketUnitEvidenceResponse, Error<GetVaultMarketUnitEvidenceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22731,8 +26463,12 @@ pub async fn get_vault_market_unit_evidence(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_vault_market_unit_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketUnitQuoteResponse, Error<GetVaultMarketUnitQuoteError>> {
+pub async fn get_vault_market_unit_quote(configuration: &configuration::Configuration, params: GetVaultMarketUnitQuoteParams) -> Result<crate::models::GetVaultMarketUnitQuoteResponse, Error<GetVaultMarketUnitQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22761,8 +26497,12 @@ pub async fn get_vault_market_unit_quote(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_unit_story(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketUnitStoryResponse, Error<GetVaultMarketUnitStoryError>> {
+pub async fn get_vault_market_unit_story(configuration: &configuration::Configuration, params: GetVaultMarketUnitStoryParams) -> Result<crate::models::GetVaultMarketUnitStoryResponse, Error<GetVaultMarketUnitStoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22791,8 +26531,12 @@ pub async fn get_vault_market_unit_story(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_vault_market_valuation_statement(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketValuationStatementResponse, Error<GetVaultMarketValuationStatementError>> {
+pub async fn get_vault_market_valuation_statement(configuration: &configuration::Configuration, params: GetVaultMarketValuationStatementParams) -> Result<crate::models::GetVaultMarketValuationStatementResponse, Error<GetVaultMarketValuationStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22821,8 +26565,12 @@ pub async fn get_vault_market_valuation_statement(configuration: &configuration:
     }
 }
 
-pub async fn get_vault_market_valuation_statement_pdf(configuration: &configuration::Configuration, id: &str) -> Result<std::path::PathBuf, Error<GetVaultMarketValuationStatementPdfError>> {
+pub async fn get_vault_market_valuation_statement_pdf(configuration: &configuration::Configuration, params: GetVaultMarketValuationStatementPdfParams) -> Result<std::path::PathBuf, Error<GetVaultMarketValuationStatementPdfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22851,8 +26599,11 @@ pub async fn get_vault_market_valuation_statement_pdf(configuration: &configurat
     }
 }
 
-pub async fn get_vault_market_valuation_statement_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketValuationStatementPreviewResponse, Error<GetVaultMarketValuationStatementPreviewError>> {
+pub async fn get_vault_market_valuation_statement_preview(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketValuationStatementPreviewResponse, Error<GetVaultMarketValuationStatementPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22881,8 +26632,12 @@ pub async fn get_vault_market_valuation_statement_preview(configuration: &config
     }
 }
 
-pub async fn get_vault_market_valuation_statement_verify(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketValuationStatementVerifyResponse, Error<GetVaultMarketValuationStatementVerifyError>> {
+pub async fn get_vault_market_valuation_statement_verify(configuration: &configuration::Configuration, params: GetVaultMarketValuationStatementVerifyParams) -> Result<crate::models::GetVaultMarketValuationStatementVerifyResponse, Error<GetVaultMarketValuationStatementVerifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22911,8 +26666,11 @@ pub async fn get_vault_market_valuation_statement_verify(configuration: &configu
     }
 }
 
-pub async fn get_vault_market_value(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketValueResponse, Error<GetVaultMarketValueError>> {
+pub async fn get_vault_market_value(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketValueResponse, Error<GetVaultMarketValueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22941,8 +26699,12 @@ pub async fn get_vault_market_value(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_vault_suggestion_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketVaultSuggestionItemResponse, Error<GetVaultMarketVaultSuggestionItemError>> {
+pub async fn get_vault_market_vault_suggestion_item(configuration: &configuration::Configuration, params: GetVaultMarketVaultSuggestionItemParams) -> Result<crate::models::GetVaultMarketVaultSuggestionItemResponse, Error<GetVaultMarketVaultSuggestionItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -22971,8 +26733,12 @@ pub async fn get_vault_market_vault_suggestion_item(configuration: &configuratio
     }
 }
 
-pub async fn get_vault_market_widget_index(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketWidgetIndexResponse, Error<GetVaultMarketWidgetIndexError>> {
+pub async fn get_vault_market_widget_index(configuration: &configuration::Configuration, params: GetVaultMarketWidgetIndexParams) -> Result<crate::models::GetVaultMarketWidgetIndexResponse, Error<GetVaultMarketWidgetIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23001,8 +26767,11 @@ pub async fn get_vault_market_widget_index(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_widget_mark(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWidgetMarkResponse, Error<GetVaultMarketWidgetMarkError>> {
+pub async fn get_vault_market_widget_mark(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWidgetMarkResponse, Error<GetVaultMarketWidgetMarkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23031,8 +26800,11 @@ pub async fn get_vault_market_widget_mark(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_widget_summary(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWidgetSummaryResponse, Error<GetVaultMarketWidgetSummaryError>> {
+pub async fn get_vault_market_widget_summary(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWidgetSummaryResponse, Error<GetVaultMarketWidgetSummaryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23061,8 +26833,11 @@ pub async fn get_vault_market_widget_summary(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_vault_market_world_floor(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWorldFloorResponse, Error<GetVaultMarketWorldFloorError>> {
+pub async fn get_vault_market_world_floor(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWorldFloorResponse, Error<GetVaultMarketWorldFloorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23091,8 +26866,11 @@ pub async fn get_vault_market_world_floor(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_market_world_floor_board(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWorldFloorBoardResponse, Error<GetVaultMarketWorldFloorBoardError>> {
+pub async fn get_vault_market_world_floor_board(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWorldFloorBoardResponse, Error<GetVaultMarketWorldFloorBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23121,8 +26899,11 @@ pub async fn get_vault_market_world_floor_board(configuration: &configuration::C
     }
 }
 
-pub async fn get_vault_market_world_lounge(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWorldLoungeResponse, Error<GetVaultMarketWorldLoungeError>> {
+pub async fn get_vault_market_world_lounge(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWorldLoungeResponse, Error<GetVaultMarketWorldLoungeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23151,8 +26932,12 @@ pub async fn get_vault_market_world_lounge(configuration: &configuration::Config
     }
 }
 
-pub async fn get_vault_market_world_place_vault_gate(configuration: &configuration::Configuration, place: &str) -> Result<crate::models::GetVaultMarketWorldPlaceVaultGateResponse, Error<GetVaultMarketWorldPlaceVaultGateError>> {
+pub async fn get_vault_market_world_place_vault_gate(configuration: &configuration::Configuration, params: GetVaultMarketWorldPlaceVaultGateParams) -> Result<crate::models::GetVaultMarketWorldPlaceVaultGateResponse, Error<GetVaultMarketWorldPlaceVaultGateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let place = params.place;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23181,8 +26966,11 @@ pub async fn get_vault_market_world_place_vault_gate(configuration: &configurati
     }
 }
 
-pub async fn get_vault_market_worth(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWorthResponse, Error<GetVaultMarketWorthError>> {
+pub async fn get_vault_market_worth(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWorthResponse, Error<GetVaultMarketWorthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23211,8 +26999,11 @@ pub async fn get_vault_market_worth(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_vault_market_worth_vault(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketWorthVaultResponse, Error<GetVaultMarketWorthVaultError>> {
+pub async fn get_vault_market_worth_vault(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketWorthVaultResponse, Error<GetVaultMarketWorthVaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23241,8 +27032,12 @@ pub async fn get_vault_market_worth_vault(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_vault_receipt(configuration: &configuration::Configuration, receipt_no: &str) -> Result<crate::models::GetVaultReceiptResponse, Error<GetVaultReceiptError>> {
+pub async fn get_vault_receipt(configuration: &configuration::Configuration, params: GetVaultReceiptParams) -> Result<crate::models::GetVaultReceiptResponse, Error<GetVaultReceiptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let receipt_no = params.receipt_no;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23271,8 +27066,12 @@ pub async fn get_vault_receipt(configuration: &configuration::Configuration, rec
     }
 }
 
-pub async fn get_vault_receipt_token(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultReceiptTokenResponse, Error<GetVaultReceiptTokenError>> {
+pub async fn get_vault_receipt_token(configuration: &configuration::Configuration, params: GetVaultReceiptTokenParams) -> Result<crate::models::GetVaultReceiptTokenResponse, Error<GetVaultReceiptTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23301,8 +27100,12 @@ pub async fn get_vault_receipt_token(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_vault_receipt_token_by_mint(configuration: &configuration::Configuration, mint: &str) -> Result<crate::models::GetVaultReceiptTokenByMintResponse, Error<GetVaultReceiptTokenByMintError>> {
+pub async fn get_vault_receipt_token_by_mint(configuration: &configuration::Configuration, params: GetVaultReceiptTokenByMintParams) -> Result<crate::models::GetVaultReceiptTokenByMintResponse, Error<GetVaultReceiptTokenByMintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let mint = params.mint;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23331,8 +27134,11 @@ pub async fn get_vault_receipt_token_by_mint(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_accounts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAccountsResponse, Error<ListVaultMarketAccountsError>> {
+pub async fn list_vault_market_accounts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAccountsResponse, Error<ListVaultMarketAccountsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23361,8 +27167,11 @@ pub async fn list_vault_market_accounts(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_adl_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAdlEventsResponse, Error<ListVaultMarketAdlEventsError>> {
+pub async fn list_vault_market_adl_events(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAdlEventsResponse, Error<ListVaultMarketAdlEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23391,8 +27200,11 @@ pub async fn list_vault_market_adl_events(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_adl_positions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAdlPositionsResponse, Error<ListVaultMarketAdlPositionsError>> {
+pub async fn list_vault_market_adl_positions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAdlPositionsResponse, Error<ListVaultMarketAdlPositionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23421,8 +27233,11 @@ pub async fn list_vault_market_adl_positions(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_agent_drafts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAgentDraftsResponse, Error<ListVaultMarketAgentDraftsError>> {
+pub async fn list_vault_market_agent_drafts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAgentDraftsResponse, Error<ListVaultMarketAgentDraftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23451,8 +27266,11 @@ pub async fn list_vault_market_agent_drafts(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_agent_watches(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAgentWatchesResponse, Error<ListVaultMarketAgentWatchesError>> {
+pub async fn list_vault_market_agent_watches(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAgentWatchesResponse, Error<ListVaultMarketAgentWatchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23481,8 +27299,11 @@ pub async fn list_vault_market_agent_watches(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_alert_log(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAlertLogResponse, Error<ListVaultMarketAlertLogError>> {
+pub async fn list_vault_market_alert_log(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAlertLogResponse, Error<ListVaultMarketAlertLogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23511,8 +27332,11 @@ pub async fn list_vault_market_alert_log(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_alerts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAlertsResponse, Error<ListVaultMarketAlertsError>> {
+pub async fn list_vault_market_alerts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAlertsResponse, Error<ListVaultMarketAlertsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23541,8 +27365,11 @@ pub async fn list_vault_market_alerts(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_auctions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketAuctionsResponse, Error<ListVaultMarketAuctionsError>> {
+pub async fn list_vault_market_auctions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketAuctionsResponse, Error<ListVaultMarketAuctionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23571,8 +27398,11 @@ pub async fn list_vault_market_auctions(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_blocks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBlocksResponse, Error<ListVaultMarketBlocksError>> {
+pub async fn list_vault_market_blocks(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBlocksResponse, Error<ListVaultMarketBlocksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23601,8 +27431,11 @@ pub async fn list_vault_market_blocks(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_bullion_family_pegs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBullionFamilyPegsResponse, Error<ListVaultMarketBullionFamilyPegsError>> {
+pub async fn list_vault_market_bullion_family_pegs(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBullionFamilyPegsResponse, Error<ListVaultMarketBullionFamilyPegsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23631,8 +27464,11 @@ pub async fn list_vault_market_bullion_family_pegs(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_bullion_keys(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBullionKeysResponse, Error<ListVaultMarketBullionKeysError>> {
+pub async fn list_vault_market_bullion_keys(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBullionKeysResponse, Error<ListVaultMarketBullionKeysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23661,8 +27497,11 @@ pub async fn list_vault_market_bullion_keys(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_bullion_pegs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketBullionPegsResponse, Error<ListVaultMarketBullionPegsError>> {
+pub async fn list_vault_market_bullion_pegs(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketBullionPegsResponse, Error<ListVaultMarketBullionPegsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23691,8 +27530,11 @@ pub async fn list_vault_market_bullion_pegs(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_collection_worth(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketCollectionWorthResponse, Error<ListVaultMarketCollectionWorthError>> {
+pub async fn list_vault_market_collection_worth(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketCollectionWorthResponse, Error<ListVaultMarketCollectionWorthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23721,8 +27563,11 @@ pub async fn list_vault_market_collection_worth(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_confirmations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketConfirmationsResponse, Error<ListVaultMarketConfirmationsError>> {
+pub async fn list_vault_market_confirmations(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketConfirmationsResponse, Error<ListVaultMarketConfirmationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23751,8 +27596,11 @@ pub async fn list_vault_market_confirmations(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_creator_cohost_invites(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketCreatorCohostInvitesResponse, Error<ListVaultMarketCreatorCohostInvitesError>> {
+pub async fn list_vault_market_creator_cohost_invites(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketCreatorCohostInvitesResponse, Error<ListVaultMarketCreatorCohostInvitesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23781,8 +27629,11 @@ pub async fn list_vault_market_creator_cohost_invites(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_credit(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketCreditResponse, Error<ListVaultMarketCreditError>> {
+pub async fn list_vault_market_credit(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketCreditResponse, Error<ListVaultMarketCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23811,8 +27662,11 @@ pub async fn list_vault_market_credit(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_dealer_bands(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerBandsResponse, Error<ListVaultMarketDealerBandsError>> {
+pub async fn list_vault_market_dealer_bands(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerBandsResponse, Error<ListVaultMarketDealerBandsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23841,8 +27695,11 @@ pub async fn list_vault_market_dealer_bands(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_dealer_bids(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerBidsResponse, Error<ListVaultMarketDealerBidsError>> {
+pub async fn list_vault_market_dealer_bids(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerBidsResponse, Error<ListVaultMarketDealerBidsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23871,8 +27728,12 @@ pub async fn list_vault_market_dealer_bids(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_dealer_pool_fills(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketDealerPoolFillsResponse, Error<ListVaultMarketDealerPoolFillsError>> {
+pub async fn list_vault_market_dealer_pool_fills(configuration: &configuration::Configuration, params: ListVaultMarketDealerPoolFillsParams) -> Result<crate::models::ListVaultMarketDealerPoolFillsResponse, Error<ListVaultMarketDealerPoolFillsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23901,8 +27762,11 @@ pub async fn list_vault_market_dealer_pool_fills(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_dealer_pools(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerPoolsResponse, Error<ListVaultMarketDealerPoolsError>> {
+pub async fn list_vault_market_dealer_pools(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerPoolsResponse, Error<ListVaultMarketDealerPoolsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23931,8 +27795,11 @@ pub async fn list_vault_market_dealer_pools(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_digest_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDigestHistoryResponse, Error<ListVaultMarketDigestHistoryError>> {
+pub async fn list_vault_market_digest_history(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDigestHistoryResponse, Error<ListVaultMarketDigestHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23961,8 +27828,12 @@ pub async fn list_vault_market_digest_history(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_entity_audit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketEntityAuditResponse, Error<ListVaultMarketEntityAuditError>> {
+pub async fn list_vault_market_entity_audit(configuration: &configuration::Configuration, params: ListVaultMarketEntityAuditParams) -> Result<crate::models::ListVaultMarketEntityAuditResponse, Error<ListVaultMarketEntityAuditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -23991,8 +27862,12 @@ pub async fn list_vault_market_entity_audit(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_entity_conversions(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketEntityConversionsResponse, Error<ListVaultMarketEntityConversionsError>> {
+pub async fn list_vault_market_entity_conversions(configuration: &configuration::Configuration, params: ListVaultMarketEntityConversionsParams) -> Result<crate::models::ListVaultMarketEntityConversionsResponse, Error<ListVaultMarketEntityConversionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24021,8 +27896,11 @@ pub async fn list_vault_market_entity_conversions(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_estimates_accuracy(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketEstimatesAccuracyResponse, Error<ListVaultMarketEstimatesAccuracyError>> {
+pub async fn list_vault_market_estimates_accuracy(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketEstimatesAccuracyResponse, Error<ListVaultMarketEstimatesAccuracyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24051,8 +27929,11 @@ pub async fn list_vault_market_estimates_accuracy(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_feed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFeedResponse, Error<ListVaultMarketFeedError>> {
+pub async fn list_vault_market_feed(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFeedResponse, Error<ListVaultMarketFeedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24081,8 +27962,11 @@ pub async fn list_vault_market_feed(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_vault_market_follow_copy_watch(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFollowCopyWatchResponse, Error<ListVaultMarketFollowCopyWatchError>> {
+pub async fn list_vault_market_follow_copy_watch(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFollowCopyWatchResponse, Error<ListVaultMarketFollowCopyWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24111,8 +27995,11 @@ pub async fn list_vault_market_follow_copy_watch(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_follow_copy_watch_alerts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFollowCopyWatchAlertsResponse, Error<ListVaultMarketFollowCopyWatchAlertsError>> {
+pub async fn list_vault_market_follow_copy_watch_alerts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFollowCopyWatchAlertsResponse, Error<ListVaultMarketFollowCopyWatchAlertsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24141,8 +28028,11 @@ pub async fn list_vault_market_follow_copy_watch_alerts(configuration: &configur
     }
 }
 
-pub async fn list_vault_market_follow_feed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFollowFeedResponse, Error<ListVaultMarketFollowFeedError>> {
+pub async fn list_vault_market_follow_feed(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFollowFeedResponse, Error<ListVaultMarketFollowFeedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24171,8 +28061,11 @@ pub async fn list_vault_market_follow_feed(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_follow_following(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFollowFollowingResponse, Error<ListVaultMarketFollowFollowingError>> {
+pub async fn list_vault_market_follow_following(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFollowFollowingResponse, Error<ListVaultMarketFollowFollowingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24201,8 +28094,11 @@ pub async fn list_vault_market_follow_following(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_follow_leaderboards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketFollowLeaderboardsResponse, Error<ListVaultMarketFollowLeaderboardsError>> {
+pub async fn list_vault_market_follow_leaderboards(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketFollowLeaderboardsResponse, Error<ListVaultMarketFollowLeaderboardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24231,8 +28127,12 @@ pub async fn list_vault_market_follow_leaderboards(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_follow_profile_activity(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::ListVaultMarketFollowFeedResponse, Error<ListVaultMarketFollowProfileActivityError>> {
+pub async fn list_vault_market_follow_profile_activity(configuration: &configuration::Configuration, params: ListVaultMarketFollowProfileActivityParams) -> Result<crate::models::ListVaultMarketFollowFeedResponse, Error<ListVaultMarketFollowProfileActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24261,8 +28161,11 @@ pub async fn list_vault_market_follow_profile_activity(configuration: &configura
     }
 }
 
-pub async fn list_vault_market_gifts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGiftsResponse, Error<ListVaultMarketGiftsError>> {
+pub async fn list_vault_market_gifts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketGiftsResponse, Error<ListVaultMarketGiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24291,14 +28194,21 @@ pub async fn list_vault_market_gifts(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_vault_market_grade_to_vault(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGradeToVaultResponse, Error<ListVaultMarketGradeToVaultError>> {
+pub async fn list_vault_market_grade_to_vault(configuration: &configuration::Configuration, params: ListVaultMarketGradeToVaultParams) -> Result<crate::models::ListVaultMarketGradeToVaultResponse, Error<ListVaultMarketGradeToVaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let live = params.live;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/grade-to-vault", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = live {
+        local_var_req_builder = local_var_req_builder.query(&[("live", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -24321,8 +28231,11 @@ pub async fn list_vault_market_grade_to_vault(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_grading(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGradingResponse, Error<ListVaultMarketGradingError>> {
+pub async fn list_vault_market_grading(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketGradingResponse, Error<ListVaultMarketGradingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24351,8 +28264,11 @@ pub async fn list_vault_market_grading(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_vault_market_hall_lenders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketHallLendersResponse, Error<ListVaultMarketHallLendersError>> {
+pub async fn list_vault_market_hall_lenders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketHallLendersResponse, Error<ListVaultMarketHallLendersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24381,8 +28297,44 @@ pub async fn list_vault_market_hall_lenders(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_holdings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketHoldingsResponse, Error<ListVaultMarketHoldingsError>> {
+pub async fn list_vault_market_holding_sell_sources(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketHoldingSellSourcesResponse, Error<ListVaultMarketHoldingSellSourcesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/vault-markets/holdings/sell-sources", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListVaultMarketHoldingSellSourcesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_vault_market_holdings(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketHoldingsResponse, Error<ListVaultMarketHoldingsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24411,8 +28363,11 @@ pub async fn list_vault_market_holdings(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_index_committee_minutes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexCommitteeMinutesResponse, Error<ListVaultMarketIndexCommitteeMinutesError>> {
+pub async fn list_vault_market_index_committee_minutes(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexCommitteeMinutesResponse, Error<ListVaultMarketIndexCommitteeMinutesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24441,8 +28396,11 @@ pub async fn list_vault_market_index_committee_minutes(configuration: &configura
     }
 }
 
-pub async fn list_vault_market_index_complaints(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexComplaintsResponse, Error<ListVaultMarketIndexComplaintsError>> {
+pub async fn list_vault_market_index_complaints(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexComplaintsResponse, Error<ListVaultMarketIndexComplaintsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24471,8 +28429,12 @@ pub async fn list_vault_market_index_complaints(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_index_constituents(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketIndexMembersResponse, Error<ListVaultMarketIndexConstituentsError>> {
+pub async fn list_vault_market_index_constituents(configuration: &configuration::Configuration, params: ListVaultMarketIndexConstituentsParams) -> Result<crate::models::ListVaultMarketIndexMembersResponse, Error<ListVaultMarketIndexConstituentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24501,8 +28463,11 @@ pub async fn list_vault_market_index_constituents(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_index_consultations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexConsultationsResponse, Error<ListVaultMarketIndexConsultationsError>> {
+pub async fn list_vault_market_index_consultations(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexConsultationsResponse, Error<ListVaultMarketIndexConsultationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24531,8 +28496,11 @@ pub async fn list_vault_market_index_consultations(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_index_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexEventsResponse, Error<ListVaultMarketIndexEventsError>> {
+pub async fn list_vault_market_index_events(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexEventsResponse, Error<ListVaultMarketIndexEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24561,8 +28529,12 @@ pub async fn list_vault_market_index_events(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_index_events_by_slug(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketIndexEventsResponse, Error<ListVaultMarketIndexEventsBySlugError>> {
+pub async fn list_vault_market_index_events_by_slug(configuration: &configuration::Configuration, params: ListVaultMarketIndexEventsBySlugParams) -> Result<crate::models::ListVaultMarketIndexEventsResponse, Error<ListVaultMarketIndexEventsBySlugError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24591,8 +28563,11 @@ pub async fn list_vault_market_index_events_by_slug(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_index_judgments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexJudgmentsResponse, Error<ListVaultMarketIndexJudgmentsError>> {
+pub async fn list_vault_market_index_judgments(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexJudgmentsResponse, Error<ListVaultMarketIndexJudgmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24621,8 +28596,12 @@ pub async fn list_vault_market_index_judgments(configuration: &configuration::Co
     }
 }
 
-pub async fn list_vault_market_index_level_series(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketIndexLevelSeriesResponse, Error<ListVaultMarketIndexLevelSeriesError>> {
+pub async fn list_vault_market_index_level_series(configuration: &configuration::Configuration, params: ListVaultMarketIndexLevelSeriesParams) -> Result<crate::models::ListVaultMarketIndexLevelSeriesResponse, Error<ListVaultMarketIndexLevelSeriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24651,8 +28630,11 @@ pub async fn list_vault_market_index_level_series(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_index_licence_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexLicenceMineResponse, Error<ListVaultMarketIndexLicenceMineError>> {
+pub async fn list_vault_market_index_licence_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexLicenceMineResponse, Error<ListVaultMarketIndexLicenceMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24681,8 +28663,12 @@ pub async fn list_vault_market_index_licence_mine(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_index_members(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketIndexMembersResponse, Error<ListVaultMarketIndexMembersError>> {
+pub async fn list_vault_market_index_members(configuration: &configuration::Configuration, params: ListVaultMarketIndexMembersParams) -> Result<crate::models::ListVaultMarketIndexMembersResponse, Error<ListVaultMarketIndexMembersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24711,8 +28697,11 @@ pub async fn list_vault_market_index_members(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_index_movers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexesResponse, Error<ListVaultMarketIndexMoversError>> {
+pub async fn list_vault_market_index_movers(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexesResponse, Error<ListVaultMarketIndexMoversError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24741,8 +28730,11 @@ pub async fn list_vault_market_index_movers(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_indexes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketIndexesResponse, Error<ListVaultMarketIndexesError>> {
+pub async fn list_vault_market_indexes(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketIndexesResponse, Error<ListVaultMarketIndexesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24771,8 +28763,11 @@ pub async fn list_vault_market_indexes(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_vault_market_instant_exit_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketInstantExitHistoryResponse, Error<ListVaultMarketInstantExitHistoryError>> {
+pub async fn list_vault_market_instant_exit_history(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketInstantExitHistoryResponse, Error<ListVaultMarketInstantExitHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24801,8 +28796,11 @@ pub async fn list_vault_market_instant_exit_history(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_instant_exit_holdings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketInstantExitHoldingsResponse, Error<ListVaultMarketInstantExitHoldingsError>> {
+pub async fn list_vault_market_instant_exit_holdings(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketInstantExitHoldingsResponse, Error<ListVaultMarketInstantExitHoldingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24831,8 +28829,12 @@ pub async fn list_vault_market_instant_exit_holdings(configuration: &configurati
     }
 }
 
-pub async fn list_vault_market_joint_trades(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketJointTradesResponse, Error<ListVaultMarketJointTradesError>> {
+pub async fn list_vault_market_joint_trades(configuration: &configuration::Configuration, params: ListVaultMarketJointTradesParams) -> Result<crate::models::ListVaultMarketJointTradesResponse, Error<ListVaultMarketJointTradesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24861,8 +28863,11 @@ pub async fn list_vault_market_joint_trades(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_large_trader_reports(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketLargeTraderReportsResponse, Error<ListVaultMarketLargeTraderReportsError>> {
+pub async fn list_vault_market_large_trader_reports(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketLargeTraderReportsResponse, Error<ListVaultMarketLargeTraderReportsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24891,8 +28896,11 @@ pub async fn list_vault_market_large_trader_reports(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_lending_statements(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketLendingStatementsResponse, Error<ListVaultMarketLendingStatementsError>> {
+pub async fn list_vault_market_lending_statements(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketLendingStatementsResponse, Error<ListVaultMarketLendingStatementsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24921,8 +28929,11 @@ pub async fn list_vault_market_lending_statements(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_loans(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketLoansResponse, Error<ListVaultMarketLoansError>> {
+pub async fn list_vault_market_loans(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketLoansResponse, Error<ListVaultMarketLoansError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24951,8 +28962,11 @@ pub async fn list_vault_market_loans(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_vault_market_locate_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketLocateMineResponse, Error<ListVaultMarketLocateMineError>> {
+pub async fn list_vault_market_locate_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketLocateMineResponse, Error<ListVaultMarketLocateMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -24981,8 +28995,11 @@ pub async fn list_vault_market_locate_mine(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_midpoint(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketMidpointResponse, Error<ListVaultMarketMidpointError>> {
+pub async fn list_vault_market_midpoint(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketMidpointResponse, Error<ListVaultMarketMidpointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25011,8 +29028,11 @@ pub async fn list_vault_market_midpoint(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_movers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketMoversResponse, Error<ListVaultMarketMoversError>> {
+pub async fn list_vault_market_movers(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketMoversResponse, Error<ListVaultMarketMoversError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25041,8 +29061,11 @@ pub async fn list_vault_market_movers(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_nav_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketNavHistoryResponse, Error<ListVaultMarketNavHistoryError>> {
+pub async fn list_vault_market_nav_history(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketNavHistoryResponse, Error<ListVaultMarketNavHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25071,8 +29094,11 @@ pub async fn list_vault_market_nav_history(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_offers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOffersResponse, Error<ListVaultMarketOffersError>> {
+pub async fn list_vault_market_offers(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOffersResponse, Error<ListVaultMarketOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25101,8 +29127,11 @@ pub async fn list_vault_market_offers(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_opening(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOpeningResponse, Error<ListVaultMarketOpeningError>> {
+pub async fn list_vault_market_opening(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOpeningResponse, Error<ListVaultMarketOpeningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25131,8 +29160,11 @@ pub async fn list_vault_market_opening(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_vault_market_option_combo_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionComboRfqResponse, Error<ListVaultMarketOptionComboRfqError>> {
+pub async fn list_vault_market_option_combo_rfq(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionComboRfqResponse, Error<ListVaultMarketOptionComboRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25161,8 +29193,11 @@ pub async fn list_vault_market_option_combo_rfq(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_option_combo_rfq_inbox(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionComboRfqResponse, Error<ListVaultMarketOptionComboRfqInboxError>> {
+pub async fn list_vault_market_option_combo_rfq_inbox(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionComboRfqResponse, Error<ListVaultMarketOptionComboRfqInboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25191,8 +29226,11 @@ pub async fn list_vault_market_option_combo_rfq_inbox(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_option_combos(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionCombosResponse, Error<ListVaultMarketOptionCombosError>> {
+pub async fn list_vault_market_option_combos(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionCombosResponse, Error<ListVaultMarketOptionCombosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25221,8 +29259,12 @@ pub async fn list_vault_market_option_combos(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_option_contract_daily(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketOptionContractDailyResponse, Error<ListVaultMarketOptionContractDailyError>> {
+pub async fn list_vault_market_option_contract_daily(configuration: &configuration::Configuration, params: ListVaultMarketOptionContractDailyParams) -> Result<crate::models::ListVaultMarketOptionContractDailyResponse, Error<ListVaultMarketOptionContractDailyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25251,8 +29293,11 @@ pub async fn list_vault_market_option_contract_daily(configuration: &configurati
     }
 }
 
-pub async fn list_vault_market_option_mm_quotes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionMmQuotesResponse, Error<ListVaultMarketOptionMmQuotesError>> {
+pub async fn list_vault_market_option_mm_quotes(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionMmQuotesResponse, Error<ListVaultMarketOptionMmQuotesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25281,8 +29326,11 @@ pub async fn list_vault_market_option_mm_quotes(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_option_notices(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionNoticesResponse, Error<ListVaultMarketOptionNoticesError>> {
+pub async fn list_vault_market_option_notices(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionNoticesResponse, Error<ListVaultMarketOptionNoticesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25311,8 +29359,11 @@ pub async fn list_vault_market_option_notices(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_option_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionOrdersResponse, Error<ListVaultMarketOptionOrdersError>> {
+pub async fn list_vault_market_option_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionOrdersResponse, Error<ListVaultMarketOptionOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25341,8 +29392,11 @@ pub async fn list_vault_market_option_orders(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_option_practice_combos(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionCombosResponse, Error<ListVaultMarketOptionPracticeCombosError>> {
+pub async fn list_vault_market_option_practice_combos(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionCombosResponse, Error<ListVaultMarketOptionPracticeCombosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25371,8 +29425,11 @@ pub async fn list_vault_market_option_practice_combos(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_option_practice_fills(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionPracticeFillsResponse, Error<ListVaultMarketOptionPracticeFillsError>> {
+pub async fn list_vault_market_option_practice_fills(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionPracticeFillsResponse, Error<ListVaultMarketOptionPracticeFillsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25401,8 +29458,11 @@ pub async fn list_vault_market_option_practice_fills(configuration: &configurati
     }
 }
 
-pub async fn list_vault_market_option_practice_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionPracticeOrdersResponse, Error<ListVaultMarketOptionPracticeOrdersError>> {
+pub async fn list_vault_market_option_practice_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionPracticeOrdersResponse, Error<ListVaultMarketOptionPracticeOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25431,8 +29491,11 @@ pub async fn list_vault_market_option_practice_orders(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_option_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionRfqResponse, Error<ListVaultMarketOptionRfqError>> {
+pub async fn list_vault_market_option_rfq(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionRfqResponse, Error<ListVaultMarketOptionRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25461,8 +29524,11 @@ pub async fn list_vault_market_option_rfq(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_option_rfq_inbox(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionRfqResponse, Error<ListVaultMarketOptionRfqInboxError>> {
+pub async fn list_vault_market_option_rfq_inbox(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionRfqResponse, Error<ListVaultMarketOptionRfqInboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25491,8 +29557,11 @@ pub async fn list_vault_market_option_rfq_inbox(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_option_series(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionSeriesResponse, Error<ListVaultMarketOptionSeriesError>> {
+pub async fn list_vault_market_option_series(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionSeriesResponse, Error<ListVaultMarketOptionSeriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25521,8 +29590,11 @@ pub async fn list_vault_market_option_series(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_option_strategies(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketOptionStrategiesResponse, Error<ListVaultMarketOptionStrategiesError>> {
+pub async fn list_vault_market_option_strategies(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketOptionStrategiesResponse, Error<ListVaultMarketOptionStrategiesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25551,8 +29623,12 @@ pub async fn list_vault_market_option_strategies(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_oracle_history(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListVaultMarketOracleHistoryResponse, Error<ListVaultMarketOracleHistoryError>> {
+pub async fn list_vault_market_oracle_history(configuration: &configuration::Configuration, params: ListVaultMarketOracleHistoryParams) -> Result<crate::models::ListVaultMarketOracleHistoryResponse, Error<ListVaultMarketOracleHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25581,8 +29657,11 @@ pub async fn list_vault_market_oracle_history(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_p2p_auctions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pLoansResponse, Error<ListVaultMarketP2pAuctionsError>> {
+pub async fn list_vault_market_p2p_auctions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketP2pLoansResponse, Error<ListVaultMarketP2pAuctionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25611,8 +29690,11 @@ pub async fn list_vault_market_p2p_auctions(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_p2p_loans(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pLoansResponse, Error<ListVaultMarketP2pLoansError>> {
+pub async fn list_vault_market_p2p_loans(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketP2pLoansResponse, Error<ListVaultMarketP2pLoansError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25641,8 +29723,11 @@ pub async fn list_vault_market_p2p_loans(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_p2p_offer_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pOffersResponse, Error<ListVaultMarketP2pOfferMineError>> {
+pub async fn list_vault_market_p2p_offer_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketP2pOffersResponse, Error<ListVaultMarketP2pOfferMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25671,8 +29756,11 @@ pub async fn list_vault_market_p2p_offer_mine(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_p2p_offers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pOffersResponse, Error<ListVaultMarketP2pOffersError>> {
+pub async fn list_vault_market_p2p_offers(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketP2pOffersResponse, Error<ListVaultMarketP2pOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25701,8 +29789,11 @@ pub async fn list_vault_market_p2p_offers(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_p2p_units(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketP2pUnitsResponse, Error<ListVaultMarketP2pUnitsError>> {
+pub async fn list_vault_market_p2p_units(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketP2pUnitsResponse, Error<ListVaultMarketP2pUnitsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25731,8 +29822,11 @@ pub async fn list_vault_market_p2p_units(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_paper_fills(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPaperFillsResponse, Error<ListVaultMarketPaperFillsError>> {
+pub async fn list_vault_market_paper_fills(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPaperFillsResponse, Error<ListVaultMarketPaperFillsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25761,8 +29855,11 @@ pub async fn list_vault_market_paper_fills(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_paper_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPaperLeaderboardResponse, Error<ListVaultMarketPaperLeaderboardError>> {
+pub async fn list_vault_market_paper_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPaperLeaderboardResponse, Error<ListVaultMarketPaperLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25791,8 +29888,11 @@ pub async fn list_vault_market_paper_leaderboard(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_paper_missions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPaperMissionsResponse, Error<ListVaultMarketPaperMissionsError>> {
+pub async fn list_vault_market_paper_missions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPaperMissionsResponse, Error<ListVaultMarketPaperMissionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25821,8 +29921,11 @@ pub async fn list_vault_market_paper_missions(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_paper_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPaperOrdersResponse, Error<ListVaultMarketPaperOrdersError>> {
+pub async fn list_vault_market_paper_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPaperOrdersResponse, Error<ListVaultMarketPaperOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25851,8 +29954,11 @@ pub async fn list_vault_market_paper_orders(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_partner_accruals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPartnerAccrualsResponse, Error<ListVaultMarketPartnerAccrualsError>> {
+pub async fn list_vault_market_partner_accruals(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPartnerAccrualsResponse, Error<ListVaultMarketPartnerAccrualsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25881,14 +29987,25 @@ pub async fn list_vault_market_partner_accruals(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_partner_finder(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPartnerFinderResponse, Error<ListVaultMarketPartnerFinderError>> {
+pub async fn list_vault_market_partner_finder(configuration: &configuration::Configuration, params: ListVaultMarketPartnerFinderParams) -> Result<crate::models::ListVaultMarketPartnerFinderResponse, Error<ListVaultMarketPartnerFinderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let postal_code = params.postal_code;
+    let service = params.service;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/partners/finder", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = postal_code {
+        local_var_req_builder = local_var_req_builder.query(&[("postalCode", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = service {
+        local_var_req_builder = local_var_req_builder.query(&[("service", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -25911,8 +30028,11 @@ pub async fn list_vault_market_partner_finder(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_pool_stakes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPoolStakesResponse, Error<ListVaultMarketPoolStakesError>> {
+pub async fn list_vault_market_pool_stakes(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPoolStakesResponse, Error<ListVaultMarketPoolStakesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25941,8 +30061,11 @@ pub async fn list_vault_market_pool_stakes(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_portfolio_margin_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPortfolioMarginHistoryResponse, Error<ListVaultMarketPortfolioMarginHistoryError>> {
+pub async fn list_vault_market_portfolio_margin_history(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPortfolioMarginHistoryResponse, Error<ListVaultMarketPortfolioMarginHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -25971,8 +30094,12 @@ pub async fn list_vault_market_portfolio_margin_history(configuration: &configur
     }
 }
 
-pub async fn list_vault_market_position_units(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPositionUnitsResponse, Error<ListVaultMarketPositionUnitsError>> {
+pub async fn list_vault_market_position_units(configuration: &configuration::Configuration, params: ListVaultMarketPositionUnitsParams) -> Result<crate::models::ListVaultMarketPositionUnitsResponse, Error<ListVaultMarketPositionUnitsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26001,8 +30128,11 @@ pub async fn list_vault_market_position_units(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_positions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPositionsResponse, Error<ListVaultMarketPositionsError>> {
+pub async fn list_vault_market_positions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPositionsResponse, Error<ListVaultMarketPositionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26031,8 +30161,11 @@ pub async fn list_vault_market_positions(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_positions_risk(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPositionsRiskResponse, Error<ListVaultMarketPositionsRiskError>> {
+pub async fn list_vault_market_positions_risk(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPositionsRiskResponse, Error<ListVaultMarketPositionsRiskError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26061,8 +30194,11 @@ pub async fn list_vault_market_positions_risk(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_prediction_alerts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionAlertsResponse, Error<ListVaultMarketPredictionAlertsError>> {
+pub async fn list_vault_market_prediction_alerts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionAlertsResponse, Error<ListVaultMarketPredictionAlertsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26091,8 +30227,11 @@ pub async fn list_vault_market_prediction_alerts(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_prediction_combo_my_rfqs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionComboRfqsResponse, Error<ListVaultMarketPredictionComboMyRfqsError>> {
+pub async fn list_vault_market_prediction_combo_my_rfqs(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionComboRfqsResponse, Error<ListVaultMarketPredictionComboMyRfqsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26121,8 +30260,11 @@ pub async fn list_vault_market_prediction_combo_my_rfqs(configuration: &configur
     }
 }
 
-pub async fn list_vault_market_prediction_combo_rfqs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionComboRfqsResponse, Error<ListVaultMarketPredictionComboRfqsError>> {
+pub async fn list_vault_market_prediction_combo_rfqs(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionComboRfqsResponse, Error<ListVaultMarketPredictionComboRfqsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26151,8 +30293,11 @@ pub async fn list_vault_market_prediction_combo_rfqs(configuration: &configurati
     }
 }
 
-pub async fn list_vault_market_prediction_combos(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionCombosResponse, Error<ListVaultMarketPredictionCombosError>> {
+pub async fn list_vault_market_prediction_combos(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionCombosResponse, Error<ListVaultMarketPredictionCombosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26181,8 +30326,11 @@ pub async fn list_vault_market_prediction_combos(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_prediction_comments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionCommentsResponse, Error<ListVaultMarketPredictionCommentsError>> {
+pub async fn list_vault_market_prediction_comments(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionCommentsResponse, Error<ListVaultMarketPredictionCommentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26211,8 +30359,11 @@ pub async fn list_vault_market_prediction_comments(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_prediction_conversions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionConversionsResponse, Error<ListVaultMarketPredictionConversionsError>> {
+pub async fn list_vault_market_prediction_conversions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionConversionsResponse, Error<ListVaultMarketPredictionConversionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26241,8 +30392,11 @@ pub async fn list_vault_market_prediction_conversions(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_prediction_following(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionFollowingResponse, Error<ListVaultMarketPredictionFollowingError>> {
+pub async fn list_vault_market_prediction_following(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionFollowingResponse, Error<ListVaultMarketPredictionFollowingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26271,8 +30425,11 @@ pub async fn list_vault_market_prediction_following(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_prediction_forecasts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionForecastsResponse, Error<ListVaultMarketPredictionForecastsError>> {
+pub async fn list_vault_market_prediction_forecasts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionForecastsResponse, Error<ListVaultMarketPredictionForecastsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26301,8 +30458,11 @@ pub async fn list_vault_market_prediction_forecasts(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_prediction_makers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionMakersResponse, Error<ListVaultMarketPredictionMakersError>> {
+pub async fn list_vault_market_prediction_makers(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionMakersResponse, Error<ListVaultMarketPredictionMakersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26331,8 +30491,11 @@ pub async fn list_vault_market_prediction_makers(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_prediction_markets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionMarketsResponse, Error<ListVaultMarketPredictionMarketsError>> {
+pub async fn list_vault_market_prediction_markets(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionMarketsResponse, Error<ListVaultMarketPredictionMarketsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26361,8 +30524,11 @@ pub async fn list_vault_market_prediction_markets(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_prediction_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionOrdersResponse, Error<ListVaultMarketPredictionOrdersError>> {
+pub async fn list_vault_market_prediction_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionOrdersResponse, Error<ListVaultMarketPredictionOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26391,8 +30557,11 @@ pub async fn list_vault_market_prediction_orders(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_prediction_positions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionPositionsResponse, Error<ListVaultMarketPredictionPositionsError>> {
+pub async fn list_vault_market_prediction_positions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionPositionsResponse, Error<ListVaultMarketPredictionPositionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26421,8 +30590,11 @@ pub async fn list_vault_market_prediction_positions(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_prediction_proposal_listed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionProposalListedResponse, Error<ListVaultMarketPredictionProposalListedError>> {
+pub async fn list_vault_market_prediction_proposal_listed(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionProposalListedResponse, Error<ListVaultMarketPredictionProposalListedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26451,8 +30623,11 @@ pub async fn list_vault_market_prediction_proposal_listed(configuration: &config
     }
 }
 
-pub async fn list_vault_market_prediction_proposals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPredictionProposalsResponse, Error<ListVaultMarketPredictionProposalsError>> {
+pub async fn list_vault_market_prediction_proposals(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPredictionProposalsResponse, Error<ListVaultMarketPredictionProposalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26481,8 +30656,11 @@ pub async fn list_vault_market_prediction_proposals(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_price_widgets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketPriceWidgetsResponse, Error<ListVaultMarketPriceWidgetsError>> {
+pub async fn list_vault_market_price_widgets(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketPriceWidgetsResponse, Error<ListVaultMarketPriceWidgetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26511,8 +30689,11 @@ pub async fn list_vault_market_price_widgets(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_pro_candles(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProCandlesResponse, Error<ListVaultMarketProCandlesError>> {
+pub async fn list_vault_market_pro_candles(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProCandlesResponse, Error<ListVaultMarketProCandlesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26541,8 +30722,11 @@ pub async fn list_vault_market_pro_candles(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_pro_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProEventsResponse, Error<ListVaultMarketProEventsError>> {
+pub async fn list_vault_market_pro_events(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProEventsResponse, Error<ListVaultMarketProEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26571,8 +30755,11 @@ pub async fn list_vault_market_pro_events(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_pro_links(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProLinksResponse, Error<ListVaultMarketProLinksError>> {
+pub async fn list_vault_market_pro_links(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProLinksResponse, Error<ListVaultMarketProLinksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26601,8 +30788,11 @@ pub async fn list_vault_market_pro_links(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_pro_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProOrdersResponse, Error<ListVaultMarketProOrdersError>> {
+pub async fn list_vault_market_pro_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProOrdersResponse, Error<ListVaultMarketProOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26631,8 +30821,11 @@ pub async fn list_vault_market_pro_orders(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_pro_quotes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProQuotesResponse, Error<ListVaultMarketProQuotesError>> {
+pub async fn list_vault_market_pro_quotes(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProQuotesResponse, Error<ListVaultMarketProQuotesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26661,8 +30854,11 @@ pub async fn list_vault_market_pro_quotes(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_vault_market_pro_rewards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProRewardsResponse, Error<ListVaultMarketProRewardsError>> {
+pub async fn list_vault_market_pro_rewards(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProRewardsResponse, Error<ListVaultMarketProRewardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26691,8 +30887,11 @@ pub async fn list_vault_market_pro_rewards(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_pro_tape(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketProTapeResponse, Error<ListVaultMarketProTapeError>> {
+pub async fn list_vault_market_pro_tape(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketProTapeResponse, Error<ListVaultMarketProTapeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26721,8 +30920,12 @@ pub async fn list_vault_market_pro_tape(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_proof_of_reserve_leaves(configuration: &configuration::Configuration, day: &str) -> Result<crate::models::ListVaultMarketProofOfReserveLeavesResponse, Error<ListVaultMarketProofOfReserveLeavesError>> {
+pub async fn list_vault_market_proof_of_reserve_leaves(configuration: &configuration::Configuration, params: ListVaultMarketProofOfReserveLeavesParams) -> Result<crate::models::ListVaultMarketProofOfReserveLeavesResponse, Error<ListVaultMarketProofOfReserveLeavesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let day = params.day;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26751,8 +30954,11 @@ pub async fn list_vault_market_proof_of_reserve_leaves(configuration: &configura
     }
 }
 
-pub async fn list_vault_market_recurring(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRecurringResponse, Error<ListVaultMarketRecurringError>> {
+pub async fn list_vault_market_recurring(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRecurringResponse, Error<ListVaultMarketRecurringError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26781,8 +30987,12 @@ pub async fn list_vault_market_recurring(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_recurring_runs(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketRecurringRunsResponse, Error<ListVaultMarketRecurringRunsError>> {
+pub async fn list_vault_market_recurring_runs(configuration: &configuration::Configuration, params: ListVaultMarketRecurringRunsParams) -> Result<crate::models::ListVaultMarketRecurringRunsResponse, Error<ListVaultMarketRecurringRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26811,8 +31021,11 @@ pub async fn list_vault_market_recurring_runs(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_recurring_runs2(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRecurringRunsResponse, Error<ListVaultMarketRecurringRuns2Error>> {
+pub async fn list_vault_market_recurring_runs2(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRecurringRunsResponse, Error<ListVaultMarketRecurringRuns2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26841,8 +31054,11 @@ pub async fn list_vault_market_recurring_runs2(configuration: &configuration::Co
     }
 }
 
-pub async fn list_vault_market_rfq(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRfqResponse, Error<ListVaultMarketRfqError>> {
+pub async fn list_vault_market_rfq(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRfqResponse, Error<ListVaultMarketRfqError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26871,8 +31087,11 @@ pub async fn list_vault_market_rfq(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_vault_market_rfq_inbox(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRfqInboxResponse, Error<ListVaultMarketRfqInboxError>> {
+pub async fn list_vault_market_rfq_inbox(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRfqInboxResponse, Error<ListVaultMarketRfqInboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26901,8 +31120,11 @@ pub async fn list_vault_market_rfq_inbox(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_rfq_open(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketRfqResponse, Error<ListVaultMarketRfqOpenError>> {
+pub async fn list_vault_market_rfq_open(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketRfqResponse, Error<ListVaultMarketRfqOpenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26931,8 +31153,12 @@ pub async fn list_vault_market_rfq_open(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_vault_market_set_goal_baskets(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketSetGoalBasketsResponse, Error<ListVaultMarketSetGoalBasketsError>> {
+pub async fn list_vault_market_set_goal_baskets(configuration: &configuration::Configuration, params: ListVaultMarketSetGoalBasketsParams) -> Result<crate::models::ListVaultMarketSetGoalBasketsResponse, Error<ListVaultMarketSetGoalBasketsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26961,8 +31187,11 @@ pub async fn list_vault_market_set_goal_baskets(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_set_goal_sets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSetGoalSetsResponse, Error<ListVaultMarketSetGoalSetsError>> {
+pub async fn list_vault_market_set_goal_sets(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketSetGoalSetsResponse, Error<ListVaultMarketSetGoalSetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -26991,8 +31220,11 @@ pub async fn list_vault_market_set_goal_sets(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_set_goals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSetGoalsResponse, Error<ListVaultMarketSetGoalsError>> {
+pub async fn list_vault_market_set_goals(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketSetGoalsResponse, Error<ListVaultMarketSetGoalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27021,8 +31253,11 @@ pub async fn list_vault_market_set_goals(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_share_auto_invest(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareAutoInvestResponse, Error<ListVaultMarketShareAutoInvestError>> {
+pub async fn list_vault_market_share_auto_invest(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareAutoInvestResponse, Error<ListVaultMarketShareAutoInvestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27051,8 +31286,12 @@ pub async fn list_vault_market_share_auto_invest(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_share_auto_invest_runs(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareAutoInvestRunsResponse, Error<ListVaultMarketShareAutoInvestRunsError>> {
+pub async fn list_vault_market_share_auto_invest_runs(configuration: &configuration::Configuration, params: ListVaultMarketShareAutoInvestRunsParams) -> Result<crate::models::ListVaultMarketShareAutoInvestRunsResponse, Error<ListVaultMarketShareAutoInvestRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27081,8 +31320,11 @@ pub async fn list_vault_market_share_auto_invest_runs(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_share_baskets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareBasketsResponse, Error<ListVaultMarketShareBasketsError>> {
+pub async fn list_vault_market_share_baskets(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareBasketsResponse, Error<ListVaultMarketShareBasketsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27111,8 +31353,11 @@ pub async fn list_vault_market_share_baskets(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_share_cards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareCardsResponse, Error<ListVaultMarketShareCardsError>> {
+pub async fn list_vault_market_share_cards(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareCardsResponse, Error<ListVaultMarketShareCardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27141,8 +31386,11 @@ pub async fn list_vault_market_share_cards(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_share_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareDropsResponse, Error<ListVaultMarketShareDropsError>> {
+pub async fn list_vault_market_share_drops(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareDropsResponse, Error<ListVaultMarketShareDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27171,8 +31419,11 @@ pub async fn list_vault_market_share_drops(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_share_gifts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareGiftsResponse, Error<ListVaultMarketShareGiftsError>> {
+pub async fn list_vault_market_share_gifts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareGiftsResponse, Error<ListVaultMarketShareGiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27201,8 +31452,11 @@ pub async fn list_vault_market_share_gifts(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_share_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareOrdersResponse, Error<ListVaultMarketShareOrdersError>> {
+pub async fn list_vault_market_share_orders(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareOrdersResponse, Error<ListVaultMarketShareOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27231,8 +31485,11 @@ pub async fn list_vault_market_share_orders(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_share_series(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareSeriesResponse, Error<ListVaultMarketShareSeriesError>> {
+pub async fn list_vault_market_share_series(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareSeriesResponse, Error<ListVaultMarketShareSeriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27261,8 +31518,12 @@ pub async fn list_vault_market_share_series(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_vault_market_share_sery_appraisals(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSeryAppraisalsResponse, Error<ListVaultMarketShareSeryAppraisalsError>> {
+pub async fn list_vault_market_share_sery_appraisals(configuration: &configuration::Configuration, params: ListVaultMarketShareSeryAppraisalsParams) -> Result<crate::models::ListVaultMarketShareSeryAppraisalsResponse, Error<ListVaultMarketShareSeryAppraisalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27291,8 +31552,12 @@ pub async fn list_vault_market_share_sery_appraisals(configuration: &configurati
     }
 }
 
-pub async fn list_vault_market_share_sery_tape(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSeryTapeResponse, Error<ListVaultMarketShareSeryTapeError>> {
+pub async fn list_vault_market_share_sery_tape(configuration: &configuration::Configuration, params: ListVaultMarketShareSeryTapeParams) -> Result<crate::models::ListVaultMarketShareSeryTapeResponse, Error<ListVaultMarketShareSeryTapeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27321,8 +31586,12 @@ pub async fn list_vault_market_share_sery_tape(configuration: &configuration::Co
     }
 }
 
-pub async fn list_vault_market_share_sery_updates(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareSeryUpdatesResponse, Error<ListVaultMarketShareSeryUpdatesError>> {
+pub async fn list_vault_market_share_sery_updates(configuration: &configuration::Configuration, params: ListVaultMarketShareSeryUpdatesParams) -> Result<crate::models::ListVaultMarketShareSeryUpdatesResponse, Error<ListVaultMarketShareSeryUpdatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27351,8 +31620,11 @@ pub async fn list_vault_market_share_sery_updates(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_share_subscriptions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareSubscriptionsResponse, Error<ListVaultMarketShareSubscriptionsError>> {
+pub async fn list_vault_market_share_subscriptions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareSubscriptionsResponse, Error<ListVaultMarketShareSubscriptionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27381,8 +31653,11 @@ pub async fn list_vault_market_share_subscriptions(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_share_world(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketShareWorldResponse, Error<ListVaultMarketShareWorldError>> {
+pub async fn list_vault_market_share_world(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketShareWorldResponse, Error<ListVaultMarketShareWorldError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27411,14 +31686,21 @@ pub async fn list_vault_market_share_world(configuration: &configuration::Config
     }
 }
 
-pub async fn list_vault_market_supply_declared_values(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSupplyDeclaredValuesResponse, Error<ListVaultMarketSupplyDeclaredValuesError>> {
+pub async fn list_vault_market_supply_declared_values(configuration: &configuration::Configuration, params: ListVaultMarketSupplyDeclaredValuesParams) -> Result<crate::models::ListVaultMarketSupplyDeclaredValuesResponse, Error<ListVaultMarketSupplyDeclaredValuesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_ids = params.inventory_item_ids;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/supply/declared-values", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = inventory_item_ids {
+        local_var_req_builder = local_var_req_builder.query(&[("inventoryItemIds", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -27441,14 +31723,21 @@ pub async fn list_vault_market_supply_declared_values(configuration: &configurat
     }
 }
 
-pub async fn list_vault_market_supply_deposits(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSupplyDepositsResponse, Error<ListVaultMarketSupplyDepositsError>> {
+pub async fn list_vault_market_supply_deposits(configuration: &configuration::Configuration, params: ListVaultMarketSupplyDepositsParams) -> Result<crate::models::ListVaultMarketSupplyDepositsResponse, Error<ListVaultMarketSupplyDepositsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_ids = params.inventory_item_ids;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/supply/deposits", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = inventory_item_ids {
+        local_var_req_builder = local_var_req_builder.query(&[("inventoryItemIds", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -27471,14 +31760,25 @@ pub async fn list_vault_market_supply_deposits(configuration: &configuration::Co
     }
 }
 
-pub async fn list_vault_market_supply_eligibility(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSupplyEligibilityResponse, Error<ListVaultMarketSupplyEligibilityError>> {
+pub async fn list_vault_market_supply_eligibility(configuration: &configuration::Configuration, params: ListVaultMarketSupplyEligibilityParams) -> Result<crate::models::ListVaultMarketSupplyEligibilityResponse, Error<ListVaultMarketSupplyEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_ids = params.inventory_item_ids;
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/supply/eligibility", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = inventory_item_ids {
+        local_var_req_builder = local_var_req_builder.query(&[("inventoryItemIds", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -27501,8 +31801,11 @@ pub async fn list_vault_market_supply_eligibility(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_supply_invites(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSupplyInvitesResponse, Error<ListVaultMarketSupplyInvitesError>> {
+pub async fn list_vault_market_supply_invites(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketSupplyInvitesResponse, Error<ListVaultMarketSupplyInvitesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27531,8 +31834,11 @@ pub async fn list_vault_market_supply_invites(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_market_supply_shipments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketSupplyShipmentsResponse, Error<ListVaultMarketSupplyShipmentsError>> {
+pub async fn list_vault_market_supply_shipments(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketSupplyShipmentsResponse, Error<ListVaultMarketSupplyShipmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27561,8 +31867,11 @@ pub async fn list_vault_market_supply_shipments(configuration: &configuration::C
     }
 }
 
-pub async fn list_vault_market_valuation_statements(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketValuationStatementsResponse, Error<ListVaultMarketValuationStatementsError>> {
+pub async fn list_vault_market_valuation_statements(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketValuationStatementsResponse, Error<ListVaultMarketValuationStatementsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27591,8 +31900,11 @@ pub async fn list_vault_market_valuation_statements(configuration: &configuratio
     }
 }
 
-pub async fn list_vault_market_vault_suggestions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketVaultSuggestionsResponse, Error<ListVaultMarketVaultSuggestionsError>> {
+pub async fn list_vault_market_vault_suggestions(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketVaultSuggestionsResponse, Error<ListVaultMarketVaultSuggestionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27621,8 +31933,11 @@ pub async fn list_vault_market_vault_suggestions(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_market_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketWatchlistResponse, Error<ListVaultMarketWatchlistError>> {
+pub async fn list_vault_market_watchlist(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketWatchlistResponse, Error<ListVaultMarketWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27651,8 +31966,11 @@ pub async fn list_vault_market_watchlist(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_vault_market_widget_tokens(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketWidgetTokensResponse, Error<ListVaultMarketWidgetTokensError>> {
+pub async fn list_vault_market_widget_tokens(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketWidgetTokensResponse, Error<ListVaultMarketWidgetTokensError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27681,8 +31999,11 @@ pub async fn list_vault_market_widget_tokens(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_world_cohosts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketWorldCohostsResponse, Error<ListVaultMarketWorldCohostsError>> {
+pub async fn list_vault_market_world_cohosts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketWorldCohostsResponse, Error<ListVaultMarketWorldCohostsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27711,8 +32032,11 @@ pub async fn list_vault_market_world_cohosts(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_vault_market_world_creator_rooms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketWorldCreatorRoomsResponse, Error<ListVaultMarketWorldCreatorRoomsError>> {
+pub async fn list_vault_market_world_creator_rooms(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketWorldCreatorRoomsResponse, Error<ListVaultMarketWorldCreatorRoomsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27741,8 +32065,11 @@ pub async fn list_vault_market_world_creator_rooms(configuration: &configuration
     }
 }
 
-pub async fn list_vault_market_world_market_open(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketWorldMarketOpenResponse, Error<ListVaultMarketWorldMarketOpenError>> {
+pub async fn list_vault_market_world_market_open(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketWorldMarketOpenResponse, Error<ListVaultMarketWorldMarketOpenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27771,8 +32098,11 @@ pub async fn list_vault_market_world_market_open(configuration: &configuration::
     }
 }
 
-pub async fn list_vault_receipt_token_wallets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultReceiptTokenWalletsResponse, Error<ListVaultReceiptTokenWalletsError>> {
+pub async fn list_vault_receipt_token_wallets(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultReceiptTokenWalletsResponse, Error<ListVaultReceiptTokenWalletsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27801,8 +32131,11 @@ pub async fn list_vault_receipt_token_wallets(configuration: &configuration::Con
     }
 }
 
-pub async fn list_vault_receipt_tokens(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultReceiptTokensResponse, Error<ListVaultReceiptTokensError>> {
+pub async fn list_vault_receipt_tokens(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultReceiptTokensResponse, Error<ListVaultReceiptTokensError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27831,8 +32164,11 @@ pub async fn list_vault_receipt_tokens(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_vault_receipts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultReceiptsResponse, Error<ListVaultReceiptsError>> {
+pub async fn list_vault_receipts(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultReceiptsResponse, Error<ListVaultReceiptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27861,8 +32197,11 @@ pub async fn list_vault_receipts(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_vault_unit_list(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultUnitListResponse, Error<ListVaultUnitListError>> {
+pub async fn list_vault_unit_list(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultUnitListResponse, Error<ListVaultUnitListError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27891,8 +32230,11 @@ pub async fn list_vault_unit_list(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_vault_market_alert_pref(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketAlertPrefResponse, Error<UpdateVaultMarketAlertPrefError>> {
+pub async fn update_vault_market_alert_pref(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketAlertPrefResponse, Error<UpdateVaultMarketAlertPrefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27921,8 +32263,12 @@ pub async fn update_vault_market_alert_pref(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_vault_market_auto_buy(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketAutoBuyResponse, Error<UpdateVaultMarketAutoBuyError>> {
+pub async fn update_vault_market_auto_buy(configuration: &configuration::Configuration, params: UpdateVaultMarketAutoBuyParams) -> Result<crate::models::UpdateVaultMarketAutoBuyResponse, Error<UpdateVaultMarketAutoBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_vault_market_auto_buy_request = params.update_vault_market_auto_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27935,6 +32281,7 @@ pub async fn update_vault_market_auto_buy(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_auto_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -27951,8 +32298,13 @@ pub async fn update_vault_market_auto_buy(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_vault_market_block_allocation(configuration: &configuration::Configuration, order_id: &str) -> Result<crate::models::ListVaultMarketBlocksItem, Error<UpdateVaultMarketBlockAllocationError>> {
+pub async fn update_vault_market_block_allocation(configuration: &configuration::Configuration, params: UpdateVaultMarketBlockAllocationParams) -> Result<crate::models::ListVaultMarketBlocksItem, Error<UpdateVaultMarketBlockAllocationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let order_id = params.order_id;
+    let update_vault_market_block_allocation_request = params.update_vault_market_block_allocation_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -27965,6 +32317,7 @@ pub async fn update_vault_market_block_allocation(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_block_allocation_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -27981,8 +32334,11 @@ pub async fn update_vault_market_block_allocation(configuration: &configuration:
     }
 }
 
-pub async fn update_vault_market_channel(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketChannelResponse, Error<UpdateVaultMarketChannelError>> {
+pub async fn update_vault_market_channel(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketChannelResponse, Error<UpdateVaultMarketChannelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28011,8 +32367,11 @@ pub async fn update_vault_market_channel(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_vault_market_dealer_band(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketDealerBandsItem, Error<UpdateVaultMarketDealerBandError>> {
+pub async fn update_vault_market_dealer_band(configuration: &configuration::Configuration) -> Result<crate::models::ListVaultMarketDealerBandsItem, Error<UpdateVaultMarketDealerBandError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28041,8 +32400,12 @@ pub async fn update_vault_market_dealer_band(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_vault_market_dealer_pool(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<UpdateVaultMarketDealerPoolError>> {
+pub async fn update_vault_market_dealer_pool(configuration: &configuration::Configuration, params: UpdateVaultMarketDealerPoolParams) -> Result<crate::models::ListVaultMarketDealerPoolsItem, Error<UpdateVaultMarketDealerPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28071,8 +32434,14 @@ pub async fn update_vault_market_dealer_pool(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_vault_market_entity_member(configuration: &configuration::Configuration, id: &str, member_id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntityMemberError>> {
+pub async fn update_vault_market_entity_member(configuration: &configuration::Configuration, params: UpdateVaultMarketEntityMemberParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntityMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let member_id = params.member_id;
+    let update_vault_market_entity_member_request = params.update_vault_market_entity_member_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28085,6 +32454,7 @@ pub async fn update_vault_market_entity_member(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_entity_member_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28101,8 +32471,14 @@ pub async fn update_vault_market_entity_member(configuration: &configuration::Co
     }
 }
 
-pub async fn update_vault_market_entity_subaccount_limit(configuration: &configuration::Configuration, id: &str, sub_id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntitySubaccountLimitError>> {
+pub async fn update_vault_market_entity_subaccount_limit(configuration: &configuration::Configuration, params: UpdateVaultMarketEntitySubaccountLimitParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntitySubaccountLimitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let sub_id = params.sub_id;
+    let update_vault_market_entity_subaccount_limit_request = params.update_vault_market_entity_subaccount_limit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28115,6 +32491,7 @@ pub async fn update_vault_market_entity_subaccount_limit(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_entity_subaccount_limit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28131,8 +32508,13 @@ pub async fn update_vault_market_entity_subaccount_limit(configuration: &configu
     }
 }
 
-pub async fn update_vault_market_entity_usd_election(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntityUsdElectionError>> {
+pub async fn update_vault_market_entity_usd_election(configuration: &configuration::Configuration, params: UpdateVaultMarketEntityUsdElectionParams) -> Result<crate::models::GetVaultMarketEntityByIdResponse, Error<UpdateVaultMarketEntityUsdElectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_vault_market_entity_usd_election_request = params.update_vault_market_entity_usd_election_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28145,6 +32527,7 @@ pub async fn update_vault_market_entity_usd_election(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_entity_usd_election_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28161,8 +32544,12 @@ pub async fn update_vault_market_entity_usd_election(configuration: &configurati
     }
 }
 
-pub async fn update_vault_market_follow_copy_watch(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::DeleteVaultMarketFollowCopyWatchResponse, Error<UpdateVaultMarketFollowCopyWatchError>> {
+pub async fn update_vault_market_follow_copy_watch(configuration: &configuration::Configuration, params: UpdateVaultMarketFollowCopyWatchParams) -> Result<crate::models::DeleteVaultMarketFollowCopyWatchResponse, Error<UpdateVaultMarketFollowCopyWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28191,8 +32578,11 @@ pub async fn update_vault_market_follow_copy_watch(configuration: &configuration
     }
 }
 
-pub async fn update_vault_market_follow_sharing(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketFollowSharingResponse, Error<UpdateVaultMarketFollowSharingError>> {
+pub async fn update_vault_market_follow_sharing(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketFollowSharingResponse, Error<UpdateVaultMarketFollowSharingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28221,8 +32611,11 @@ pub async fn update_vault_market_follow_sharing(configuration: &configuration::C
     }
 }
 
-pub async fn update_vault_market_home_unit(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketHomeUnitResponse, Error<UpdateVaultMarketHomeUnitError>> {
+pub async fn update_vault_market_home_unit(configuration: &configuration::Configuration) -> Result<crate::models::UpdateVaultMarketHomeUnitResponse, Error<UpdateVaultMarketHomeUnitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28251,8 +32644,12 @@ pub async fn update_vault_market_home_unit(configuration: &configuration::Config
     }
 }
 
-pub async fn update_vault_market_index(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetVaultMarketIndexResponse, Error<UpdateVaultMarketIndexError>> {
+pub async fn update_vault_market_index(configuration: &configuration::Configuration, params: UpdateVaultMarketIndexParams) -> Result<crate::models::GetVaultMarketIndexResponse, Error<UpdateVaultMarketIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28281,8 +32678,13 @@ pub async fn update_vault_market_index(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_vault_market_item_sell_from(configuration: &configuration::Configuration, inventory_item_id: &str) -> Result<crate::models::GetVaultMarketItemLocationResponse, Error<UpdateVaultMarketItemSellFromError>> {
+pub async fn update_vault_market_item_sell_from(configuration: &configuration::Configuration, params: UpdateVaultMarketItemSellFromParams) -> Result<crate::models::GetVaultMarketItemLocationResponse, Error<UpdateVaultMarketItemSellFromError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+    let update_vault_market_item_sell_from_request = params.update_vault_market_item_sell_from_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28295,6 +32697,7 @@ pub async fn update_vault_market_item_sell_from(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_item_sell_from_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28311,8 +32714,11 @@ pub async fn update_vault_market_item_sell_from(configuration: &configuration::C
     }
 }
 
-pub async fn update_vault_market_lending_election(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketLendingElectionResponse, Error<UpdateVaultMarketLendingElectionError>> {
+pub async fn update_vault_market_lending_election(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketLendingElectionResponse, Error<UpdateVaultMarketLendingElectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28341,8 +32747,11 @@ pub async fn update_vault_market_lending_election(configuration: &configuration:
     }
 }
 
-pub async fn update_vault_market_mm_mmp(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<UpdateVaultMarketMmMmpError>> {
+pub async fn update_vault_market_mm_mmp(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketMmMmpResponse, Error<UpdateVaultMarketMmMmpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28371,8 +32780,11 @@ pub async fn update_vault_market_mm_mmp(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_vault_market_mode(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketModeResponse, Error<UpdateVaultMarketModeError>> {
+pub async fn update_vault_market_mode(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketModeResponse, Error<UpdateVaultMarketModeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28401,8 +32813,11 @@ pub async fn update_vault_market_mode(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_vault_market_offer_alert(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketOfferAlertResponse, Error<UpdateVaultMarketOfferAlertError>> {
+pub async fn update_vault_market_offer_alert(configuration: &configuration::Configuration) -> Result<crate::models::UpdateVaultMarketOfferAlertResponse, Error<UpdateVaultMarketOfferAlertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28431,8 +32846,11 @@ pub async fn update_vault_market_offer_alert(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_vault_market_option_auto_close(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketOptionAutoCloseResponse, Error<UpdateVaultMarketOptionAutoCloseError>> {
+pub async fn update_vault_market_option_auto_close(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketOptionAutoCloseResponse, Error<UpdateVaultMarketOptionAutoCloseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28461,8 +32879,11 @@ pub async fn update_vault_market_option_auto_close(configuration: &configuration
     }
 }
 
-pub async fn update_vault_market_paper_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketPaperLeaderboardResponse, Error<UpdateVaultMarketPaperLeaderboardError>> {
+pub async fn update_vault_market_paper_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::UpdateVaultMarketPaperLeaderboardResponse, Error<UpdateVaultMarketPaperLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28491,8 +32912,12 @@ pub async fn update_vault_market_paper_leaderboard(configuration: &configuration
     }
 }
 
-pub async fn update_vault_market_partner_me(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketPartnerMeResponse, Error<UpdateVaultMarketPartnerMeError>> {
+pub async fn update_vault_market_partner_me(configuration: &configuration::Configuration, params: UpdateVaultMarketPartnerMeParams) -> Result<crate::models::UpdateVaultMarketPartnerMeResponse, Error<UpdateVaultMarketPartnerMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_vault_market_partner_me_request = params.update_vault_market_partner_me_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28505,6 +32930,7 @@ pub async fn update_vault_market_partner_me(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_partner_me_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28521,8 +32947,12 @@ pub async fn update_vault_market_partner_me(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_vault_market_position_exit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateVaultMarketPositionExitResponse, Error<UpdateVaultMarketPositionExitError>> {
+pub async fn update_vault_market_position_exit(configuration: &configuration::Configuration, params: UpdateVaultMarketPositionExitParams) -> Result<crate::models::UpdateVaultMarketPositionExitResponse, Error<UpdateVaultMarketPositionExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28551,8 +32981,12 @@ pub async fn update_vault_market_position_exit(configuration: &configuration::Co
     }
 }
 
-pub async fn update_vault_market_prediction_comment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketPredictionCommentResponse, Error<UpdateVaultMarketPredictionCommentError>> {
+pub async fn update_vault_market_prediction_comment(configuration: &configuration::Configuration, params: UpdateVaultMarketPredictionCommentParams) -> Result<crate::models::CreateVaultMarketPredictionCommentResponse, Error<UpdateVaultMarketPredictionCommentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28581,8 +33015,11 @@ pub async fn update_vault_market_prediction_comment(configuration: &configuratio
     }
 }
 
-pub async fn update_vault_market_prediction_forecaster(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionForecasterResponse, Error<UpdateVaultMarketPredictionForecasterError>> {
+pub async fn update_vault_market_prediction_forecaster(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionForecasterResponse, Error<UpdateVaultMarketPredictionForecasterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28611,8 +33048,11 @@ pub async fn update_vault_market_prediction_forecaster(configuration: &configura
     }
 }
 
-pub async fn update_vault_market_prediction_limit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketPredictionLimitResponse, Error<UpdateVaultMarketPredictionLimitError>> {
+pub async fn update_vault_market_prediction_limit(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketPredictionLimitResponse, Error<UpdateVaultMarketPredictionLimitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28641,8 +33081,12 @@ pub async fn update_vault_market_prediction_limit(configuration: &configuration:
     }
 }
 
-pub async fn update_vault_market_price_widget(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<UpdateVaultMarketPriceWidgetError>> {
+pub async fn update_vault_market_price_widget(configuration: &configuration::Configuration, params: UpdateVaultMarketPriceWidgetParams) -> Result<crate::models::ListVaultMarketPriceWidgetsItem, Error<UpdateVaultMarketPriceWidgetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28671,8 +33115,11 @@ pub async fn update_vault_market_price_widget(configuration: &configuration::Con
     }
 }
 
-pub async fn update_vault_market_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketProfileResponse, Error<UpdateVaultMarketProfileError>> {
+pub async fn update_vault_market_profile(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketProfileResponse, Error<UpdateVaultMarketProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28701,8 +33148,12 @@ pub async fn update_vault_market_profile(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_vault_market_recurring(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketRecurringItem, Error<UpdateVaultMarketRecurringError>> {
+pub async fn update_vault_market_recurring(configuration: &configuration::Configuration, params: UpdateVaultMarketRecurringParams) -> Result<crate::models::ListVaultMarketRecurringItem, Error<UpdateVaultMarketRecurringError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28731,8 +33182,12 @@ pub async fn update_vault_market_recurring(configuration: &configuration::Config
     }
 }
 
-pub async fn update_vault_market_set_goal(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<UpdateVaultMarketSetGoalError>> {
+pub async fn update_vault_market_set_goal(configuration: &configuration::Configuration, params: UpdateVaultMarketSetGoalParams) -> Result<crate::models::GetVaultMarketSetGoalResponse, Error<UpdateVaultMarketSetGoalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28761,8 +33216,12 @@ pub async fn update_vault_market_set_goal(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_vault_market_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSettingResponse, Error<UpdateVaultMarketSettingError>> {
+pub async fn update_vault_market_setting(configuration: &configuration::Configuration, params: UpdateVaultMarketSettingParams) -> Result<crate::models::GetVaultMarketSettingResponse, Error<UpdateVaultMarketSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_vault_market_setting_request = params.update_vault_market_setting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28775,6 +33234,7 @@ pub async fn update_vault_market_setting(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_setting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28791,8 +33251,12 @@ pub async fn update_vault_market_setting(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_vault_market_share_card(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<UpdateVaultMarketShareCardError>> {
+pub async fn update_vault_market_share_card(configuration: &configuration::Configuration, params: UpdateVaultMarketShareCardParams) -> Result<crate::models::ListVaultMarketShareCardsItem, Error<UpdateVaultMarketShareCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28821,8 +33285,13 @@ pub async fn update_vault_market_share_card(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_vault_market_supply_deposit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateVaultMarketSupplyDepositResponse, Error<UpdateVaultMarketSupplyDepositError>> {
+pub async fn update_vault_market_supply_deposit(configuration: &configuration::Configuration, params: UpdateVaultMarketSupplyDepositParams) -> Result<crate::models::UpdateVaultMarketSupplyDepositResponse, Error<UpdateVaultMarketSupplyDepositError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_vault_market_supply_deposit_request = params.update_vault_market_supply_deposit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28835,6 +33304,7 @@ pub async fn update_vault_market_supply_deposit(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_vault_market_supply_deposit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -28851,8 +33321,11 @@ pub async fn update_vault_market_supply_deposit(configuration: &configuration::C
     }
 }
 
-pub async fn update_vault_market_supply_round_up(configuration: &configuration::Configuration, ) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<UpdateVaultMarketSupplyRoundUpError>> {
+pub async fn update_vault_market_supply_round_up(configuration: &configuration::Configuration) -> Result<crate::models::GetVaultMarketSupplyRoundUpResponse, Error<UpdateVaultMarketSupplyRoundUpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28881,8 +33354,11 @@ pub async fn update_vault_market_supply_round_up(configuration: &configuration::
     }
 }
 
-pub async fn update_vault_market_tod_beneficiary(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketTodBeneficiaryResponse, Error<UpdateVaultMarketTodBeneficiaryError>> {
+pub async fn update_vault_market_tod_beneficiary(configuration: &configuration::Configuration) -> Result<crate::models::UpdateVaultMarketTodBeneficiaryResponse, Error<UpdateVaultMarketTodBeneficiaryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28911,8 +33387,11 @@ pub async fn update_vault_market_tod_beneficiary(configuration: &configuration::
     }
 }
 
-pub async fn update_vault_market_tod_designation(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateVaultMarketTodDesignationResponse, Error<UpdateVaultMarketTodDesignationError>> {
+pub async fn update_vault_market_tod_designation(configuration: &configuration::Configuration) -> Result<crate::models::UpdateVaultMarketTodDesignationResponse, Error<UpdateVaultMarketTodDesignationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28941,8 +33420,12 @@ pub async fn update_vault_market_tod_designation(configuration: &configuration::
     }
 }
 
-pub async fn update_vault_market_world_room_vault_gate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateVaultMarketWorldRoomVaultGateResponse, Error<UpdateVaultMarketWorldRoomVaultGateError>> {
+pub async fn update_vault_market_world_room_vault_gate(configuration: &configuration::Configuration, params: UpdateVaultMarketWorldRoomVaultGateParams) -> Result<crate::models::UpdateVaultMarketWorldRoomVaultGateResponse, Error<UpdateVaultMarketWorldRoomVaultGateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -28971,8 +33454,12 @@ pub async fn update_vault_market_world_room_vault_gate(configuration: &configura
     }
 }
 
-pub async fn update_vault_market_world_space_vault_gate(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::UpdateVaultMarketWorldRoomVaultGateResponse, Error<UpdateVaultMarketWorldSpaceVaultGateError>> {
+pub async fn update_vault_market_world_space_vault_gate(configuration: &configuration::Configuration, params: UpdateVaultMarketWorldSpaceVaultGateParams) -> Result<crate::models::UpdateVaultMarketWorldRoomVaultGateResponse, Error<UpdateVaultMarketWorldSpaceVaultGateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 

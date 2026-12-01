@@ -16,12 +16,15 @@ Method | HTTP request | Description
 
 ## create_brand_drop
 
-> crate::models::BrandDropResponse create_brand_drop()
+> crate::models::BrandDropResponse create_brand_drop(create_brand_drop_request)
 Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_brand_drop_request** | **CreateBrandDropRequest** |  | [required] |
 
 ### Return type
 
@@ -33,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -122,12 +125,16 @@ Name | Type | Description  | Required | Notes
 
 ## list_brand_drops
 
-> crate::models::ListBrandDropsResponse list_brand_drops()
+> crate::models::ListBrandDropsResponse list_brand_drops(status, limit)
 Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**status** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -147,7 +154,7 @@ This endpoint does not need any parameter.
 
 ## update_brand_drop
 
-> crate::models::BrandDropResponse update_brand_drop(id)
+> crate::models::BrandDropResponse update_brand_drop(id, update_brand_drop_request)
 Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
 
 ### Parameters
@@ -156,6 +163,7 @@ Edit a brand drop and/or change its status: draft (withdraw / unschedule), pendi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_brand_drop_request** | Option<**UpdateBrandDropRequest**> |  |  |
 
 ### Return type
 
@@ -167,7 +175,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -175,7 +183,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_brand_drop_listing
 
-> crate::models::ListBrandDropListingsResponse update_brand_drop_listing(id)
+> crate::models::ListBrandDropListingsResponse update_brand_drop_listing(id, update_brand_drop_listing_request)
 Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
 
 ### Parameters
@@ -184,6 +192,7 @@ Replace the listings a brand drop releases, by master listing id (up to 100). Ea
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_brand_drop_listing_request** | **UpdateBrandDropListingRequest** |  | [required] |
 
 ### Return type
 
@@ -195,7 +204,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

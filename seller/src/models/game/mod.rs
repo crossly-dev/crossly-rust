@@ -1,3 +1,5 @@
+pub mod create_game_pack_break_pick_request;
+pub use self::create_game_pack_break_pick_request::CreateGamePackBreakPickRequest;
 pub mod create_game_pack_break_pick_response;
 pub use self::create_game_pack_break_pick_response::CreateGamePackBreakPickResponse;
 pub mod create_game_pack_break_pick_response_data;

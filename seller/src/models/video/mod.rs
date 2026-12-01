@@ -1,11 +1,17 @@
+pub mod create_video_request_answer_request;
+pub use self::create_video_request_answer_request::CreateVideoRequestAnswerRequest;
 pub mod create_video_request_answer_response;
 pub use self::create_video_request_answer_response::CreateVideoRequestAnswerResponse;
 pub mod create_video_request_answer_response_data;
 pub use self::create_video_request_answer_response_data::CreateVideoRequestAnswerResponseData;
+pub mod create_video_request_decline_request;
+pub use self::create_video_request_decline_request::CreateVideoRequestDeclineRequest;
 pub mod create_video_request_upload_url_response;
 pub use self::create_video_request_upload_url_response::CreateVideoRequestUploadUrlResponse;
 pub mod create_video_request_upload_url_response_data;
 pub use self::create_video_request_upload_url_response_data::CreateVideoRequestUploadUrlResponseData;
+pub mod create_video_studio_finalize_request;
+pub use self::create_video_studio_finalize_request::CreateVideoStudioFinalizeRequest;
 pub mod create_video_studio_finalize_response;
 pub use self::create_video_studio_finalize_response::CreateVideoStudioFinalizeResponse;
 pub mod create_video_studio_upload_url_response;

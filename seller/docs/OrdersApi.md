@@ -6,20 +6,28 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_live_shipment_label**](OrdersApi.md#create_live_shipment_label) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**create_live_shipment_ship**](OrdersApi.md#create_live_shipment_ship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+[**create_order_bulk_cancel**](OrdersApi.md#create_order_bulk_cancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 [**create_order_bulk_delete**](OrdersApi.md#create_order_bulk_delete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 [**create_order_bulk_export**](OrdersApi.md#create_order_bulk_export) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+[**create_order_bulk_mark_completed**](OrdersApi.md#create_order_bulk_mark_completed) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+[**create_order_bulk_mark_delivered**](OrdersApi.md#create_order_bulk_mark_delivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 [**create_order_bulk_mark_disputed**](OrdersApi.md#create_order_bulk_mark_disputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 [**create_order_bulk_mark_shipped**](OrdersApi.md#create_order_bulk_mark_shipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
+[**create_order_bulk_message**](OrdersApi.md#create_order_bulk_message) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
 [**create_order_bulk_packing_slip**](OrdersApi.md#create_order_bulk_packing_slip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+[**create_order_bulk_reprint_label**](OrdersApi.md#create_order_bulk_reprint_label) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 [**create_order_cancel**](OrdersApi.md#create_order_cancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+[**create_order_cancel_request_respond**](OrdersApi.md#create_order_cancel_request_respond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 [**create_order_correct_tracking**](OrdersApi.md#create_order_correct_tracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 [**create_order_dispute**](OrdersApi.md#create_order_dispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**create_order_import**](OrdersApi.md#create_order_import) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms' order history for a day-window.
 [**create_order_label**](OrdersApi.md#create_order_label) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**create_order_label_print**](OrdersApi.md#create_order_label_print) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**create_order_label_void**](OrdersApi.md#create_order_label_void) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**create_order_link_listing**](OrdersApi.md#create_order_link_listing) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**create_order_message**](OrdersApi.md#create_order_message) | **POST** /v1/orders/{id}/message | Message the order's buyer on the marketplace.
 [**create_order_order_chat**](OrdersApi.md#create_order_order_chat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order's buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**create_order_pack_scan**](OrdersApi.md#create_order_pack_scan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 [**create_order_pickup**](OrdersApi.md#create_order_pickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**create_order_pickup_label**](OrdersApi.md#create_order_pickup_label) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**create_order_platform_label_package**](OrdersApi.md#create_order_platform_label_package) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -33,6 +41,7 @@ Method | HTTP request | Description
 [**create_order_refund_by_id**](OrdersApi.md#create_order_refund_by_id) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 [**create_order_refund_resolve**](OrdersApi.md#create_order_refund_resolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 [**create_order_scan_form**](OrdersApi.md#create_order_scan_form) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+[**create_order_ship_group_label**](OrdersApi.md#create_order_ship_group_label) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 [**create_order_tracking**](OrdersApi.md#create_order_tracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 [**create_order_whatnot_label**](OrdersApi.md#create_order_whatnot_label) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 [**create_order_whatnot_package**](OrdersApi.md#create_order_whatnot_package) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -49,14 +58,17 @@ Method | HTTP request | Description
 [**create_rental_release_deposit**](OrdersApi.md#create_rental_release_deposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**create_rental_returned**](OrdersApi.md#create_rental_returned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**create_rental_shipped**](OrdersApi.md#create_rental_shipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**get_device_scale**](OrdersApi.md#get_device_scale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**get_order**](OrdersApi.md#get_order) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**get_order_cancel_eligibility**](OrdersApi.md#get_order_cancel_eligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+[**get_order_cancel_request**](OrdersApi.md#get_order_cancel_request) | **GET** /v1/orders/{id}/cancel-request | The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 [**get_order_count**](OrdersApi.md#get_order_count) | **GET** /v1/orders/counts | Tab badge counts by status.
 [**get_order_delivery_photo**](OrdersApi.md#get_order_delivery_photo) | **GET** /v1/orders/{id}/delivery-photo | The courier's delivery photo for this order, pulled automatically, with where it came from.
 [**get_order_evidence**](OrdersApi.md#get_order_evidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
 [**get_order_label_print**](OrdersApi.md#get_order_label_print) | **GET** /v1/orders/{id}/label/print | The order's shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**get_order_order_chat**](OrdersApi.md#get_order_order_chat) | **GET** /v1/orders/{id}/order-chat | The order's buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**get_order_packing_slip**](OrdersApi.md#get_order_packing_slip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**get_order_pick_list**](OrdersApi.md#get_order_pick_list) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
 [**get_order_platform_label_option**](OrdersApi.md#get_order_platform_label_option) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**get_order_platform_label_packing_slip**](OrdersApi.md#get_order_platform_label_packing_slip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace's own packing slip PDF.
 [**get_order_platform_label_state**](OrdersApi.md#get_order_platform_label_state) | **GET** /v1/orders/{id}/platform-label/state | The marketplace's shipment for an order (package, label, tracking). Records a label found on it.
@@ -65,22 +77,31 @@ Method | HTTP request | Description
 [**get_order_refund_option**](OrdersApi.md#get_order_refund_option) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform's declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total = what the buyer paid, item = the item price only), whether it may precede shipment, the platform's own reason keys (when listed, a refund's reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed = it has) and a one-line note on what the platform does not allow.
 [**get_order_sales_tax**](OrdersApi.md#get_order_sales_tax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**get_order_scan_form**](OrdersApi.md#get_order_scan_form) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+[**get_order_ship_group**](OrdersApi.md#get_order_ship_group) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 [**get_order_shipment**](OrdersApi.md#get_order_shipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**get_order_shipping_protection**](OrdersApi.md#get_order_shipping_protection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
+[**get_order_suggested_parcel**](OrdersApi.md#get_order_suggested_parcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**get_order_whatnot_packing_slip**](OrdersApi.md#get_order_whatnot_packing_slip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot's packing slip PDF.
 [**get_order_whatnot_shipment**](OrdersApi.md#get_order_whatnot_shipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**get_rental**](OrdersApi.md#get_rental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**get_rental_calendar**](OrdersApi.md#get_rental_calendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**get_rental_inventory**](OrdersApi.md#get_rental_inventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**list_layaways**](OrdersApi.md#list_layaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**list_live_shipments**](OrdersApi.md#list_live_shipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+[**list_live_stream_vault_fulfilment**](OrdersApi.md#list_live_stream_vault_fulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+[**list_order_cancel_requests**](OrdersApi.md#list_order_cancel_requests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 [**list_order_pickup_ready**](OrdersApi.md#list_order_pickup_ready) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 [**list_order_pickups**](OrdersApi.md#list_order_pickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first.
 [**list_order_refunds**](OrdersApi.md#list_order_refunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 [**list_order_scan_forms**](OrdersApi.md#list_order_scan_forms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first.
+[**list_order_ship_groups**](OrdersApi.md#list_order_ship_groups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 [**list_order_units**](OrdersApi.md#list_order_units) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order.
 [**list_orders**](OrdersApi.md#list_orders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**list_rental_history**](OrdersApi.md#list_rental_history) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**list_rentals**](OrdersApi.md#list_rentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**update_order**](OrdersApi.md#update_order) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**update_order_assignee**](OrdersApi.md#update_order_assignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**update_order_assignee_by_id**](OrdersApi.md#update_order_assignee_by_id) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 
@@ -114,7 +135,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_live_shipment_ship
 
-> crate::models::CreateLiveShipmentShipResponse create_live_shipment_ship(id)
+> crate::models::CreateLiveShipmentShipResponse create_live_shipment_ship(id, create_live_shipment_ship_request)
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 
 ### Parameters
@@ -123,6 +144,7 @@ Ship a show box with your own label: every order is marked shipped with this tra
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_live_shipment_ship_request** | **CreateLiveShipmentShipRequest** |  | [required] |
 
 ### Return type
 
@@ -134,7 +156,35 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_bulk_cancel
+
+> crate::models::CreateOrderBulkCancelResponse create_order_bulk_cancel(create_order_bulk_cancel_request)
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_cancel_request** | **CreateOrderBulkCancelRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateOrderBulkCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -142,12 +192,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_bulk_delete
 
-> crate::models::CreateOrderBulkDeleteResponse create_order_bulk_delete()
+> crate::models::CreateOrderBulkDeleteResponse create_order_bulk_delete(create_order_bulk_delete_request)
 Bulk soft- or hard-delete orders by id.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_delete_request** | **CreateOrderBulkDeleteRequest** |  | [required] |
 
 ### Return type
 
@@ -159,7 +212,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -167,12 +220,15 @@ This endpoint does not need any parameter.
 
 ## create_order_bulk_export
 
-> String create_order_bulk_export()
+> String create_order_bulk_export(create_order_bulk_export_request)
 Bulk export selected orders as CSV.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  | [required] |
 
 ### Return type
 
@@ -184,7 +240,63 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_bulk_mark_completed
+
+> crate::models::CreateOrderBulkMarkCompletedResponse create_order_bulk_mark_completed(create_order_bulk_export_request)
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_bulk_mark_delivered
+
+> crate::models::CreateOrderBulkMarkCompletedResponse create_order_bulk_mark_delivered(create_order_bulk_export_request)
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -192,12 +304,15 @@ This endpoint does not need any parameter.
 
 ## create_order_bulk_mark_disputed
 
-> crate::models::UpdatedResponse create_order_bulk_mark_disputed()
+> crate::models::UpdatedResponse create_order_bulk_mark_disputed(create_order_bulk_mark_disputed_request)
 Bulk mark orders as disputed with a shared reason.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_mark_disputed_request** | **CreateOrderBulkMarkDisputedRequest** |  | [required] |
 
 ### Return type
 
@@ -209,7 +324,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -217,12 +332,15 @@ This endpoint does not need any parameter.
 
 ## create_order_bulk_mark_shipped
 
-> crate::models::CreateOrderBulkMarkShippedResponse create_order_bulk_mark_shipped()
+> crate::models::CreateOrderBulkMarkShippedResponse create_order_bulk_mark_shipped(create_order_bulk_mark_shipped_request)
 Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_mark_shipped_request** | **CreateOrderBulkMarkShippedRequest** |  | [required] |
 
 ### Return type
 
@@ -234,7 +352,35 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_bulk_message
+
+> crate::models::CreateOrderBulkMessageResponse create_order_bulk_message(create_order_bulk_message_request)
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_message_request** | **CreateOrderBulkMessageRequest** |  | [required] |
+
+### Return type
+
+**crate::models::CreateOrderBulkMessageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -242,12 +388,15 @@ This endpoint does not need any parameter.
 
 ## create_order_bulk_packing_slip
 
-> std::path::PathBuf create_order_bulk_packing_slip()
+> std::path::PathBuf create_order_bulk_packing_slip(create_order_bulk_export_request)
 Bulk packing slips PDF.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_export_request** | **CreateOrderBulkExportRequest** |  | [required] |
 
 ### Return type
 
@@ -259,7 +408,35 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_bulk_reprint_label
+
+> std::path::PathBuf create_order_bulk_reprint_label(create_order_bulk_reprint_label_request)
+One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_bulk_reprint_label_request** | **CreateOrderBulkReprintLabelRequest** |  | [required] |
+
+### Return type
+
+[**std::path::PathBuf**](std::path::PathBuf.md)
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/pdf, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -267,7 +444,7 @@ This endpoint does not need any parameter.
 
 ## create_order_cancel
 
-> crate::models::CreateOrderCancelResponse create_order_cancel(id)
+> crate::models::CreateOrderCancelResponse create_order_cancel(id, create_order_cancel_request)
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
 
 ### Parameters
@@ -276,6 +453,7 @@ Cancel an order before it ships. Crossly-marketplace orders refund the buyer (al
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_cancel_request** | Option<**CreateOrderCancelRequest**> |  |  |
 
 ### Return type
 
@@ -287,7 +465,36 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_cancel_request_respond
+
+> crate::models::CreateOrderCancelRequestRespondResponse create_order_cancel_request_respond(id, create_order_cancel_request_respond_request)
+Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_order_cancel_request_respond_request** | Option<**CreateOrderCancelRequestRespondRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateOrderCancelRequestRespondResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -295,7 +502,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_correct_tracking
 
-> crate::models::CreateOrderCorrectTrackingResponse create_order_correct_tracking(id)
+> crate::models::CreateOrderCorrectTrackingResponse create_order_correct_tracking(id, create_order_correct_tracking_request)
 Correct a wrong tracking number the marketplace already holds.
 
 Replaces the order's tracking number with `trackingNumber`, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): `correction` is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
@@ -306,6 +513,7 @@ Replaces the order's tracking number with `trackingNumber`, on Crossly and on th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_correct_tracking_request** | Option<**CreateOrderCorrectTrackingRequest**> |  |  |
 
 ### Return type
 
@@ -317,7 +525,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -325,7 +533,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_dispute
 
-> crate::models::CreateOrderDisputeResponse create_order_dispute(id)
+> crate::models::CreateOrderDisputeResponse create_order_dispute(id, create_order_dispute_request)
 Flag an order as disputed.
 
 ### Parameters
@@ -334,6 +542,7 @@ Flag an order as disputed.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_dispute_request** | **CreateOrderDisputeRequest** |  | [required] |
 
 ### Return type
 
@@ -345,7 +554,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -353,12 +562,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_import
 
-> crate::models::CreateOrderImportResponse create_order_import()
+> crate::models::CreateOrderImportResponse create_order_import(create_order_import_request)
 Manually (re-)pull one or more connected platforms' order history for a day-window.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_import_request** | **CreateOrderImportRequest** |  | [required] |
 
 ### Return type
 
@@ -370,7 +582,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -378,7 +590,7 @@ This endpoint does not need any parameter.
 
 ## create_order_label
 
-> crate::models::CreateOrderLabelResponse create_order_label(id)
+> crate::models::CreateOrderLabelResponse create_order_label(id, create_order_label_request)
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
 ### Parameters
@@ -387,6 +599,7 @@ Purchase a Crossly Shipping label. An order that already has a label answers 409
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_label_request** | **CreateOrderLabelRequest** |  | [required] |
 
 ### Return type
 
@@ -398,7 +611,36 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_label_print
+
+> crate::models::CreateOrderLabelPrintResponse create_order_label_print(id, create_order_label_print_request)
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_order_label_print_request** | Option<**CreateOrderLabelPrintRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -436,7 +678,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_link_listing
 
-> crate::models::CreateOrderLinkListingResponse create_order_link_listing(id)
+> crate::models::CreateOrderLinkListingResponse create_order_link_listing(id, create_order_link_listing_request)
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 
 For an order whose listing is an auto-created external-sale stub. Body: { listingId, platformListingId? }. Moves the sale onto the listing's row on the order's platform (or moves the stub's row under the listing when it has none), decrements its stock like a detected sale, archives the stub, and delists the item from every other marketplace once no unit is left. 409 when the order is already linked.
@@ -447,6 +689,7 @@ For an order whose listing is an auto-created external-sale stub. Body: { listin
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_link_listing_request** | **CreateOrderLinkListingRequest** |  | [required] |
 
 ### Return type
 
@@ -458,7 +701,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -466,7 +709,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_message
 
-> crate::models::CreateOrderMessageResponse create_order_message(id)
+> crate::models::CreateOrderMessageResponse create_order_message(id, create_order_message_request)
 Message the order's buyer on the marketplace.
 
 ### Parameters
@@ -475,6 +718,7 @@ Message the order's buyer on the marketplace.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_message_request** | **CreateOrderMessageRequest** |  | [required] |
 
 ### Return type
 
@@ -486,7 +730,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -521,14 +765,46 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## create_order_pack_scan
+
+> crate::models::CreateOrderPackScanResponse create_order_pack_scan(id, create_order_pack_scan_request)
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**create_order_pack_scan_request** | Option<**CreateOrderPackScanRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## create_order_pickup
 
-> crate::models::CreateOrderPickupResponse create_order_pickup()
+> crate::models::CreateOrderPickupResponse create_order_pickup(create_order_pickup_request)
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_pickup_request** | **CreateOrderPickupRequest** |  | [required] |
 
 ### Return type
 
@@ -540,7 +816,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -548,7 +824,7 @@ This endpoint does not need any parameter.
 
 ## create_order_pickup_label
 
-> crate::models::CreateOrderPickupLabelResponse create_order_pickup_label(id)
+> crate::models::CreateOrderPickupLabelResponse create_order_pickup_label(id, create_order_pickup_label_request)
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
 ### Parameters
@@ -557,6 +833,7 @@ Buy the carrier label for a Crossly order the buyer collects from a pickup point
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_pickup_label_request** | Option<**CreateOrderPickupLabelRequest**> |  |  |
 
 ### Return type
 
@@ -568,7 +845,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -744,8 +1021,10 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_rate
 
-> crate::models::CreateOrderRateResponse create_order_rate(id)
+> crate::models::CreateOrderRateResponse create_order_rate(id, create_order_rate_request)
 Crossly Shipping rate quote for an order.
+
+Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
 
 ### Parameters
 
@@ -753,6 +1032,7 @@ Crossly Shipping rate quote for an order.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_rate_request** | **CreateOrderRateRequest** |  | [required] |
 
 ### Return type
 
@@ -764,7 +1044,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -772,7 +1052,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_refund
 
-> crate::models::CreateOrderRefundResponse create_order_refund(id)
+> crate::models::CreateOrderRefundResponse create_order_refund(id, create_order_refund_request)
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
 
 ### Parameters
@@ -781,6 +1061,7 @@ DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_refund_request** | Option<**CreateOrderRefundRequest**> |  |  |
 
 ### Return type
 
@@ -792,7 +1073,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -800,7 +1081,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_refund_by_id
 
-> crate::models::CreateOrderRefundByIdResponse create_order_refund_by_id(id)
+> crate::models::CreateOrderRefundByIdResponse create_order_refund_by_id(id, create_order_refund_by_id_request)
 Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 
 ### Parameters
@@ -809,6 +1090,7 @@ Refund an order, in full or in part. `amount` is dollars; omit it for everything
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_refund_by_id_request** | Option<**CreateOrderRefundByIdRequest**> |  |  |
 
 ### Return type
 
@@ -820,7 +1102,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -828,7 +1110,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_refund_resolve
 
-> crate::models::ListOrderRefundsItem create_order_refund_resolve(id, refund_id)
+> crate::models::ListOrderRefundsItem create_order_refund_resolve(id, refund_id, create_order_refund_resolve_request)
 Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 
 ### Parameters
@@ -838,6 +1120,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **refund_id** | **String** |  | [required] |
+**create_order_refund_resolve_request** | Option<**CreateOrderRefundResolveRequest**> |  |  |
 
 ### Return type
 
@@ -849,7 +1132,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -857,12 +1140,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_scan_form
 
-> crate::models::CreateOrderScanFormResponse create_order_scan_form()
+> crate::models::CreateOrderScanFormResponse create_order_scan_form(create_order_scan_form_request)
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_order_scan_form_request** | Option<**CreateOrderScanFormRequest**> |  |  |
 
 ### Return type
 
@@ -874,7 +1160,36 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## create_order_ship_group_label
+
+> crate::models::CreateOrderShipGroupLabelResponse create_order_ship_group_label(key, create_order_ship_group_label_request)
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**key** | **String** | The group key from GET /v1/orders/ship-groups (a-… or b-…). | [required] |
+**create_order_ship_group_label_request** | Option<**CreateOrderShipGroupLabelRequest**> |  |  |
+
+### Return type
+
+**crate::models::CreateOrderShipGroupLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -882,7 +1197,7 @@ This endpoint does not need any parameter.
 
 ## create_order_tracking
 
-> crate::models::CreateOrderTrackingResponse create_order_tracking(id)
+> crate::models::CreateOrderTrackingResponse create_order_tracking(id, create_order_tracking_request)
 Submit tracking number + carrier and notify the platform.
 
 ### Parameters
@@ -891,6 +1206,7 @@ Submit tracking number + carrier and notify the platform.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_tracking_request** | **CreateOrderTrackingRequest** |  | [required] |
 
 ### Return type
 
@@ -902,7 +1218,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -910,7 +1226,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_whatnot_label
 
-> crate::models::CreateOrderWhatnotLabelResponse create_order_whatnot_label(id)
+> crate::models::CreateOrderWhatnotLabelResponse create_order_whatnot_label(id, create_order_whatnot_label_request)
 Generate the Whatnot shipping label and record it on the order.
 
 ### Parameters
@@ -919,6 +1235,7 @@ Generate the Whatnot shipping label and record it on the order.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_whatnot_label_request** | Option<**CreateOrderWhatnotLabelRequest**> |  |  |
 
 ### Return type
 
@@ -930,7 +1247,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -938,7 +1255,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_whatnot_package
 
-> crate::models::GetOrderWhatnotShipmentResponse create_order_whatnot_package(id)
+> crate::models::GetOrderWhatnotShipmentResponse create_order_whatnot_package(id, create_order_whatnot_package_request)
 Save a Whatnot shipment package (weight oz, box inches).
 
 ### Parameters
@@ -947,6 +1264,7 @@ Save a Whatnot shipment package (weight oz, box inches).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_whatnot_package_request** | **CreateOrderWhatnotPackageRequest** |  | [required] |
 
 ### Return type
 
@@ -958,7 +1276,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -966,7 +1284,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_order_whatnot_package_quote
 
-> crate::models::CreateOrderWhatnotPackageQuoteResponse create_order_whatnot_package_quote(id)
+> crate::models::CreateOrderWhatnotPackageQuoteResponse create_order_whatnot_package_quote(id, create_order_whatnot_package_request)
 Quote what a Whatnot package change costs (cents).
 
 ### Parameters
@@ -975,6 +1293,7 @@ Quote what a Whatnot package change costs (cents).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_order_whatnot_package_request** | **CreateOrderWhatnotPackageRequest** |  | [required] |
 
 ### Return type
 
@@ -986,7 +1305,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1050,7 +1369,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_rental_claim
 
-> crate::models::RentalResponse create_rental_claim(id)
+> crate::models::RentalResponse create_rental_claim(id, create_rental_claim_request)
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
 
 ### Parameters
@@ -1059,6 +1378,7 @@ Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of t
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_rental_claim_request** | **CreateRentalClaimRequest** |  | [required] |
 
 ### Return type
 
@@ -1070,7 +1390,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1134,7 +1454,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_rental_extension_decide
 
-> crate::models::CreateRentalExtensionDecideResponse create_rental_extension_decide(id, extension_id)
+> crate::models::CreateRentalExtensionDecideResponse create_rental_extension_decide(id, extension_id, create_rental_extension_decide_request)
 Approve or decline a renter’s request for more days.
 
 ### Parameters
@@ -1144,6 +1464,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
 **extension_id** | **String** |  | [required] |
+**create_rental_extension_decide_request** | **CreateRentalExtensionDecideRequest** |  | [required] |
 
 ### Return type
 
@@ -1155,7 +1476,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1163,7 +1484,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_rental_inspect
 
-> crate::models::RentalResponse create_rental_inspect(id)
+> crate::models::RentalResponse create_rental_inspect(id, create_rental_inspect_request)
 Record the return inspection: the checklist, photos, and optionally release the deposit.
 
 ### Parameters
@@ -1172,6 +1493,7 @@ Record the return inspection: the checklist, photos, and optionally release the 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_rental_inspect_request** | Option<**CreateRentalInspectRequest**> |  |  |
 
 ### Return type
 
@@ -1183,7 +1505,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1303,7 +1625,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_rental_shipped
 
-> crate::models::RentalResponse create_rental_shipped(id)
+> crate::models::RentalResponse create_rental_shipped(id, create_rental_shipped_request)
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
 
 ### Parameters
@@ -1312,10 +1634,40 @@ Mark a booked rental shipped, with at least 2 photos of its condition as it leav
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_rental_shipped_request** | Option<**CreateRentalShippedRequest**> |  |  |
 
 ### Return type
 
 **crate::models::RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_device_scale
+
+> crate::models::GetDeviceScaleResponse get_device_scale(agent_id, timeout_ms)
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**agent_id** | Option<**String**> |  |  |
+**timeout_ms** | Option<**i32**> |  |  |
+
+### Return type
+
+**crate::models::GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -1334,7 +1686,7 @@ Name | Type | Description  | Required | Notes
 > crate::models::GetOrderResponse get_order(id)
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Parameters
 
@@ -1374,6 +1726,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 **crate::models::GetOrderCancelEligibilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_order_cancel_request
+
+> crate::models::GetOrderCancelRequestResponse get_order_cancel_request(id)
+The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetOrderCancelRequestResponse**
 
 ### Authorization
 
@@ -1555,6 +1935,36 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_order_pick_list
+
+> crate::models::GetOrderPickListResponse get_order_pick_list(order_ids, format, storefront_id)
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**order_ids** | Option<**String**> |  |  |
+**format** | Option<**String**> |  |  |
+**storefront_id** | Option<**String**> |  |  |
+
+### Return type
+
+**crate::models::GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -1783,6 +2193,34 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## get_order_ship_group
+
+> crate::models::GetOrderShipGroupResponse get_order_ship_group(key)
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**key** | **String** | The group key from GET /v1/orders/ship-groups (a-… or b-…). | [required] |
+
+### Return type
+
+**crate::models::GetOrderShipGroupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## get_order_shipment
 
 > crate::models::GetOrderShipmentResponse get_order_shipment(id)
@@ -1800,6 +2238,64 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 **crate::models::GetOrderShipmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_order_shipping_protection
+
+> crate::models::GetOrderShippingProtectionResponse get_order_shipping_protection(id)
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetOrderShippingProtectionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_order_suggested_parcel
+
+> crate::models::GetOrderSuggestedParcelResponse get_order_suggested_parcel(id)
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetOrderSuggestedParcelResponse**
 
 ### Authorization
 
@@ -1899,16 +2395,49 @@ Name | Type | Description  | Required | Notes
 
 ## get_rental_calendar
 
-> crate::models::GetRentalCalendarResponse get_rental_calendar()
+> crate::models::GetRentalCalendarResponse get_rental_calendar(from, to, platform_listing_id)
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**from** | **String** |  | [required] |
+**to** | **String** |  | [required] |
+**platform_listing_id** | Option<**String**> |  |  |
 
 ### Return type
 
 **crate::models::GetRentalCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## get_rental_inventory
+
+> crate::models::GetRentalInventoryResponse get_rental_inventory(inventory_item_id)
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**inventory_item_id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -1949,8 +2478,65 @@ This endpoint does not need any parameter.
 
 ## list_live_shipments
 
-> crate::models::ListLiveShipmentsResponse list_live_shipments()
+> crate::models::ListLiveShipmentsResponse list_live_shipments(stream_id, status)
 Your show boxes: every buyer’s orders from one live show, to ship together.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**stream_id** | Option<**String**> |  |  |
+**status** | Option<**String**> |  |  |
+
+### Return type
+
+**crate::models::ListLiveShipmentsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_live_stream_vault_fulfilment
+
+> crate::models::ListLiveStreamVaultFulfilmentResponse list_live_stream_vault_fulfilment(id)
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+**crate::models::ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## list_order_cancel_requests
+
+> crate::models::ListOrderCancelRequestsResponse list_order_cancel_requests()
+Buyer cancel requests still waiting on you, newest first.
 
 ### Parameters
 
@@ -1958,7 +2544,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**crate::models::ListLiveShipmentsResponse**
+**crate::models::ListOrderCancelRequestsResponse**
 
 ### Authorization
 
@@ -2075,6 +2661,31 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
+## list_order_ship_groups
+
+> crate::models::ListOrderShipGroupsResponse list_order_ship_groups()
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::ListOrderShipGroupsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
 ## list_order_units
 
 > crate::models::ListOrderUnitsResponse list_order_units(id)
@@ -2107,10 +2718,10 @@ Name | Type | Description  | Required | Notes
 
 ## list_orders
 
-> crate::models::ListOrdersResponse list_orders(page, limit, status, platform, channel, details, unlinked, updated_since)
+> crate::models::ListOrdersResponse list_orders(page, limit, status, platform, channel, details, unlinked, order_number, updated_since, assignee)
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Parameters
 
@@ -2124,7 +2735,9 @@ Name | Type | Description  | Required | Notes
 **channel** | Option<**String**> | Only orders sold through this business channel (e.g. wholesale). |  |
 **details** | Option<**String**> | pending = only orders whose sale details (price, buyer) have not loaded yet. |  |
 **unlinked** | Option<**String**> | 1 or true = only orders whose sale is not linked to any listing (an orphan sale). |  |
+**order_number** | Option<**String**> | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). |  |
 **updated_since** | Option<**String**> | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. |  |
+**assignee** | Option<**String**> | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. |  |
 
 ### Return type
 
@@ -2144,12 +2757,22 @@ Name | Type | Description  | Required | Notes
 
 ## list_rental_history
 
-> crate::models::ListRentalHistoryResponse list_rental_history()
+> crate::models::ListRentalHistoryResponse list_rental_history(view, status, q, from, to, platform_listing_id, limit, offset)
 Active rentals and history, filtered by view, status, dates, item or a search.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**view** | Option<**String**> |  |  |
+**status** | Option<**Vec<String>**> |  |  |
+**q** | Option<**String**> |  |  |
+**from** | Option<**String**> |  |  |
+**to** | Option<**String**> |  |  |
+**platform_listing_id** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**offset** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -2194,8 +2817,62 @@ This endpoint does not need any parameter.
 
 ## update_order
 
-> crate::models::UpdateOrderResponse update_order(id)
+> crate::models::UpdateOrderResponse update_order(id, update_order_request)
 Update order (status, notes, tracking).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+**update_order_request** | **UpdateOrderRequest** |  | [required] |
+
+### Return type
+
+**crate::models::UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_order_assignee
+
+> crate::models::UpdateOrderAssigneeResponse update_order_assignee()
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**crate::models::UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
+## update_order_assignee_by_id
+
+> crate::models::UpdateOrderAssigneeByIdResponse update_order_assignee_by_id(id)
+Assign one order to a teammate, or unassign it (null).
 
 ### Parameters
 
@@ -2206,7 +2883,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-**crate::models::UpdateOrderResponse**
+**crate::models::UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

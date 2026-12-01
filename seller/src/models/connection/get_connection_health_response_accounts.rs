@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,6 +23,9 @@ pub struct GetConnectionHealthResponseAccounts {
     pub label: Option<String>,
     #[serde(rename = "platformUsername", skip_serializing_if = "Option::is_none")]
     pub platform_username: Option<String>,
+    /// The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+    #[serde(rename = "accountStatus", skip_serializing_if = "Option::is_none")]
+    pub account_status: Option<AccountStatus>,
     /// Plain-English \"what is true\" + \"what to do\". Never empty.
     #[serde(rename = "summary")]
     pub summary: String,
@@ -55,6 +58,7 @@ impl GetConnectionHealthResponseAccounts {
             account_slot: None,
             label: None,
             platform_username: None,
+            account_status: None,
             summary,
             action,
             liveness: Box::new(liveness),
@@ -69,6 +73,22 @@ impl GetConnectionHealthResponseAccounts {
     }
 }
 
+/// The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AccountStatus {
+    #[serde(rename = "active")]
+    Active,
+    #[serde(rename = "archived")]
+    Archived,
+    #[serde(rename = "needs_reauth")]
+    NeedsReauth,
+}
+
+impl Default for AccountStatus {
+    fn default() -> AccountStatus {
+        Self::Active
+    }
+}
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum State {
@@ -102,37 +122,37 @@ impl Default for State {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Severity {
-    #[serde(rename = "info")]
-    Info,
     #[serde(rename = "unknown")]
     Unknown,
+    #[serde(rename = "info")]
+    Info,
+    #[serde(rename = "ok")]
+    Ok,
     #[serde(rename = "error")]
     Error,
     #[serde(rename = "warn")]
     Warn,
-    #[serde(rename = "ok")]
-    Ok,
 }
 
 impl Default for Severity {
     fn default() -> Severity {
-        Self::Info
+        Self::Unknown
     }
 }
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Audience {
-    #[serde(rename = "seller")]
-    Seller,
     #[serde(rename = "crossly")]
     Crossly,
+    #[serde(rename = "seller")]
+    Seller,
     #[serde(rename = "nobody")]
     Nobody,
 }
 
 impl Default for Audience {
     fn default() -> Audience {
-        Self::Seller
+        Self::Crossly
     }
 }
 

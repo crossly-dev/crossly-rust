@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ pub struct UpdateWorldAttendantResponseData {
     #[serde(rename = "personality")]
     pub personality: Box<crate::models::GetWorldAttendantResponseDataAttendantPersonality>,
     #[serde(rename = "knowledge")]
-    pub knowledge: Box<crate::models::UpdateWorldAttendantResponseDataKnowledge>,
+    pub knowledge: Box<crate::models::UpdateWorldAttendantRequestKnowledge>,
     #[serde(rename = "languages")]
     pub languages: Vec<crate::models::UpdateWorldAttendantResponseDataLanguagesItem>,
     #[serde(rename = "hours", skip_serializing_if = "Option::is_none")]
@@ -45,7 +45,7 @@ pub struct UpdateWorldAttendantResponseData {
 }
 
 impl UpdateWorldAttendantResponseData {
-    pub fn new(id: String, created_at: String, updated_at: String, name: String, brain: Brain, enabled: bool, appearance: crate::models::GetWorldAttendantResponseDataAttendantAppearance, personality: crate::models::GetWorldAttendantResponseDataAttendantPersonality, knowledge: crate::models::UpdateWorldAttendantResponseDataKnowledge, languages: Vec<crate::models::UpdateWorldAttendantResponseDataLanguagesItem>, allowed_actions: crate::models::GetWorldAttendantResponseDataAttendantAllowedActions, showroom_ids: Vec<String>) -> UpdateWorldAttendantResponseData {
+    pub fn new(id: String, created_at: String, updated_at: String, name: String, brain: Brain, enabled: bool, appearance: crate::models::GetWorldAttendantResponseDataAttendantAppearance, personality: crate::models::GetWorldAttendantResponseDataAttendantPersonality, knowledge: crate::models::UpdateWorldAttendantRequestKnowledge, languages: Vec<crate::models::UpdateWorldAttendantResponseDataLanguagesItem>, allowed_actions: crate::models::GetWorldAttendantResponseDataAttendantAllowedActions, showroom_ids: Vec<String>) -> UpdateWorldAttendantResponseData {
         UpdateWorldAttendantResponseData {
             id,
             storefront_id: None,

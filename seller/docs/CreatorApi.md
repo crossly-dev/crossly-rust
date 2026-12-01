@@ -14,12 +14,15 @@ Method | HTTP request | Description
 
 ## create_creator_experience_key
 
-> crate::models::CreateCreatorExperienceKeyResponse create_creator_experience_key()
+> crate::models::CreateCreatorExperienceKeyResponse create_creator_experience_key(create_creator_experience_key_request)
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_creator_experience_key_request** | Option<**CreateCreatorExperienceKeyRequest**> |  |  |
 
 ### Return type
 
@@ -31,7 +34,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -39,7 +42,7 @@ This endpoint does not need any parameter.
 
 ## create_creator_experience_key_rotate
 
-> crate::models::CreateCreatorExperienceKeyRotateResponse create_creator_experience_key_rotate(id)
+> crate::models::CreateCreatorExperienceKeyRotateResponse create_creator_experience_key_rotate(id, create_creator_experience_key_rotate_request)
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
 
 ### Parameters
@@ -48,6 +51,7 @@ Rotate a key: a replacement with the same settings (its token shown ONCE); the o
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_creator_experience_key_rotate_request** | Option<**CreateCreatorExperienceKeyRotateRequest**> |  |  |
 
 ### Return type
 
@@ -59,7 +63,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -120,12 +124,16 @@ This endpoint does not need any parameter.
 
 ## list_creator_experience_keys
 
-> crate::models::ListCreatorExperienceKeysResponse list_creator_experience_keys()
+> crate::models::ListCreatorExperienceKeysResponse list_creator_experience_keys(include_revoked, experience_id)
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**include_revoked** | Option<**bool**> |  |  |
+**experience_id** | Option<**String**> |  |  |
 
 ### Return type
 

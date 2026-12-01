@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,1623 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_game_pack_break_pick`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGamePackBreakPickParams {
+    pub id: String,
+    pub create_game_pack_break_pick_request: Option<crate::models::CreateGamePackBreakPickRequest>
+}
+
+/// struct for passing parameters to the method [`create_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateShowroomParams {
+    pub create_showroom_request: crate::models::CreateShowroomRequest,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`create_showroom_placement`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateShowroomPlacementParams {
+    pub id: String,
+    pub create_showroom_placement_request: crate::models::CreateShowroomPlacementRequest,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`create_spatial_invite_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialInviteAcceptParams {
+    pub create_order_pack_scan_request: crate::models::CreateOrderPackScanRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_property_lease_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialPropertyLeaseWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneParams {
+    pub create_spatial_scene_request: crate::models::CreateSpatialSceneRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_grant`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneGrantParams {
+    pub id: String,
+    pub create_spatial_scene_grant_request: crate::models::CreateSpatialSceneGrantRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneInviteParams {
+    pub id: String,
+    pub create_spatial_scene_invite_request: Option<crate::models::CreateSpatialSceneInviteRequest>
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_node`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneNodeParams {
+    pub id: String,
+    pub create_spatial_scene_node_request: crate::models::CreateSpatialSceneNodeRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_place`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialScenePlaceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_rename`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneRenameParams {
+    pub id: String,
+    pub create_spatial_scene_rename_request: crate::models::CreateSpatialSceneRenameRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_shop_place`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneShopPlaceParams {
+    pub id: String,
+    pub create_spatial_scene_shop_place_request: crate::models::CreateSpatialSceneShopPlaceRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_unpin`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneUnpinParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_visibility`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneVisibilityParams {
+    pub id: String,
+    pub create_spatial_scene_visibility_request: crate::models::CreateSpatialSceneVisibilityRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_scene_warehouse_stock`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialSceneWarehouseStockParams {
+    pub id: String,
+    pub create_spatial_scene_warehouse_stock_request: crate::models::CreateSpatialSceneWarehouseStockRequest
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_admission_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetAdmissionAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_admission_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetAdmissionDeclineParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_admission_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetAdmissionWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetApplyParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_spatial_street_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSpatialStreetInviteParams {
+    pub slug: String,
+    pub create_spatial_street_invite_request: crate::models::CreateSpatialStreetInviteRequest
+}
+
+/// struct for passing parameters to the method [`create_world_attendant_test_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldAttendantTestChatParams {
+    pub create_world_attendant_test_chat_request: crate::models::CreateWorldAttendantTestChatRequest
+}
+
+/// struct for passing parameters to the method [`create_world_avatar_equip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldAvatarEquipParams {
+    pub create_world_avatar_equip_request: crate::models::CreateWorldAvatarEquipRequest
+}
+
+/// struct for passing parameters to the method [`create_world_avatar_unequip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldAvatarUnequipParams {
+    pub create_world_avatar_unequip_request: crate::models::CreateWorldAvatarUnequipRequest
+}
+
+/// struct for passing parameters to the method [`create_world_avatar_wearable`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldAvatarWearableParams {
+    pub create_world_avatar_wearable_request: Option<crate::models::CreateWorldAvatarWearableRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_contest_entry_settle_payment`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldContestEntrySettlePaymentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_contest_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldContestJoinParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_convention`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionParams {
+    pub create_world_convention_request: Option<crate::models::CreateWorldConventionRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionAcceptParams {
+    pub id: String,
+    pub create_world_convention_accept_request: Option<crate::models::CreateWorldConventionAcceptRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionApplyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_convention_booth_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionBoothApplyParams {
+    pub id: String,
+    pub create_world_convention_booth_apply_request: Option<crate::models::CreateWorldConventionBoothApplyRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_booth_fee`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionBoothFeeParams {
+    pub id: String,
+    pub create_world_convention_booth_fee_request: Option<crate::models::CreateWorldConventionBoothFeeRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_check_in`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionCheckInParams {
+    pub id: String,
+    pub create_world_convention_check_in_request: Option<crate::models::CreateWorldConventionCheckInRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_full`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionFullParams {
+    pub create_world_convention_full_request: Option<crate::models::CreateWorldConventionFullRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionInviteParams {
+    pub id: String,
+    pub create_world_convention_paid_request: Option<crate::models::CreateWorldConventionPaidRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionMessageParams {
+    pub id: String,
+    pub create_world_convention_message_request: Option<crate::models::CreateWorldConventionMessageRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_paid`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionPaidParams {
+    pub id: String,
+    pub create_world_convention_paid_request: Option<crate::models::CreateWorldConventionPaidRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_seller_assign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionSellerAssignParams {
+    pub id: String,
+    pub create_world_convention_seller_assign_request: Option<crate::models::CreateWorldConventionSellerAssignRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_seller_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionSellerDecideParams {
+    pub id: String,
+    pub create_world_convention_seller_decide_request: Option<crate::models::CreateWorldConventionSellerDecideRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_convention_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldConventionWithdrawParams {
+    pub id: String,
+    pub create_world_convention_withdraw_request: Option<crate::models::CreateWorldConventionWithdrawRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_crew`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldCrewParams {
+    pub create_world_crew_request: crate::models::CreateWorldCrewRequest
+}
+
+/// struct for passing parameters to the method [`create_world_crew_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldCrewChatParams {
+    pub create_world_crew_chat_request: crate::models::CreateWorldCrewChatRequest
+}
+
+/// struct for passing parameters to the method [`create_world_crew_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldCrewJoinParams {
+    pub create_world_crew_join_request: crate::models::CreateWorldCrewJoinRequest
+}
+
+/// struct for passing parameters to the method [`create_world_decor_design`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldDecorDesignParams {
+    pub create_world_decor_design_request: Option<crate::models::CreateWorldDecorDesignRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_decor_design_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldDecorDesignSubmitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_decor_retract`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldDecorRetractParams {
+    pub create_world_decor_retract_request: Option<crate::models::CreateWorldDecorRetractRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_dm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldDmParams {
+    pub user_id: String,
+    pub create_world_crew_chat_request: crate::models::CreateWorldCrewChatRequest
+}
+
+/// struct for passing parameters to the method [`create_world_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldFollowParams {
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_friend_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldFriendInviteParams {
+    pub user_id: String,
+    pub create_world_friend_invite_request: crate::models::CreateWorldFriendInviteRequest
+}
+
+/// struct for passing parameters to the method [`create_world_game_package`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackageParams {
+    pub create_world_game_package_request: Option<crate::models::CreateWorldGamePackageRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_game_package_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackageCheckParams {
+    pub create_tcg_creator_game_request: Option<crate::models::CreateTcgCreatorGameRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_game_package_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackagePublishParams {
+    pub id: String,
+    pub create_world_game_package_publish_request: Option<crate::models::CreateWorldGamePackagePublishRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_game_package_restore`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackageRestoreParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_game_package_unpublish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackageUnpublishParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_game_package_version_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGamePackageVersionSubmitParams {
+    pub id: String,
+    pub semver: String
+}
+
+/// struct for passing parameters to the method [`create_world_game_rating`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGameRatingParams {
+    pub id: String,
+    pub create_world_game_rating_request: Option<crate::models::CreateWorldGameRatingRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_game_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGameReportParams {
+    pub id: String,
+    pub create_world_game_report_request: Option<crate::models::CreateWorldGameReportRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_game_store_checkout`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGameStoreCheckoutParams {
+    pub id: String,
+    pub item: String
+}
+
+/// struct for passing parameters to the method [`create_world_grail_match`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldGrailMatchParams {
+    pub create_world_grail_match_request: Option<crate::models::CreateWorldGrailMatchRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_hall_loan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldHallLoanParams {
+    pub create_world_hall_loan_request: Option<crate::models::CreateWorldHallLoanRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_home_ask`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldHomeAskParams {
+    pub slug: String,
+    pub create_world_home_ask_request: Option<crate::models::CreateWorldHomeAskRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_home_guestbook`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldHomeGuestbookParams {
+    pub slug: String,
+    pub body_request: Option<crate::models::BodyRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_home_guestbook_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldHomeGuestbookReportParams {
+    pub slug: String,
+    pub id: String,
+    pub create_world_home_guestbook_report_request: Option<crate::models::CreateWorldHomeGuestbookReportRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_asset`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveAssetParams {
+    pub create_world_interactive_asset_request: Option<crate::models::CreateWorldInteractiveAssetRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_design`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveDesignParams {
+    pub create_world_interactive_design_request: Option<crate::models::CreateWorldInteractiveDesignRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_design_check`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveDesignCheckParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_design_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveDesignPreviewParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_design_submit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveDesignSubmitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_interactive_reset`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldInteractiveResetParams {
+    pub create_world_interactive_reset_request: Option<crate::models::CreateWorldInteractiveResetRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_job_appraisal_answer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldJobAppraisalAnswerParams {
+    pub id: String,
+    pub create_world_job_appraisal_answer_request: crate::models::CreateWorldJobAppraisalAnswerRequest
+}
+
+/// struct for passing parameters to the method [`create_world_job_shift_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldJobShiftClaimParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_job_shift_release`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldJobShiftReleaseParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_market_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMarketBuyParams {
+    pub kind: String,
+    pub id: String,
+    pub create_world_market_buy_request: Option<crate::models::CreateWorldMarketBuyRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_market_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMarketListingParams {
+    pub create_world_market_listing_request: crate::models::CreateWorldMarketListingRequest
+}
+
+/// struct for passing parameters to the method [`create_world_market_plot_rent`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMarketPlotRentParams {
+    pub id: String,
+    pub create_world_market_buy_request: Option<crate::models::CreateWorldMarketBuyRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_outfit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldOutfitParams {
+    pub create_world_outfit_request: crate::models::CreateWorldOutfitRequest
+}
+
+/// struct for passing parameters to the method [`create_world_outfit_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldOutfitApplyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_party_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyChatParams {
+    pub id: String,
+    pub create_world_party_chat_request: Option<crate::models::CreateWorldPartyChatRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_party_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyInviteParams {
+    pub id: String,
+    pub user_id_request: Option<crate::models::UserIdRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_party_invite_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyInviteAcceptParams {
+    pub invite_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_party_invite_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyInviteDeclineParams {
+    pub invite_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_party_kick`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyKickParams {
+    pub id: String,
+    pub user_id_request: Option<crate::models::UserIdRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_party_leader`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyLeaderParams {
+    pub id: String,
+    pub user_id_request: Option<crate::models::UserIdRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_party_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyLeaveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_party_wishlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyWishlistParams {
+    pub id: String,
+    pub create_world_party_wishlist_request: Option<crate::models::CreateWorldPartyWishlistRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_party_wishlist_vote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPartyWishlistVoteParams {
+    pub id: String,
+    pub listing_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_place_item_want`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPlaceItemWantParams {
+    pub slug: String,
+    pub item_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_property_plot_photo_upload_url`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPropertyPlotPhotoUploadUrlParams {
+    pub plot_id: String,
+    pub create_world_property_plot_photo_upload_url_request: crate::models::CreateWorldPropertyPlotPhotoUploadUrlRequest
+}
+
+/// struct for passing parameters to the method [`create_world_property_plot_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPropertyPlotShowroomParams {
+    pub plot_id: String,
+    pub create_world_property_plot_showroom_request: crate::models::CreateWorldPropertyPlotShowroomRequest
+}
+
+/// struct for passing parameters to the method [`create_world_property_trespassed`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPropertyTrespassedParams {
+    pub create_world_property_trespassed_request: crate::models::CreateWorldPropertyTrespassedRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceParams {
+    pub create_world_space_request: crate::models::CreateWorldSpaceRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space_event`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceEventParams {
+    pub slug: String,
+    pub create_world_space_event_request: crate::models::CreateWorldSpaceEventRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space_event_rsvp`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceEventRsvpParams {
+    pub slug: String,
+    pub id: String,
+    pub create_world_space_event_rsvp_request: crate::models::CreateWorldSpaceEventRsvpRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceInviteParams {
+    pub slug: String,
+    pub user_id_request: crate::models::UserIdRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceJoinParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_world_space_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceLeaveParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_world_space_request_by_user_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceRequestByUserIdParams {
+    pub slug: String,
+    pub user_id: String,
+    pub create_world_space_request_by_user_id_request: crate::models::CreateWorldSpaceRequestByUserIdRequest
+}
+
+/// struct for passing parameters to the method [`create_world_space_role`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldSpaceRoleParams {
+    pub slug: String,
+    pub create_world_space_role_request: crate::models::CreateWorldSpaceRoleRequest
+}
+
+/// struct for passing parameters to the method [`create_world_staff_application_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldStaffApplicationDecideParams {
+    pub id: String,
+    pub create_world_staff_application_decide_request: crate::models::CreateWorldStaffApplicationDecideRequest
+}
+
+/// struct for passing parameters to the method [`create_world_staff_assignment_rate_worker`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldStaffAssignmentRateWorkerParams {
+    pub id: String,
+    pub create_world_staff_assignment_rate_worker_request: crate::models::CreateWorldStaffAssignmentRateWorkerRequest
+}
+
+/// struct for passing parameters to the method [`create_world_staff_posting`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldStaffPostingParams {
+    pub create_world_staff_posting_request: crate::models::CreateWorldStaffPostingRequest
+}
+
+/// struct for passing parameters to the method [`create_world_staff_posting_status`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldStaffPostingStatusParams {
+    pub id: String,
+    pub create_world_staff_posting_status_request: crate::models::CreateWorldStaffPostingStatusRequest
+}
+
+/// struct for passing parameters to the method [`create_world_street_owned_upkeep_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldStreetOwnedUpkeepPayParams {
+    pub id: String,
+    pub create_world_street_owned_upkeep_pay_request: crate::models::CreateWorldStreetOwnedUpkeepPayRequest
+}
+
+/// struct for passing parameters to the method [`create_world_venue_booking_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldVenueBookingCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_work_assignment_rate_employer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldWorkAssignmentRateEmployerParams {
+    pub id: String,
+    pub create_world_work_assignment_rate_employer_request: crate::models::CreateWorldWorkAssignmentRateEmployerRequest
+}
+
+/// struct for passing parameters to the method [`create_world_work_posting_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldWorkPostingApplyParams {
+    pub id: String,
+    pub create_video_request_decline_request: Option<crate::models::CreateVideoRequestDeclineRequest>
+}
+
+/// struct for passing parameters to the method [`delete_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteShowroomParams {
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`delete_showroom_placement`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteShowroomPlacementParams {
+    pub id: String,
+    pub plot_id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`delete_spatial_scene_grant`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteSpatialSceneGrantParams {
+    pub id: String,
+    pub grant_id: String
+}
+
+/// struct for passing parameters to the method [`delete_spatial_scene_node`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteSpatialSceneNodeParams {
+    pub id: String,
+    pub delete_spatial_scene_node_request: crate::models::DeleteSpatialSceneNodeRequest
+}
+
+/// struct for passing parameters to the method [`delete_spatial_scene_warehouse_stock`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteSpatialSceneWarehouseStockParams {
+    pub id: String,
+    pub delete_spatial_scene_warehouse_stock_request: crate::models::DeleteSpatialSceneWarehouseStockRequest
+}
+
+/// struct for passing parameters to the method [`delete_spatial_street_request`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteSpatialStreetRequestParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_block`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldBlockParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_collection_capability`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldCollectionCapabilityParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`delete_world_follow`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldFollowParams {
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_game_package`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldGamePackageParams {
+    pub id: String,
+    pub delete_world_experience_request: Option<crate::models::DeleteWorldExperienceRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_hall_loan`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldHallLoanParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_home_guestbook`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldHomeGuestbookParams {
+    pub slug: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_interactive_design`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldInteractiveDesignParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_job_shift`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldJobShiftParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_market_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldMarketListingParams {
+    pub kind: String,
+    pub id: String,
+    pub mode: String
+}
+
+/// struct for passing parameters to the method [`delete_world_outfit`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldOutfitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_party_wishlist`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldPartyWishlistParams {
+    pub id: String,
+    pub listing_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_place_ban`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldPlaceBanParams {
+    pub slug: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_property_plot_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldPropertyPlotShowroomParams {
+    pub plot_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_property_trespassed`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldPropertyTrespassedParams {
+    pub user_id: String,
+    pub place: String
+}
+
+/// struct for passing parameters to the method [`delete_world_space`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldSpaceParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_world_space_event`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldSpaceEventParams {
+    pub slug: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_staff_assignment`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldStaffAssignmentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct GetShowroomParams {
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_showroom_billing`]
+#[derive(Clone, Debug, Default)]
+pub struct GetShowroomBillingParams {
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_showroom_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetShowroomByIdParams {
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_showroom_placement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetShowroomPlacementParams {
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_spatial_scene_attention`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialSceneAttentionParams {
+    pub scene_id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_scene_window`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialSceneWindowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_spatial_street_decor`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSpatialStreetDecorParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_avatar_loadout_by_user_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldAvatarLoadoutByUserIdParams {
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_collection_capability`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldCollectionCapabilityParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`get_world_convention`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldConventionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_convention_exhibit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldConventionExhibitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_convention_hall`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldConventionHallParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_convention_manage`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldConventionManageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_convention_status_page`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldConventionStatusPageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_dm`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldDmParams {
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGameParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game_leaderboard`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGameLeaderboardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game_package`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGamePackageParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game_package_stat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGamePackageStatParams {
+    pub id: String,
+    pub days: Option<f32>
+}
+
+/// struct for passing parameters to the method [`get_world_game_package_version`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGamePackageVersionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game_template`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGameTemplateParams {
+    pub kind: String,
+    pub id: Option<String>,
+    pub name: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_world_interactive_design`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldInteractiveDesignParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_market`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldMarketParams {
+    pub kind: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_neighbourhood_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldNeighbourhoodClaimParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_party_chat`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPartyChatParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_board`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceBoardParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_collection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceCollectionParams {
+    pub slug: String,
+    pub category: String,
+    pub brand: String,
+    pub model: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceDropParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_item_interest`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceItemInterestParams {
+    pub slug: String,
+    pub item_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_live`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceLiveParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_seller`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceSellerParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_place_shop_pet`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlaceShopPetParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_property_plot`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPropertyPlotParams {
+    pub plot_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_property_rental`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPropertyRentalParams {
+    pub lease_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_property_renting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPropertyRentingParams {
+    pub lease_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_space`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldSpaceParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_staff_posting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStaffPostingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_stand`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStandParams {
+    pub kind: String,
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_world_stand_shop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStandShopParams {
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_world_street_fund`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStreetFundParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_street_owned`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStreetOwnedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_world_street_trespass_barrier`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldStreetTrespassBarrierParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_world_trial_leaderboard`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldTrialLeaderboardParams {
+    pub course: String
+}
+
+/// struct for passing parameters to the method [`get_world_venue_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldVenueQuoteParams {
+    pub id: String,
+    pub starts_on: String,
+    pub ends_on: String
+}
+
+/// struct for passing parameters to the method [`list_showroom_item_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListShowroomItemSearchParams {
+    pub id: String,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>,
+    pub q: Option<String>,
+    pub brand: Option<String>,
+    pub category: Option<String>,
+    pub condition: Option<String>,
+    pub listed: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_showrooms`]
+#[derive(Clone, Debug, Default)]
+pub struct ListShowroomsParams {
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_spatial_scene_grants`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialSceneGrantsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_spatial_scene_warehouse_unplaced`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialSceneWarehouseUnplacedParams {
+    pub id: String,
+    pub q: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_spatial_street_leases`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSpatialStreetLeasesParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_avatar_closet`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldAvatarClosetParams {
+    pub limit: Option<i32>,
+    pub offset: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_world_contest_standings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldContestStandingsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_world_convention_exhibitors`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldConventionExhibitorsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_world_convention_messages`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldConventionMessagesParams {
+    pub id: String,
+    pub with: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_cosm_cosmetics`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldCosmCosmeticsParams {
+    pub tier: Option<String>,
+    pub slot: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_decor_catalogue`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldDecorCatalogueParams {
+    pub surface: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_decor_market`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldDecorMarketParams {
+    pub pair: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_game_package_receipts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldGamePackageReceiptsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_world_interactive_designs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldInteractiveDesignsParams {
+    pub archived: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_job_board`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldJobBoardParams {
+    pub role: Option<String>,
+    pub rail: Option<String>,
+    pub basis: Option<String>,
+    pub place: Option<String>,
+    pub min_pay_cents: Option<f32>,
+    pub min_employer_rep: Option<f32>,
+    pub after: Option<String>,
+    pub before: Option<String>,
+    pub q: Option<String>,
+    pub sort: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_world_market`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldMarketParams {
+    pub kind: Option<String>,
+    pub mode: Option<String>,
+    pub street: Option<String>,
+    pub theme: Option<String>,
+    pub min_price: Option<f32>,
+    pub max_price: Option<f32>,
+    pub size: Option<String>,
+    pub traffic: Option<String>,
+    pub sort: Option<String>,
+    pub offset: Option<f32>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_world_market_street_signs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldMarketStreetSignsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_bans`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceBansParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_bundles`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceBundlesParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_collections`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceCollectionsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_offers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceOffersParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_radar`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceRadarParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_trade_tables`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceTradeTablesParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_place_trades`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPlaceTradesParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_promoted`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPromotedParams {
+    pub kind: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_world_provenance`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldProvenanceParams {
+    pub listing_ids: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_space_requests`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldSpaceRequestsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_world_spaces`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldSpacesParams {
+    pub venue: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_staff_applicants`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldStaffApplicantsParams {
+    pub posting_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_venues`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldVenuesParams {
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_showroom`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateShowroomParams {
+    pub update_showroom_request: crate::models::UpdateShowroomRequest,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_showroom2`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateShowroom2Params {
+    pub update_showroom2_request: crate::models::UpdateShowroom2Request,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_showroom3`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateShowroom3Params {
+    pub id: String,
+    pub update_showroom2_request: crate::models::UpdateShowroom2Request,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_showroom_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateShowroomByIdParams {
+    pub id: String,
+    pub update_showroom_request: crate::models::UpdateShowroomRequest,
+    /// Which store (else X-Storefront-Id, else your default store).
+    pub storefront_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_spatial_scene_cosmetic`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialSceneCosmeticParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_spatial_scene_node`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialSceneNodeParams {
+    pub id: String,
+    pub node_id: String,
+    pub update_spatial_scene_node_request: crate::models::UpdateSpatialSceneNodeRequest
+}
+
+/// struct for passing parameters to the method [`update_spatial_scene_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialSceneSettingParams {
+    pub id: String,
+    pub update_spatial_scene_setting_request: Option<crate::models::UpdateSpatialSceneSettingRequest>
+}
+
+/// struct for passing parameters to the method [`update_spatial_scene_shop_layout`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialSceneShopLayoutParams {
+    pub id: String,
+    pub update_spatial_scene_shop_layout_request: crate::models::UpdateSpatialSceneShopLayoutRequest
+}
+
+/// struct for passing parameters to the method [`update_spatial_scene_window`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialSceneWindowParams {
+    pub id: String,
+    pub update_brand_drop_listing_request: crate::models::UpdateBrandDropListingRequest
+}
+
+/// struct for passing parameters to the method [`update_spatial_street_decor`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialStreetDecorParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_spatial_street_owned`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSpatialStreetOwnedParams {
+    pub id: String,
+    pub update_spatial_street_owned_request: crate::models::UpdateSpatialStreetOwnedRequest
+}
+
+/// struct for passing parameters to the method [`update_world_attendant`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldAttendantParams {
+    pub update_world_attendant_request: crate::models::UpdateWorldAttendantRequest
+}
+
+/// struct for passing parameters to the method [`update_world_avatar_identity`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldAvatarIdentityParams {
+    pub update_world_avatar_identity_request: Option<crate::models::UpdateWorldAvatarIdentityRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_avatar_look`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldAvatarLookParams {
+    pub update_world_avatar_look_request: Option<crate::models::UpdateWorldAvatarLookRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_capability_wear`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldCapabilityWearParams {
+    pub update_world_capability_wear_request: Option<crate::models::UpdateWorldCapabilityWearRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_collection_capability`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldCollectionCapabilityParams {
+    pub chain: String,
+    pub contract: String
+}
+
+/// struct for passing parameters to the method [`update_world_control`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldControlParams {
+    pub update_world_control_request: Option<crate::models::UpdateWorldControlRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_convention_hall`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldConventionHallParams {
+    pub id: String,
+    pub update_world_convention_hall_request: Option<crate::models::UpdateWorldConventionHallRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_convention_my_booth`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldConventionMyBoothParams {
+    pub id: String,
+    pub update_brand_drop_listing_request: Option<crate::models::UpdateBrandDropListingRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_convention_status`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldConventionStatusParams {
+    pub id: String,
+    pub update_world_convention_status_request: Option<crate::models::UpdateWorldConventionStatusRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_cosm_design_chain_auto_unlock`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldCosmDesignChainAutoUnlockParams {
+    pub id: String,
+    pub enabled_request: Option<crate::models::EnabledRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_emote_wheel`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldEmoteWheelParams {
+    pub update_world_emote_wheel_request: crate::models::UpdateWorldEmoteWheelRequest
+}
+
+/// struct for passing parameters to the method [`update_world_fit_value_share`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldFitValueShareParams {
+    pub update_world_fit_value_share_request: Option<crate::models::UpdateWorldFitValueShareRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_home`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldHomeParams {
+    pub update_world_home_request: Option<crate::models::UpdateWorldHomeRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_home_builder`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldHomeBuilderParams {
+    pub update_world_home_builder_request: crate::models::UpdateWorldHomeBuilderRequest
+}
+
+/// struct for passing parameters to the method [`update_world_home_layout`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldHomeLayoutParams {
+    pub update_world_home_layout_request: Option<crate::models::UpdateWorldHomeLayoutRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_home_layout_by_slug`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldHomeLayoutBySlugParams {
+    pub slug: String,
+    pub update_world_home_layout_request: Option<crate::models::UpdateWorldHomeLayoutRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_interactive_design_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldInteractiveDesignDraftParams {
+    pub id: String,
+    pub update_world_interactive_design_draft_request: Option<crate::models::UpdateWorldInteractiveDesignDraftRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_listing_holders_only`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldListingHoldersOnlyParams {
+    pub id: String,
+    pub enabled_request: Option<crate::models::EnabledRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_outfit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldOutfitParams {
+    pub id: String,
+    pub update_world_outfit_request: crate::models::UpdateWorldOutfitRequest
+}
+
+/// struct for passing parameters to the method [`update_world_pet_active`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldPetActiveParams {
+    pub update_world_pet_active_request: crate::models::UpdateWorldPetActiveRequest
+}
+
+/// struct for passing parameters to the method [`update_world_property_plot_photo`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldPropertyPlotPhotoParams {
+    pub plot_id: String,
+    pub update_world_property_plot_photo_request: crate::models::UpdateWorldPropertyPlotPhotoRequest
+}
+
+/// struct for passing parameters to the method [`update_world_property_renting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldPropertyRentingParams {
+    pub lease_id: String,
+    pub update_world_property_renting_request: crate::models::UpdateWorldPropertyRentingRequest
+}
+
+/// struct for passing parameters to the method [`update_world_quest_pin`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldQuestPinParams {
+    pub update_world_quest_pin_request: crate::models::UpdateWorldQuestPinRequest
+}
+
+/// struct for passing parameters to the method [`update_world_room_holder_gate`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldRoomHolderGateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_world_space`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldSpaceParams {
+    pub slug: String,
+    pub update_world_space_request: crate::models::UpdateWorldSpaceRequest
+}
+
+/// struct for passing parameters to the method [`update_world_space_holder_gate`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldSpaceHolderGateParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_world_staff_posting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldStaffPostingParams {
+    pub id: String,
+    pub create_world_staff_posting_request: crate::models::CreateWorldStaffPostingRequest
+}
+
+/// struct for passing parameters to the method [`update_world_stall_booking_booth`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldStallBookingBoothParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_world_street_owned_theme`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldStreetOwnedThemeParams {
+    pub id: String,
+    pub update_world_street_owned_theme_request: crate::models::UpdateWorldStreetOwnedThemeRequest
+}
 
 
 /// struct for typed errors of method [`create_game_pack_break`]
@@ -214,6 +1831,45 @@ pub enum CreateSpatialSceneVisibilityError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateSpatialSceneWarehouseStockError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_spatial_street_admission_accept`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSpatialStreetAdmissionAcceptError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_spatial_street_admission_decline`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSpatialStreetAdmissionDeclineError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_spatial_street_admission_withdraw`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSpatialStreetAdmissionWithdrawError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -2732,6 +4388,32 @@ pub enum GetWorldStaffReputationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_world_stand`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetWorldStandError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_world_stand_shop`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetWorldStandShopError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_world_street_fund`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4371,8 +6053,11 @@ pub enum UpdateWorldStreetOwnedThemeError {
 }
 
 
-pub async fn create_game_pack_break(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateGamePackBreakResponse, Error<CreateGamePackBreakError>> {
+pub async fn create_game_pack_break(configuration: &configuration::Configuration) -> Result<crate::models::CreateGamePackBreakResponse, Error<CreateGamePackBreakError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4401,8 +6086,13 @@ pub async fn create_game_pack_break(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_game_pack_break_pick(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateGamePackBreakPickResponse, Error<CreateGamePackBreakPickError>> {
+pub async fn create_game_pack_break_pick(configuration: &configuration::Configuration, params: CreateGamePackBreakPickParams) -> Result<crate::models::CreateGamePackBreakPickResponse, Error<CreateGamePackBreakPickError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_game_pack_break_pick_request = params.create_game_pack_break_pick_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4415,6 +6105,7 @@ pub async fn create_game_pack_break_pick(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_game_pack_break_pick_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4431,8 +6122,13 @@ pub async fn create_game_pack_break_pick(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_showroom(configuration: &configuration::Configuration, storefront_id: Option<&str>) -> Result<crate::models::CreateShowroomResponse, Error<CreateShowroomError>> {
+pub async fn create_showroom(configuration: &configuration::Configuration, params: CreateShowroomParams) -> Result<crate::models::CreateShowroomResponse, Error<CreateShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_showroom_request = params.create_showroom_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4448,6 +6144,7 @@ pub async fn create_showroom(configuration: &configuration::Configuration, store
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_showroom_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4464,8 +6161,14 @@ pub async fn create_showroom(configuration: &configuration::Configuration, store
     }
 }
 
-pub async fn create_showroom_placement(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::CreateShowroomPlacementResponse, Error<CreateShowroomPlacementError>> {
+pub async fn create_showroom_placement(configuration: &configuration::Configuration, params: CreateShowroomPlacementParams) -> Result<crate::models::CreateShowroomPlacementResponse, Error<CreateShowroomPlacementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_showroom_placement_request = params.create_showroom_placement_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4481,6 +6184,7 @@ pub async fn create_showroom_placement(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_showroom_placement_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4497,8 +6201,12 @@ pub async fn create_showroom_placement(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_spatial_invite_accept(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSpatialInviteAcceptResponse, Error<CreateSpatialInviteAcceptError>> {
+pub async fn create_spatial_invite_accept(configuration: &configuration::Configuration, params: CreateSpatialInviteAcceptParams) -> Result<crate::models::CreateSpatialInviteAcceptResponse, Error<CreateSpatialInviteAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_order_pack_scan_request = params.create_order_pack_scan_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4511,6 +6219,7 @@ pub async fn create_spatial_invite_accept(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_order_pack_scan_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4527,8 +6236,12 @@ pub async fn create_spatial_invite_accept(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_spatial_property_lease_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteDaoProposalResponse, Error<CreateSpatialPropertyLeaseWithdrawError>> {
+pub async fn create_spatial_property_lease_withdraw(configuration: &configuration::Configuration, params: CreateSpatialPropertyLeaseWithdrawParams) -> Result<crate::models::DeleteDaoProposalResponse, Error<CreateSpatialPropertyLeaseWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4557,8 +6270,12 @@ pub async fn create_spatial_property_lease_withdraw(configuration: &configuratio
     }
 }
 
-pub async fn create_spatial_scene(configuration: &configuration::Configuration, create_spatial_scene_request: crate::models::CreateSpatialSceneRequest) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneError>> {
+pub async fn create_spatial_scene(configuration: &configuration::Configuration, params: CreateSpatialSceneParams) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_spatial_scene_request = params.create_spatial_scene_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4588,8 +6305,13 @@ pub async fn create_spatial_scene(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_spatial_scene_grant(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialSceneGrantResponse, Error<CreateSpatialSceneGrantError>> {
+pub async fn create_spatial_scene_grant(configuration: &configuration::Configuration, params: CreateSpatialSceneGrantParams) -> Result<crate::models::CreateSpatialSceneGrantResponse, Error<CreateSpatialSceneGrantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_grant_request = params.create_spatial_scene_grant_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4602,6 +6324,7 @@ pub async fn create_spatial_scene_grant(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_scene_grant_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4618,8 +6341,13 @@ pub async fn create_spatial_scene_grant(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_spatial_scene_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialSceneInviteResponse, Error<CreateSpatialSceneInviteError>> {
+pub async fn create_spatial_scene_invite(configuration: &configuration::Configuration, params: CreateSpatialSceneInviteParams) -> Result<crate::models::CreateSpatialSceneInviteResponse, Error<CreateSpatialSceneInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_invite_request = params.create_spatial_scene_invite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4632,6 +6360,7 @@ pub async fn create_spatial_scene_invite(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_scene_invite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4648,8 +6377,13 @@ pub async fn create_spatial_scene_invite(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_spatial_scene_node(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialSceneNodeResponse, Error<CreateSpatialSceneNodeError>> {
+pub async fn create_spatial_scene_node(configuration: &configuration::Configuration, params: CreateSpatialSceneNodeParams) -> Result<crate::models::CreateSpatialSceneNodeResponse, Error<CreateSpatialSceneNodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_node_request = params.create_spatial_scene_node_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4662,6 +6396,7 @@ pub async fn create_spatial_scene_node(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_scene_node_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4678,8 +6413,12 @@ pub async fn create_spatial_scene_node(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_spatial_scene_place(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialScenePlaceResponse, Error<CreateSpatialScenePlaceError>> {
+pub async fn create_spatial_scene_place(configuration: &configuration::Configuration, params: CreateSpatialScenePlaceParams) -> Result<crate::models::CreateSpatialScenePlaceResponse, Error<CreateSpatialScenePlaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4708,8 +6447,13 @@ pub async fn create_spatial_scene_place(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_spatial_scene_rename(configuration: &configuration::Configuration, id: &str, create_spatial_scene_rename_request: crate::models::CreateSpatialSceneRenameRequest) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneRenameError>> {
+pub async fn create_spatial_scene_rename(configuration: &configuration::Configuration, params: CreateSpatialSceneRenameParams) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneRenameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_rename_request = params.create_spatial_scene_rename_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4739,8 +6483,13 @@ pub async fn create_spatial_scene_rename(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_spatial_scene_shop_place(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialSceneShopPlaceResponse, Error<CreateSpatialSceneShopPlaceError>> {
+pub async fn create_spatial_scene_shop_place(configuration: &configuration::Configuration, params: CreateSpatialSceneShopPlaceParams) -> Result<crate::models::CreateSpatialSceneShopPlaceResponse, Error<CreateSpatialSceneShopPlaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_shop_place_request = params.create_spatial_scene_shop_place_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4753,6 +6502,7 @@ pub async fn create_spatial_scene_shop_place(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_scene_shop_place_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4769,8 +6519,12 @@ pub async fn create_spatial_scene_shop_place(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_spatial_scene_unpin(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<CreateSpatialSceneUnpinError>> {
+pub async fn create_spatial_scene_unpin(configuration: &configuration::Configuration, params: CreateSpatialSceneUnpinParams) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<CreateSpatialSceneUnpinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4799,8 +6553,13 @@ pub async fn create_spatial_scene_unpin(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_spatial_scene_visibility(configuration: &configuration::Configuration, id: &str, create_spatial_scene_visibility_request: crate::models::CreateSpatialSceneVisibilityRequest) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneVisibilityError>> {
+pub async fn create_spatial_scene_visibility(configuration: &configuration::Configuration, params: CreateSpatialSceneVisibilityParams) -> Result<crate::models::SpatialSceneResponse, Error<CreateSpatialSceneVisibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_visibility_request = params.create_spatial_scene_visibility_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4830,12 +6589,52 @@ pub async fn create_spatial_scene_visibility(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_spatial_scene_warehouse_stock(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateSpatialScenePlaceResponse, Error<CreateSpatialSceneWarehouseStockError>> {
+pub async fn create_spatial_scene_warehouse_stock(configuration: &configuration::Configuration, params: CreateSpatialSceneWarehouseStockParams) -> Result<crate::models::CreateSpatialScenePlaceResponse, Error<CreateSpatialSceneWarehouseStockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_spatial_scene_warehouse_stock_request = params.create_spatial_scene_warehouse_stock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/spatial/scenes/{id}/warehouse/stock", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_scene_warehouse_stock_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateSpatialSceneWarehouseStockError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_spatial_street_admission_accept(configuration: &configuration::Configuration, params: CreateSpatialStreetAdmissionAcceptParams) -> Result<crate::models::SpatialStreetAdmissionResponse, Error<CreateSpatialStreetAdmissionAcceptError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/spatial/streets/admissions/{id}/accept", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -4854,14 +6653,86 @@ pub async fn create_spatial_scene_warehouse_stock(configuration: &configuration:
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateSpatialSceneWarehouseStockError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateSpatialStreetAdmissionAcceptError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_spatial_street_apply(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateSpatialStreetApplyResponse, Error<CreateSpatialStreetApplyError>> {
+pub async fn create_spatial_street_admission_decline(configuration: &configuration::Configuration, params: CreateSpatialStreetAdmissionDeclineParams) -> Result<crate::models::SpatialStreetAdmissionResponse, Error<CreateSpatialStreetAdmissionDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/spatial/streets/admissions/{id}/decline", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateSpatialStreetAdmissionDeclineError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_spatial_street_admission_withdraw(configuration: &configuration::Configuration, params: CreateSpatialStreetAdmissionWithdrawParams) -> Result<crate::models::SpatialStreetAdmissionResponse, Error<CreateSpatialStreetAdmissionWithdrawError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/spatial/streets/admissions/{id}/withdraw", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateSpatialStreetAdmissionWithdrawError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_spatial_street_apply(configuration: &configuration::Configuration, params: CreateSpatialStreetApplyParams) -> Result<crate::models::CreateSpatialStreetApplyResponse, Error<CreateSpatialStreetApplyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4890,8 +6761,13 @@ pub async fn create_spatial_street_apply(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_spatial_street_invite(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateSpatialStreetApplyResponse, Error<CreateSpatialStreetInviteError>> {
+pub async fn create_spatial_street_invite(configuration: &configuration::Configuration, params: CreateSpatialStreetInviteParams) -> Result<crate::models::CreateSpatialStreetApplyResponse, Error<CreateSpatialStreetInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_spatial_street_invite_request = params.create_spatial_street_invite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4904,6 +6780,7 @@ pub async fn create_spatial_street_invite(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_spatial_street_invite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4920,8 +6797,12 @@ pub async fn create_spatial_street_invite(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_attendant_test_chat(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldAttendantTestChatResponse, Error<CreateWorldAttendantTestChatError>> {
+pub async fn create_world_attendant_test_chat(configuration: &configuration::Configuration, params: CreateWorldAttendantTestChatParams) -> Result<crate::models::CreateWorldAttendantTestChatResponse, Error<CreateWorldAttendantTestChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_attendant_test_chat_request = params.create_world_attendant_test_chat_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4934,6 +6815,7 @@ pub async fn create_world_attendant_test_chat(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_attendant_test_chat_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4950,8 +6832,12 @@ pub async fn create_world_attendant_test_chat(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_avatar_equip(configuration: &configuration::Configuration, create_world_avatar_equip_request: crate::models::CreateWorldAvatarEquipRequest) -> Result<crate::models::CreateWorldAvatarEquipResponse, Error<CreateWorldAvatarEquipError>> {
+pub async fn create_world_avatar_equip(configuration: &configuration::Configuration, params: CreateWorldAvatarEquipParams) -> Result<crate::models::CreateWorldAvatarEquipResponse, Error<CreateWorldAvatarEquipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_avatar_equip_request = params.create_world_avatar_equip_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4981,8 +6867,12 @@ pub async fn create_world_avatar_equip(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_avatar_unequip(configuration: &configuration::Configuration, create_world_avatar_unequip_request: crate::models::CreateWorldAvatarUnequipRequest) -> Result<crate::models::CreateWorldAvatarUnequipResponse, Error<CreateWorldAvatarUnequipError>> {
+pub async fn create_world_avatar_unequip(configuration: &configuration::Configuration, params: CreateWorldAvatarUnequipParams) -> Result<crate::models::CreateWorldAvatarUnequipResponse, Error<CreateWorldAvatarUnequipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_avatar_unequip_request = params.create_world_avatar_unequip_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5012,8 +6902,12 @@ pub async fn create_world_avatar_unequip(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_world_avatar_wearable(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldAvatarWearableResponse, Error<CreateWorldAvatarWearableError>> {
+pub async fn create_world_avatar_wearable(configuration: &configuration::Configuration, params: CreateWorldAvatarWearableParams) -> Result<crate::models::CreateWorldAvatarWearableResponse, Error<CreateWorldAvatarWearableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_avatar_wearable_request = params.create_world_avatar_wearable_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5026,6 +6920,7 @@ pub async fn create_world_avatar_wearable(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_avatar_wearable_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5042,8 +6937,11 @@ pub async fn create_world_avatar_wearable(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_contest(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldContestResponse, Error<CreateWorldContestError>> {
+pub async fn create_world_contest(configuration: &configuration::Configuration) -> Result<crate::models::CreateWorldContestResponse, Error<CreateWorldContestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5072,8 +6970,12 @@ pub async fn create_world_contest(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_world_contest_entry_settle_payment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldContestEntrySettlePaymentResponse, Error<CreateWorldContestEntrySettlePaymentError>> {
+pub async fn create_world_contest_entry_settle_payment(configuration: &configuration::Configuration, params: CreateWorldContestEntrySettlePaymentParams) -> Result<crate::models::CreateWorldContestEntrySettlePaymentResponse, Error<CreateWorldContestEntrySettlePaymentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5102,8 +7004,12 @@ pub async fn create_world_contest_entry_settle_payment(configuration: &configura
     }
 }
 
-pub async fn create_world_contest_join(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldContestJoinResponse, Error<CreateWorldContestJoinError>> {
+pub async fn create_world_contest_join(configuration: &configuration::Configuration, params: CreateWorldContestJoinParams) -> Result<crate::models::CreateWorldContestJoinResponse, Error<CreateWorldContestJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5132,8 +7038,12 @@ pub async fn create_world_contest_join(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_convention(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldConventionResponse, Error<CreateWorldConventionError>> {
+pub async fn create_world_convention(configuration: &configuration::Configuration, params: CreateWorldConventionParams) -> Result<crate::models::CreateWorldConventionResponse, Error<CreateWorldConventionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_convention_request = params.create_world_convention_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5146,6 +7056,7 @@ pub async fn create_world_convention(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5162,8 +7073,13 @@ pub async fn create_world_convention(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_convention_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionAcceptResponse, Error<CreateWorldConventionAcceptError>> {
+pub async fn create_world_convention_accept(configuration: &configuration::Configuration, params: CreateWorldConventionAcceptParams) -> Result<crate::models::CreateWorldConventionAcceptResponse, Error<CreateWorldConventionAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_accept_request = params.create_world_convention_accept_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5176,6 +7092,7 @@ pub async fn create_world_convention_accept(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_accept_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5192,8 +7109,12 @@ pub async fn create_world_convention_accept(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_convention_apply(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionApplyResponse, Error<CreateWorldConventionApplyError>> {
+pub async fn create_world_convention_apply(configuration: &configuration::Configuration, params: CreateWorldConventionApplyParams) -> Result<crate::models::CreateWorldConventionApplyResponse, Error<CreateWorldConventionApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5222,8 +7143,13 @@ pub async fn create_world_convention_apply(configuration: &configuration::Config
     }
 }
 
-pub async fn create_world_convention_booth_apply(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionBoothApplyResponse, Error<CreateWorldConventionBoothApplyError>> {
+pub async fn create_world_convention_booth_apply(configuration: &configuration::Configuration, params: CreateWorldConventionBoothApplyParams) -> Result<crate::models::CreateWorldConventionBoothApplyResponse, Error<CreateWorldConventionBoothApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_booth_apply_request = params.create_world_convention_booth_apply_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5236,6 +7162,7 @@ pub async fn create_world_convention_booth_apply(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_booth_apply_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5252,8 +7179,13 @@ pub async fn create_world_convention_booth_apply(configuration: &configuration::
     }
 }
 
-pub async fn create_world_convention_booth_fee(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionBoothFeeResponse, Error<CreateWorldConventionBoothFeeError>> {
+pub async fn create_world_convention_booth_fee(configuration: &configuration::Configuration, params: CreateWorldConventionBoothFeeParams) -> Result<crate::models::CreateWorldConventionBoothFeeResponse, Error<CreateWorldConventionBoothFeeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_booth_fee_request = params.create_world_convention_booth_fee_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5266,6 +7198,7 @@ pub async fn create_world_convention_booth_fee(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_booth_fee_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5282,8 +7215,13 @@ pub async fn create_world_convention_booth_fee(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_convention_check_in(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionCheckInResponse, Error<CreateWorldConventionCheckInError>> {
+pub async fn create_world_convention_check_in(configuration: &configuration::Configuration, params: CreateWorldConventionCheckInParams) -> Result<crate::models::CreateWorldConventionCheckInResponse, Error<CreateWorldConventionCheckInError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_check_in_request = params.create_world_convention_check_in_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5296,6 +7234,7 @@ pub async fn create_world_convention_check_in(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_check_in_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5312,8 +7251,12 @@ pub async fn create_world_convention_check_in(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_convention_full(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldConventionManageResponse, Error<CreateWorldConventionFullError>> {
+pub async fn create_world_convention_full(configuration: &configuration::Configuration, params: CreateWorldConventionFullParams) -> Result<crate::models::GetWorldConventionManageResponse, Error<CreateWorldConventionFullError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_convention_full_request = params.create_world_convention_full_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5326,6 +7269,7 @@ pub async fn create_world_convention_full(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_full_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5342,8 +7286,13 @@ pub async fn create_world_convention_full(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_convention_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldSpaceInviteResponse, Error<CreateWorldConventionInviteError>> {
+pub async fn create_world_convention_invite(configuration: &configuration::Configuration, params: CreateWorldConventionInviteParams) -> Result<crate::models::CreateWorldSpaceInviteResponse, Error<CreateWorldConventionInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_paid_request = params.create_world_convention_paid_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5356,6 +7305,7 @@ pub async fn create_world_convention_invite(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_paid_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5372,8 +7322,13 @@ pub async fn create_world_convention_invite(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_convention_message(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionMessageResponse, Error<CreateWorldConventionMessageError>> {
+pub async fn create_world_convention_message(configuration: &configuration::Configuration, params: CreateWorldConventionMessageParams) -> Result<crate::models::CreateWorldConventionMessageResponse, Error<CreateWorldConventionMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_message_request = params.create_world_convention_message_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5386,6 +7341,7 @@ pub async fn create_world_convention_message(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_message_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5402,8 +7358,13 @@ pub async fn create_world_convention_message(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_world_convention_paid(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<CreateWorldConventionPaidError>> {
+pub async fn create_world_convention_paid(configuration: &configuration::Configuration, params: CreateWorldConventionPaidParams) -> Result<crate::models::DeleteLiveClipResponse, Error<CreateWorldConventionPaidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_paid_request = params.create_world_convention_paid_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5416,6 +7377,7 @@ pub async fn create_world_convention_paid(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_paid_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5432,8 +7394,13 @@ pub async fn create_world_convention_paid(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_convention_seller_assign(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionSellerAssignResponse, Error<CreateWorldConventionSellerAssignError>> {
+pub async fn create_world_convention_seller_assign(configuration: &configuration::Configuration, params: CreateWorldConventionSellerAssignParams) -> Result<crate::models::CreateWorldConventionSellerAssignResponse, Error<CreateWorldConventionSellerAssignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_seller_assign_request = params.create_world_convention_seller_assign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5446,6 +7413,7 @@ pub async fn create_world_convention_seller_assign(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_seller_assign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5462,8 +7430,13 @@ pub async fn create_world_convention_seller_assign(configuration: &configuration
     }
 }
 
-pub async fn create_world_convention_seller_decide(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldConventionBoothApplyResponse, Error<CreateWorldConventionSellerDecideError>> {
+pub async fn create_world_convention_seller_decide(configuration: &configuration::Configuration, params: CreateWorldConventionSellerDecideParams) -> Result<crate::models::CreateWorldConventionBoothApplyResponse, Error<CreateWorldConventionSellerDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_seller_decide_request = params.create_world_convention_seller_decide_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5476,6 +7449,7 @@ pub async fn create_world_convention_seller_decide(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_seller_decide_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5492,8 +7466,13 @@ pub async fn create_world_convention_seller_decide(configuration: &configuration
     }
 }
 
-pub async fn create_world_convention_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<CreateWorldConventionWithdrawError>> {
+pub async fn create_world_convention_withdraw(configuration: &configuration::Configuration, params: CreateWorldConventionWithdrawParams) -> Result<crate::models::DeleteLiveClipResponse, Error<CreateWorldConventionWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_convention_withdraw_request = params.create_world_convention_withdraw_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5506,6 +7485,7 @@ pub async fn create_world_convention_withdraw(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_convention_withdraw_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5522,8 +7502,12 @@ pub async fn create_world_convention_withdraw(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_crew(configuration: &configuration::Configuration, create_world_crew_request: crate::models::CreateWorldCrewRequest) -> Result<crate::models::CreateWorldCrewResponse, Error<CreateWorldCrewError>> {
+pub async fn create_world_crew(configuration: &configuration::Configuration, params: CreateWorldCrewParams) -> Result<crate::models::CreateWorldCrewResponse, Error<CreateWorldCrewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_crew_request = params.create_world_crew_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5553,8 +7537,12 @@ pub async fn create_world_crew(configuration: &configuration::Configuration, cre
     }
 }
 
-pub async fn create_world_crew_chat(configuration: &configuration::Configuration, create_world_crew_chat_request: crate::models::CreateWorldCrewChatRequest) -> Result<crate::models::WorldResponse, Error<CreateWorldCrewChatError>> {
+pub async fn create_world_crew_chat(configuration: &configuration::Configuration, params: CreateWorldCrewChatParams) -> Result<crate::models::WorldResponse, Error<CreateWorldCrewChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_crew_chat_request = params.create_world_crew_chat_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5584,8 +7572,12 @@ pub async fn create_world_crew_chat(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_world_crew_join(configuration: &configuration::Configuration, create_world_crew_join_request: crate::models::CreateWorldCrewJoinRequest) -> Result<crate::models::CreateWorldCrewJoinResponse, Error<CreateWorldCrewJoinError>> {
+pub async fn create_world_crew_join(configuration: &configuration::Configuration, params: CreateWorldCrewJoinParams) -> Result<crate::models::CreateWorldCrewJoinResponse, Error<CreateWorldCrewJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_crew_join_request = params.create_world_crew_join_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5615,8 +7607,11 @@ pub async fn create_world_crew_join(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_world_crew_leave(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<CreateWorldCrewLeaveError>> {
+pub async fn create_world_crew_leave(configuration: &configuration::Configuration) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<CreateWorldCrewLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5645,8 +7640,12 @@ pub async fn create_world_crew_leave(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_decor_design(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldDecorDesignResponse, Error<CreateWorldDecorDesignError>> {
+pub async fn create_world_decor_design(configuration: &configuration::Configuration, params: CreateWorldDecorDesignParams) -> Result<crate::models::CreateWorldDecorDesignResponse, Error<CreateWorldDecorDesignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_decor_design_request = params.create_world_decor_design_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5659,6 +7658,7 @@ pub async fn create_world_decor_design(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_decor_design_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5675,8 +7675,12 @@ pub async fn create_world_decor_design(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_decor_design_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldDecorDesignSubmitResponse, Error<CreateWorldDecorDesignSubmitError>> {
+pub async fn create_world_decor_design_submit(configuration: &configuration::Configuration, params: CreateWorldDecorDesignSubmitParams) -> Result<crate::models::CreateWorldDecorDesignSubmitResponse, Error<CreateWorldDecorDesignSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5705,8 +7709,12 @@ pub async fn create_world_decor_design_submit(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_decor_retract(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldDecorRetractResponse, Error<CreateWorldDecorRetractError>> {
+pub async fn create_world_decor_retract(configuration: &configuration::Configuration, params: CreateWorldDecorRetractParams) -> Result<crate::models::CreateWorldDecorRetractResponse, Error<CreateWorldDecorRetractError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_decor_retract_request = params.create_world_decor_retract_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5719,6 +7727,7 @@ pub async fn create_world_decor_retract(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_decor_retract_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5735,8 +7744,13 @@ pub async fn create_world_decor_retract(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_world_dm(configuration: &configuration::Configuration, user_id: &str, create_world_crew_chat_request: crate::models::CreateWorldCrewChatRequest) -> Result<crate::models::CreateWorldDmResponse, Error<CreateWorldDmError>> {
+pub async fn create_world_dm(configuration: &configuration::Configuration, params: CreateWorldDmParams) -> Result<crate::models::CreateWorldDmResponse, Error<CreateWorldDmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+    let create_world_crew_chat_request = params.create_world_crew_chat_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5766,8 +7780,12 @@ pub async fn create_world_dm(configuration: &configuration::Configuration, user_
     }
 }
 
-pub async fn create_world_follow(configuration: &configuration::Configuration, user_id: &str) -> Result<crate::models::CreateWorldFollowResponse, Error<CreateWorldFollowError>> {
+pub async fn create_world_follow(configuration: &configuration::Configuration, params: CreateWorldFollowParams) -> Result<crate::models::CreateWorldFollowResponse, Error<CreateWorldFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5796,8 +7814,13 @@ pub async fn create_world_follow(configuration: &configuration::Configuration, u
     }
 }
 
-pub async fn create_world_friend_invite(configuration: &configuration::Configuration, user_id: &str, create_world_friend_invite_request: crate::models::CreateWorldFriendInviteRequest) -> Result<crate::models::CreateWorldFriendInviteResponse, Error<CreateWorldFriendInviteError>> {
+pub async fn create_world_friend_invite(configuration: &configuration::Configuration, params: CreateWorldFriendInviteParams) -> Result<crate::models::CreateWorldFriendInviteResponse, Error<CreateWorldFriendInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+    let create_world_friend_invite_request = params.create_world_friend_invite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5827,8 +7850,12 @@ pub async fn create_world_friend_invite(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_world_game_package(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldGamePackageResponse, Error<CreateWorldGamePackageError>> {
+pub async fn create_world_game_package(configuration: &configuration::Configuration, params: CreateWorldGamePackageParams) -> Result<crate::models::CreateWorldGamePackageResponse, Error<CreateWorldGamePackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_game_package_request = params.create_world_game_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5841,6 +7868,7 @@ pub async fn create_world_game_package(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_game_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5857,8 +7885,12 @@ pub async fn create_world_game_package(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_game_package_check(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldGamePackageCheckResponse, Error<CreateWorldGamePackageCheckError>> {
+pub async fn create_world_game_package_check(configuration: &configuration::Configuration, params: CreateWorldGamePackageCheckParams) -> Result<crate::models::CreateWorldGamePackageCheckResponse, Error<CreateWorldGamePackageCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_tcg_creator_game_request = params.create_tcg_creator_game_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5871,6 +7903,7 @@ pub async fn create_world_game_package_check(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_tcg_creator_game_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5887,8 +7920,13 @@ pub async fn create_world_game_package_check(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_world_game_package_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldGamePackagePublishResponse, Error<CreateWorldGamePackagePublishError>> {
+pub async fn create_world_game_package_publish(configuration: &configuration::Configuration, params: CreateWorldGamePackagePublishParams) -> Result<crate::models::CreateWorldGamePackagePublishResponse, Error<CreateWorldGamePackagePublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_game_package_publish_request = params.create_world_game_package_publish_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5901,6 +7939,7 @@ pub async fn create_world_game_package_publish(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_game_package_publish_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5917,8 +7956,12 @@ pub async fn create_world_game_package_publish(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_game_package_restore(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldGamePackageRestoreResponse, Error<CreateWorldGamePackageRestoreError>> {
+pub async fn create_world_game_package_restore(configuration: &configuration::Configuration, params: CreateWorldGamePackageRestoreParams) -> Result<crate::models::CreateWorldGamePackageRestoreResponse, Error<CreateWorldGamePackageRestoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5947,8 +7990,12 @@ pub async fn create_world_game_package_restore(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_game_package_unpublish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldGamePackageUnpublishResponse, Error<CreateWorldGamePackageUnpublishError>> {
+pub async fn create_world_game_package_unpublish(configuration: &configuration::Configuration, params: CreateWorldGamePackageUnpublishParams) -> Result<crate::models::CreateWorldGamePackageUnpublishResponse, Error<CreateWorldGamePackageUnpublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5977,8 +8024,13 @@ pub async fn create_world_game_package_unpublish(configuration: &configuration::
     }
 }
 
-pub async fn create_world_game_package_version_submit(configuration: &configuration::Configuration, id: &str, semver: &str) -> Result<crate::models::CreateWorldGamePackageVersionSubmitResponse, Error<CreateWorldGamePackageVersionSubmitError>> {
+pub async fn create_world_game_package_version_submit(configuration: &configuration::Configuration, params: CreateWorldGamePackageVersionSubmitParams) -> Result<crate::models::CreateWorldGamePackageVersionSubmitResponse, Error<CreateWorldGamePackageVersionSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let semver = params.semver;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6007,8 +8059,13 @@ pub async fn create_world_game_package_version_submit(configuration: &configurat
     }
 }
 
-pub async fn create_world_game_rating(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldGameRatingResponse, Error<CreateWorldGameRatingError>> {
+pub async fn create_world_game_rating(configuration: &configuration::Configuration, params: CreateWorldGameRatingParams) -> Result<crate::models::CreateWorldGameRatingResponse, Error<CreateWorldGameRatingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_game_rating_request = params.create_world_game_rating_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6021,6 +8078,7 @@ pub async fn create_world_game_rating(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_game_rating_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6037,8 +8095,13 @@ pub async fn create_world_game_rating(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_game_report(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldGameReportResponse, Error<CreateWorldGameReportError>> {
+pub async fn create_world_game_report(configuration: &configuration::Configuration, params: CreateWorldGameReportParams) -> Result<crate::models::CreateWorldGameReportResponse, Error<CreateWorldGameReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_game_report_request = params.create_world_game_report_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6051,6 +8114,7 @@ pub async fn create_world_game_report(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_game_report_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6067,8 +8131,13 @@ pub async fn create_world_game_report(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_game_store_checkout(configuration: &configuration::Configuration, id: &str, item: &str) -> Result<crate::models::CreateWorldGameStoreCheckoutResponse, Error<CreateWorldGameStoreCheckoutError>> {
+pub async fn create_world_game_store_checkout(configuration: &configuration::Configuration, params: CreateWorldGameStoreCheckoutParams) -> Result<crate::models::CreateWorldGameStoreCheckoutResponse, Error<CreateWorldGameStoreCheckoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let item = params.item;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6097,8 +8166,12 @@ pub async fn create_world_game_store_checkout(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_grail_match(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldGrailMatchResponse, Error<CreateWorldGrailMatchError>> {
+pub async fn create_world_grail_match(configuration: &configuration::Configuration, params: CreateWorldGrailMatchParams) -> Result<crate::models::CreateWorldGrailMatchResponse, Error<CreateWorldGrailMatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_grail_match_request = params.create_world_grail_match_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6111,6 +8184,7 @@ pub async fn create_world_grail_match(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_grail_match_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6127,8 +8201,12 @@ pub async fn create_world_grail_match(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_hall_loan(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldHallLoanResponse, Error<CreateWorldHallLoanError>> {
+pub async fn create_world_hall_loan(configuration: &configuration::Configuration, params: CreateWorldHallLoanParams) -> Result<crate::models::CreateWorldHallLoanResponse, Error<CreateWorldHallLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_hall_loan_request = params.create_world_hall_loan_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6141,6 +8219,7 @@ pub async fn create_world_hall_loan(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_hall_loan_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6157,8 +8236,13 @@ pub async fn create_world_hall_loan(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_world_home_ask(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldHomeAskResponse, Error<CreateWorldHomeAskError>> {
+pub async fn create_world_home_ask(configuration: &configuration::Configuration, params: CreateWorldHomeAskParams) -> Result<crate::models::CreateWorldHomeAskResponse, Error<CreateWorldHomeAskError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_world_home_ask_request = params.create_world_home_ask_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6171,6 +8255,7 @@ pub async fn create_world_home_ask(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_home_ask_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6187,8 +8272,13 @@ pub async fn create_world_home_ask(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_world_home_guestbook(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldHomeGuestbookResponse, Error<CreateWorldHomeGuestbookError>> {
+pub async fn create_world_home_guestbook(configuration: &configuration::Configuration, params: CreateWorldHomeGuestbookParams) -> Result<crate::models::CreateWorldHomeGuestbookResponse, Error<CreateWorldHomeGuestbookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let body_request = params.body_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6201,6 +8291,7 @@ pub async fn create_world_home_guestbook(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&body_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6217,8 +8308,14 @@ pub async fn create_world_home_guestbook(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_world_home_guestbook_report(configuration: &configuration::Configuration, slug: &str, id: &str) -> Result<crate::models::CreateWorldGameReportResponse, Error<CreateWorldHomeGuestbookReportError>> {
+pub async fn create_world_home_guestbook_report(configuration: &configuration::Configuration, params: CreateWorldHomeGuestbookReportParams) -> Result<crate::models::CreateWorldGameReportResponse, Error<CreateWorldHomeGuestbookReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let id = params.id;
+    let create_world_home_guestbook_report_request = params.create_world_home_guestbook_report_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6231,6 +8328,7 @@ pub async fn create_world_home_guestbook_report(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_home_guestbook_report_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6247,8 +8345,11 @@ pub async fn create_world_home_guestbook_report(configuration: &configuration::C
     }
 }
 
-pub async fn create_world_hunt_start(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHuntResponse, Error<CreateWorldHuntStartError>> {
+pub async fn create_world_hunt_start(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHuntResponse, Error<CreateWorldHuntStartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6277,8 +8378,12 @@ pub async fn create_world_hunt_start(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_interactive_asset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldInteractiveAssetResponse, Error<CreateWorldInteractiveAssetError>> {
+pub async fn create_world_interactive_asset(configuration: &configuration::Configuration, params: CreateWorldInteractiveAssetParams) -> Result<crate::models::CreateWorldInteractiveAssetResponse, Error<CreateWorldInteractiveAssetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_interactive_asset_request = params.create_world_interactive_asset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6291,6 +8396,7 @@ pub async fn create_world_interactive_asset(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_interactive_asset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6307,8 +8413,12 @@ pub async fn create_world_interactive_asset(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_interactive_design(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldInteractiveDesignResponse, Error<CreateWorldInteractiveDesignError>> {
+pub async fn create_world_interactive_design(configuration: &configuration::Configuration, params: CreateWorldInteractiveDesignParams) -> Result<crate::models::GetWorldInteractiveDesignResponse, Error<CreateWorldInteractiveDesignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_interactive_design_request = params.create_world_interactive_design_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6321,6 +8431,7 @@ pub async fn create_world_interactive_design(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_interactive_design_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6337,8 +8448,12 @@ pub async fn create_world_interactive_design(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_world_interactive_design_check(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldInteractiveDesignCheckResponse, Error<CreateWorldInteractiveDesignCheckError>> {
+pub async fn create_world_interactive_design_check(configuration: &configuration::Configuration, params: CreateWorldInteractiveDesignCheckParams) -> Result<crate::models::CreateWorldInteractiveDesignCheckResponse, Error<CreateWorldInteractiveDesignCheckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6367,8 +8482,12 @@ pub async fn create_world_interactive_design_check(configuration: &configuration
     }
 }
 
-pub async fn create_world_interactive_design_preview(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldInteractiveDesignPreviewResponse, Error<CreateWorldInteractiveDesignPreviewError>> {
+pub async fn create_world_interactive_design_preview(configuration: &configuration::Configuration, params: CreateWorldInteractiveDesignPreviewParams) -> Result<crate::models::CreateWorldInteractiveDesignPreviewResponse, Error<CreateWorldInteractiveDesignPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6397,8 +8516,12 @@ pub async fn create_world_interactive_design_preview(configuration: &configurati
     }
 }
 
-pub async fn create_world_interactive_design_submit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldInteractiveDesignSubmitResponse, Error<CreateWorldInteractiveDesignSubmitError>> {
+pub async fn create_world_interactive_design_submit(configuration: &configuration::Configuration, params: CreateWorldInteractiveDesignSubmitParams) -> Result<crate::models::CreateWorldInteractiveDesignSubmitResponse, Error<CreateWorldInteractiveDesignSubmitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6427,8 +8550,12 @@ pub async fn create_world_interactive_design_submit(configuration: &configuratio
     }
 }
 
-pub async fn create_world_interactive_reset(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldInteractiveResetResponse, Error<CreateWorldInteractiveResetError>> {
+pub async fn create_world_interactive_reset(configuration: &configuration::Configuration, params: CreateWorldInteractiveResetParams) -> Result<crate::models::CreateWorldInteractiveResetResponse, Error<CreateWorldInteractiveResetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_interactive_reset_request = params.create_world_interactive_reset_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6441,6 +8568,7 @@ pub async fn create_world_interactive_reset(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_interactive_reset_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6457,8 +8585,13 @@ pub async fn create_world_interactive_reset(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_job_appraisal_answer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldJobAppraisalAnswerResponse, Error<CreateWorldJobAppraisalAnswerError>> {
+pub async fn create_world_job_appraisal_answer(configuration: &configuration::Configuration, params: CreateWorldJobAppraisalAnswerParams) -> Result<crate::models::CreateWorldJobAppraisalAnswerResponse, Error<CreateWorldJobAppraisalAnswerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_job_appraisal_answer_request = params.create_world_job_appraisal_answer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6471,6 +8604,7 @@ pub async fn create_world_job_appraisal_answer(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_job_appraisal_answer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6487,8 +8621,12 @@ pub async fn create_world_job_appraisal_answer(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_job_shift_claim(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldJobShiftClaimResponse, Error<CreateWorldJobShiftClaimError>> {
+pub async fn create_world_job_shift_claim(configuration: &configuration::Configuration, params: CreateWorldJobShiftClaimParams) -> Result<crate::models::CreateWorldJobShiftClaimResponse, Error<CreateWorldJobShiftClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6517,8 +8655,12 @@ pub async fn create_world_job_shift_claim(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_job_shift_release(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldJobShiftReleaseResponse, Error<CreateWorldJobShiftReleaseError>> {
+pub async fn create_world_job_shift_release(configuration: &configuration::Configuration, params: CreateWorldJobShiftReleaseParams) -> Result<crate::models::CreateWorldJobShiftReleaseResponse, Error<CreateWorldJobShiftReleaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6547,8 +8689,14 @@ pub async fn create_world_job_shift_release(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_market_buy(configuration: &configuration::Configuration, kind: &str, id: &str) -> Result<crate::models::CreateWorldMarketBuyResponse, Error<CreateWorldMarketBuyError>> {
+pub async fn create_world_market_buy(configuration: &configuration::Configuration, params: CreateWorldMarketBuyParams) -> Result<crate::models::CreateWorldMarketBuyResponse, Error<CreateWorldMarketBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+    let create_world_market_buy_request = params.create_world_market_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6561,6 +8709,7 @@ pub async fn create_world_market_buy(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_market_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6577,8 +8726,12 @@ pub async fn create_world_market_buy(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_market_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldMarketListingResponse, Error<CreateWorldMarketListingError>> {
+pub async fn create_world_market_listing(configuration: &configuration::Configuration, params: CreateWorldMarketListingParams) -> Result<crate::models::CreateWorldMarketListingResponse, Error<CreateWorldMarketListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_market_listing_request = params.create_world_market_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6591,6 +8744,7 @@ pub async fn create_world_market_listing(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_market_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6607,8 +8761,13 @@ pub async fn create_world_market_listing(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_world_market_plot_rent(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldMarketPlotRentResponse, Error<CreateWorldMarketPlotRentError>> {
+pub async fn create_world_market_plot_rent(configuration: &configuration::Configuration, params: CreateWorldMarketPlotRentParams) -> Result<crate::models::CreateWorldMarketPlotRentResponse, Error<CreateWorldMarketPlotRentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_market_buy_request = params.create_world_market_buy_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6621,6 +8780,7 @@ pub async fn create_world_market_plot_rent(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_market_buy_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6637,8 +8797,12 @@ pub async fn create_world_market_plot_rent(configuration: &configuration::Config
     }
 }
 
-pub async fn create_world_outfit(configuration: &configuration::Configuration, create_world_outfit_request: crate::models::CreateWorldOutfitRequest) -> Result<crate::models::CreateWorldOutfitResponse, Error<CreateWorldOutfitError>> {
+pub async fn create_world_outfit(configuration: &configuration::Configuration, params: CreateWorldOutfitParams) -> Result<crate::models::CreateWorldOutfitResponse, Error<CreateWorldOutfitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_outfit_request = params.create_world_outfit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6668,8 +8832,12 @@ pub async fn create_world_outfit(configuration: &configuration::Configuration, c
     }
 }
 
-pub async fn create_world_outfit_apply(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldOutfitApplyResponse, Error<CreateWorldOutfitApplyError>> {
+pub async fn create_world_outfit_apply(configuration: &configuration::Configuration, params: CreateWorldOutfitApplyParams) -> Result<crate::models::CreateWorldOutfitApplyResponse, Error<CreateWorldOutfitApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6698,8 +8866,11 @@ pub async fn create_world_outfit_apply(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_party(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBreakResponse, Error<CreateWorldPartyError>> {
+pub async fn create_world_party(configuration: &configuration::Configuration) -> Result<crate::models::CreateBreakResponse, Error<CreateWorldPartyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6728,8 +8899,13 @@ pub async fn create_world_party(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_world_party_chat(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorldResponse, Error<CreateWorldPartyChatError>> {
+pub async fn create_world_party_chat(configuration: &configuration::Configuration, params: CreateWorldPartyChatParams) -> Result<crate::models::WorldResponse, Error<CreateWorldPartyChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_party_chat_request = params.create_world_party_chat_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6742,6 +8918,7 @@ pub async fn create_world_party_chat(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_party_chat_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6758,8 +8935,13 @@ pub async fn create_world_party_chat(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_party_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldPartyInviteResponse, Error<CreateWorldPartyInviteError>> {
+pub async fn create_world_party_invite(configuration: &configuration::Configuration, params: CreateWorldPartyInviteParams) -> Result<crate::models::CreateWorldPartyInviteResponse, Error<CreateWorldPartyInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id_request = params.user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6772,6 +8954,7 @@ pub async fn create_world_party_invite(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6788,8 +8971,12 @@ pub async fn create_world_party_invite(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_party_invite_accept(configuration: &configuration::Configuration, invite_id: &str) -> Result<crate::models::CreateWorldPartyInviteAcceptResponse, Error<CreateWorldPartyInviteAcceptError>> {
+pub async fn create_world_party_invite_accept(configuration: &configuration::Configuration, params: CreateWorldPartyInviteAcceptParams) -> Result<crate::models::CreateWorldPartyInviteAcceptResponse, Error<CreateWorldPartyInviteAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let invite_id = params.invite_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6818,8 +9005,12 @@ pub async fn create_world_party_invite_accept(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_party_invite_decline(configuration: &configuration::Configuration, invite_id: &str) -> Result<crate::models::CreateWorldPartyInviteAcceptResponse, Error<CreateWorldPartyInviteDeclineError>> {
+pub async fn create_world_party_invite_decline(configuration: &configuration::Configuration, params: CreateWorldPartyInviteDeclineParams) -> Result<crate::models::CreateWorldPartyInviteAcceptResponse, Error<CreateWorldPartyInviteDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let invite_id = params.invite_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6848,8 +9039,13 @@ pub async fn create_world_party_invite_decline(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_party_kick(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldPartyKickResponse, Error<CreateWorldPartyKickError>> {
+pub async fn create_world_party_kick(configuration: &configuration::Configuration, params: CreateWorldPartyKickParams) -> Result<crate::models::CreateWorldPartyKickResponse, Error<CreateWorldPartyKickError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id_request = params.user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6862,6 +9058,7 @@ pub async fn create_world_party_kick(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6878,8 +9075,13 @@ pub async fn create_world_party_kick(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_party_leader(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldPartyLeaderResponse, Error<CreateWorldPartyLeaderError>> {
+pub async fn create_world_party_leader(configuration: &configuration::Configuration, params: CreateWorldPartyLeaderParams) -> Result<crate::models::CreateWorldPartyLeaderResponse, Error<CreateWorldPartyLeaderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id_request = params.user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6892,6 +9094,7 @@ pub async fn create_world_party_leader(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6908,8 +9111,12 @@ pub async fn create_world_party_leader(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_party_leave(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldPartyLeaveResponse, Error<CreateWorldPartyLeaveError>> {
+pub async fn create_world_party_leave(configuration: &configuration::Configuration, params: CreateWorldPartyLeaveParams) -> Result<crate::models::CreateWorldPartyLeaveResponse, Error<CreateWorldPartyLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6938,8 +9145,13 @@ pub async fn create_world_party_leave(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_party_wishlist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<CreateWorldPartyWishlistError>> {
+pub async fn create_world_party_wishlist(configuration: &configuration::Configuration, params: CreateWorldPartyWishlistParams) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<CreateWorldPartyWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_party_wishlist_request = params.create_world_party_wishlist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6952,6 +9164,7 @@ pub async fn create_world_party_wishlist(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_party_wishlist_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6968,8 +9181,13 @@ pub async fn create_world_party_wishlist(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_world_party_wishlist_vote(configuration: &configuration::Configuration, id: &str, listing_id: &str) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<CreateWorldPartyWishlistVoteError>> {
+pub async fn create_world_party_wishlist_vote(configuration: &configuration::Configuration, params: CreateWorldPartyWishlistVoteParams) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<CreateWorldPartyWishlistVoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6998,8 +9216,13 @@ pub async fn create_world_party_wishlist_vote(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_place_item_want(configuration: &configuration::Configuration, slug: &str, item_id: &str) -> Result<crate::models::CreateWorldPlaceItemWantResponse, Error<CreateWorldPlaceItemWantError>> {
+pub async fn create_world_place_item_want(configuration: &configuration::Configuration, params: CreateWorldPlaceItemWantParams) -> Result<crate::models::CreateWorldPlaceItemWantResponse, Error<CreateWorldPlaceItemWantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let item_id = params.item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7028,8 +9251,13 @@ pub async fn create_world_place_item_want(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_property_plot_photo_upload_url(configuration: &configuration::Configuration, plot_id: &str) -> Result<crate::models::CreateWorldPropertyPlotPhotoUploadUrlResponse, Error<CreateWorldPropertyPlotPhotoUploadUrlError>> {
+pub async fn create_world_property_plot_photo_upload_url(configuration: &configuration::Configuration, params: CreateWorldPropertyPlotPhotoUploadUrlParams) -> Result<crate::models::CreateWorldPropertyPlotPhotoUploadUrlResponse, Error<CreateWorldPropertyPlotPhotoUploadUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let plot_id = params.plot_id;
+    let create_world_property_plot_photo_upload_url_request = params.create_world_property_plot_photo_upload_url_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7042,6 +9270,7 @@ pub async fn create_world_property_plot_photo_upload_url(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_property_plot_photo_upload_url_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7058,8 +9287,13 @@ pub async fn create_world_property_plot_photo_upload_url(configuration: &configu
     }
 }
 
-pub async fn create_world_property_plot_showroom(configuration: &configuration::Configuration, plot_id: &str) -> Result<crate::models::CreateWorldPropertyPlotShowroomResponse, Error<CreateWorldPropertyPlotShowroomError>> {
+pub async fn create_world_property_plot_showroom(configuration: &configuration::Configuration, params: CreateWorldPropertyPlotShowroomParams) -> Result<crate::models::CreateWorldPropertyPlotShowroomResponse, Error<CreateWorldPropertyPlotShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let plot_id = params.plot_id;
+    let create_world_property_plot_showroom_request = params.create_world_property_plot_showroom_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7072,6 +9306,7 @@ pub async fn create_world_property_plot_showroom(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_property_plot_showroom_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7088,8 +9323,12 @@ pub async fn create_world_property_plot_showroom(configuration: &configuration::
     }
 }
 
-pub async fn create_world_property_trespassed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPropertyTrespassedResponse, Error<CreateWorldPropertyTrespassedError>> {
+pub async fn create_world_property_trespassed(configuration: &configuration::Configuration, params: CreateWorldPropertyTrespassedParams) -> Result<crate::models::ListWorldPropertyTrespassedResponse, Error<CreateWorldPropertyTrespassedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_property_trespassed_request = params.create_world_property_trespassed_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7102,6 +9341,7 @@ pub async fn create_world_property_trespassed(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_property_trespassed_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7118,8 +9358,12 @@ pub async fn create_world_property_trespassed(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_space(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldSpaceResponse, Error<CreateWorldSpaceError>> {
+pub async fn create_world_space(configuration: &configuration::Configuration, params: CreateWorldSpaceParams) -> Result<crate::models::CreateWorldSpaceResponse, Error<CreateWorldSpaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_space_request = params.create_world_space_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7132,6 +9376,7 @@ pub async fn create_world_space(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7148,8 +9393,13 @@ pub async fn create_world_space(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_world_space_event(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldSpaceEventResponse, Error<CreateWorldSpaceEventError>> {
+pub async fn create_world_space_event(configuration: &configuration::Configuration, params: CreateWorldSpaceEventParams) -> Result<crate::models::CreateWorldSpaceEventResponse, Error<CreateWorldSpaceEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_world_space_event_request = params.create_world_space_event_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7162,6 +9412,7 @@ pub async fn create_world_space_event(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_event_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7178,8 +9429,14 @@ pub async fn create_world_space_event(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_space_event_rsvp(configuration: &configuration::Configuration, slug: &str, id: &str) -> Result<crate::models::CreateWorldSpaceEventRsvpResponse, Error<CreateWorldSpaceEventRsvpError>> {
+pub async fn create_world_space_event_rsvp(configuration: &configuration::Configuration, params: CreateWorldSpaceEventRsvpParams) -> Result<crate::models::CreateWorldSpaceEventRsvpResponse, Error<CreateWorldSpaceEventRsvpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let id = params.id;
+    let create_world_space_event_rsvp_request = params.create_world_space_event_rsvp_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7192,6 +9449,7 @@ pub async fn create_world_space_event_rsvp(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_event_rsvp_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7208,8 +9466,13 @@ pub async fn create_world_space_event_rsvp(configuration: &configuration::Config
     }
 }
 
-pub async fn create_world_space_invite(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldSpaceInviteResponse, Error<CreateWorldSpaceInviteError>> {
+pub async fn create_world_space_invite(configuration: &configuration::Configuration, params: CreateWorldSpaceInviteParams) -> Result<crate::models::CreateWorldSpaceInviteResponse, Error<CreateWorldSpaceInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let user_id_request = params.user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7222,6 +9485,7 @@ pub async fn create_world_space_invite(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7238,8 +9502,12 @@ pub async fn create_world_space_invite(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_world_space_join(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateWorldSpaceJoinError>> {
+pub async fn create_world_space_join(configuration: &configuration::Configuration, params: CreateWorldSpaceJoinParams) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateWorldSpaceJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7268,8 +9536,12 @@ pub async fn create_world_space_join(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_space_leave(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<CreateWorldSpaceLeaveError>> {
+pub async fn create_world_space_leave(configuration: &configuration::Configuration, params: CreateWorldSpaceLeaveParams) -> Result<crate::models::CreateWorldCrewLeaveResponse, Error<CreateWorldSpaceLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7298,8 +9570,14 @@ pub async fn create_world_space_leave(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_world_space_request_by_user_id(configuration: &configuration::Configuration, slug: &str, user_id: &str) -> Result<crate::models::CreateWorldSpaceRequestByUserIdResponse, Error<CreateWorldSpaceRequestByUserIdError>> {
+pub async fn create_world_space_request_by_user_id(configuration: &configuration::Configuration, params: CreateWorldSpaceRequestByUserIdParams) -> Result<crate::models::CreateWorldSpaceRequestByUserIdResponse, Error<CreateWorldSpaceRequestByUserIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let user_id = params.user_id;
+    let create_world_space_request_by_user_id_request = params.create_world_space_request_by_user_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7312,6 +9590,7 @@ pub async fn create_world_space_request_by_user_id(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_request_by_user_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7328,8 +9607,13 @@ pub async fn create_world_space_request_by_user_id(configuration: &configuration
     }
 }
 
-pub async fn create_world_space_role(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateWorldSpaceRoleResponse, Error<CreateWorldSpaceRoleError>> {
+pub async fn create_world_space_role(configuration: &configuration::Configuration, params: CreateWorldSpaceRoleParams) -> Result<crate::models::CreateWorldSpaceRoleResponse, Error<CreateWorldSpaceRoleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_world_space_role_request = params.create_world_space_role_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7342,6 +9626,7 @@ pub async fn create_world_space_role(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_space_role_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7358,8 +9643,13 @@ pub async fn create_world_space_role(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_world_staff_application_decide(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldStaffApplicationDecideResponse, Error<CreateWorldStaffApplicationDecideError>> {
+pub async fn create_world_staff_application_decide(configuration: &configuration::Configuration, params: CreateWorldStaffApplicationDecideParams) -> Result<crate::models::CreateWorldStaffApplicationDecideResponse, Error<CreateWorldStaffApplicationDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_staff_application_decide_request = params.create_world_staff_application_decide_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7372,6 +9662,7 @@ pub async fn create_world_staff_application_decide(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_staff_application_decide_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7388,8 +9679,13 @@ pub async fn create_world_staff_application_decide(configuration: &configuration
     }
 }
 
-pub async fn create_world_staff_assignment_rate_worker(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldStaffAssignmentRateWorkerResponse, Error<CreateWorldStaffAssignmentRateWorkerError>> {
+pub async fn create_world_staff_assignment_rate_worker(configuration: &configuration::Configuration, params: CreateWorldStaffAssignmentRateWorkerParams) -> Result<crate::models::CreateWorldStaffAssignmentRateWorkerResponse, Error<CreateWorldStaffAssignmentRateWorkerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_staff_assignment_rate_worker_request = params.create_world_staff_assignment_rate_worker_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7402,6 +9698,7 @@ pub async fn create_world_staff_assignment_rate_worker(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_staff_assignment_rate_worker_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7418,8 +9715,12 @@ pub async fn create_world_staff_assignment_rate_worker(configuration: &configura
     }
 }
 
-pub async fn create_world_staff_posting(configuration: &configuration::Configuration, ) -> Result<crate::models::WorldStaffPostingResponse, Error<CreateWorldStaffPostingError>> {
+pub async fn create_world_staff_posting(configuration: &configuration::Configuration, params: CreateWorldStaffPostingParams) -> Result<crate::models::WorldStaffPostingResponse, Error<CreateWorldStaffPostingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_staff_posting_request = params.create_world_staff_posting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7432,6 +9733,7 @@ pub async fn create_world_staff_posting(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_staff_posting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7448,8 +9750,13 @@ pub async fn create_world_staff_posting(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_world_staff_posting_status(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorldStaffPostingResponse, Error<CreateWorldStaffPostingStatusError>> {
+pub async fn create_world_staff_posting_status(configuration: &configuration::Configuration, params: CreateWorldStaffPostingStatusParams) -> Result<crate::models::WorldStaffPostingResponse, Error<CreateWorldStaffPostingStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_staff_posting_status_request = params.create_world_staff_posting_status_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7462,6 +9769,7 @@ pub async fn create_world_staff_posting_status(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_staff_posting_status_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7478,8 +9786,13 @@ pub async fn create_world_staff_posting_status(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_street_owned_upkeep_pay(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldStreetOwnedUpkeepPayResponse, Error<CreateWorldStreetOwnedUpkeepPayError>> {
+pub async fn create_world_street_owned_upkeep_pay(configuration: &configuration::Configuration, params: CreateWorldStreetOwnedUpkeepPayParams) -> Result<crate::models::CreateWorldStreetOwnedUpkeepPayResponse, Error<CreateWorldStreetOwnedUpkeepPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_street_owned_upkeep_pay_request = params.create_world_street_owned_upkeep_pay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7492,6 +9805,7 @@ pub async fn create_world_street_owned_upkeep_pay(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_street_owned_upkeep_pay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7508,8 +9822,12 @@ pub async fn create_world_street_owned_upkeep_pay(configuration: &configuration:
     }
 }
 
-pub async fn create_world_venue_booking_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldVenueBookingCancelResponse, Error<CreateWorldVenueBookingCancelError>> {
+pub async fn create_world_venue_booking_cancel(configuration: &configuration::Configuration, params: CreateWorldVenueBookingCancelParams) -> Result<crate::models::CreateWorldVenueBookingCancelResponse, Error<CreateWorldVenueBookingCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7538,8 +9856,13 @@ pub async fn create_world_venue_booking_cancel(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_work_assignment_rate_employer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldStaffAssignmentRateWorkerResponse, Error<CreateWorldWorkAssignmentRateEmployerError>> {
+pub async fn create_world_work_assignment_rate_employer(configuration: &configuration::Configuration, params: CreateWorldWorkAssignmentRateEmployerParams) -> Result<crate::models::CreateWorldStaffAssignmentRateWorkerResponse, Error<CreateWorldWorkAssignmentRateEmployerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_work_assignment_rate_employer_request = params.create_world_work_assignment_rate_employer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7552,6 +9875,7 @@ pub async fn create_world_work_assignment_rate_employer(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_work_assignment_rate_employer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7568,8 +9892,13 @@ pub async fn create_world_work_assignment_rate_employer(configuration: &configur
     }
 }
 
-pub async fn create_world_work_posting_apply(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldWorkPostingApplyResponse, Error<CreateWorldWorkPostingApplyError>> {
+pub async fn create_world_work_posting_apply(configuration: &configuration::Configuration, params: CreateWorldWorkPostingApplyParams) -> Result<crate::models::CreateWorldWorkPostingApplyResponse, Error<CreateWorldWorkPostingApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_video_request_decline_request = params.create_video_request_decline_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7582,6 +9911,7 @@ pub async fn create_world_work_posting_apply(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_video_request_decline_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7598,8 +9928,13 @@ pub async fn create_world_work_posting_apply(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_showroom(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::DeleteShowroomResponse, Error<DeleteShowroomError>> {
+pub async fn delete_showroom(configuration: &configuration::Configuration, params: DeleteShowroomParams) -> Result<crate::models::DeleteShowroomResponse, Error<DeleteShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7631,8 +9966,14 @@ pub async fn delete_showroom(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn delete_showroom_placement(configuration: &configuration::Configuration, id: &str, plot_id: &str, storefront_id: Option<&str>) -> Result<crate::models::CreateShowroomPlacementResponse, Error<DeleteShowroomPlacementError>> {
+pub async fn delete_showroom_placement(configuration: &configuration::Configuration, params: DeleteShowroomPlacementParams) -> Result<crate::models::CreateShowroomPlacementResponse, Error<DeleteShowroomPlacementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let plot_id = params.plot_id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7664,8 +10005,13 @@ pub async fn delete_showroom_placement(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_spatial_scene_grant(configuration: &configuration::Configuration, id: &str, grant_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteSpatialSceneGrantError>> {
+pub async fn delete_spatial_scene_grant(configuration: &configuration::Configuration, params: DeleteSpatialSceneGrantParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteSpatialSceneGrantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let grant_id = params.grant_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7694,8 +10040,13 @@ pub async fn delete_spatial_scene_grant(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_spatial_scene_node(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<DeleteSpatialSceneNodeError>> {
+pub async fn delete_spatial_scene_node(configuration: &configuration::Configuration, params: DeleteSpatialSceneNodeParams) -> Result<crate::models::DeleteSpatialSceneNodeResponse, Error<DeleteSpatialSceneNodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let delete_spatial_scene_node_request = params.delete_spatial_scene_node_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7708,6 +10059,7 @@ pub async fn delete_spatial_scene_node(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&delete_spatial_scene_node_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7724,8 +10076,13 @@ pub async fn delete_spatial_scene_node(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_spatial_scene_warehouse_stock(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteSpatialSceneWarehouseStockError>> {
+pub async fn delete_spatial_scene_warehouse_stock(configuration: &configuration::Configuration, params: DeleteSpatialSceneWarehouseStockParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteSpatialSceneWarehouseStockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let delete_spatial_scene_warehouse_stock_request = params.delete_spatial_scene_warehouse_stock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7738,6 +10095,7 @@ pub async fn delete_spatial_scene_warehouse_stock(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&delete_spatial_scene_warehouse_stock_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7754,8 +10112,12 @@ pub async fn delete_spatial_scene_warehouse_stock(configuration: &configuration:
     }
 }
 
-pub async fn delete_spatial_street_request(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteDaoProposalResponse, Error<DeleteSpatialStreetRequestError>> {
+pub async fn delete_spatial_street_request(configuration: &configuration::Configuration, params: DeleteSpatialStreetRequestParams) -> Result<crate::models::DeleteDaoProposalResponse, Error<DeleteSpatialStreetRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7784,8 +10146,12 @@ pub async fn delete_spatial_street_request(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_world_block(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldBlockResponse, Error<DeleteWorldBlockError>> {
+pub async fn delete_world_block(configuration: &configuration::Configuration, params: DeleteWorldBlockParams) -> Result<crate::models::DeleteWorldBlockResponse, Error<DeleteWorldBlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7814,8 +10180,13 @@ pub async fn delete_world_block(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn delete_world_collection_capability(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<(), Error<DeleteWorldCollectionCapabilityError>> {
+pub async fn delete_world_collection_capability(configuration: &configuration::Configuration, params: DeleteWorldCollectionCapabilityParams) -> Result<(), Error<DeleteWorldCollectionCapabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7844,8 +10215,12 @@ pub async fn delete_world_collection_capability(configuration: &configuration::C
     }
 }
 
-pub async fn delete_world_follow(configuration: &configuration::Configuration, user_id: &str) -> Result<crate::models::CreateWorldFollowResponse, Error<DeleteWorldFollowError>> {
+pub async fn delete_world_follow(configuration: &configuration::Configuration, params: DeleteWorldFollowParams) -> Result<crate::models::CreateWorldFollowResponse, Error<DeleteWorldFollowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7874,8 +10249,13 @@ pub async fn delete_world_follow(configuration: &configuration::Configuration, u
     }
 }
 
-pub async fn delete_world_game_package(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldGamePackageResponse, Error<DeleteWorldGamePackageError>> {
+pub async fn delete_world_game_package(configuration: &configuration::Configuration, params: DeleteWorldGamePackageParams) -> Result<crate::models::DeleteWorldGamePackageResponse, Error<DeleteWorldGamePackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let delete_world_experience_request = params.delete_world_experience_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7888,6 +10268,7 @@ pub async fn delete_world_game_package(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&delete_world_experience_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -7904,8 +10285,12 @@ pub async fn delete_world_game_package(configuration: &configuration::Configurat
     }
 }
 
-pub async fn delete_world_hall_loan(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBreakResponse, Error<DeleteWorldHallLoanError>> {
+pub async fn delete_world_hall_loan(configuration: &configuration::Configuration, params: DeleteWorldHallLoanParams) -> Result<crate::models::CreateBreakResponse, Error<DeleteWorldHallLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7934,8 +10319,13 @@ pub async fn delete_world_hall_loan(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_world_home_guestbook(configuration: &configuration::Configuration, slug: &str, id: &str) -> Result<crate::models::DeleteWorldHomeGuestbookResponse, Error<DeleteWorldHomeGuestbookError>> {
+pub async fn delete_world_home_guestbook(configuration: &configuration::Configuration, params: DeleteWorldHomeGuestbookParams) -> Result<crate::models::DeleteWorldHomeGuestbookResponse, Error<DeleteWorldHomeGuestbookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7964,8 +10354,12 @@ pub async fn delete_world_home_guestbook(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_world_interactive_design(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldInteractiveDesignResponse, Error<DeleteWorldInteractiveDesignError>> {
+pub async fn delete_world_interactive_design(configuration: &configuration::Configuration, params: DeleteWorldInteractiveDesignParams) -> Result<crate::models::DeleteWorldInteractiveDesignResponse, Error<DeleteWorldInteractiveDesignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7994,8 +10388,12 @@ pub async fn delete_world_interactive_design(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_world_job_shift(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<DeleteWorldJobShiftError>> {
+pub async fn delete_world_job_shift(configuration: &configuration::Configuration, params: DeleteWorldJobShiftParams) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<DeleteWorldJobShiftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8024,8 +10422,14 @@ pub async fn delete_world_job_shift(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_world_market_listing(configuration: &configuration::Configuration, kind: &str, id: &str, mode: &str) -> Result<crate::models::DeleteWorldMarketListingResponse, Error<DeleteWorldMarketListingError>> {
+pub async fn delete_world_market_listing(configuration: &configuration::Configuration, params: DeleteWorldMarketListingParams) -> Result<crate::models::DeleteWorldMarketListingResponse, Error<DeleteWorldMarketListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+    let mode = params.mode;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8054,8 +10458,12 @@ pub async fn delete_world_market_listing(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_world_outfit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorldOutfitResponse, Error<DeleteWorldOutfitError>> {
+pub async fn delete_world_outfit(configuration: &configuration::Configuration, params: DeleteWorldOutfitParams) -> Result<crate::models::DeleteWorldOutfitResponse, Error<DeleteWorldOutfitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8084,8 +10492,13 @@ pub async fn delete_world_outfit(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn delete_world_party_wishlist(configuration: &configuration::Configuration, id: &str, listing_id: &str) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<DeleteWorldPartyWishlistError>> {
+pub async fn delete_world_party_wishlist(configuration: &configuration::Configuration, params: DeleteWorldPartyWishlistParams) -> Result<crate::models::CreateWorldPartyWishlistResponse, Error<DeleteWorldPartyWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8114,8 +10527,13 @@ pub async fn delete_world_party_wishlist(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_world_place_ban(configuration: &configuration::Configuration, slug: &str, user_id: &str) -> Result<crate::models::DeleteWorldPlaceBanResponse, Error<DeleteWorldPlaceBanError>> {
+pub async fn delete_world_place_ban(configuration: &configuration::Configuration, params: DeleteWorldPlaceBanParams) -> Result<crate::models::DeleteWorldPlaceBanResponse, Error<DeleteWorldPlaceBanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8144,8 +10562,12 @@ pub async fn delete_world_place_ban(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_world_property_plot_showroom(configuration: &configuration::Configuration, plot_id: &str) -> Result<crate::models::DeleteWorldPropertyPlotShowroomResponse, Error<DeleteWorldPropertyPlotShowroomError>> {
+pub async fn delete_world_property_plot_showroom(configuration: &configuration::Configuration, params: DeleteWorldPropertyPlotShowroomParams) -> Result<crate::models::DeleteWorldPropertyPlotShowroomResponse, Error<DeleteWorldPropertyPlotShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let plot_id = params.plot_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8174,14 +10596,20 @@ pub async fn delete_world_property_plot_showroom(configuration: &configuration::
     }
 }
 
-pub async fn delete_world_property_trespassed(configuration: &configuration::Configuration, user_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldPropertyTrespassedError>> {
+pub async fn delete_world_property_trespassed(configuration: &configuration::Configuration, params: DeleteWorldPropertyTrespassedParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldPropertyTrespassedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+    let place = params.place;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/property/trespassed/{userId}", local_var_configuration.base_path, userId=crate::apis::urlencode(user_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("place", &place.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -8204,8 +10632,12 @@ pub async fn delete_world_property_trespassed(configuration: &configuration::Con
     }
 }
 
-pub async fn delete_world_space(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::DeleteWorldSpaceResponse, Error<DeleteWorldSpaceError>> {
+pub async fn delete_world_space(configuration: &configuration::Configuration, params: DeleteWorldSpaceParams) -> Result<crate::models::DeleteWorldSpaceResponse, Error<DeleteWorldSpaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8234,8 +10666,13 @@ pub async fn delete_world_space(configuration: &configuration::Configuration, sl
     }
 }
 
-pub async fn delete_world_space_event(configuration: &configuration::Configuration, slug: &str, id: &str) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<DeleteWorldSpaceEventError>> {
+pub async fn delete_world_space_event(configuration: &configuration::Configuration, params: DeleteWorldSpaceEventParams) -> Result<crate::models::DeleteWorldJobShiftResponse, Error<DeleteWorldSpaceEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8264,8 +10701,12 @@ pub async fn delete_world_space_event(configuration: &configuration::Configurati
     }
 }
 
-pub async fn delete_world_staff_assignment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldStaffAssignmentError>> {
+pub async fn delete_world_staff_assignment(configuration: &configuration::Configuration, params: DeleteWorldStaffAssignmentParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldStaffAssignmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8294,8 +10735,12 @@ pub async fn delete_world_staff_assignment(configuration: &configuration::Config
     }
 }
 
-pub async fn get_showroom(configuration: &configuration::Configuration, storefront_id: Option<&str>) -> Result<crate::models::GetShowroomResponse, Error<GetShowroomError>> {
+pub async fn get_showroom(configuration: &configuration::Configuration, params: GetShowroomParams) -> Result<crate::models::GetShowroomResponse, Error<GetShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8327,8 +10772,13 @@ pub async fn get_showroom(configuration: &configuration::Configuration, storefro
     }
 }
 
-pub async fn get_showroom_billing(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::GetShowroomBillingResponse, Error<GetShowroomBillingError>> {
+pub async fn get_showroom_billing(configuration: &configuration::Configuration, params: GetShowroomBillingParams) -> Result<crate::models::GetShowroomBillingResponse, Error<GetShowroomBillingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8360,8 +10810,13 @@ pub async fn get_showroom_billing(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_showroom_by_id(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::GetShowroomResponse, Error<GetShowroomByIdError>> {
+pub async fn get_showroom_by_id(configuration: &configuration::Configuration, params: GetShowroomByIdParams) -> Result<crate::models::GetShowroomResponse, Error<GetShowroomByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8393,8 +10848,11 @@ pub async fn get_showroom_by_id(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_showroom_catalog(configuration: &configuration::Configuration, ) -> Result<crate::models::GetShowroomCatalogResponse, Error<GetShowroomCatalogError>> {
+pub async fn get_showroom_catalog(configuration: &configuration::Configuration) -> Result<crate::models::GetShowroomCatalogResponse, Error<GetShowroomCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8423,8 +10881,13 @@ pub async fn get_showroom_catalog(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_showroom_placement(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::GetShowroomPlacementResponse, Error<GetShowroomPlacementError>> {
+pub async fn get_showroom_placement(configuration: &configuration::Configuration, params: GetShowroomPlacementParams) -> Result<crate::models::GetShowroomPlacementResponse, Error<GetShowroomPlacementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8456,8 +10919,12 @@ pub async fn get_showroom_placement(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_spatial_scene_attention(configuration: &configuration::Configuration, scene_id: &str) -> Result<crate::models::GetSpatialSceneAttentionResponse, Error<GetSpatialSceneAttentionError>> {
+pub async fn get_spatial_scene_attention(configuration: &configuration::Configuration, params: GetSpatialSceneAttentionParams) -> Result<crate::models::GetSpatialSceneAttentionResponse, Error<GetSpatialSceneAttentionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let scene_id = params.scene_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8486,8 +10953,12 @@ pub async fn get_spatial_scene_attention(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_spatial_scene_window(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetSpatialSceneWindowResponse, Error<GetSpatialSceneWindowError>> {
+pub async fn get_spatial_scene_window(configuration: &configuration::Configuration, params: GetSpatialSceneWindowParams) -> Result<crate::models::GetSpatialSceneWindowResponse, Error<GetSpatialSceneWindowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8516,8 +10987,11 @@ pub async fn get_spatial_scene_window(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_spatial_shop_neighbourhood(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialShopNeighbourhoodResponse, Error<GetSpatialShopNeighbourhoodError>> {
+pub async fn get_spatial_shop_neighbourhood(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialShopNeighbourhoodResponse, Error<GetSpatialShopNeighbourhoodError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8546,8 +11020,11 @@ pub async fn get_spatial_shop_neighbourhood(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_spatial_space(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialSpaceResponse, Error<GetSpatialSpaceError>> {
+pub async fn get_spatial_space(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialSpaceResponse, Error<GetSpatialSpaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8576,8 +11053,11 @@ pub async fn get_spatial_space(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_spatial_street_admission(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSpatialStreetAdmissionResponse, Error<GetSpatialStreetAdmissionError>> {
+pub async fn get_spatial_street_admission(configuration: &configuration::Configuration) -> Result<crate::models::GetSpatialStreetAdmissionResponse, Error<GetSpatialStreetAdmissionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8606,8 +11086,12 @@ pub async fn get_spatial_street_admission(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_spatial_street_decor(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetSpatialStreetDecorResponse, Error<GetSpatialStreetDecorError>> {
+pub async fn get_spatial_street_decor(configuration: &configuration::Configuration, params: GetSpatialStreetDecorParams) -> Result<crate::models::GetSpatialStreetDecorResponse, Error<GetSpatialStreetDecorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8636,8 +11120,11 @@ pub async fn get_spatial_street_decor(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_arcade(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldArcadeResponse, Error<GetWorldArcadeError>> {
+pub async fn get_world_arcade(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldArcadeResponse, Error<GetWorldArcadeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8666,8 +11153,11 @@ pub async fn get_world_arcade(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_world_attendant(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAttendantResponse, Error<GetWorldAttendantError>> {
+pub async fn get_world_attendant(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAttendantResponse, Error<GetWorldAttendantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8696,8 +11186,11 @@ pub async fn get_world_attendant(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_world_aurora(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAuroraResponse, Error<GetWorldAuroraError>> {
+pub async fn get_world_aurora(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAuroraResponse, Error<GetWorldAuroraError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8726,8 +11219,11 @@ pub async fn get_world_aurora(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_world_avatar_basic(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarBasicResponse, Error<GetWorldAvatarBasicError>> {
+pub async fn get_world_avatar_basic(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarBasicResponse, Error<GetWorldAvatarBasicError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8756,8 +11252,11 @@ pub async fn get_world_avatar_basic(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_avatar_identity(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarIdentityResponse, Error<GetWorldAvatarIdentityError>> {
+pub async fn get_world_avatar_identity(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarIdentityResponse, Error<GetWorldAvatarIdentityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8786,8 +11285,11 @@ pub async fn get_world_avatar_identity(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_avatar_loadout(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarLoadoutResponse, Error<GetWorldAvatarLoadoutError>> {
+pub async fn get_world_avatar_loadout(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarLoadoutResponse, Error<GetWorldAvatarLoadoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8816,8 +11318,12 @@ pub async fn get_world_avatar_loadout(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_avatar_loadout_by_user_id(configuration: &configuration::Configuration, user_id: &str) -> Result<crate::models::GetWorldAvatarLoadoutResponse, Error<GetWorldAvatarLoadoutByUserIdError>> {
+pub async fn get_world_avatar_loadout_by_user_id(configuration: &configuration::Configuration, params: GetWorldAvatarLoadoutByUserIdParams) -> Result<crate::models::GetWorldAvatarLoadoutResponse, Error<GetWorldAvatarLoadoutByUserIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8846,8 +11352,11 @@ pub async fn get_world_avatar_loadout_by_user_id(configuration: &configuration::
     }
 }
 
-pub async fn get_world_avatar_look(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarLookResponse, Error<GetWorldAvatarLookError>> {
+pub async fn get_world_avatar_look(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarLookResponse, Error<GetWorldAvatarLookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8876,8 +11385,11 @@ pub async fn get_world_avatar_look(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_world_avatar_nft_badge(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarNftBadgeResponse, Error<GetWorldAvatarNftBadgeError>> {
+pub async fn get_world_avatar_nft_badge(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarNftBadgeResponse, Error<GetWorldAvatarNftBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8906,8 +11418,11 @@ pub async fn get_world_avatar_nft_badge(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_billing_rail(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldBillingRailResponse, Error<GetWorldBillingRailError>> {
+pub async fn get_world_billing_rail(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldBillingRailResponse, Error<GetWorldBillingRailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8936,8 +11451,11 @@ pub async fn get_world_billing_rail(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_capability(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCapabilityResponse, Error<GetWorldCapabilityError>> {
+pub async fn get_world_capability(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldCapabilityResponse, Error<GetWorldCapabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8966,8 +11484,11 @@ pub async fn get_world_capability(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_capability_catalogue(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCapabilityCatalogueResponse, Error<GetWorldCapabilityCatalogueError>> {
+pub async fn get_world_capability_catalogue(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldCapabilityCatalogueResponse, Error<GetWorldCapabilityCatalogueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8996,8 +11517,11 @@ pub async fn get_world_capability_catalogue(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_world_capability_wear(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCapabilityWearResponse, Error<GetWorldCapabilityWearError>> {
+pub async fn get_world_capability_wear(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldCapabilityWearResponse, Error<GetWorldCapabilityWearError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9026,8 +11550,11 @@ pub async fn get_world_capability_wear(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_chest(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldChestResponse, Error<GetWorldChestError>> {
+pub async fn get_world_chest(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldChestResponse, Error<GetWorldChestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9056,8 +11583,13 @@ pub async fn get_world_chest(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_world_collection_capability(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWorldCollectionCapabilityResponse, Error<GetWorldCollectionCapabilityError>> {
+pub async fn get_world_collection_capability(configuration: &configuration::Configuration, params: GetWorldCollectionCapabilityParams) -> Result<crate::models::GetWorldCollectionCapabilityResponse, Error<GetWorldCollectionCapabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9086,8 +11618,11 @@ pub async fn get_world_collection_capability(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_world_contest_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldContestMineResponse, Error<GetWorldContestMineError>> {
+pub async fn get_world_contest_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldContestMineResponse, Error<GetWorldContestMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9116,8 +11651,11 @@ pub async fn get_world_contest_mine(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_control(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldControlResponse, Error<GetWorldControlError>> {
+pub async fn get_world_control(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldControlResponse, Error<GetWorldControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9146,8 +11684,12 @@ pub async fn get_world_control(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_world_convention(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldConventionResponse, Error<GetWorldConventionError>> {
+pub async fn get_world_convention(configuration: &configuration::Configuration, params: GetWorldConventionParams) -> Result<crate::models::GetWorldConventionResponse, Error<GetWorldConventionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9176,8 +11718,12 @@ pub async fn get_world_convention(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_convention_exhibit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldConventionExhibitResponse, Error<GetWorldConventionExhibitError>> {
+pub async fn get_world_convention_exhibit(configuration: &configuration::Configuration, params: GetWorldConventionExhibitParams) -> Result<crate::models::GetWorldConventionExhibitResponse, Error<GetWorldConventionExhibitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9206,8 +11752,12 @@ pub async fn get_world_convention_exhibit(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_world_convention_hall(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldConventionHallResponse, Error<GetWorldConventionHallError>> {
+pub async fn get_world_convention_hall(configuration: &configuration::Configuration, params: GetWorldConventionHallParams) -> Result<crate::models::GetWorldConventionHallResponse, Error<GetWorldConventionHallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9236,8 +11786,12 @@ pub async fn get_world_convention_hall(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_convention_manage(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldConventionManageResponse, Error<GetWorldConventionManageError>> {
+pub async fn get_world_convention_manage(configuration: &configuration::Configuration, params: GetWorldConventionManageParams) -> Result<crate::models::GetWorldConventionManageResponse, Error<GetWorldConventionManageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9266,8 +11820,12 @@ pub async fn get_world_convention_manage(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_world_convention_status_page(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldConventionStatusPageResponse, Error<GetWorldConventionStatusPageError>> {
+pub async fn get_world_convention_status_page(configuration: &configuration::Configuration, params: GetWorldConventionStatusPageParams) -> Result<crate::models::GetWorldConventionStatusPageResponse, Error<GetWorldConventionStatusPageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9296,8 +11854,11 @@ pub async fn get_world_convention_status_page(configuration: &configuration::Con
     }
 }
 
-pub async fn get_world_cosm_balance(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCosmBalanceResponse, Error<GetWorldCosmBalanceError>> {
+pub async fn get_world_cosm_balance(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldCosmBalanceResponse, Error<GetWorldCosmBalanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9326,8 +11887,11 @@ pub async fn get_world_cosm_balance(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_crew(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCrewResponse, Error<GetWorldCrewError>> {
+pub async fn get_world_crew(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldCrewResponse, Error<GetWorldCrewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9356,8 +11920,11 @@ pub async fn get_world_crew(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_crew_chat(configuration: &configuration::Configuration, ) -> Result<crate::models::WorldResponse, Error<GetWorldCrewChatError>> {
+pub async fn get_world_crew_chat(configuration: &configuration::Configuration) -> Result<crate::models::WorldResponse, Error<GetWorldCrewChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9386,8 +11953,11 @@ pub async fn get_world_crew_chat(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_world_crew_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetGameLeaderboardResponse, Error<GetWorldCrewLeaderboardError>> {
+pub async fn get_world_crew_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::GetGameLeaderboardResponse, Error<GetWorldCrewLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9416,8 +11986,12 @@ pub async fn get_world_crew_leaderboard(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_dm(configuration: &configuration::Configuration, user_id: &str) -> Result<crate::models::GetWorldDmResponse, Error<GetWorldDmError>> {
+pub async fn get_world_dm(configuration: &configuration::Configuration, params: GetWorldDmParams) -> Result<crate::models::GetWorldDmResponse, Error<GetWorldDmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9446,8 +12020,11 @@ pub async fn get_world_dm(configuration: &configuration::Configuration, user_id:
     }
 }
 
-pub async fn get_world_emote_showable(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldEmoteShowableResponse, Error<GetWorldEmoteShowableError>> {
+pub async fn get_world_emote_showable(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldEmoteShowableResponse, Error<GetWorldEmoteShowableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9476,8 +12053,11 @@ pub async fn get_world_emote_showable(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_firefly(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldFireflyResponse, Error<GetWorldFireflyError>> {
+pub async fn get_world_firefly(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldFireflyResponse, Error<GetWorldFireflyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9506,8 +12086,11 @@ pub async fn get_world_firefly(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_world_fit_stat(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldFitStatResponse, Error<GetWorldFitStatError>> {
+pub async fn get_world_fit_stat(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldFitStatResponse, Error<GetWorldFitStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9536,8 +12119,11 @@ pub async fn get_world_fit_stat(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_world_fit_value(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldFitValueResponse, Error<GetWorldFitValueError>> {
+pub async fn get_world_fit_value(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldFitValueResponse, Error<GetWorldFitValueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9566,8 +12152,12 @@ pub async fn get_world_fit_value(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_world_game(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldGameResponse, Error<GetWorldGameError>> {
+pub async fn get_world_game(configuration: &configuration::Configuration, params: GetWorldGameParams) -> Result<crate::models::GetWorldGameResponse, Error<GetWorldGameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9596,8 +12186,12 @@ pub async fn get_world_game(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn get_world_game_leaderboard(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldGameLeaderboardResponse, Error<GetWorldGameLeaderboardError>> {
+pub async fn get_world_game_leaderboard(configuration: &configuration::Configuration, params: GetWorldGameLeaderboardParams) -> Result<crate::models::GetWorldGameLeaderboardResponse, Error<GetWorldGameLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9626,8 +12220,12 @@ pub async fn get_world_game_leaderboard(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_game_package(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldGamePackageResponse, Error<GetWorldGamePackageError>> {
+pub async fn get_world_game_package(configuration: &configuration::Configuration, params: GetWorldGamePackageParams) -> Result<crate::models::GetWorldGamePackageResponse, Error<GetWorldGamePackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9656,14 +12254,22 @@ pub async fn get_world_game_package(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_game_package_stat(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldGamePackageStatResponse, Error<GetWorldGamePackageStatError>> {
+pub async fn get_world_game_package_stat(configuration: &configuration::Configuration, params: GetWorldGamePackageStatParams) -> Result<crate::models::GetWorldGamePackageStatResponse, Error<GetWorldGamePackageStatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let days = params.days;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/games/packages/{id}/stats", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -9686,8 +12292,12 @@ pub async fn get_world_game_package_stat(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_world_game_package_version(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldGamePackageVersionResponse, Error<GetWorldGamePackageVersionError>> {
+pub async fn get_world_game_package_version(configuration: &configuration::Configuration, params: GetWorldGamePackageVersionParams) -> Result<crate::models::GetWorldGamePackageVersionResponse, Error<GetWorldGamePackageVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9716,14 +12326,26 @@ pub async fn get_world_game_package_version(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_world_game_template(configuration: &configuration::Configuration, kind: &str) -> Result<crate::models::GetWorldGameTemplateResponse, Error<GetWorldGameTemplateError>> {
+pub async fn get_world_game_template(configuration: &configuration::Configuration, params: GetWorldGameTemplateParams) -> Result<crate::models::GetWorldGameTemplateResponse, Error<GetWorldGameTemplateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+    let name = params.name;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/games/templates/{kind}", local_var_configuration.base_path, kind=crate::apis::urlencode(kind));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = id {
+        local_var_req_builder = local_var_req_builder.query(&[("id", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = name {
+        local_var_req_builder = local_var_req_builder.query(&[("name", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -9746,8 +12368,11 @@ pub async fn get_world_game_template(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_world_hall(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHallResponse, Error<GetWorldHallError>> {
+pub async fn get_world_hall(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHallResponse, Error<GetWorldHallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9776,8 +12401,11 @@ pub async fn get_world_hall(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_hall_loan(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHallLoanResponse, Error<GetWorldHallLoanError>> {
+pub async fn get_world_hall_loan(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHallLoanResponse, Error<GetWorldHallLoanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9806,8 +12434,11 @@ pub async fn get_world_hall_loan(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_world_home_placeable(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHomePlaceableResponse, Error<GetWorldHomePlaceableError>> {
+pub async fn get_world_home_placeable(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHomePlaceableResponse, Error<GetWorldHomePlaceableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9836,8 +12467,11 @@ pub async fn get_world_home_placeable(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_hunt(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHuntResponse, Error<GetWorldHuntError>> {
+pub async fn get_world_hunt(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHuntResponse, Error<GetWorldHuntError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9866,8 +12500,11 @@ pub async fn get_world_hunt(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_hunt_scoreboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldHuntScoreboardResponse, Error<GetWorldHuntScoreboardError>> {
+pub async fn get_world_hunt_scoreboard(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldHuntScoreboardResponse, Error<GetWorldHuntScoreboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9896,8 +12533,12 @@ pub async fn get_world_hunt_scoreboard(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_interactive_design(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldInteractiveDesignResponse, Error<GetWorldInteractiveDesignError>> {
+pub async fn get_world_interactive_design(configuration: &configuration::Configuration, params: GetWorldInteractiveDesignParams) -> Result<crate::models::GetWorldInteractiveDesignResponse, Error<GetWorldInteractiveDesignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9926,8 +12567,11 @@ pub async fn get_world_interactive_design(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_world_job(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldJobResponse, Error<GetWorldJobError>> {
+pub async fn get_world_job(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldJobResponse, Error<GetWorldJobError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9956,8 +12600,11 @@ pub async fn get_world_job(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn get_world_kite(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldKiteResponse, Error<GetWorldKiteError>> {
+pub async fn get_world_kite(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldKiteResponse, Error<GetWorldKiteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9986,8 +12633,11 @@ pub async fn get_world_kite(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_lantern(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldKiteResponse, Error<GetWorldLanternError>> {
+pub async fn get_world_lantern(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldKiteResponse, Error<GetWorldLanternError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10016,8 +12666,11 @@ pub async fn get_world_lantern(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_world_launcher(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldLauncherResponse, Error<GetWorldLauncherError>> {
+pub async fn get_world_launcher(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldLauncherResponse, Error<GetWorldLauncherError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10046,8 +12699,11 @@ pub async fn get_world_launcher(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn get_world_manage_ledger(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldManageLedgerResponse, Error<GetWorldManageLedgerError>> {
+pub async fn get_world_manage_ledger(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldManageLedgerResponse, Error<GetWorldManageLedgerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10076,8 +12732,11 @@ pub async fn get_world_manage_ledger(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_world_manage_overview(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldManageOverviewResponse, Error<GetWorldManageOverviewError>> {
+pub async fn get_world_manage_overview(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldManageOverviewResponse, Error<GetWorldManageOverviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10106,8 +12765,11 @@ pub async fn get_world_manage_overview(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_manage_visitor(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldManageVisitorResponse, Error<GetWorldManageVisitorError>> {
+pub async fn get_world_manage_visitor(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldManageVisitorResponse, Error<GetWorldManageVisitorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10136,8 +12798,13 @@ pub async fn get_world_manage_visitor(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_market(configuration: &configuration::Configuration, kind: &str, id: &str) -> Result<crate::models::GetWorldMarketResponse, Error<GetWorldMarketError>> {
+pub async fn get_world_market(configuration: &configuration::Configuration, params: GetWorldMarketParams) -> Result<crate::models::GetWorldMarketResponse, Error<GetWorldMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10166,8 +12833,12 @@ pub async fn get_world_market(configuration: &configuration::Configuration, kind
     }
 }
 
-pub async fn get_world_neighbourhood_claim(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldNeighbourhoodClaimResponse, Error<GetWorldNeighbourhoodClaimError>> {
+pub async fn get_world_neighbourhood_claim(configuration: &configuration::Configuration, params: GetWorldNeighbourhoodClaimParams) -> Result<crate::models::GetWorldNeighbourhoodClaimResponse, Error<GetWorldNeighbourhoodClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10196,8 +12867,12 @@ pub async fn get_world_neighbourhood_claim(configuration: &configuration::Config
     }
 }
 
-pub async fn get_world_party_chat(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorldResponse, Error<GetWorldPartyChatError>> {
+pub async fn get_world_party_chat(configuration: &configuration::Configuration, params: GetWorldPartyChatParams) -> Result<crate::models::WorldResponse, Error<GetWorldPartyChatError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10226,8 +12901,12 @@ pub async fn get_world_party_chat(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_place_board(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldPlaceBoardResponse, Error<GetWorldPlaceBoardError>> {
+pub async fn get_world_place_board(configuration: &configuration::Configuration, params: GetWorldPlaceBoardParams) -> Result<crate::models::GetWorldPlaceBoardResponse, Error<GetWorldPlaceBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10256,8 +12935,15 @@ pub async fn get_world_place_board(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_world_place_collection(configuration: &configuration::Configuration, slug: &str, category: &str, brand: &str, model: &str) -> Result<crate::models::GetWorldPlaceCollectionResponse, Error<GetWorldPlaceCollectionError>> {
+pub async fn get_world_place_collection(configuration: &configuration::Configuration, params: GetWorldPlaceCollectionParams) -> Result<crate::models::GetWorldPlaceCollectionResponse, Error<GetWorldPlaceCollectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let category = params.category;
+    let brand = params.brand;
+    let model = params.model;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10286,8 +12972,12 @@ pub async fn get_world_place_collection(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_place_drop(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldPlaceDropResponse, Error<GetWorldPlaceDropError>> {
+pub async fn get_world_place_drop(configuration: &configuration::Configuration, params: GetWorldPlaceDropParams) -> Result<crate::models::GetWorldPlaceDropResponse, Error<GetWorldPlaceDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10316,8 +13006,13 @@ pub async fn get_world_place_drop(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_place_item_interest(configuration: &configuration::Configuration, slug: &str, item_id: &str) -> Result<crate::models::GetWorldPlaceItemInterestResponse, Error<GetWorldPlaceItemInterestError>> {
+pub async fn get_world_place_item_interest(configuration: &configuration::Configuration, params: GetWorldPlaceItemInterestParams) -> Result<crate::models::GetWorldPlaceItemInterestResponse, Error<GetWorldPlaceItemInterestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let item_id = params.item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10346,8 +13041,12 @@ pub async fn get_world_place_item_interest(configuration: &configuration::Config
     }
 }
 
-pub async fn get_world_place_live(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldPlaceLiveResponse, Error<GetWorldPlaceLiveError>> {
+pub async fn get_world_place_live(configuration: &configuration::Configuration, params: GetWorldPlaceLiveParams) -> Result<crate::models::GetWorldPlaceLiveResponse, Error<GetWorldPlaceLiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10376,8 +13075,12 @@ pub async fn get_world_place_live(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_place_seller(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldPlaceSellerResponse, Error<GetWorldPlaceSellerError>> {
+pub async fn get_world_place_seller(configuration: &configuration::Configuration, params: GetWorldPlaceSellerParams) -> Result<crate::models::GetWorldPlaceSellerResponse, Error<GetWorldPlaceSellerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10406,8 +13109,12 @@ pub async fn get_world_place_seller(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_place_shop_pet(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldPlaceShopPetResponse, Error<GetWorldPlaceShopPetError>> {
+pub async fn get_world_place_shop_pet(configuration: &configuration::Configuration, params: GetWorldPlaceShopPetParams) -> Result<crate::models::GetWorldPlaceShopPetResponse, Error<GetWorldPlaceShopPetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10436,8 +13143,12 @@ pub async fn get_world_place_shop_pet(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_property_plot(configuration: &configuration::Configuration, plot_id: &str) -> Result<crate::models::GetWorldPropertyPlotResponse, Error<GetWorldPropertyPlotError>> {
+pub async fn get_world_property_plot(configuration: &configuration::Configuration, params: GetWorldPropertyPlotParams) -> Result<crate::models::GetWorldPropertyPlotResponse, Error<GetWorldPropertyPlotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let plot_id = params.plot_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10466,8 +13177,12 @@ pub async fn get_world_property_plot(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_world_property_rental(configuration: &configuration::Configuration, lease_id: &str) -> Result<crate::models::GetWorldPropertyRentalResponse, Error<GetWorldPropertyRentalError>> {
+pub async fn get_world_property_rental(configuration: &configuration::Configuration, params: GetWorldPropertyRentalParams) -> Result<crate::models::GetWorldPropertyRentalResponse, Error<GetWorldPropertyRentalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let lease_id = params.lease_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10496,8 +13211,12 @@ pub async fn get_world_property_rental(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_world_property_renting(configuration: &configuration::Configuration, lease_id: &str) -> Result<crate::models::GetWorldPropertyRentalResponse, Error<GetWorldPropertyRentingError>> {
+pub async fn get_world_property_renting(configuration: &configuration::Configuration, params: GetWorldPropertyRentingParams) -> Result<crate::models::GetWorldPropertyRentalResponse, Error<GetWorldPropertyRentingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let lease_id = params.lease_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10526,8 +13245,11 @@ pub async fn get_world_property_renting(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_rail(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldRailResponse, Error<GetWorldRailError>> {
+pub async fn get_world_rail(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldRailResponse, Error<GetWorldRailError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10556,8 +13278,12 @@ pub async fn get_world_rail(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_space(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldSpaceResponse, Error<GetWorldSpaceError>> {
+pub async fn get_world_space(configuration: &configuration::Configuration, params: GetWorldSpaceParams) -> Result<crate::models::GetWorldSpaceResponse, Error<GetWorldSpaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10586,8 +13312,11 @@ pub async fn get_world_space(configuration: &configuration::Configuration, slug:
     }
 }
 
-pub async fn get_world_space_can_host(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldSpaceCanHostResponse, Error<GetWorldSpaceCanHostError>> {
+pub async fn get_world_space_can_host(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldSpaceCanHostResponse, Error<GetWorldSpaceCanHostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10616,8 +13345,12 @@ pub async fn get_world_space_can_host(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_world_staff_posting(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldStaffPostingResponse, Error<GetWorldStaffPostingError>> {
+pub async fn get_world_staff_posting(configuration: &configuration::Configuration, params: GetWorldStaffPostingParams) -> Result<crate::models::GetWorldStaffPostingResponse, Error<GetWorldStaffPostingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10646,8 +13379,11 @@ pub async fn get_world_staff_posting(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_world_staff_reputation(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldStaffReputationResponse, Error<GetWorldStaffReputationError>> {
+pub async fn get_world_staff_reputation(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldStaffReputationResponse, Error<GetWorldStaffReputationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10676,8 +13412,88 @@ pub async fn get_world_staff_reputation(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_street_fund(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldStreetFundResponse, Error<GetWorldStreetFundError>> {
+pub async fn get_world_stand(configuration: &configuration::Configuration, params: GetWorldStandParams) -> Result<crate::models::GetWorldStandResponse, Error<GetWorldStandError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/world/stands/{kind}/{id}", local_var_configuration.base_path, kind=crate::apis::urlencode(kind), id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = storefront_id {
+        local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetWorldStandError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_world_stand_shop(configuration: &configuration::Configuration, params: GetWorldStandShopParams) -> Result<crate::models::GetWorldStandResponse, Error<GetWorldStandShopError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let storefront_id = params.storefront_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/world/stands/shop", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = storefront_id {
+        local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetWorldStandShopError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_world_street_fund(configuration: &configuration::Configuration, params: GetWorldStreetFundParams) -> Result<crate::models::GetWorldStreetFundResponse, Error<GetWorldStreetFundError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10706,8 +13522,12 @@ pub async fn get_world_street_fund(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_world_street_owned(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldStreetOwnedResponse, Error<GetWorldStreetOwnedError>> {
+pub async fn get_world_street_owned(configuration: &configuration::Configuration, params: GetWorldStreetOwnedParams) -> Result<crate::models::GetWorldStreetOwnedResponse, Error<GetWorldStreetOwnedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10736,8 +13556,12 @@ pub async fn get_world_street_owned(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_street_trespass_barrier(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetWorldStreetTrespassBarrierResponse, Error<GetWorldStreetTrespassBarrierError>> {
+pub async fn get_world_street_trespass_barrier(configuration: &configuration::Configuration, params: GetWorldStreetTrespassBarrierParams) -> Result<crate::models::GetWorldStreetTrespassBarrierResponse, Error<GetWorldStreetTrespassBarrierError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10766,8 +13590,12 @@ pub async fn get_world_street_trespass_barrier(configuration: &configuration::Co
     }
 }
 
-pub async fn get_world_trial_leaderboard(configuration: &configuration::Configuration, course: &str) -> Result<crate::models::GetWorldTrialLeaderboardResponse, Error<GetWorldTrialLeaderboardError>> {
+pub async fn get_world_trial_leaderboard(configuration: &configuration::Configuration, params: GetWorldTrialLeaderboardParams) -> Result<crate::models::GetWorldTrialLeaderboardResponse, Error<GetWorldTrialLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let course = params.course;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10796,8 +13624,11 @@ pub async fn get_world_trial_leaderboard(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_world_trial_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldTrialMineResponse, Error<GetWorldTrialMineError>> {
+pub async fn get_world_trial_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldTrialMineResponse, Error<GetWorldTrialMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10826,14 +13657,22 @@ pub async fn get_world_trial_mine(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_venue_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorldVenueQuoteResponse, Error<GetWorldVenueQuoteError>> {
+pub async fn get_world_venue_quote(configuration: &configuration::Configuration, params: GetWorldVenueQuoteParams) -> Result<crate::models::GetWorldVenueQuoteResponse, Error<GetWorldVenueQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let starts_on = params.starts_on;
+    let ends_on = params.ends_on;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/venues/{id}/quote", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("startsOn", &starts_on.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("endsOn", &ends_on.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -10856,8 +13695,11 @@ pub async fn get_world_venue_quote(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_world_wallet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldWalletResponse, Error<GetWorldWalletError>> {
+pub async fn get_world_wallet(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldWalletResponse, Error<GetWorldWalletError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10886,8 +13728,11 @@ pub async fn get_world_wallet(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_world_wish(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldWishResponse, Error<GetWorldWishError>> {
+pub async fn get_world_wish(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldWishResponse, Error<GetWorldWishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10916,8 +13761,11 @@ pub async fn get_world_wish(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_world_work_earning(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldWorkEarningResponse, Error<GetWorldWorkEarningError>> {
+pub async fn get_world_work_earning(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldWorkEarningResponse, Error<GetWorldWorkEarningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10946,8 +13794,11 @@ pub async fn get_world_work_earning(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_world_work_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldWorkMineResponse, Error<GetWorldWorkMineError>> {
+pub async fn get_world_work_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldWorkMineResponse, Error<GetWorldWorkMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10976,8 +13827,11 @@ pub async fn get_world_work_mine(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_game_coupons(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGameCouponsResponse, Error<ListGameCouponsError>> {
+pub async fn list_game_coupons(configuration: &configuration::Configuration) -> Result<crate::models::ListGameCouponsResponse, Error<ListGameCouponsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11006,8 +13860,18 @@ pub async fn list_game_coupons(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_showroom_item_search(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::ListShowroomItemSearchResponse, Error<ListShowroomItemSearchError>> {
+pub async fn list_showroom_item_search(configuration: &configuration::Configuration, params: ListShowroomItemSearchParams) -> Result<crate::models::ListShowroomItemSearchResponse, Error<ListShowroomItemSearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let storefront_id = params.storefront_id;
+    let q = params.q;
+    let brand = params.brand;
+    let category = params.category;
+    let condition = params.condition;
+    let listed = params.listed;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11016,6 +13880,21 @@ pub async fn list_showroom_item_search(configuration: &configuration::Configurat
 
     if let Some(ref local_var_str) = storefront_id {
         local_var_req_builder = local_var_req_builder.query(&[("storefrontId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = brand {
+        local_var_req_builder = local_var_req_builder.query(&[("brand", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = condition {
+        local_var_req_builder = local_var_req_builder.query(&[("condition", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed {
+        local_var_req_builder = local_var_req_builder.query(&[("listed", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -11039,8 +13918,12 @@ pub async fn list_showroom_item_search(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_showrooms(configuration: &configuration::Configuration, storefront_id: Option<&str>) -> Result<crate::models::ListShowroomsResponse, Error<ListShowroomsError>> {
+pub async fn list_showrooms(configuration: &configuration::Configuration, params: ListShowroomsParams) -> Result<crate::models::ListShowroomsResponse, Error<ListShowroomsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11072,8 +13955,11 @@ pub async fn list_showrooms(configuration: &configuration::Configuration, storef
     }
 }
 
-pub async fn list_spatial_leases(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialLeasesResponse, Error<ListSpatialLeasesError>> {
+pub async fn list_spatial_leases(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialLeasesResponse, Error<ListSpatialLeasesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11102,8 +13988,12 @@ pub async fn list_spatial_leases(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_spatial_scene_grants(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListSpatialSceneGrantsResponse, Error<ListSpatialSceneGrantsError>> {
+pub async fn list_spatial_scene_grants(configuration: &configuration::Configuration, params: ListSpatialSceneGrantsParams) -> Result<crate::models::ListSpatialSceneGrantsResponse, Error<ListSpatialSceneGrantsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11132,14 +14022,26 @@ pub async fn list_spatial_scene_grants(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_spatial_scene_warehouse_unplaced(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListSpatialSceneWarehouseUnplacedResponse, Error<ListSpatialSceneWarehouseUnplacedError>> {
+pub async fn list_spatial_scene_warehouse_unplaced(configuration: &configuration::Configuration, params: ListSpatialSceneWarehouseUnplacedParams) -> Result<crate::models::ListSpatialSceneWarehouseUnplacedResponse, Error<ListSpatialSceneWarehouseUnplacedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let q = params.q;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/spatial/scenes/{id}/warehouse/unplaced", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -11162,8 +14064,11 @@ pub async fn list_spatial_scene_warehouse_unplaced(configuration: &configuration
     }
 }
 
-pub async fn list_spatial_shared_with_me(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSpatialSharedWithMeResponse, Error<ListSpatialSharedWithMeError>> {
+pub async fn list_spatial_shared_with_me(configuration: &configuration::Configuration) -> Result<crate::models::ListSpatialSharedWithMeResponse, Error<ListSpatialSharedWithMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11192,8 +14097,12 @@ pub async fn list_spatial_shared_with_me(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_spatial_street_leases(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListSpatialLeasesResponse, Error<ListSpatialStreetLeasesError>> {
+pub async fn list_spatial_street_leases(configuration: &configuration::Configuration, params: ListSpatialStreetLeasesParams) -> Result<crate::models::ListSpatialLeasesResponse, Error<ListSpatialStreetLeasesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11222,8 +14131,11 @@ pub async fn list_spatial_street_leases(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_attendant_usage(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldAttendantUsageResponse, Error<ListWorldAttendantUsageError>> {
+pub async fn list_world_attendant_usage(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldAttendantUsageResponse, Error<ListWorldAttendantUsageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11252,8 +14164,13 @@ pub async fn list_world_attendant_usage(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_avatar_closet(configuration: &configuration::Configuration, limit: Option<i32>, offset: Option<i32>) -> Result<crate::models::ListWorldAvatarClosetResponse, Error<ListWorldAvatarClosetError>> {
+pub async fn list_world_avatar_closet(configuration: &configuration::Configuration, params: ListWorldAvatarClosetParams) -> Result<crate::models::ListWorldAvatarClosetResponse, Error<ListWorldAvatarClosetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11288,8 +14205,11 @@ pub async fn list_world_avatar_closet(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_avatar_stock(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldAvatarStockResponse, Error<ListWorldAvatarStockError>> {
+pub async fn list_world_avatar_stock(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldAvatarStockResponse, Error<ListWorldAvatarStockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11318,8 +14238,11 @@ pub async fn list_world_avatar_stock(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_avatar_wearables(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldAvatarWearablesResponse, Error<ListWorldAvatarWearablesError>> {
+pub async fn list_world_avatar_wearables(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldAvatarWearablesResponse, Error<ListWorldAvatarWearablesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11348,8 +14271,11 @@ pub async fn list_world_avatar_wearables(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_world_best_dressed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldBestDressedResponse, Error<ListWorldBestDressedError>> {
+pub async fn list_world_best_dressed(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldBestDressedResponse, Error<ListWorldBestDressedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11378,8 +14304,11 @@ pub async fn list_world_best_dressed(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_capability_declarations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldCapabilityDeclarationsResponse, Error<ListWorldCapabilityDeclarationsError>> {
+pub async fn list_world_capability_declarations(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldCapabilityDeclarationsResponse, Error<ListWorldCapabilityDeclarationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11408,8 +14337,12 @@ pub async fn list_world_capability_declarations(configuration: &configuration::C
     }
 }
 
-pub async fn list_world_contest_standings(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWorldContestStandingsResponse, Error<ListWorldContestStandingsError>> {
+pub async fn list_world_contest_standings(configuration: &configuration::Configuration, params: ListWorldContestStandingsParams) -> Result<crate::models::ListWorldContestStandingsResponse, Error<ListWorldContestStandingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11438,8 +14371,11 @@ pub async fn list_world_contest_standings(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_world_contests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldContestsResponse, Error<ListWorldContestsError>> {
+pub async fn list_world_contests(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldContestsResponse, Error<ListWorldContestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11468,8 +14404,12 @@ pub async fn list_world_contests(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_world_convention_exhibitors(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWorldConventionExhibitorsResponse, Error<ListWorldConventionExhibitorsError>> {
+pub async fn list_world_convention_exhibitors(configuration: &configuration::Configuration, params: ListWorldConventionExhibitorsParams) -> Result<crate::models::ListWorldConventionExhibitorsResponse, Error<ListWorldConventionExhibitorsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11498,14 +14438,22 @@ pub async fn list_world_convention_exhibitors(configuration: &configuration::Con
     }
 }
 
-pub async fn list_world_convention_messages(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWorldConventionMessagesResponse, Error<ListWorldConventionMessagesError>> {
+pub async fn list_world_convention_messages(configuration: &configuration::Configuration, params: ListWorldConventionMessagesParams) -> Result<crate::models::ListWorldConventionMessagesResponse, Error<ListWorldConventionMessagesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let with = params.with;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/conventions/{id}/messages", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = with {
+        local_var_req_builder = local_var_req_builder.query(&[("with", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -11528,8 +14476,11 @@ pub async fn list_world_convention_messages(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_convention_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldConventionMineResponse, Error<ListWorldConventionMineError>> {
+pub async fn list_world_convention_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldConventionMineResponse, Error<ListWorldConventionMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11558,8 +14509,11 @@ pub async fn list_world_convention_mine(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_conventions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldConventionsResponse, Error<ListWorldConventionsError>> {
+pub async fn list_world_conventions(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldConventionsResponse, Error<ListWorldConventionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11588,8 +14542,13 @@ pub async fn list_world_conventions(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_world_cosm_cosmetics(configuration: &configuration::Configuration, tier: Option<&str>, slot: Option<&str>) -> Result<crate::models::ListCosmCosmeticsResponse, Error<ListWorldCosmCosmeticsError>> {
+pub async fn list_world_cosm_cosmetics(configuration: &configuration::Configuration, params: ListWorldCosmCosmeticsParams) -> Result<crate::models::ListCosmCosmeticsResponse, Error<ListWorldCosmCosmeticsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let tier = params.tier;
+    let slot = params.slot;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11624,8 +14583,11 @@ pub async fn list_world_cosm_cosmetics(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_cosm_designs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldCosmDesignsResponse, Error<ListWorldCosmDesignsError>> {
+pub async fn list_world_cosm_designs(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldCosmDesignsResponse, Error<ListWorldCosmDesignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11654,8 +14616,11 @@ pub async fn list_world_cosm_designs(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_cosm_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldCosmInventoryResponse, Error<ListWorldCosmInventoryError>> {
+pub async fn list_world_cosm_inventory(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldCosmInventoryResponse, Error<ListWorldCosmInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11684,8 +14649,12 @@ pub async fn list_world_cosm_inventory(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_decor_catalogue(configuration: &configuration::Configuration, surface: Option<&str>) -> Result<crate::models::ListWorldDecorCatalogueResponse, Error<ListWorldDecorCatalogueError>> {
+pub async fn list_world_decor_catalogue(configuration: &configuration::Configuration, params: ListWorldDecorCatalogueParams) -> Result<crate::models::ListWorldDecorCatalogueResponse, Error<ListWorldDecorCatalogueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let surface = params.surface;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11717,8 +14686,11 @@ pub async fn list_world_decor_catalogue(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_decor_designs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDecorDesignsResponse, Error<ListWorldDecorDesignsError>> {
+pub async fn list_world_decor_designs(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldDecorDesignsResponse, Error<ListWorldDecorDesignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11747,8 +14719,11 @@ pub async fn list_world_decor_designs(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_decor_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDecorInventoryResponse, Error<ListWorldDecorInventoryError>> {
+pub async fn list_world_decor_inventory(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldDecorInventoryResponse, Error<ListWorldDecorInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11777,14 +14752,21 @@ pub async fn list_world_decor_inventory(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_decor_market(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDecorMarketResponse, Error<ListWorldDecorMarketError>> {
+pub async fn list_world_decor_market(configuration: &configuration::Configuration, params: ListWorldDecorMarketParams) -> Result<crate::models::ListWorldDecorMarketResponse, Error<ListWorldDecorMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let pair = params.pair;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/decor/market", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = pair {
+        local_var_req_builder = local_var_req_builder.query(&[("pair", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -11807,8 +14789,11 @@ pub async fn list_world_decor_market(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_decor_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDecorMineResponse, Error<ListWorldDecorMineError>> {
+pub async fn list_world_decor_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldDecorMineResponse, Error<ListWorldDecorMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11837,8 +14822,11 @@ pub async fn list_world_decor_mine(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_decor_stalls(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStallMineResponse, Error<ListWorldDecorStallsError>> {
+pub async fn list_world_decor_stalls(configuration: &configuration::Configuration) -> Result<crate::models::ListStallMineResponse, Error<ListWorldDecorStallsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11867,8 +14855,11 @@ pub async fn list_world_decor_stalls(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_decor_streets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDecorStreetsResponse, Error<ListWorldDecorStreetsError>> {
+pub async fn list_world_decor_streets(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldDecorStreetsResponse, Error<ListWorldDecorStreetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11897,8 +14888,11 @@ pub async fn list_world_decor_streets(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_dms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldDmsResponse, Error<ListWorldDmsError>> {
+pub async fn list_world_dms(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldDmsResponse, Error<ListWorldDmsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11927,8 +14921,11 @@ pub async fn list_world_dms(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_world_following_rooms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldFollowingRoomsResponse, Error<ListWorldFollowingRoomsError>> {
+pub async fn list_world_following_rooms(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldFollowingRoomsResponse, Error<ListWorldFollowingRoomsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11957,8 +14954,11 @@ pub async fn list_world_following_rooms(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_follows(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldFollowsResponse, Error<ListWorldFollowsError>> {
+pub async fn list_world_follows(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldFollowsResponse, Error<ListWorldFollowsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11987,8 +14987,11 @@ pub async fn list_world_follows(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_world_friend_here(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldFriendsResponse, Error<ListWorldFriendHereError>> {
+pub async fn list_world_friend_here(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldFriendsResponse, Error<ListWorldFriendHereError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12017,8 +15020,11 @@ pub async fn list_world_friend_here(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_world_friends(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldFriendsResponse, Error<ListWorldFriendsError>> {
+pub async fn list_world_friends(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldFriendsResponse, Error<ListWorldFriendsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12047,8 +15053,12 @@ pub async fn list_world_friends(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_world_game_package_receipts(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWorldGamePackageReceiptsResponse, Error<ListWorldGamePackageReceiptsError>> {
+pub async fn list_world_game_package_receipts(configuration: &configuration::Configuration, params: ListWorldGamePackageReceiptsParams) -> Result<crate::models::ListWorldGamePackageReceiptsResponse, Error<ListWorldGamePackageReceiptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12077,8 +15087,11 @@ pub async fn list_world_game_package_receipts(configuration: &configuration::Con
     }
 }
 
-pub async fn list_world_game_packages(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldGamePackagesResponse, Error<ListWorldGamePackagesError>> {
+pub async fn list_world_game_packages(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldGamePackagesResponse, Error<ListWorldGamePackagesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12107,8 +15120,11 @@ pub async fn list_world_game_packages(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_game_rewards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldGameRewardsResponse, Error<ListWorldGameRewardsError>> {
+pub async fn list_world_game_rewards(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldGameRewardsResponse, Error<ListWorldGameRewardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12137,8 +15153,11 @@ pub async fn list_world_game_rewards(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_games(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldGamesResponse, Error<ListWorldGamesError>> {
+pub async fn list_world_games(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldGamesResponse, Error<ListWorldGamesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12167,8 +15186,11 @@ pub async fn list_world_games(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_world_home_building(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldHomeBuildingResponse, Error<ListWorldHomeBuildingError>> {
+pub async fn list_world_home_building(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldHomeBuildingResponse, Error<ListWorldHomeBuildingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12197,8 +15219,11 @@ pub async fn list_world_home_building(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_interactive_catalogue(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldInteractiveCatalogueResponse, Error<ListWorldInteractiveCatalogueError>> {
+pub async fn list_world_interactive_catalogue(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldInteractiveCatalogueResponse, Error<ListWorldInteractiveCatalogueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12227,8 +15252,12 @@ pub async fn list_world_interactive_catalogue(configuration: &configuration::Con
     }
 }
 
-pub async fn list_world_interactive_designs(configuration: &configuration::Configuration, archived: Option<&str>) -> Result<crate::models::ListWorldInteractiveDesignsResponse, Error<ListWorldInteractiveDesignsError>> {
+pub async fn list_world_interactive_designs(configuration: &configuration::Configuration, params: ListWorldInteractiveDesignsParams) -> Result<crate::models::ListWorldInteractiveDesignsResponse, Error<ListWorldInteractiveDesignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let archived = params.archived;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12260,14 +15289,61 @@ pub async fn list_world_interactive_designs(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_job_board(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldJobBoardResponse, Error<ListWorldJobBoardError>> {
+pub async fn list_world_job_board(configuration: &configuration::Configuration, params: ListWorldJobBoardParams) -> Result<crate::models::ListWorldJobBoardResponse, Error<ListWorldJobBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let role = params.role;
+    let rail = params.rail;
+    let basis = params.basis;
+    let place = params.place;
+    let min_pay_cents = params.min_pay_cents;
+    let min_employer_rep = params.min_employer_rep;
+    let after = params.after;
+    let before = params.before;
+    let q = params.q;
+    let sort = params.sort;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/jobs/board", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = role {
+        local_var_req_builder = local_var_req_builder.query(&[("role", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = rail {
+        local_var_req_builder = local_var_req_builder.query(&[("rail", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = basis {
+        local_var_req_builder = local_var_req_builder.query(&[("basis", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = place {
+        local_var_req_builder = local_var_req_builder.query(&[("place", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_pay_cents {
+        local_var_req_builder = local_var_req_builder.query(&[("minPayCents", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_employer_rep {
+        local_var_req_builder = local_var_req_builder.query(&[("minEmployerRep", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = after {
+        local_var_req_builder = local_var_req_builder.query(&[("after", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12290,8 +15366,11 @@ pub async fn list_world_job_board(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_world_job_posted(configuration: &configuration::Configuration, ) -> Result<crate::models::ListJobShiftsResponse, Error<ListWorldJobPostedError>> {
+pub async fn list_world_job_posted(configuration: &configuration::Configuration) -> Result<crate::models::ListJobShiftsResponse, Error<ListWorldJobPostedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12320,14 +15399,61 @@ pub async fn list_world_job_posted(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_market(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldMarketResponse, Error<ListWorldMarketError>> {
+pub async fn list_world_market(configuration: &configuration::Configuration, params: ListWorldMarketParams) -> Result<crate::models::ListWorldMarketResponse, Error<ListWorldMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let mode = params.mode;
+    let street = params.street;
+    let theme = params.theme;
+    let min_price = params.min_price;
+    let max_price = params.max_price;
+    let size = params.size;
+    let traffic = params.traffic;
+    let sort = params.sort;
+    let offset = params.offset;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/market", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = mode {
+        local_var_req_builder = local_var_req_builder.query(&[("mode", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = street {
+        local_var_req_builder = local_var_req_builder.query(&[("street", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = theme {
+        local_var_req_builder = local_var_req_builder.query(&[("theme", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_price {
+        local_var_req_builder = local_var_req_builder.query(&[("minPrice", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = max_price {
+        local_var_req_builder = local_var_req_builder.query(&[("maxPrice", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = size {
+        local_var_req_builder = local_var_req_builder.query(&[("size", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = traffic {
+        local_var_req_builder = local_var_req_builder.query(&[("traffic", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12350,8 +15476,12 @@ pub async fn list_world_market(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_world_market_street_signs(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldMarketStreetSignsResponse, Error<ListWorldMarketStreetSignsError>> {
+pub async fn list_world_market_street_signs(configuration: &configuration::Configuration, params: ListWorldMarketStreetSignsParams) -> Result<crate::models::ListWorldMarketStreetSignsResponse, Error<ListWorldMarketStreetSignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12380,8 +15510,11 @@ pub async fn list_world_market_street_signs(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_outfits(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldOutfitsResponse, Error<ListWorldOutfitsError>> {
+pub async fn list_world_outfits(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldOutfitsResponse, Error<ListWorldOutfitsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12410,8 +15543,12 @@ pub async fn list_world_outfits(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_world_place_bans(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceBansResponse, Error<ListWorldPlaceBansError>> {
+pub async fn list_world_place_bans(configuration: &configuration::Configuration, params: ListWorldPlaceBansParams) -> Result<crate::models::ListWorldPlaceBansResponse, Error<ListWorldPlaceBansError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12440,8 +15577,12 @@ pub async fn list_world_place_bans(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_place_bundles(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceBundlesResponse, Error<ListWorldPlaceBundlesError>> {
+pub async fn list_world_place_bundles(configuration: &configuration::Configuration, params: ListWorldPlaceBundlesParams) -> Result<crate::models::ListWorldPlaceBundlesResponse, Error<ListWorldPlaceBundlesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12470,8 +15611,12 @@ pub async fn list_world_place_bundles(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_world_place_collections(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceCollectionsResponse, Error<ListWorldPlaceCollectionsError>> {
+pub async fn list_world_place_collections(configuration: &configuration::Configuration, params: ListWorldPlaceCollectionsParams) -> Result<crate::models::ListWorldPlaceCollectionsResponse, Error<ListWorldPlaceCollectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12500,8 +15645,12 @@ pub async fn list_world_place_collections(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_world_place_offers(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceOffersResponse, Error<ListWorldPlaceOffersError>> {
+pub async fn list_world_place_offers(configuration: &configuration::Configuration, params: ListWorldPlaceOffersParams) -> Result<crate::models::ListWorldPlaceOffersResponse, Error<ListWorldPlaceOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12530,8 +15679,12 @@ pub async fn list_world_place_offers(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_place_radar(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceRadarResponse, Error<ListWorldPlaceRadarError>> {
+pub async fn list_world_place_radar(configuration: &configuration::Configuration, params: ListWorldPlaceRadarParams) -> Result<crate::models::ListWorldPlaceRadarResponse, Error<ListWorldPlaceRadarError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12560,8 +15713,12 @@ pub async fn list_world_place_radar(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_world_place_trade_tables(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceTradeTablesResponse, Error<ListWorldPlaceTradeTablesError>> {
+pub async fn list_world_place_trade_tables(configuration: &configuration::Configuration, params: ListWorldPlaceTradeTablesParams) -> Result<crate::models::ListWorldPlaceTradeTablesResponse, Error<ListWorldPlaceTradeTablesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12590,8 +15747,12 @@ pub async fn list_world_place_trade_tables(configuration: &configuration::Config
     }
 }
 
-pub async fn list_world_place_trades(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldPlaceTradesResponse, Error<ListWorldPlaceTradesError>> {
+pub async fn list_world_place_trades(configuration: &configuration::Configuration, params: ListWorldPlaceTradesParams) -> Result<crate::models::ListWorldPlaceTradesResponse, Error<ListWorldPlaceTradesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12620,14 +15781,25 @@ pub async fn list_world_place_trades(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_promoted(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPromotedResponse, Error<ListWorldPromotedError>> {
+pub async fn list_world_promoted(configuration: &configuration::Configuration, params: ListWorldPromotedParams) -> Result<crate::models::ListWorldPromotedResponse, Error<ListWorldPromotedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/promoted", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12650,8 +15822,11 @@ pub async fn list_world_promoted(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_world_property_plots(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPropertyPlotsResponse, Error<ListWorldPropertyPlotsError>> {
+pub async fn list_world_property_plots(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldPropertyPlotsResponse, Error<ListWorldPropertyPlotsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12680,8 +15855,11 @@ pub async fn list_world_property_plots(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_property_rentals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPropertyRentalsResponse, Error<ListWorldPropertyRentalsError>> {
+pub async fn list_world_property_rentals(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldPropertyRentalsResponse, Error<ListWorldPropertyRentalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12710,8 +15888,11 @@ pub async fn list_world_property_rentals(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_world_property_renting(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPropertyRentalsResponse, Error<ListWorldPropertyRentingError>> {
+pub async fn list_world_property_renting(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldPropertyRentalsResponse, Error<ListWorldPropertyRentingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12740,8 +15921,11 @@ pub async fn list_world_property_renting(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_world_property_trespassed(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPropertyTrespassedResponse, Error<ListWorldPropertyTrespassedError>> {
+pub async fn list_world_property_trespassed(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldPropertyTrespassedResponse, Error<ListWorldPropertyTrespassedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12770,14 +15954,21 @@ pub async fn list_world_property_trespassed(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_provenance(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldProvenanceResponse, Error<ListWorldProvenanceError>> {
+pub async fn list_world_provenance(configuration: &configuration::Configuration, params: ListWorldProvenanceParams) -> Result<crate::models::ListWorldProvenanceResponse, Error<ListWorldProvenanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_ids = params.listing_ids;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/provenance", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = listing_ids {
+        local_var_req_builder = local_var_req_builder.query(&[("listingIds", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12800,8 +15991,11 @@ pub async fn list_world_provenance(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_quests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldQuestsResponse, Error<ListWorldQuestsError>> {
+pub async fn list_world_quests(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldQuestsResponse, Error<ListWorldQuestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12830,8 +16024,11 @@ pub async fn list_world_quests(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_world_space_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldSpacesResponse, Error<ListWorldSpaceMineError>> {
+pub async fn list_world_space_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldSpacesResponse, Error<ListWorldSpaceMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12860,8 +16057,12 @@ pub async fn list_world_space_mine(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_space_requests(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListWorldSpaceRequestsResponse, Error<ListWorldSpaceRequestsError>> {
+pub async fn list_world_space_requests(configuration: &configuration::Configuration, params: ListWorldSpaceRequestsParams) -> Result<crate::models::ListWorldSpaceRequestsResponse, Error<ListWorldSpaceRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12890,8 +16091,11 @@ pub async fn list_world_space_requests(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_space_whats_on(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldSpaceWhatsOnResponse, Error<ListWorldSpaceWhatsOnError>> {
+pub async fn list_world_space_whats_on(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldSpaceWhatsOnResponse, Error<ListWorldSpaceWhatsOnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12920,14 +16124,21 @@ pub async fn list_world_space_whats_on(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_spaces(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldSpacesResponse, Error<ListWorldSpacesError>> {
+pub async fn list_world_spaces(configuration: &configuration::Configuration, params: ListWorldSpacesParams) -> Result<crate::models::ListWorldSpacesResponse, Error<ListWorldSpacesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let venue = params.venue;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/spaces", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = venue {
+        local_var_req_builder = local_var_req_builder.query(&[("venue", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12950,14 +16161,21 @@ pub async fn list_world_spaces(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_world_staff_applicants(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStaffApplicantsResponse, Error<ListWorldStaffApplicantsError>> {
+pub async fn list_world_staff_applicants(configuration: &configuration::Configuration, params: ListWorldStaffApplicantsParams) -> Result<crate::models::ListWorldStaffApplicantsResponse, Error<ListWorldStaffApplicantsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let posting_id = params.posting_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/staff/applicants", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = posting_id {
+        local_var_req_builder = local_var_req_builder.query(&[("postingId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12980,8 +16198,11 @@ pub async fn list_world_staff_applicants(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_world_staff_people(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStaffPeopleResponse, Error<ListWorldStaffPeopleError>> {
+pub async fn list_world_staff_people(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldStaffPeopleResponse, Error<ListWorldStaffPeopleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13010,8 +16231,11 @@ pub async fn list_world_staff_people(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_staff_places(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStaffPlacesResponse, Error<ListWorldStaffPlacesError>> {
+pub async fn list_world_staff_places(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldStaffPlacesResponse, Error<ListWorldStaffPlacesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13040,8 +16264,11 @@ pub async fn list_world_staff_places(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_staff_postings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStaffPostingsResponse, Error<ListWorldStaffPostingsError>> {
+pub async fn list_world_staff_postings(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldStaffPostingsResponse, Error<ListWorldStaffPostingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13070,8 +16297,11 @@ pub async fn list_world_staff_postings(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_staff_shifts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStaffShiftsResponse, Error<ListWorldStaffShiftsError>> {
+pub async fn list_world_staff_shifts(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldStaffShiftsResponse, Error<ListWorldStaffShiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13100,8 +16330,11 @@ pub async fn list_world_staff_shifts(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_world_streaks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldStreaksResponse, Error<ListWorldStreaksError>> {
+pub async fn list_world_streaks(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldStreaksResponse, Error<ListWorldStreaksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13130,8 +16363,11 @@ pub async fn list_world_streaks(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_world_trade_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldTradeMineResponse, Error<ListWorldTradeMineError>> {
+pub async fn list_world_trade_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldTradeMineResponse, Error<ListWorldTradeMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13160,8 +16396,11 @@ pub async fn list_world_trade_mine(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_world_trade_table_binder(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldTradeTableBinderResponse, Error<ListWorldTradeTableBinderError>> {
+pub async fn list_world_trade_table_binder(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldTradeTableBinderResponse, Error<ListWorldTradeTableBinderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13190,8 +16429,11 @@ pub async fn list_world_trade_table_binder(configuration: &configuration::Config
     }
 }
 
-pub async fn list_world_trade_table_listings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldTradeTableListingsResponse, Error<ListWorldTradeTableListingsError>> {
+pub async fn list_world_trade_table_listings(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldTradeTableListingsResponse, Error<ListWorldTradeTableListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13220,14 +16462,25 @@ pub async fn list_world_trade_table_listings(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_world_venues(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldVenuesResponse, Error<ListWorldVenuesError>> {
+pub async fn list_world_venues(configuration: &configuration::Configuration, params: ListWorldVenuesParams) -> Result<crate::models::ListWorldVenuesResponse, Error<ListWorldVenuesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/world/venues", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -13250,8 +16503,13 @@ pub async fn list_world_venues(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_showroom(configuration: &configuration::Configuration, storefront_id: Option<&str>) -> Result<crate::models::UpdateShowroomResponse, Error<UpdateShowroomError>> {
+pub async fn update_showroom(configuration: &configuration::Configuration, params: UpdateShowroomParams) -> Result<crate::models::UpdateShowroomResponse, Error<UpdateShowroomError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_showroom_request = params.update_showroom_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13267,6 +16525,7 @@ pub async fn update_showroom(configuration: &configuration::Configuration, store
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_showroom_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13283,8 +16542,13 @@ pub async fn update_showroom(configuration: &configuration::Configuration, store
     }
 }
 
-pub async fn update_showroom2(configuration: &configuration::Configuration, storefront_id: Option<&str>) -> Result<crate::models::UpdateShowroom2Response, Error<UpdateShowroom2Error>> {
+pub async fn update_showroom2(configuration: &configuration::Configuration, params: UpdateShowroom2Params) -> Result<crate::models::UpdateShowroom2Response, Error<UpdateShowroom2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_showroom2_request = params.update_showroom2_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13300,6 +16564,7 @@ pub async fn update_showroom2(configuration: &configuration::Configuration, stor
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_showroom2_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13316,8 +16581,14 @@ pub async fn update_showroom2(configuration: &configuration::Configuration, stor
     }
 }
 
-pub async fn update_showroom3(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::UpdateShowroom2Response, Error<UpdateShowroom3Error>> {
+pub async fn update_showroom3(configuration: &configuration::Configuration, params: UpdateShowroom3Params) -> Result<crate::models::UpdateShowroom2Response, Error<UpdateShowroom3Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_showroom2_request = params.update_showroom2_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13333,6 +16604,7 @@ pub async fn update_showroom3(configuration: &configuration::Configuration, id: 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_showroom2_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13349,8 +16621,14 @@ pub async fn update_showroom3(configuration: &configuration::Configuration, id: 
     }
 }
 
-pub async fn update_showroom_by_id(configuration: &configuration::Configuration, id: &str, storefront_id: Option<&str>) -> Result<crate::models::UpdateShowroomResponse, Error<UpdateShowroomByIdError>> {
+pub async fn update_showroom_by_id(configuration: &configuration::Configuration, params: UpdateShowroomByIdParams) -> Result<crate::models::UpdateShowroomResponse, Error<UpdateShowroomByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_showroom_request = params.update_showroom_request;
+    let storefront_id = params.storefront_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13366,6 +16644,7 @@ pub async fn update_showroom_by_id(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_showroom_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13382,8 +16661,12 @@ pub async fn update_showroom_by_id(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_spatial_scene_cosmetic(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateSpatialSceneCosmeticResponse, Error<UpdateSpatialSceneCosmeticError>> {
+pub async fn update_spatial_scene_cosmetic(configuration: &configuration::Configuration, params: UpdateSpatialSceneCosmeticParams) -> Result<crate::models::UpdateSpatialSceneCosmeticResponse, Error<UpdateSpatialSceneCosmeticError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13412,8 +16695,14 @@ pub async fn update_spatial_scene_cosmetic(configuration: &configuration::Config
     }
 }
 
-pub async fn update_spatial_scene_node(configuration: &configuration::Configuration, id: &str, node_id: &str) -> Result<crate::models::UpdateSpatialSceneNodeResponse, Error<UpdateSpatialSceneNodeError>> {
+pub async fn update_spatial_scene_node(configuration: &configuration::Configuration, params: UpdateSpatialSceneNodeParams) -> Result<crate::models::UpdateSpatialSceneNodeResponse, Error<UpdateSpatialSceneNodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let node_id = params.node_id;
+    let update_spatial_scene_node_request = params.update_spatial_scene_node_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13426,6 +16715,7 @@ pub async fn update_spatial_scene_node(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_spatial_scene_node_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13442,8 +16732,13 @@ pub async fn update_spatial_scene_node(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_spatial_scene_setting(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SpatialSceneResponse, Error<UpdateSpatialSceneSettingError>> {
+pub async fn update_spatial_scene_setting(configuration: &configuration::Configuration, params: UpdateSpatialSceneSettingParams) -> Result<crate::models::SpatialSceneResponse, Error<UpdateSpatialSceneSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_spatial_scene_setting_request = params.update_spatial_scene_setting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13456,6 +16751,7 @@ pub async fn update_spatial_scene_setting(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_spatial_scene_setting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13472,8 +16768,13 @@ pub async fn update_spatial_scene_setting(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_spatial_scene_shop_layout(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateSpatialSceneShopLayoutResponse, Error<UpdateSpatialSceneShopLayoutError>> {
+pub async fn update_spatial_scene_shop_layout(configuration: &configuration::Configuration, params: UpdateSpatialSceneShopLayoutParams) -> Result<crate::models::UpdateSpatialSceneShopLayoutResponse, Error<UpdateSpatialSceneShopLayoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_spatial_scene_shop_layout_request = params.update_spatial_scene_shop_layout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13486,6 +16787,7 @@ pub async fn update_spatial_scene_shop_layout(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_spatial_scene_shop_layout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13502,8 +16804,13 @@ pub async fn update_spatial_scene_shop_layout(configuration: &configuration::Con
     }
 }
 
-pub async fn update_spatial_scene_window(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateSpatialSceneWindowResponse, Error<UpdateSpatialSceneWindowError>> {
+pub async fn update_spatial_scene_window(configuration: &configuration::Configuration, params: UpdateSpatialSceneWindowParams) -> Result<crate::models::UpdateSpatialSceneWindowResponse, Error<UpdateSpatialSceneWindowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_brand_drop_listing_request = params.update_brand_drop_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13516,6 +16823,7 @@ pub async fn update_spatial_scene_window(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_brand_drop_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13532,8 +16840,12 @@ pub async fn update_spatial_scene_window(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_spatial_street_decor(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetSpatialStreetDecorResponse, Error<UpdateSpatialStreetDecorError>> {
+pub async fn update_spatial_street_decor(configuration: &configuration::Configuration, params: UpdateSpatialStreetDecorParams) -> Result<crate::models::GetSpatialStreetDecorResponse, Error<UpdateSpatialStreetDecorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13562,8 +16874,13 @@ pub async fn update_spatial_street_decor(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_spatial_street_owned(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SpatialStreetResponse, Error<UpdateSpatialStreetOwnedError>> {
+pub async fn update_spatial_street_owned(configuration: &configuration::Configuration, params: UpdateSpatialStreetOwnedParams) -> Result<crate::models::SpatialStreetResponse, Error<UpdateSpatialStreetOwnedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_spatial_street_owned_request = params.update_spatial_street_owned_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13576,6 +16893,7 @@ pub async fn update_spatial_street_owned(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_spatial_street_owned_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13592,8 +16910,12 @@ pub async fn update_spatial_street_owned(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_world_attendant(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWorldAttendantResponse, Error<UpdateWorldAttendantError>> {
+pub async fn update_world_attendant(configuration: &configuration::Configuration, params: UpdateWorldAttendantParams) -> Result<crate::models::UpdateWorldAttendantResponse, Error<UpdateWorldAttendantError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_attendant_request = params.update_world_attendant_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13606,6 +16928,7 @@ pub async fn update_world_attendant(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_attendant_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13622,8 +16945,12 @@ pub async fn update_world_attendant(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_world_avatar_identity(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWorldAvatarIdentityResponse, Error<UpdateWorldAvatarIdentityError>> {
+pub async fn update_world_avatar_identity(configuration: &configuration::Configuration, params: UpdateWorldAvatarIdentityParams) -> Result<crate::models::UpdateWorldAvatarIdentityResponse, Error<UpdateWorldAvatarIdentityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_avatar_identity_request = params.update_world_avatar_identity_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13636,6 +16963,7 @@ pub async fn update_world_avatar_identity(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_avatar_identity_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13652,8 +16980,12 @@ pub async fn update_world_avatar_identity(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_avatar_look(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWorldAvatarLookResponse, Error<UpdateWorldAvatarLookError>> {
+pub async fn update_world_avatar_look(configuration: &configuration::Configuration, params: UpdateWorldAvatarLookParams) -> Result<crate::models::UpdateWorldAvatarLookResponse, Error<UpdateWorldAvatarLookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_avatar_look_request = params.update_world_avatar_look_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13666,6 +16998,7 @@ pub async fn update_world_avatar_look(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_avatar_look_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13682,8 +17015,11 @@ pub async fn update_world_avatar_look(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_world_avatar_nft_badge(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldAvatarNftBadgeResponse, Error<UpdateWorldAvatarNftBadgeError>> {
+pub async fn update_world_avatar_nft_badge(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldAvatarNftBadgeResponse, Error<UpdateWorldAvatarNftBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13712,8 +17048,12 @@ pub async fn update_world_avatar_nft_badge(configuration: &configuration::Config
     }
 }
 
-pub async fn update_world_capability_wear(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldCapabilityWearResponse, Error<UpdateWorldCapabilityWearError>> {
+pub async fn update_world_capability_wear(configuration: &configuration::Configuration, params: UpdateWorldCapabilityWearParams) -> Result<crate::models::GetWorldCapabilityWearResponse, Error<UpdateWorldCapabilityWearError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_capability_wear_request = params.update_world_capability_wear_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13726,6 +17066,7 @@ pub async fn update_world_capability_wear(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_capability_wear_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13742,8 +17083,13 @@ pub async fn update_world_capability_wear(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_collection_capability(configuration: &configuration::Configuration, chain: &str, contract: &str) -> Result<crate::models::GetWorldCollectionCapabilityResponse, Error<UpdateWorldCollectionCapabilityError>> {
+pub async fn update_world_collection_capability(configuration: &configuration::Configuration, params: UpdateWorldCollectionCapabilityParams) -> Result<crate::models::GetWorldCollectionCapabilityResponse, Error<UpdateWorldCollectionCapabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let chain = params.chain;
+    let contract = params.contract;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13772,8 +17118,12 @@ pub async fn update_world_collection_capability(configuration: &configuration::C
     }
 }
 
-pub async fn update_world_control(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldControlResponse, Error<UpdateWorldControlError>> {
+pub async fn update_world_control(configuration: &configuration::Configuration, params: UpdateWorldControlParams) -> Result<crate::models::GetWorldControlResponse, Error<UpdateWorldControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_control_request = params.update_world_control_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13786,6 +17136,7 @@ pub async fn update_world_control(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_control_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13802,8 +17153,13 @@ pub async fn update_world_control(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_world_convention_hall(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldConventionHallResponse, Error<UpdateWorldConventionHallError>> {
+pub async fn update_world_convention_hall(configuration: &configuration::Configuration, params: UpdateWorldConventionHallParams) -> Result<crate::models::UpdateWorldConventionHallResponse, Error<UpdateWorldConventionHallError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_world_convention_hall_request = params.update_world_convention_hall_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13816,6 +17172,7 @@ pub async fn update_world_convention_hall(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_convention_hall_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13832,8 +17189,13 @@ pub async fn update_world_convention_hall(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_convention_my_booth(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldConventionMyBoothResponse, Error<UpdateWorldConventionMyBoothError>> {
+pub async fn update_world_convention_my_booth(configuration: &configuration::Configuration, params: UpdateWorldConventionMyBoothParams) -> Result<crate::models::UpdateWorldConventionMyBoothResponse, Error<UpdateWorldConventionMyBoothError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_brand_drop_listing_request = params.update_brand_drop_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13846,6 +17208,7 @@ pub async fn update_world_convention_my_booth(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_brand_drop_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13862,8 +17225,13 @@ pub async fn update_world_convention_my_booth(configuration: &configuration::Con
     }
 }
 
-pub async fn update_world_convention_status(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldConventionStatusResponse, Error<UpdateWorldConventionStatusError>> {
+pub async fn update_world_convention_status(configuration: &configuration::Configuration, params: UpdateWorldConventionStatusParams) -> Result<crate::models::UpdateWorldConventionStatusResponse, Error<UpdateWorldConventionStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_world_convention_status_request = params.update_world_convention_status_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13876,6 +17244,7 @@ pub async fn update_world_convention_status(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_convention_status_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13892,8 +17261,13 @@ pub async fn update_world_convention_status(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_world_cosm_design_chain_auto_unlock(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmDesignerChainAutoUnlockResponse, Error<UpdateWorldCosmDesignChainAutoUnlockError>> {
+pub async fn update_world_cosm_design_chain_auto_unlock(configuration: &configuration::Configuration, params: UpdateWorldCosmDesignChainAutoUnlockParams) -> Result<crate::models::CreateCosmDesignerChainAutoUnlockResponse, Error<UpdateWorldCosmDesignChainAutoUnlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let enabled_request = params.enabled_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13906,6 +17280,7 @@ pub async fn update_world_cosm_design_chain_auto_unlock(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&enabled_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13922,8 +17297,12 @@ pub async fn update_world_cosm_design_chain_auto_unlock(configuration: &configur
     }
 }
 
-pub async fn update_world_emote_wheel(configuration: &configuration::Configuration, update_world_emote_wheel_request: crate::models::UpdateWorldEmoteWheelRequest) -> Result<crate::models::UpdateWorldEmoteWheelResponse, Error<UpdateWorldEmoteWheelError>> {
+pub async fn update_world_emote_wheel(configuration: &configuration::Configuration, params: UpdateWorldEmoteWheelParams) -> Result<crate::models::UpdateWorldEmoteWheelResponse, Error<UpdateWorldEmoteWheelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_emote_wheel_request = params.update_world_emote_wheel_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13953,8 +17332,12 @@ pub async fn update_world_emote_wheel(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_world_fit_value_share(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWorldFitValueShareResponse, Error<UpdateWorldFitValueShareError>> {
+pub async fn update_world_fit_value_share(configuration: &configuration::Configuration, params: UpdateWorldFitValueShareParams) -> Result<crate::models::UpdateWorldFitValueShareResponse, Error<UpdateWorldFitValueShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_fit_value_share_request = params.update_world_fit_value_share_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13967,6 +17350,7 @@ pub async fn update_world_fit_value_share(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_fit_value_share_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13983,8 +17367,12 @@ pub async fn update_world_fit_value_share(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_world_home(configuration: &configuration::Configuration, ) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeError>> {
+pub async fn update_world_home(configuration: &configuration::Configuration, params: UpdateWorldHomeParams) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_home_request = params.update_world_home_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13997,6 +17385,7 @@ pub async fn update_world_home(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_home_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14013,8 +17402,12 @@ pub async fn update_world_home(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_world_home_builder(configuration: &configuration::Configuration, update_world_home_builder_request: crate::models::UpdateWorldHomeBuilderRequest) -> Result<crate::models::UpdateWorldHomeBuilderResponse, Error<UpdateWorldHomeBuilderError>> {
+pub async fn update_world_home_builder(configuration: &configuration::Configuration, params: UpdateWorldHomeBuilderParams) -> Result<crate::models::UpdateWorldHomeBuilderResponse, Error<UpdateWorldHomeBuilderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_home_builder_request = params.update_world_home_builder_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14044,8 +17437,12 @@ pub async fn update_world_home_builder(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_world_home_layout(configuration: &configuration::Configuration, ) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeLayoutError>> {
+pub async fn update_world_home_layout(configuration: &configuration::Configuration, params: UpdateWorldHomeLayoutParams) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeLayoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_home_layout_request = params.update_world_home_layout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14058,6 +17455,7 @@ pub async fn update_world_home_layout(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_home_layout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14074,8 +17472,13 @@ pub async fn update_world_home_layout(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_world_home_layout_by_slug(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeLayoutBySlugError>> {
+pub async fn update_world_home_layout_by_slug(configuration: &configuration::Configuration, params: UpdateWorldHomeLayoutBySlugParams) -> Result<crate::models::WorldHomeResponse, Error<UpdateWorldHomeLayoutBySlugError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let update_world_home_layout_request = params.update_world_home_layout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14088,6 +17491,7 @@ pub async fn update_world_home_layout_by_slug(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_home_layout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14104,8 +17508,13 @@ pub async fn update_world_home_layout_by_slug(configuration: &configuration::Con
     }
 }
 
-pub async fn update_world_interactive_design_draft(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldInteractiveDesignDraftResponse, Error<UpdateWorldInteractiveDesignDraftError>> {
+pub async fn update_world_interactive_design_draft(configuration: &configuration::Configuration, params: UpdateWorldInteractiveDesignDraftParams) -> Result<crate::models::UpdateWorldInteractiveDesignDraftResponse, Error<UpdateWorldInteractiveDesignDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_world_interactive_design_draft_request = params.update_world_interactive_design_draft_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14118,6 +17527,7 @@ pub async fn update_world_interactive_design_draft(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_interactive_design_draft_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14134,8 +17544,13 @@ pub async fn update_world_interactive_design_draft(configuration: &configuration
     }
 }
 
-pub async fn update_world_listing_holders_only(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldListingHoldersOnlyResponse, Error<UpdateWorldListingHoldersOnlyError>> {
+pub async fn update_world_listing_holders_only(configuration: &configuration::Configuration, params: UpdateWorldListingHoldersOnlyParams) -> Result<crate::models::UpdateWorldListingHoldersOnlyResponse, Error<UpdateWorldListingHoldersOnlyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let enabled_request = params.enabled_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14148,6 +17563,7 @@ pub async fn update_world_listing_holders_only(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&enabled_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14164,8 +17580,13 @@ pub async fn update_world_listing_holders_only(configuration: &configuration::Co
     }
 }
 
-pub async fn update_world_outfit(configuration: &configuration::Configuration, id: &str, update_world_outfit_request: crate::models::UpdateWorldOutfitRequest) -> Result<crate::models::UpdateWorldOutfitResponse, Error<UpdateWorldOutfitError>> {
+pub async fn update_world_outfit(configuration: &configuration::Configuration, params: UpdateWorldOutfitParams) -> Result<crate::models::UpdateWorldOutfitResponse, Error<UpdateWorldOutfitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_world_outfit_request = params.update_world_outfit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14195,8 +17616,12 @@ pub async fn update_world_outfit(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn update_world_pet_active(configuration: &configuration::Configuration, update_world_pet_active_request: crate::models::UpdateWorldPetActiveRequest) -> Result<crate::models::UpdateWorldPetActiveResponse, Error<UpdateWorldPetActiveError>> {
+pub async fn update_world_pet_active(configuration: &configuration::Configuration, params: UpdateWorldPetActiveParams) -> Result<crate::models::UpdateWorldPetActiveResponse, Error<UpdateWorldPetActiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_pet_active_request = params.update_world_pet_active_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14226,8 +17651,13 @@ pub async fn update_world_pet_active(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn update_world_property_plot_photo(configuration: &configuration::Configuration, plot_id: &str) -> Result<crate::models::UpdateWorldPropertyPlotPhotoResponse, Error<UpdateWorldPropertyPlotPhotoError>> {
+pub async fn update_world_property_plot_photo(configuration: &configuration::Configuration, params: UpdateWorldPropertyPlotPhotoParams) -> Result<crate::models::UpdateWorldPropertyPlotPhotoResponse, Error<UpdateWorldPropertyPlotPhotoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let plot_id = params.plot_id;
+    let update_world_property_plot_photo_request = params.update_world_property_plot_photo_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14240,6 +17670,7 @@ pub async fn update_world_property_plot_photo(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_property_plot_photo_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14256,8 +17687,13 @@ pub async fn update_world_property_plot_photo(configuration: &configuration::Con
     }
 }
 
-pub async fn update_world_property_renting(configuration: &configuration::Configuration, lease_id: &str) -> Result<crate::models::UpdateWorldPropertyRentingResponse, Error<UpdateWorldPropertyRentingError>> {
+pub async fn update_world_property_renting(configuration: &configuration::Configuration, params: UpdateWorldPropertyRentingParams) -> Result<crate::models::UpdateWorldPropertyRentingResponse, Error<UpdateWorldPropertyRentingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let lease_id = params.lease_id;
+    let update_world_property_renting_request = params.update_world_property_renting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14270,6 +17706,7 @@ pub async fn update_world_property_renting(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_property_renting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14286,8 +17723,12 @@ pub async fn update_world_property_renting(configuration: &configuration::Config
     }
 }
 
-pub async fn update_world_quest_pin(configuration: &configuration::Configuration, update_world_quest_pin_request: crate::models::UpdateWorldQuestPinRequest) -> Result<crate::models::UpdateWorldQuestPinResponse, Error<UpdateWorldQuestPinError>> {
+pub async fn update_world_quest_pin(configuration: &configuration::Configuration, params: UpdateWorldQuestPinParams) -> Result<crate::models::UpdateWorldQuestPinResponse, Error<UpdateWorldQuestPinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_quest_pin_request = params.update_world_quest_pin_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14317,8 +17758,12 @@ pub async fn update_world_quest_pin(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_world_room_holder_gate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldRoomHolderGateResponse, Error<UpdateWorldRoomHolderGateError>> {
+pub async fn update_world_room_holder_gate(configuration: &configuration::Configuration, params: UpdateWorldRoomHolderGateParams) -> Result<crate::models::UpdateWorldRoomHolderGateResponse, Error<UpdateWorldRoomHolderGateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14347,8 +17792,13 @@ pub async fn update_world_room_holder_gate(configuration: &configuration::Config
     }
 }
 
-pub async fn update_world_space(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::UpdateWorldSpaceResponse, Error<UpdateWorldSpaceError>> {
+pub async fn update_world_space(configuration: &configuration::Configuration, params: UpdateWorldSpaceParams) -> Result<crate::models::UpdateWorldSpaceResponse, Error<UpdateWorldSpaceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let update_world_space_request = params.update_world_space_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14361,6 +17811,7 @@ pub async fn update_world_space(configuration: &configuration::Configuration, sl
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_space_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14377,8 +17828,12 @@ pub async fn update_world_space(configuration: &configuration::Configuration, sl
     }
 }
 
-pub async fn update_world_space_holder_gate(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::UpdateWorldRoomHolderGateResponse, Error<UpdateWorldSpaceHolderGateError>> {
+pub async fn update_world_space_holder_gate(configuration: &configuration::Configuration, params: UpdateWorldSpaceHolderGateParams) -> Result<crate::models::UpdateWorldRoomHolderGateResponse, Error<UpdateWorldSpaceHolderGateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14407,8 +17862,13 @@ pub async fn update_world_space_holder_gate(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_world_staff_posting(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorldStaffPostingResponse, Error<UpdateWorldStaffPostingError>> {
+pub async fn update_world_staff_posting(configuration: &configuration::Configuration, params: UpdateWorldStaffPostingParams) -> Result<crate::models::WorldStaffPostingResponse, Error<UpdateWorldStaffPostingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_world_staff_posting_request = params.create_world_staff_posting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14421,6 +17881,7 @@ pub async fn update_world_staff_posting(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_staff_posting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -14437,8 +17898,12 @@ pub async fn update_world_staff_posting(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_world_stall_booking_booth(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldStallBookingBoothResponse, Error<UpdateWorldStallBookingBoothError>> {
+pub async fn update_world_stall_booking_booth(configuration: &configuration::Configuration, params: UpdateWorldStallBookingBoothParams) -> Result<crate::models::UpdateWorldStallBookingBoothResponse, Error<UpdateWorldStallBookingBoothError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14467,8 +17932,13 @@ pub async fn update_world_stall_booking_booth(configuration: &configuration::Con
     }
 }
 
-pub async fn update_world_street_owned_theme(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateWorldStreetOwnedThemeResponse, Error<UpdateWorldStreetOwnedThemeError>> {
+pub async fn update_world_street_owned_theme(configuration: &configuration::Configuration, params: UpdateWorldStreetOwnedThemeParams) -> Result<crate::models::UpdateWorldStreetOwnedThemeResponse, Error<UpdateWorldStreetOwnedThemeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_world_street_owned_theme_request = params.update_world_street_owned_theme_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -14481,6 +17951,7 @@ pub async fn update_world_street_owned_theme(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_street_owned_theme_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

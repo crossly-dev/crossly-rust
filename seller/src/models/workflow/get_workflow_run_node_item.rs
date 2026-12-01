@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,12 +15,12 @@
 pub struct GetWorkflowRunNodeItem {
     #[serde(rename = "status")]
     pub status: Status,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<crate::models::GetWorkflowRunNodeItemError>>,
     #[serde(rename = "startedAt")]
     pub started_at: String,
     #[serde(rename = "finishedAt", skip_serializing_if = "Option::is_none")]
     pub finished_at: Option<String>,
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<Box<crate::models::GetWorkflowRunNodeItemError>>,
     #[serde(rename = "nodeId")]
     pub node_id: String,
     #[serde(rename = "attempt")]
@@ -51,9 +51,9 @@ impl GetWorkflowRunNodeItem {
     pub fn new(status: Status, started_at: String, node_id: String, attempt: f32, id: String, seq: f32, node_type: String, input_count: f32, output_counts: ::std::collections::HashMap<String, serde_json::Value>, pruned: bool) -> GetWorkflowRunNodeItem {
         GetWorkflowRunNodeItem {
             status,
+            error: None,
             started_at,
             finished_at: None,
-            error: None,
             node_id,
             attempt,
             truncated: None,
@@ -77,6 +77,8 @@ pub enum Status {
     Skipped,
     #[serde(rename = "failed")]
     Failed,
+    #[serde(rename = "pinned")]
+    Pinned,
     #[serde(rename = "running")]
     Running,
     #[serde(rename = "waiting")]
@@ -85,8 +87,6 @@ pub enum Status {
     Succeeded,
     #[serde(rename = "dry")]
     Dry,
-    #[serde(rename = "pinned")]
-    Pinned,
 }
 
 impl Default for Status {

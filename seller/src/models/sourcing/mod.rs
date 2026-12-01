@@ -1,3 +1,7 @@
+pub mod create_sourcing_receipt_request;
+pub use self::create_sourcing_receipt_request::CreateSourcingReceiptRequest;
+pub mod create_sourcing_receipt_request_items;
+pub use self::create_sourcing_receipt_request_items::CreateSourcingReceiptRequestItems;
 pub mod create_sourcing_receipt_response;
 pub use self::create_sourcing_receipt_response::CreateSourcingReceiptResponse;
 pub mod get_sourcing_receipt_response;

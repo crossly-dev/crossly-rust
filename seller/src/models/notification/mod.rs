@@ -1,0 +1,12 @@
+pub mod create_notification_integration_request;
+pub use self::create_notification_integration_request::CreateNotificationIntegrationRequest;
+pub mod create_notification_integration_response;
+pub use self::create_notification_integration_response::CreateNotificationIntegrationResponse;
+pub mod create_notification_integration_test_response;
+pub use self::create_notification_integration_test_response::CreateNotificationIntegrationTestResponse;
+pub mod list_notification_integrations_item;
+pub use self::list_notification_integrations_item::ListNotificationIntegrationsItem;
+pub mod list_notification_integrations_response;
+pub use self::list_notification_integrations_response::ListNotificationIntegrationsResponse;
+pub mod update_notification_integration_request;
+pub use self::update_notification_integration_request::UpdateNotificationIntegrationRequest;

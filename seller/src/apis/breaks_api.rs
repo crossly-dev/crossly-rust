@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,44 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_break`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBreakParams {
+    pub create_break_request: crate::models::CreateBreakRequest
+}
+
+/// struct for passing parameters to the method [`create_break_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBreakCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_break_draw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBreakDrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_break_opened`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBreakOpenedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_break_spot_hit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBreakSpotHitParams {
+    pub id: String,
+    pub spot_id: String,
+    pub create_break_spot_hit_request: crate::models::CreateBreakSpotHitRequest
+}
+
+/// struct for passing parameters to the method [`get_break`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBreakParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_break`]
@@ -107,8 +145,12 @@ pub enum ListBreaksError {
 }
 
 
-pub async fn create_break(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBreakResponse, Error<CreateBreakError>> {
+pub async fn create_break(configuration: &configuration::Configuration, params: CreateBreakParams) -> Result<crate::models::CreateBreakResponse, Error<CreateBreakError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_break_request = params.create_break_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -121,6 +163,7 @@ pub async fn create_break(configuration: &configuration::Configuration, ) -> Res
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_break_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -137,8 +180,12 @@ pub async fn create_break(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn create_break_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<CreateBreakCancelError>> {
+pub async fn create_break_cancel(configuration: &configuration::Configuration, params: CreateBreakCancelParams) -> Result<crate::models::DeleteLiveClipResponse, Error<CreateBreakCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -167,8 +214,12 @@ pub async fn create_break_cancel(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_break_draw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBreakDrawResponse, Error<CreateBreakDrawError>> {
+pub async fn create_break_draw(configuration: &configuration::Configuration, params: CreateBreakDrawParams) -> Result<crate::models::CreateBreakDrawResponse, Error<CreateBreakDrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -197,8 +248,12 @@ pub async fn create_break_draw(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn create_break_opened(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<CreateBreakOpenedError>> {
+pub async fn create_break_opened(configuration: &configuration::Configuration, params: CreateBreakOpenedParams) -> Result<crate::models::DeleteLiveClipResponse, Error<CreateBreakOpenedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -227,8 +282,14 @@ pub async fn create_break_opened(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_break_spot_hit(configuration: &configuration::Configuration, id: &str, spot_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<CreateBreakSpotHitError>> {
+pub async fn create_break_spot_hit(configuration: &configuration::Configuration, params: CreateBreakSpotHitParams) -> Result<crate::models::DeleteLiveClipResponse, Error<CreateBreakSpotHitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let spot_id = params.spot_id;
+    let create_break_spot_hit_request = params.create_break_spot_hit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -241,6 +302,7 @@ pub async fn create_break_spot_hit(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_break_spot_hit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -257,8 +319,12 @@ pub async fn create_break_spot_hit(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_break(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBreakResponse, Error<GetBreakError>> {
+pub async fn get_break(configuration: &configuration::Configuration, params: GetBreakParams) -> Result<crate::models::GetBreakResponse, Error<GetBreakError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -287,8 +353,11 @@ pub async fn get_break(configuration: &configuration::Configuration, id: &str) -
     }
 }
 
-pub async fn list_breaks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBreaksResponse, Error<ListBreaksError>> {
+pub async fn list_breaks(configuration: &configuration::Configuration) -> Result<crate::models::ListBreaksResponse, Error<ListBreaksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

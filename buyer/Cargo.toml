@@ -1,6 +1,6 @@
 [package]
 name = "crossly_buyer"
-version = "0.2.0"
+version = "0.3.0"
 authors = ["Crossly"]
 edition = "2018"
 rust-version = "1.75"

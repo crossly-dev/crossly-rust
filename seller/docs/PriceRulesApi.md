@@ -95,12 +95,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_price_rule
 
-> crate::models::ListPriceRulesItem update_price_rule()
+> crate::models::ListPriceRulesItem update_price_rule(update_price_rule_request)
 Create or replace the price rule for a platform (and optional account / category).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_price_rule_request** | **UpdatePriceRuleRequest** |  | [required] |
 
 ### Return type
 
@@ -112,7 +115,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -120,7 +123,7 @@ This endpoint does not need any parameter.
 
 ## update_price_rule_by_id
 
-> crate::models::ListPriceRulesItem update_price_rule_by_id(id)
+> crate::models::ListPriceRulesItem update_price_rule_by_id(id, update_price_rule_by_id_request)
 Update a price rule.
 
 ### Parameters
@@ -129,6 +132,7 @@ Update a price rule.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_price_rule_by_id_request** | **UpdatePriceRuleByIdRequest** |  | [required] |
 
 ### Return type
 
@@ -140,7 +144,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

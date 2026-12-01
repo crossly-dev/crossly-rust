@@ -97,6 +97,8 @@ pub struct GetBuyerCatalogListingRentalResponseDataOptions {
     pub photos_arrival: bool,
     #[serde(rename = "photosReturn")]
     pub photos_return: bool,
+    #[serde(rename = "photosBack")]
+    pub photos_back: Box<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack>,
     /// A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
     #[serde(rename = "checklist")]
     pub checklist: Vec<String>,
@@ -113,7 +115,7 @@ pub struct GetBuyerCatalogListingRentalResponseDataOptions {
 }
 
 impl GetBuyerCatalogListingRentalResponseDataOptions {
-    pub fn new(tier_only: bool, mode: Mode, daily_cents: f32, min_days: f32, max_days: f32, length_discounts: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts>, seasonal: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsSeasonal>, early_return: EarlyReturn, deposit: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsDeposit, deposit_waive_repeat_renters: bool, damage_waiver: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsDamageWaiver, cleaning_fee_cents: f32, late_fee_per_day_cents: f32, late_grace_hours: f32, quantity: f32, buffer_before_days: f32, buffer_after_days: f32, blackouts: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataBooked>, lead_days: f32, advance_days: f32, start_days: Vec<f32>, shipping: bool, pickup: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPickup, shipping_paid_by: ShippingPaidBy, insurance: bool, new_renter_max_concurrent: f32, approval: Approval, photos_out: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut, photos_arrival: bool, photos_return: bool, checklist: Vec<String>, extensions: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsExtensions, buyout: crate::models::CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, cancellation: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsCancellation, late_escalation: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation>) -> GetBuyerCatalogListingRentalResponseDataOptions {
+    pub fn new(tier_only: bool, mode: Mode, daily_cents: f32, min_days: f32, max_days: f32, length_discounts: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts>, seasonal: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsSeasonal>, early_return: EarlyReturn, deposit: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsDeposit, deposit_waive_repeat_renters: bool, damage_waiver: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsDamageWaiver, cleaning_fee_cents: f32, late_fee_per_day_cents: f32, late_grace_hours: f32, quantity: f32, buffer_before_days: f32, buffer_after_days: f32, blackouts: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataBooked>, lead_days: f32, advance_days: f32, start_days: Vec<f32>, shipping: bool, pickup: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPickup, shipping_paid_by: ShippingPaidBy, insurance: bool, new_renter_max_concurrent: f32, approval: Approval, photos_out: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut, photos_arrival: bool, photos_return: bool, photos_back: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack, checklist: Vec<String>, extensions: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsExtensions, buyout: crate::models::CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, cancellation: crate::models::GetBuyerCatalogListingRentalResponseDataOptionsCancellation, late_escalation: Vec<crate::models::GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation>) -> GetBuyerCatalogListingRentalResponseDataOptions {
         GetBuyerCatalogListingRentalResponseDataOptions {
             tier_only,
             rating_required: None,
@@ -151,6 +153,7 @@ impl GetBuyerCatalogListingRentalResponseDataOptions {
             photos_out: Box::new(photos_out),
             photos_arrival,
             photos_return,
+            photos_back: Box::new(photos_back),
             checklist,
             extensions: Box::new(extensions),
             buyout: Box::new(buyout),
@@ -208,15 +211,15 @@ impl Default for ShippingPaidBy {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Approval {
-    #[serde(rename = "approval")]
-    Approval,
     #[serde(rename = "instant")]
     Instant,
+    #[serde(rename = "approval")]
+    Approval,
 }
 
 impl Default for Approval {
     fn default() -> Approval {
-        Self::Approval
+        Self::Instant
     }
 }
 

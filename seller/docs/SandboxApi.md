@@ -44,12 +44,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_inventory
 
-> crate::models::CreateInboxConversationBulkResponse create_sandbox_simulate_inventory()
+> crate::models::CreateInboxConversationBulkResponse create_sandbox_simulate_inventory(create_sandbox_simulate_inventory_request)
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_inventory_request** | **CreateSandboxSimulateInventoryRequest** |  | [required] |
 
 ### Return type
 
@@ -61,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -69,12 +72,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_listing_sold_out
 
-> crate::models::CreateSandboxSimulateListingSoldOutResponse create_sandbox_simulate_listing_sold_out()
+> crate::models::CreateSandboxSimulateListingSoldOutResponse create_sandbox_simulate_listing_sold_out(create_sandbox_simulate_listing_sold_out_request)
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_listing_sold_out_request** | **CreateSandboxSimulateListingSoldOutRequest** |  | [required] |
 
 ### Return type
 
@@ -86,7 +92,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -94,12 +100,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_order
 
-> crate::models::CreateSandboxSimulateOrderResponse create_sandbox_simulate_order()
+> crate::models::CreateSandboxSimulateOrderResponse create_sandbox_simulate_order(create_sandbox_simulate_order_request)
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_order_request** | **CreateSandboxSimulateOrderRequest** |  | [required] |
 
 ### Return type
 
@@ -111,7 +120,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -119,12 +128,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_order_address
 
-> crate::models::CreateSandboxSimulateOrderAddressResponse create_sandbox_simulate_order_address()
+> crate::models::CreateSandboxSimulateOrderAddressResponse create_sandbox_simulate_order_address(create_sandbox_simulate_order_address_request)
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_order_address_request** | **CreateSandboxSimulateOrderAddressRequest** |  | [required] |
 
 ### Return type
 
@@ -136,7 +148,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -144,12 +156,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_order_cancelled
 
-> crate::models::CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled()
+> crate::models::CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request)
 The buyer or the marketplace cancels an order (order.cancelled).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest** |  | [required] |
 
 ### Return type
 
@@ -161,7 +176,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -169,12 +184,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_order_delivered
 
-> crate::models::CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered()
+> crate::models::CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request)
 The carrier delivers a shipped order (order.delivered).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest** |  | [required] |
 
 ### Return type
 
@@ -186,7 +204,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -194,12 +212,15 @@ This endpoint does not need any parameter.
 
 ## create_sandbox_simulate_refund
 
-> crate::models::CreateSandboxSimulateRefundResponse create_sandbox_simulate_refund()
+> crate::models::CreateSandboxSimulateRefundResponse create_sandbox_simulate_refund(create_sandbox_simulate_refund_request)
 Refund an order in full or in part (refund.issued).
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_sandbox_simulate_refund_request** | **CreateSandboxSimulateRefundRequest** |  | [required] |
 
 ### Return type
 
@@ -211,7 +232,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -244,12 +265,15 @@ This endpoint does not need any parameter.
 
 ## list_sandbox_events
 
-> crate::models::ListSandboxEventsResponse list_sandbox_events()
+> crate::models::ListSandboxEventsResponse list_sandbox_events(limit)
 The simulated marketplaces' call log: verb, channel, outcome, latency.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 

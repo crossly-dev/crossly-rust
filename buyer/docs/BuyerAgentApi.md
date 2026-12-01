@@ -41,7 +41,7 @@ This endpoint does not need any parameter.
 
 ## create_buyer_agent_session_act
 
-> crate::models::CreateBuyerAgentSessionActResponse create_buyer_agent_session_act(id)
+> crate::models::CreateBuyerAgentSessionActResponse create_buyer_agent_session_act(id, create_buyer_agent_session_act_request)
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
 ### Parameters
@@ -50,6 +50,7 @@ Act on an option: save, cart, alert, registry, price (real-sales check), offer (
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_agent_session_act_request** | **CreateBuyerAgentSessionActRequest** |  | [required] |
 
 ### Return type
 
@@ -61,7 +62,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -69,7 +70,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_agent_session_react
 
-> crate::models::DeleteBuyerAgentSessionResponse create_buyer_agent_session_react(id)
+> crate::models::DeleteBuyerAgentSessionResponse create_buyer_agent_session_react(id, create_buyer_agent_session_react_request)
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
 ### Parameters
@@ -78,6 +79,7 @@ Like or dislike an option; the next search leans toward likes and drops dislikes
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_agent_session_react_request** | **CreateBuyerAgentSessionReactRequest** |  | [required] |
 
 ### Return type
 
@@ -89,7 +91,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -97,7 +99,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_buyer_agent_session_turn
 
-> crate::models::CreateBuyerAgentSessionTurnResponse create_buyer_agent_session_turn(id)
+> crate::models::CreateBuyerAgentSessionTurnResponse create_buyer_agent_session_turn(id, create_buyer_agent_session_turn_request)
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
 ### Parameters
@@ -106,6 +108,7 @@ Say something to the agent: what you want, a critique of the options (\"cheaper\
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_buyer_agent_session_turn_request** | **CreateBuyerAgentSessionTurnRequest** |  | [required] |
 
 ### Return type
 
@@ -117,7 +120,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

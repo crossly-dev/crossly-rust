@@ -8,8 +8,6 @@ pub mod get_home_response_gift_shelf_items;
 pub use self::get_home_response_gift_shelf_items::GetHomeResponseGiftShelfItems;
 pub mod get_home_response_guestbook;
 pub use self::get_home_response_guestbook::GetHomeResponseGuestbook;
-pub mod get_home_response_guestbook_author;
-pub use self::get_home_response_guestbook_author::GetHomeResponseGuestbookAuthor;
 pub mod get_home_response_layout;
 pub use self::get_home_response_layout::GetHomeResponseLayout;
 pub mod get_home_response_layout_item;

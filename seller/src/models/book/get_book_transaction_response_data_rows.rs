@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -15,8 +15,14 @@
 pub struct GetBookTransactionResponseDataRows {
     #[serde(rename = "id")]
     pub id: String,
+    /// The day this entry is booked on (the method's recognition date).
     #[serde(rename = "date")]
     pub date: String,
+    /// The day the sale happened (local), whatever the method.
+    #[serde(rename = "saleDate")]
+    pub sale_date: String,
+    #[serde(rename = "entry")]
+    pub entry: Entry,
     #[serde(rename = "platform")]
     pub platform: String,
     #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
@@ -57,13 +63,18 @@ pub struct GetBookTransactionResponseDataRows {
     pub currency: String,
     #[serde(rename = "netCents")]
     pub net_cents: f32,
+    /// The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale).
+    #[serde(rename = "storeId", skip_serializing_if = "Option::is_none")]
+    pub store_id: Option<String>,
 }
 
 impl GetBookTransactionResponseDataRows {
-    pub fn new(id: String, date: String, platform: String, status: Status, money: bool, gross_cents: f32, refunded_cents: f32, kept_cents: f32, fee_cents: f32, shipping_cost_cents: f32, shipping_charged_cents: f32, cogs_cents: f32, cogs_known: bool, fully_refunded: bool, app_share_cents: f32, tax_collected_cents: f32, currency: String, net_cents: f32) -> GetBookTransactionResponseDataRows {
+    pub fn new(id: String, date: String, sale_date: String, entry: Entry, platform: String, status: Status, money: bool, gross_cents: f32, refunded_cents: f32, kept_cents: f32, fee_cents: f32, shipping_cost_cents: f32, shipping_charged_cents: f32, cogs_cents: f32, cogs_known: bool, fully_refunded: bool, app_share_cents: f32, tax_collected_cents: f32, currency: String, net_cents: f32) -> GetBookTransactionResponseDataRows {
         GetBookTransactionResponseDataRows {
             id,
             date,
+            sale_date,
+            entry,
             platform,
             order_id: None,
             title: None,
@@ -83,10 +94,25 @@ impl GetBookTransactionResponseDataRows {
             tax_collected_cents,
             currency,
             net_cents,
+            store_id: None,
         }
     }
 }
 
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Entry {
+    #[serde(rename = "sale")]
+    Sale,
+    #[serde(rename = "refund")]
+    Refund,
+}
+
+impl Default for Entry {
+    fn default() -> Entry {
+        Self::Sale
+    }
+}
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {

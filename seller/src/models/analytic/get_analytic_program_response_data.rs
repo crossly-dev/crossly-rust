@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -18,7 +18,7 @@ pub struct GetAnalyticProgramResponseData {
     #[serde(rename = "label")]
     pub label: String,
     #[serde(rename = "range")]
-    pub range: Box<crate::models::FromTo2>,
+    pub range: Box<crate::models::CreateListingTagRenameRequest>,
     #[serde(rename = "kpis")]
     pub kpis: Vec<crate::models::GetAnalyticProgramResponseDataKpis>,
     #[serde(rename = "trend")]
@@ -36,7 +36,7 @@ pub struct GetAnalyticProgramResponseData {
 }
 
 impl GetAnalyticProgramResponseData {
-    pub fn new(program: Program, label: String, range: crate::models::FromTo2, kpis: Vec<crate::models::GetAnalyticProgramResponseDataKpis>, trend: crate::models::GetAnalyticProgramResponseDataTrend, breakdown: crate::models::GetAnalyticProgramResponseDataBreakdown, notes: Vec<String>) -> GetAnalyticProgramResponseData {
+    pub fn new(program: Program, label: String, range: crate::models::CreateListingTagRenameRequest, kpis: Vec<crate::models::GetAnalyticProgramResponseDataKpis>, trend: crate::models::GetAnalyticProgramResponseDataTrend, breakdown: crate::models::GetAnalyticProgramResponseDataBreakdown, notes: Vec<String>) -> GetAnalyticProgramResponseData {
         GetAnalyticProgramResponseData {
             program,
             label,
@@ -54,18 +54,22 @@ impl GetAnalyticProgramResponseData {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Program {
+    #[serde(rename = "vault")]
+    Vault,
+    #[serde(rename = "rentals")]
+    Rentals,
+    #[serde(rename = "live")]
+    Live,
     #[serde(rename = "worlds")]
     Worlds,
+    #[serde(rename = "marketing")]
+    Marketing,
     #[serde(rename = "wholesale")]
     Wholesale,
     #[serde(rename = "ads")]
     Ads,
-    #[serde(rename = "rentals")]
-    Rentals,
     #[serde(rename = "funding")]
     Funding,
-    #[serde(rename = "vault")]
-    Vault,
     #[serde(rename = "discounts")]
     Discounts,
     #[serde(rename = "branding")]
@@ -86,7 +90,7 @@ pub enum Program {
 
 impl Default for Program {
     fn default() -> Program {
-        Self::Worlds
+        Self::Vault
     }
 }
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,13 +17,19 @@ pub struct CreateSourcingReceiptResponse {
     pub ok: bool,
     #[serde(rename = "count")]
     pub count: f32,
+    #[serde(rename = "loggedAt")]
+    pub logged_at: String,
+    #[serde(rename = "sourcingLogRef")]
+    pub sourcing_log_ref: String,
 }
 
 impl CreateSourcingReceiptResponse {
-    pub fn new(ok: bool, count: f32) -> CreateSourcingReceiptResponse {
+    pub fn new(ok: bool, count: f32, logged_at: String, sourcing_log_ref: String) -> CreateSourcingReceiptResponse {
         CreateSourcingReceiptResponse {
             ok,
             count,
+            logged_at,
+            sourcing_log_ref,
         }
     }
 }

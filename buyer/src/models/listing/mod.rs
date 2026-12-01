@@ -4,6 +4,8 @@ pub mod create_buyer_listing_split_response_data;
 pub use self::create_buyer_listing_split_response_data::CreateBuyerListingSplitResponseData;
 pub mod create_buyer_listing_split_response_data_shares;
 pub use self::create_buyer_listing_split_response_data_shares::CreateBuyerListingSplitResponseDataShares;
+pub mod create_buyer_listing_try_on_request;
+pub use self::create_buyer_listing_try_on_request::CreateBuyerListingTryOnRequest;
 pub mod create_buyer_listing_try_on_response;
 pub use self::create_buyer_listing_try_on_response::CreateBuyerListingTryOnResponse;
 pub mod get_buyer_listing_audio_summary_response;

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,27 +14,27 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetAnalyticOverviewResponseDataKpis {
     #[serde(rename = "netSales")]
-    pub net_sales: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub net_sales: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "netProfit")]
-    pub net_profit: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub net_profit: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "unitsSold")]
-    pub units_sold: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub units_sold: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "asp")]
-    pub asp: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub asp: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "marginRate")]
-    pub margin_rate: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub margin_rate: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "sellThroughRate")]
-    pub sell_through_rate: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub sell_through_rate: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "medianDaysToSell")]
-    pub median_days_to_sell: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub median_days_to_sell: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "activeListings")]
-    pub active_listings: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub active_listings: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
     #[serde(rename = "takeRate")]
-    pub take_rate: Box<crate::models::GetAnalyticOverviewResponseDataKpisNetSales>,
+    pub take_rate: Box<crate::models::GetAnalyticOfferResponseDataKpisOffers>,
 }
 
 impl GetAnalyticOverviewResponseDataKpis {
-    pub fn new(net_sales: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, net_profit: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, units_sold: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, asp: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, margin_rate: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, sell_through_rate: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, median_days_to_sell: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, active_listings: crate::models::GetAnalyticOverviewResponseDataKpisNetSales, take_rate: crate::models::GetAnalyticOverviewResponseDataKpisNetSales) -> GetAnalyticOverviewResponseDataKpis {
+    pub fn new(net_sales: crate::models::GetAnalyticOfferResponseDataKpisOffers, net_profit: crate::models::GetAnalyticOfferResponseDataKpisOffers, units_sold: crate::models::GetAnalyticOfferResponseDataKpisOffers, asp: crate::models::GetAnalyticOfferResponseDataKpisOffers, margin_rate: crate::models::GetAnalyticOfferResponseDataKpisOffers, sell_through_rate: crate::models::GetAnalyticOfferResponseDataKpisOffers, median_days_to_sell: crate::models::GetAnalyticOfferResponseDataKpisOffers, active_listings: crate::models::GetAnalyticOfferResponseDataKpisOffers, take_rate: crate::models::GetAnalyticOfferResponseDataKpisOffers) -> GetAnalyticOverviewResponseDataKpis {
         GetAnalyticOverviewResponseDataKpis {
             net_sales: Box::new(net_sales),
             net_profit: Box::new(net_profit),

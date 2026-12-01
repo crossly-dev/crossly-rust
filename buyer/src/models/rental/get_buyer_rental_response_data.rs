@@ -43,6 +43,10 @@ pub struct GetBuyerRentalResponseData {
     pub checklist: Vec<String>,
     #[serde(rename = "returnPolicy", skip_serializing_if = "Option::is_none")]
     pub return_policy: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<::std::collections::HashMap<String, serde_json::Value>>,
+    #[serde(rename = "claimWindowDays")]
+    pub claim_window_days: f32,
     #[serde(rename = "cancellation")]
     pub cancellation: Box<crate::models::CreateBuyerCatalogListingRentalQuoteResponseDataCancellation>,
     #[serde(rename = "claimWindowEndsAt", skip_serializing_if = "Option::is_none")]
@@ -150,7 +154,7 @@ pub struct GetBuyerRentalResponseData {
 }
 
 impl GetBuyerRentalResponseData {
-    pub fn new(shipping: crate::models::GetBuyerRentalResponseDataShipping, deposit_status: DepositStatus, status_label: String, overdue: bool, timeline: Vec<crate::models::GetBuyerRentalResponseDataTimeline>, events: Vec<crate::models::GetBuyerRentalResponseDataEvents>, extensions: Vec<crate::models::GetBuyerRentalResponseDataExtensions>, extension: crate::models::GetBuyerRentalResponseDataExtension, buyout: crate::models::GetBuyerRentalResponseDataBuyout, inspection: Vec<crate::models::BuyerRentalResponseDataInspection>, checklist: Vec<String>, cancellation: crate::models::CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, actions: Vec<String>, payments: crate::models::GetBuyerRentalResponseDataPayments, created_at: String, id: String, status: String, title: String, image_url: String, start_date: String, end_date: String, days: f32, rent_cents: f32, shipping_cents: f32, deposit_cents: f32, claim_cents: f32, claim_photos: Vec<String>, claim_disputed: bool, condition_photos_out: Vec<String>, condition_photos_in: Vec<String>, deposit_refunded_cents: f32, unit: f32, fulfilment: String, cleaning_fee_cents: f32, damage_waiver: bool, damage_waiver_cents: f32, late_fee_cents: f32, rent_refunded_cents: f32, charges: ::std::collections::HashMap<String, serde_json::Value>, condition_photos_return: Vec<String>) -> GetBuyerRentalResponseData {
+    pub fn new(shipping: crate::models::GetBuyerRentalResponseDataShipping, deposit_status: DepositStatus, status_label: String, overdue: bool, timeline: Vec<crate::models::GetBuyerRentalResponseDataTimeline>, events: Vec<crate::models::GetBuyerRentalResponseDataEvents>, extensions: Vec<crate::models::GetBuyerRentalResponseDataExtensions>, extension: crate::models::GetBuyerRentalResponseDataExtension, buyout: crate::models::GetBuyerRentalResponseDataBuyout, inspection: Vec<crate::models::BuyerRentalResponseDataInspection>, checklist: Vec<String>, claim_window_days: f32, cancellation: crate::models::CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, actions: Vec<String>, payments: crate::models::GetBuyerRentalResponseDataPayments, created_at: String, id: String, status: String, title: String, image_url: String, start_date: String, end_date: String, days: f32, rent_cents: f32, shipping_cents: f32, deposit_cents: f32, claim_cents: f32, claim_photos: Vec<String>, claim_disputed: bool, condition_photos_out: Vec<String>, condition_photos_in: Vec<String>, deposit_refunded_cents: f32, unit: f32, fulfilment: String, cleaning_fee_cents: f32, damage_waiver: bool, damage_waiver_cents: f32, late_fee_cents: f32, rent_refunded_cents: f32, charges: ::std::collections::HashMap<String, serde_json::Value>, condition_photos_return: Vec<String>) -> GetBuyerRentalResponseData {
         GetBuyerRentalResponseData {
             listing_id: None,
             thread_id: None,
@@ -167,6 +171,8 @@ impl GetBuyerRentalResponseData {
             inspection,
             checklist,
             return_policy: None,
+            policy: None,
+            claim_window_days,
             cancellation: Box::new(cancellation),
             claim_window_ends_at: None,
             days_left: None,

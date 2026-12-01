@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,14 +23,14 @@ pub struct CreateTradeBlockEvolutionRecipeResponseRecipe {
     pub created_at: String,
     #[serde(rename = "updatedAt")]
     pub updated_at: String,
-    #[serde(rename = "version")]
-    pub version: f32,
-    #[serde(rename = "reviewedAt", skip_serializing_if = "Option::is_none")]
-    pub reviewed_at: Option<String>,
     #[serde(rename = "note", skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
     #[serde(rename = "merchantId")]
     pub merchant_id: String,
+    #[serde(rename = "version")]
+    pub version: f32,
+    #[serde(rename = "reviewedAt", skip_serializing_if = "Option::is_none")]
+    pub reviewed_at: Option<String>,
     #[serde(rename = "creatorSubjectId")]
     pub creator_subject_id: String,
     #[serde(rename = "outputCosmeticId")]
@@ -52,17 +52,17 @@ pub struct CreateTradeBlockEvolutionRecipeResponseRecipe {
 }
 
 impl CreateTradeBlockEvolutionRecipeResponseRecipe {
-    pub fn new(id: String, name: String, active: bool, created_at: String, updated_at: String, version: f32, merchant_id: String, creator_subject_id: String, output_cosmetic_id: String, input_a_variant_id: String) -> CreateTradeBlockEvolutionRecipeResponseRecipe {
+    pub fn new(id: String, name: String, active: bool, created_at: String, updated_at: String, merchant_id: String, version: f32, creator_subject_id: String, output_cosmetic_id: String, input_a_variant_id: String) -> CreateTradeBlockEvolutionRecipeResponseRecipe {
         CreateTradeBlockEvolutionRecipeResponseRecipe {
             id,
             name,
             active,
             created_at,
             updated_at,
-            version,
-            reviewed_at: None,
             note: None,
             merchant_id,
+            version,
+            reviewed_at: None,
             creator_subject_id,
             output_cosmetic_id,
             input_a_variant_id,

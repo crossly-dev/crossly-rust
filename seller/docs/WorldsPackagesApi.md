@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ## create_world_experience_place_package
 
-> crate::models::CreateWorldExperiencePlacePackageResponse create_world_experience_place_package(experience_id, place_id)
+> crate::models::CreateWorldExperiencePlacePackageResponse create_world_experience_place_package(experience_id, place_id, create_world_experience_place_package_request)
 Insert a copy of a package (default: the newest version, auto-update on).
 
 ### Parameters
@@ -31,6 +31,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
+**create_world_experience_place_package_request** | Option<**CreateWorldExperiencePlacePackageRequest**> |  |  |
 
 ### Return type
 
@@ -42,7 +43,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -50,7 +51,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_place_package_update
 
-> crate::models::CreateWorldExperiencePlacePackageUpdateResponse create_world_experience_place_package_update(experience_id, place_id, node_id)
+> crate::models::CreateWorldExperiencePlacePackageUpdateResponse create_world_experience_place_package_update(experience_id, place_id, node_id, create_world_experience_place_package_update_request)
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
 
 ### Parameters
@@ -61,6 +62,7 @@ Name | Type | Description  | Required | Notes
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
 **node_id** | **String** |  | [required] |
+**create_world_experience_place_package_update_request** | Option<**CreateWorldExperiencePlacePackageUpdateRequest**> |  |  |
 
 ### Return type
 
@@ -72,7 +74,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -80,12 +82,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_package
 
-> crate::models::GetWorldPackageResponse create_world_package()
+> crate::models::GetWorldPackageResponse create_world_package(create_world_package_request)
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_world_package_request** | Option<**CreateWorldPackageRequest**> |  |  |
 
 ### Return type
 
@@ -97,7 +102,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -105,7 +110,7 @@ This endpoint does not need any parameter.
 
 ## create_world_package_toolbox
 
-> crate::models::CreateWorldPackageToolboxResponse create_world_package_toolbox(package_id)
+> crate::models::CreateWorldPackageToolboxResponse create_world_package_toolbox(package_id, create_world_package_toolbox_request)
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
 
 ### Parameters
@@ -114,6 +119,7 @@ List the latest version in the Toolbox as an asset of kind package (Toolbox revi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **package_id** | **String** |  | [required] |
+**create_world_package_toolbox_request** | Option<**CreateWorldPackageToolboxRequest**> |  |  |
 
 ### Return type
 
@@ -125,7 +131,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -133,7 +139,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_package_version
 
-> crate::models::CreateWorldPackageVersionResponse create_world_package_version(package_id)
+> crate::models::CreateWorldPackageVersionResponse create_world_package_version(package_id, create_world_package_version_request)
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
 
 ### Parameters
@@ -142,6 +148,7 @@ Publish a new version; every auto-updating, unmodified copy in your places is up
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **package_id** | **String** |  | [required] |
+**create_world_package_version_request** | Option<**CreateWorldPackageVersionRequest**> |  |  |
 
 ### Return type
 
@@ -153,7 +160,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -275,12 +282,15 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_packages
 
-> crate::models::ListWorldPackagesResponse list_world_packages()
+> crate::models::ListWorldPackagesResponse list_world_packages(archived)
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**archived** | Option<**bool**> |  |  |
 
 ### Return type
 
@@ -300,7 +310,7 @@ This endpoint does not need any parameter.
 
 ## update_world_experience_place_package
 
-> crate::models::UpdateWorldExperiencePlacePackageResponse update_world_experience_place_package(experience_id, place_id, node_id)
+> crate::models::UpdateWorldExperiencePlacePackageResponse update_world_experience_place_package(experience_id, place_id, node_id, update_world_experience_place_package_request)
 Turn auto-update on or off for one copy.
 
 ### Parameters
@@ -311,6 +321,7 @@ Name | Type | Description  | Required | Notes
 **experience_id** | **String** |  | [required] |
 **place_id** | **String** |  | [required] |
 **node_id** | **String** |  | [required] |
+**update_world_experience_place_package_request** | Option<**UpdateWorldExperiencePlacePackageRequest**> |  |  |
 
 ### Return type
 
@@ -322,7 +333,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -330,7 +341,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_package
 
-> crate::models::DeleteWorldPackageResponse update_world_package(package_id)
+> crate::models::DeleteWorldPackageResponse update_world_package(package_id, update_world_package_request)
 Rename a package or change its description.
 
 ### Parameters
@@ -339,6 +350,7 @@ Rename a package or change its description.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **package_id** | **String** |  | [required] |
+**update_world_package_request** | Option<**UpdateWorldPackageRequest**> |  |  |
 
 ### Return type
 
@@ -350,7 +362,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

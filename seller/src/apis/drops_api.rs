@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,30 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`delete_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteDropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_street_drops`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStreetDropsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`update_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDropParams {
+    pub id: String
+}
 
 
 /// struct for typed errors of method [`create_drop`]
@@ -94,8 +118,11 @@ pub enum UpdateDropError {
 }
 
 
-pub async fn create_drop(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateDropResponse, Error<CreateDropError>> {
+pub async fn create_drop(configuration: &configuration::Configuration) -> Result<crate::models::CreateDropResponse, Error<CreateDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -124,8 +151,12 @@ pub async fn create_drop(configuration: &configuration::Configuration, ) -> Resu
     }
 }
 
-pub async fn delete_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteDropResponse, Error<DeleteDropError>> {
+pub async fn delete_drop(configuration: &configuration::Configuration, params: DeleteDropParams) -> Result<crate::models::DeleteDropResponse, Error<DeleteDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -154,8 +185,12 @@ pub async fn delete_drop(configuration: &configuration::Configuration, id: &str)
     }
 }
 
-pub async fn get_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDropResponse, Error<GetDropError>> {
+pub async fn get_drop(configuration: &configuration::Configuration, params: GetDropParams) -> Result<crate::models::GetDropResponse, Error<GetDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -184,8 +219,11 @@ pub async fn get_drop(configuration: &configuration::Configuration, id: &str) ->
     }
 }
 
-pub async fn list_drop_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::ListDropMineResponse, Error<ListDropMineError>> {
+pub async fn list_drop_mine(configuration: &configuration::Configuration) -> Result<crate::models::ListDropMineResponse, Error<ListDropMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -214,8 +252,12 @@ pub async fn list_drop_mine(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_street_drops(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListStreetDropsResponse, Error<ListStreetDropsError>> {
+pub async fn list_street_drops(configuration: &configuration::Configuration, params: ListStreetDropsParams) -> Result<crate::models::ListStreetDropsResponse, Error<ListStreetDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -244,8 +286,12 @@ pub async fn list_street_drops(configuration: &configuration::Configuration, slu
     }
 }
 
-pub async fn update_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDropResponse, Error<UpdateDropError>> {
+pub async fn update_drop(configuration: &configuration::Configuration, params: UpdateDropParams) -> Result<crate::models::CreateDropResponse, Error<UpdateDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -36,10 +36,10 @@ impl BuyerCompanyResponseDataYou {
 pub enum Role {
     #[serde(rename = "buyer")]
     Buyer,
-    #[serde(rename = "viewer")]
-    Viewer,
     #[serde(rename = "owner")]
     Owner,
+    #[serde(rename = "viewer")]
+    Viewer,
     #[serde(rename = "accounts_payable")]
     AccountsPayable,
 }

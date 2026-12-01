@@ -49,7 +49,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_reward_definition
 
-> crate::models::CreateWorldExperienceRewardDefinitionResponse create_world_experience_reward_definition(experience_id)
+> crate::models::CreateWorldExperienceRewardDefinitionResponse create_world_experience_reward_definition(experience_id, create_world_experience_reward_definition_request)
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
 
 ### Parameters
@@ -58,6 +58,7 @@ Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_reward_definition_request** | Option<**CreateWorldExperienceRewardDefinitionRequest**> |  |  |
 
 ### Return type
 
@@ -69,7 +70,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -77,7 +78,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_reward_deposit
 
-> crate::models::CreateWorldExperienceRewardDepositResponse create_world_experience_reward_deposit(experience_id)
+> crate::models::CreateWorldExperienceRewardDepositResponse create_world_experience_reward_deposit(experience_id, create_world_experience_reward_deposit_request)
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
 
 ### Parameters
@@ -86,6 +87,7 @@ Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only;
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_reward_deposit_request** | Option<**CreateWorldExperienceRewardDepositRequest**> |  |  |
 
 ### Return type
 
@@ -97,7 +99,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -105,7 +107,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_reward_topup
 
-> crate::models::CreateWorldExperienceRewardTopupResponse create_world_experience_reward_topup(experience_id)
+> crate::models::CreateWorldExperienceRewardTopupResponse create_world_experience_reward_topup(experience_id, create_funding_draw_quote_request)
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
 
 ### Parameters
@@ -114,6 +116,7 @@ Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_funding_draw_quote_request** | Option<**CreateFundingDrawQuoteRequest**> |  |  |
 
 ### Return type
 
@@ -125,7 +128,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -217,7 +220,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_experience_reward_grants
 
-> crate::models::ListWorldExperienceRewardGrantsResponse list_world_experience_reward_grants(experience_id)
+> crate::models::ListWorldExperienceRewardGrantsResponse list_world_experience_reward_grants(experience_id, cursor, limit, sub)
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub= for one player.
 
 ### Parameters
@@ -226,6 +229,9 @@ Every grant, newest first: reward, player sub, amount, cost, status. Cursor-page
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
+**sub** | Option<**String**> |  |  |
 
 ### Return type
 
@@ -245,7 +251,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_experience_reward_ledger
 
-> crate::models::ListWorldExperienceRewardLedgerResponse list_world_experience_reward_ledger(experience_id)
+> crate::models::ListWorldExperienceRewardLedgerResponse list_world_experience_reward_ledger(experience_id, cursor, limit)
 The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 
 ### Parameters
@@ -254,6 +260,8 @@ The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -301,7 +309,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_reward_definition
 
-> crate::models::CreateWorldExperienceRewardDefinitionResponse update_world_experience_reward_definition(experience_id, reward_id)
+> crate::models::CreateWorldExperienceRewardDefinitionResponse update_world_experience_reward_definition(experience_id, reward_id, update_world_experience_reward_definition_request)
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
 
 ### Parameters
@@ -311,6 +319,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **reward_id** | **String** |  | [required] |
+**update_world_experience_reward_definition_request** | Option<**UpdateWorldExperienceRewardDefinitionRequest**> |  |  |
 
 ### Return type
 
@@ -322,7 +331,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -330,7 +339,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_reward_pool
 
-> crate::models::UpdateWorldExperienceRewardPoolResponse update_world_experience_reward_pool(experience_id)
+> crate::models::UpdateWorldExperienceRewardPoolResponse update_world_experience_reward_pool(experience_id, update_world_experience_reward_pool_request)
 Set the pool's daily caps: total value per day, value and grant count per player per day.
 
 ### Parameters
@@ -339,6 +348,7 @@ Set the pool's daily caps: total value per day, value and grant count per player
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**update_world_experience_reward_pool_request** | Option<**UpdateWorldExperienceRewardPoolRequest**> |  |  |
 
 ### Return type
 
@@ -350,7 +360,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,27 +21,27 @@ pub struct CreateInboxCannedResponseResponseCannedResponse {
     pub created_at: String,
     #[serde(rename = "userId")]
     pub user_id: String,
+    #[serde(rename = "sortOrder")]
+    pub sort_order: f32,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "body")]
     pub body: String,
     #[serde(rename = "surface")]
     pub surface: String,
-    #[serde(rename = "sortOrder")]
-    pub sort_order: f32,
 }
 
 impl CreateInboxCannedResponseResponseCannedResponse {
-    pub fn new(id: String, name: String, created_at: String, user_id: String, body: String, surface: String, sort_order: f32) -> CreateInboxCannedResponseResponseCannedResponse {
+    pub fn new(id: String, name: String, created_at: String, user_id: String, sort_order: f32, body: String, surface: String) -> CreateInboxCannedResponseResponseCannedResponse {
         CreateInboxCannedResponseResponseCannedResponse {
             id,
             name,
             created_at,
             user_id,
+            sort_order,
             title: None,
             body,
             surface,
-            sort_order,
         }
     }
 }

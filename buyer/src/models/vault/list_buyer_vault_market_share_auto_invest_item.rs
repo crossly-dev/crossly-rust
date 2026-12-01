@@ -87,15 +87,15 @@ impl Default for TargetKind {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Every {
-    #[serde(rename = "monthly")]
-    Monthly,
     #[serde(rename = "weekly")]
     Weekly,
+    #[serde(rename = "monthly")]
+    Monthly,
 }
 
 impl Default for Every {
     fn default() -> Every {
-        Self::Monthly
+        Self::Weekly
     }
 }
 /// 

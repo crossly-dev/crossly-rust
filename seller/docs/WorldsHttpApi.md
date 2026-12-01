@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## create_world_experience_http_domain
 
-> crate::models::CreateWorldExperienceHttpDomainResponse create_world_experience_http_domain(experience_id)
+> crate::models::CreateWorldExperienceHttpDomainResponse create_world_experience_http_domain(experience_id, create_world_experience_http_domain_request)
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
 
 ### Parameters
@@ -23,6 +23,7 @@ Declare a domain server scripts may call (example.com or *.example.com). It is r
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_http_domain_request** | Option<**CreateWorldExperienceHttpDomainRequest**> |  |  |
 
 ### Return type
 
@@ -34,7 +35,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -128,7 +129,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_http_secret
 
-> crate::models::UpdateWorldExperienceHttpSecretResponse update_world_experience_http_secret(experience_id, name)
+> crate::models::UpdateWorldExperienceHttpSecretResponse update_world_experience_http_secret(experience_id, name, update_world_experience_http_secret_request)
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
 
 ### Parameters
@@ -138,6 +139,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **name** | **String** |  | [required] |
+**update_world_experience_http_secret_request** | Option<**UpdateWorldExperienceHttpSecretRequest**> |  |  |
 
 ### Return type
 
@@ -149,7 +151,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

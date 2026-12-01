@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## create_world_experience_badge
 
-> crate::models::CreateWorldExperienceBadgeResponse create_world_experience_badge(experience_id)
+> crate::models::CreateWorldExperienceBadgeResponse create_world_experience_badge(experience_id, create_world_experience_badge_request)
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
 
 ### Parameters
@@ -25,6 +25,7 @@ Add a badge (at most 100 per game). name 1-50 characters, description up to 1000
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_badge_request** | Option<**CreateWorldExperienceBadgeRequest**> |  |  |
 
 ### Return type
 
@@ -36,7 +37,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -153,12 +154,15 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_badge_profile
 
-> crate::models::UpdateWorldBadgeProfileResponse update_world_badge_profile()
+> crate::models::UpdateWorldBadgeProfileResponse update_world_badge_profile(update_world_badge_profile_request)
 Show (or hide) the game badges you hold on your person page. Off by default.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_world_badge_profile_request** | Option<**UpdateWorldBadgeProfileRequest**> |  |  |
 
 ### Return type
 
@@ -170,7 +174,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -178,7 +182,7 @@ This endpoint does not need any parameter.
 
 ## update_world_experience_badge
 
-> crate::models::CreateWorldExperienceBadgeResponse update_world_experience_badge(experience_id, badge_id)
+> crate::models::CreateWorldExperienceBadgeResponse update_world_experience_badge(experience_id, badge_id, update_world_experience_badge_request)
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
 
 ### Parameters
@@ -188,6 +192,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **badge_id** | **String** |  | [required] |
+**update_world_experience_badge_request** | Option<**UpdateWorldExperienceBadgeRequest**> |  |  |
 
 ### Return type
 
@@ -199,7 +204,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

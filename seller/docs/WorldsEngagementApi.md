@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 ## create_world_experience_experience_event
 
-> crate::models::WorldExperienceExperienceEventResponse create_world_experience_experience_event(experience_id)
+> crate::models::WorldExperienceExperienceEventResponse create_world_experience_experience_event(experience_id, create_world_experience_experience_event_request)
 Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
 
 ### Parameters
@@ -34,6 +34,7 @@ Schedule an Experience Event shown on the game's card: title, description, start
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_experience_event_request** | Option<**CreateWorldExperienceExperienceEventRequest**> |  |  |
 
 ### Return type
 
@@ -45,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -82,7 +83,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_experience_event_rsvp
 
-> crate::models::WorldExperienceExperienceEventResponse create_world_experience_experience_event_rsvp(experience_id, event_id)
+> crate::models::WorldExperienceExperienceEventResponse create_world_experience_experience_event_rsvp(experience_id, event_id, create_world_experience_experience_event_rsvp_request)
 RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
 
 ### Parameters
@@ -92,6 +93,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **event_id** | **String** |  | [required] |
+**create_world_experience_experience_event_rsvp_request** | Option<**CreateWorldExperienceExperienceEventRsvpRequest**> |  |  |
 
 ### Return type
 
@@ -103,7 +105,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -111,7 +113,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_world_experience_notification
 
-> crate::models::CreateWorldExperienceNotificationResponse create_world_experience_notification(experience_id)
+> crate::models::CreateWorldExperienceNotificationResponse create_world_experience_notification(experience_id, create_world_experience_notification_request)
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
 
 ### Parameters
@@ -120,6 +122,7 @@ Send an approved template to one player (sub) or up to 100 (subs). Only players 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**create_world_experience_notification_request** | Option<**CreateWorldExperienceNotificationRequest**> |  |  |
 
 ### Return type
 
@@ -131,7 +134,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -196,7 +199,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_world_experience_notification_report
 
-> crate::models::GetWorldExperienceNotificationReportResponse get_world_experience_notification_report(experience_id)
+> crate::models::GetWorldExperienceNotificationReportResponse get_world_experience_notification_report(experience_id, days)
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
 
 ### Parameters
@@ -205,6 +208,7 @@ Sends over the last N days (default 7, max 90): delivered, suppressed by reason,
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -224,12 +228,15 @@ Name | Type | Description  | Required | Notes
 
 ## list_world_experience_event_upcoming
 
-> crate::models::ListWorldExperienceEventUpcomingResponse list_world_experience_event_upcoming()
+> crate::models::ListWorldExperienceEventUpcomingResponse list_world_experience_event_upcoming(limit)
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -383,7 +390,7 @@ This endpoint does not need any parameter.
 
 ## update_world_experience_experience_event
 
-> crate::models::WorldExperienceExperienceEventResponse update_world_experience_experience_event(experience_id, event_id)
+> crate::models::WorldExperienceExperienceEventResponse update_world_experience_experience_event(experience_id, event_id, update_world_experience_experience_event_request)
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
 
 ### Parameters
@@ -393,6 +400,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **event_id** | **String** |  | [required] |
+**update_world_experience_experience_event_request** | Option<**UpdateWorldExperienceExperienceEventRequest**> |  |  |
 
 ### Return type
 
@@ -404,7 +412,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -412,7 +420,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_notification_opt_in
 
-> crate::models::GetWorldExperienceNotificationOptInResponse update_world_experience_notification_opt_in(experience_id)
+> crate::models::GetWorldExperienceNotificationOptInResponse update_world_experience_notification_opt_in(experience_id, update_world_experience_notification_opt_in_request)
 Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
 
 ### Parameters
@@ -421,6 +429,7 @@ Turn this experience's notifications on or off for you. timeZone (IANA) keeps th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
+**update_world_experience_notification_opt_in_request** | Option<**UpdateWorldExperienceNotificationOptInRequest**> |  |  |
 
 ### Return type
 
@@ -432,7 +441,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -440,7 +449,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_world_experience_notification_template
 
-> crate::models::UpdateWorldExperienceNotificationTemplateResponse update_world_experience_notification_template(experience_id, key)
+> crate::models::UpdateWorldExperienceNotificationTemplateResponse update_world_experience_notification_template(experience_id, key, create_group_buy_message_request)
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
 
 ### Parameters
@@ -450,6 +459,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experience_id** | **String** |  | [required] |
 **key** | **String** |  | [required] |
+**create_group_buy_message_request** | Option<**CreateGroupBuyMessageRequest**> |  |  |
 
 ### Return type
 
@@ -461,7 +471,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

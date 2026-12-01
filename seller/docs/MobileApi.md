@@ -38,12 +38,15 @@ This endpoint does not need any parameter.
 
 ## create_mobile_push_token
 
-> crate::models::OkResponse create_mobile_push_token()
+> crate::models::OkResponse create_mobile_push_token(create_mobile_push_token_request)
 Register an Expo push token for this user.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_mobile_push_token_request** | **CreateMobilePushTokenRequest** |  | [required] |
 
 ### Return type
 
@@ -55,7 +58,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

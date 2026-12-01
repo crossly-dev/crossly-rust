@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,20 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_reference_postal`]
+#[derive(Clone, Debug, Default)]
+pub struct GetReferencePostalParams {
+    pub country: String,
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`list_reference_metros`]
+#[derive(Clone, Debug, Default)]
+pub struct ListReferenceMetrosParams {
+    pub q: String,
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`get_brand`]
@@ -159,8 +173,11 @@ pub enum ListReferenceMetrosError {
 }
 
 
-pub async fn get_brand(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBrandResponse, Error<GetBrandError>> {
+pub async fn get_brand(configuration: &configuration::Configuration) -> Result<crate::models::GetBrandResponse, Error<GetBrandError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -189,8 +206,11 @@ pub async fn get_brand(configuration: &configuration::Configuration, ) -> Result
     }
 }
 
-pub async fn get_category(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCategoryResponse, Error<GetCategoryError>> {
+pub async fn get_category(configuration: &configuration::Configuration) -> Result<crate::models::GetCategoryResponse, Error<GetCategoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -219,8 +239,11 @@ pub async fn get_category(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn get_department(configuration: &configuration::Configuration, ) -> Result<crate::models::GetDepartmentResponse, Error<GetDepartmentError>> {
+pub async fn get_department(configuration: &configuration::Configuration) -> Result<crate::models::GetDepartmentResponse, Error<GetDepartmentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -249,8 +272,11 @@ pub async fn get_department(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_gender(configuration: &configuration::Configuration, ) -> Result<crate::models::GetGenderResponse, Error<GetGenderError>> {
+pub async fn get_gender(configuration: &configuration::Configuration) -> Result<crate::models::GetGenderResponse, Error<GetGenderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -279,8 +305,11 @@ pub async fn get_gender(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn get_pattern(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPatternResponse, Error<GetPatternError>> {
+pub async fn get_pattern(configuration: &configuration::Configuration) -> Result<crate::models::GetPatternResponse, Error<GetPatternError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -310,8 +339,13 @@ pub async fn get_pattern(configuration: &configuration::Configuration, ) -> Resu
 }
 
 /// Every country gets its canonical shape and `valid`. A US ZIP (territories normalize to country US with `territory`) also gets state, county FIPS and CBSA/CSA. `metroStatus` is known (the ZIP is mapped), unmapped (a ZIP with no metro mapping: it matches no metro rule) or no_zip.
-pub async fn get_reference_postal(configuration: &configuration::Configuration, country: &str, code: &str) -> Result<crate::models::GetReferencePostalResponse, Error<GetReferencePostalError>> {
+pub async fn get_reference_postal(configuration: &configuration::Configuration, params: GetReferencePostalParams) -> Result<crate::models::GetReferencePostalResponse, Error<GetReferencePostalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let country = params.country;
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -340,8 +374,11 @@ pub async fn get_reference_postal(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_size_system(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSizeSystemResponse, Error<GetSizeSystemError>> {
+pub async fn get_size_system(configuration: &configuration::Configuration) -> Result<crate::models::GetSizeSystemResponse, Error<GetSizeSystemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -370,8 +407,11 @@ pub async fn get_size_system(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_style(configuration: &configuration::Configuration, ) -> Result<crate::models::GetStyleResponse, Error<GetStyleError>> {
+pub async fn get_style(configuration: &configuration::Configuration) -> Result<crate::models::GetStyleResponse, Error<GetStyleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -400,8 +440,11 @@ pub async fn get_style(configuration: &configuration::Configuration, ) -> Result
     }
 }
 
-pub async fn get_type(configuration: &configuration::Configuration, ) -> Result<crate::models::GetTypeResponse, Error<GetTypeError>> {
+pub async fn get_type(configuration: &configuration::Configuration) -> Result<crate::models::GetTypeResponse, Error<GetTypeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -431,8 +474,11 @@ pub async fn get_type(configuration: &configuration::Configuration, ) -> Result<
 }
 
 /// ISO 3166-1 alpha-2 code, name, main currency and region tags, plus what a delivery address there needs: whether a postal code / state is required, what they are called locally, and the fixed state list where carriers want one. `embargoed` marks destinations Crossly cannot deliver to.
-pub async fn list_reference_countries(configuration: &configuration::Configuration, ) -> Result<crate::models::ListReferenceCountriesResponse, Error<ListReferenceCountriesError>> {
+pub async fn list_reference_countries(configuration: &configuration::Configuration) -> Result<crate::models::ListReferenceCountriesResponse, Error<ListReferenceCountriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -462,8 +508,13 @@ pub async fn list_reference_countries(configuration: &configuration::Configurati
 }
 
 /// Combined Statistical Areas first, then Core-Based Statistical Areas, matched on title (or an exact code); at most 20. `q` needs 2+ characters. `meta.datasetAvailable` is false when the census dataset is not loaded, in which case no metro rule can match.
-pub async fn list_reference_metros(configuration: &configuration::Configuration, q: &str, limit: Option<i32>) -> Result<crate::models::ListReferenceMetrosResponse, Error<ListReferenceMetrosError>> {
+pub async fn list_reference_metros(configuration: &configuration::Configuration, params: ListReferenceMetrosParams) -> Result<crate::models::ListReferenceMetrosResponse, Error<ListReferenceMetrosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 

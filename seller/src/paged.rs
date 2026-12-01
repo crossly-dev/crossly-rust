@@ -36,8 +36,22 @@ impl Paged for crate::models::ListAppsResponse {
     }
 }
 
+impl Paged for crate::models::ListApprovalsResponse {
+    type Item = crate::models::ListApprovalsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListAutomaticDiscountsResponse {
     type Item = crate::models::ListAutomaticDiscountsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListAutomationActivityEventsResponse {
+    type Item = crate::models::ListAutomationActivityEventsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -57,8 +71,29 @@ impl Paged for crate::models::ListAutomationRunsResponse {
     }
 }
 
+impl Paged for crate::models::ListAutomationSharingScheduleOptionsResponse {
+    type Item = crate::models::ListAutomationSharingScheduleOptionsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListAutomationSharingSchedulesResponse {
+    type Item = crate::models::ListAutomationSharingSchedulesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListBillingAppAllowancesResponse {
     type Item = crate::models::ListBillingAppAllowancesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListBillingInvoicesResponse {
+    type Item = crate::models::ListBillingInvoicesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -80,6 +115,27 @@ impl Paged for crate::models::ListBrandDropListingsResponse {
 
 impl Paged for crate::models::ListBrandDropsResponse {
     type Item = crate::models::ListBrandDropsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListBrandingBrandSellerSearchResponse {
+    type Item = crate::models::ListBrandingBrandSellerSearchItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListBrandingBrandSellersResponse {
+    type Item = crate::models::ListBrandingBrandSellersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListBrandingDropBuyersResponse {
+    type Item = crate::models::ListBrandingDropBuyersItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -211,22 +267,8 @@ impl Paged for crate::models::ListCbxWalletPaymentReviewResponse {
     }
 }
 
-impl Paged for crate::models::ListChannelInventoryResponse {
-    type Item = crate::models::ListChannelInventoryItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::CreatePriceRulePreviewResponse {
-    type Item = crate::models::CreatePriceRulePreviewItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::CreateStoryResponse {
-    type Item = crate::models::CreateStoryItem;
+impl Paged for crate::models::ListChannelAccountsResponse {
+    type Item = crate::models::ListChannelAccountsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -239,15 +281,8 @@ impl Paged for crate::models::ListAuthSessionsResponse {
     }
 }
 
-impl Paged for crate::models::ListCompWatchlistRecentResponse {
-    type Item = crate::models::ListCompWatchlistRecentItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::ListCompWatchlistsResponse {
-    type Item = crate::models::ListCompWatchlistsItem;
+impl Paged for crate::models::ListCalendarResponse {
+    type Item = crate::models::ListCalendarItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -255,13 +290,6 @@ impl Paged for crate::models::ListCompWatchlistsResponse {
 
 impl Paged for crate::models::ListConnectedAppsResponse {
     type Item = crate::models::ListConnectedAppsItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::ListDevicesResponse {
-    type Item = crate::models::ListDevicesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -309,13 +337,6 @@ impl Paged for crate::models::ListLayawaysResponse {
     }
 }
 
-impl Paged for crate::models::ListMileageResponse {
-    type Item = crate::models::ListMileageItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
 impl Paged for crate::models::ListMobilePushTokensResponse {
     type Item = crate::models::ListMobilePushTokensItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -330,22 +351,8 @@ impl Paged for crate::models::ListNeighbourhoodsResponse {
     }
 }
 
-impl Paged for crate::models::ListNotificationIntegrationsResponse {
-    type Item = crate::models::ListNotificationIntegrationsItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
 impl Paged for crate::models::ListPatResponse {
     type Item = crate::models::ListPatItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::ListPriceRulesResponse {
-    type Item = crate::models::ListPriceRulesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -372,22 +379,8 @@ impl Paged for crate::models::ListRepriceEventsResponse {
     }
 }
 
-impl Paged for crate::models::ListRestockPromptsResponse {
-    type Item = crate::models::ListRestockPromptsItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
 impl Paged for crate::models::ListSalesResponse {
     type Item = crate::models::ListSalesItem;
-    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
-        (self.data, self.pagination.map(|p| *p))
-    }
-}
-
-impl Paged for crate::models::ListSavedViewsResponse {
-    type Item = crate::models::ListSavedViewsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -409,6 +402,13 @@ impl Paged for crate::models::ListScanModelsResponse {
 
 impl Paged for crate::models::ListStoriesResponse {
     type Item = crate::models::ListStoriesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::SearchInventoryUnitsResponse {
+    type Item = crate::models::SearchInventoryUnitsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -442,8 +442,50 @@ impl Paged for crate::models::WorldLinkResponse {
     }
 }
 
+impl Paged for crate::models::ListCompWatchlistRecentResponse {
+    type Item = crate::models::ListCompWatchlistRecentItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListCompWatchlistsResponse {
+    type Item = crate::models::ListCompWatchlistsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::GetConnectionPolicyManagementOptionResponse {
     type Item = crate::models::GetConnectionPolicyManagementOptionItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListConnectionEmailEmailsResponse {
+    type Item = crate::models::ListConnectionEmailEmailsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListConnectionEmailResponse {
+    type Item = crate::models::ListConnectionEmailItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListConnectionHealthResponse {
+    type Item = crate::models::ListConnectionHealthItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListConnectionOwnAppsResponse {
+    type Item = crate::models::ListConnectionOwnAppsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -547,6 +589,13 @@ impl Paged for crate::models::ListCosmWithdrawalsResponse {
     }
 }
 
+impl Paged for crate::models::ListCreatorCardGamesResponse {
+    type Item = crate::models::ListCreatorCardGamesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListCreatorCardSetsResponse {
     type Item = crate::models::ListCreatorCardSetsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -631,6 +680,34 @@ impl Paged for crate::models::ListCreatorRewardMonthsResponse {
     }
 }
 
+impl Paged for crate::models::ListCrmIntegrationLogsResponse {
+    type Item = crate::models::ListCrmIntegrationLogsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListCrmIntegrationsResponse {
+    type Item = crate::models::ListCrmIntegrationsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListCustomChannelsResponse {
+    type Item = crate::models::ListCustomChannelsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListCustomFieldsResponse {
+    type Item = crate::models::ListCustomFieldsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListCustomersResponse {
     type Item = crate::models::ListCustomersItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -659,6 +736,13 @@ impl Paged for crate::models::ListDetectedEventRulesResponse {
     }
 }
 
+impl Paged for crate::models::ListDetectedEventSituationsResponse {
+    type Item = crate::models::ListDetectedEventSituationsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListDeveloperAppClientVersionsResponse {
     type Item = crate::models::ListDeveloperAppClientVersionsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -668,6 +752,27 @@ impl Paged for crate::models::ListDeveloperAppClientVersionsResponse {
 
 impl Paged for crate::models::ListDeveloperAppConformanceRunsResponse {
     type Item = crate::models::ListDeveloperAppConformanceRunsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListDeveloperAppsResponse {
+    type Item = crate::models::ListDeveloperAppsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListDeviceActivityResponse {
+    type Item = crate::models::ListDeviceActivityItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListDevicesResponse {
+    type Item = crate::models::ListDevicesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -687,8 +792,22 @@ impl Paged for crate::models::ListDiscountCodesResponse {
     }
 }
 
+impl Paged for crate::models::ListDiscountGiftCardsResponse {
+    type Item = crate::models::ListDiscountGiftCardsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListDiscountHoldersResponse {
     type Item = crate::models::ListDiscountHoldersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListDiscountSalesResponse {
+    type Item = crate::models::ListDiscountSalesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -848,6 +967,13 @@ impl Paged for crate::models::ListHomeOfTheWeekResponse {
     }
 }
 
+impl Paged for crate::models::ListHubAgentChangesResponse {
+    type Item = crate::models::ListHubAgentChangesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListImportsResponse {
     type Item = crate::models::ListImportsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -862,6 +988,76 @@ impl Paged for crate::models::ListInboxResponse {
     }
 }
 
+impl Paged for crate::models::ListIntegrationLinearIssuesResponse {
+    type Item = crate::models::ListIntegrationLinearIssuesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationLinearTeamLabelsResponse {
+    type Item = crate::models::ListIntegrationLinearTeamLabelsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationLinearTeamsResponse {
+    type Item = crate::models::ListIntegrationLinearTeamsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationNotionPagesResponse {
+    type Item = crate::models::ListIntegrationNotionPagesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationQuickbookAccountsResponse {
+    type Item = crate::models::ListIntegrationQuickbookAccountsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationQuickbookDocsResponse {
+    type Item = crate::models::ListIntegrationQuickbookDocsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationQuickbookTaxCodesResponse {
+    type Item = crate::models::ListIntegrationQuickbookTaxCodesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationSentryActionsResponse {
+    type Item = crate::models::ListIntegrationSentryActionsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationSentryLinksResponse {
+    type Item = crate::models::ListIntegrationSentryLinksItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListIntegrationSupabaseProjectsResponse {
+    type Item = crate::models::ListIntegrationSupabaseProjectsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListInventoryActivityResponse {
     type Item = crate::models::ListInventoryActivityItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -869,8 +1065,43 @@ impl Paged for crate::models::ListInventoryActivityResponse {
     }
 }
 
+impl Paged for crate::models::ListInventoryAdjustmentsResponse {
+    type Item = crate::models::ListInventoryAdjustmentsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListInventoryHoldIssuesResponse {
+    type Item = crate::models::ListInventoryHoldIssuesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListInventoryHoldsResponse {
+    type Item = crate::models::ListInventoryHoldsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListInventoryReorderResponse {
+    type Item = crate::models::ListInventoryReorderItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListInventoryResponse {
     type Item = crate::models::ListInventoryItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListInventoryStockCountsResponse {
+    type Item = crate::models::ListInventoryStockCountsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -925,8 +1156,22 @@ impl Paged for crate::models::ListListingAiDetectionsResponse {
     }
 }
 
+impl Paged for crate::models::ListListingChangeSetsResponse {
+    type Item = crate::models::ListListingChangeSetsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListListingCommandsResponse {
     type Item = crate::models::ListListingCommandsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingDelistOutcomesResponse {
+    type Item = crate::models::ListListingDelistOutcomesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -941,6 +1186,41 @@ impl Paged for crate::models::ListListingDiscrepanciesResponse {
 
 impl Paged for crate::models::ListListingIdsResponse {
     type Item = String;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingIssuesResponse {
+    type Item = crate::models::ListListingIssuesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingProposalsResponse {
+    type Item = crate::models::ListListingProposalsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingPublishTasksResponse {
+    type Item = crate::models::ListListingPublishTasksItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingRevisionsResponse {
+    type Item = crate::models::ListListingRevisionsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListListingScheduledResponse {
+    type Item = crate::models::ListListingScheduledItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -974,6 +1254,20 @@ impl Paged for crate::models::ListLiveShipmentsResponse {
     }
 }
 
+impl Paged for crate::models::ListLiveStreamClipsResponse {
+    type Item = crate::models::ListLiveStreamClipsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListLiveStreamVaultFulfilmentResponse {
+    type Item = crate::models::ListLiveStreamVaultFulfilmentItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListLiveStreamsResponse {
     type Item = crate::models::ListLiveStreamsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -983,6 +1277,13 @@ impl Paged for crate::models::ListLiveStreamsResponse {
 
 impl Paged for crate::models::UpdateLiveStreamLineupResponse {
     type Item = crate::models::UpdateLiveStreamLineupItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListLocationsResponse {
+    type Item = crate::models::ListLocationsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1030,8 +1331,22 @@ impl Paged for crate::models::ListLoyaltyProgramInviteCandidatesResponse {
     }
 }
 
+impl Paged for crate::models::ListLoyaltyProgramMemberPointsResponse {
+    type Item = crate::models::ListLoyaltyProgramMemberPointsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListLoyaltyProgramMembersResponse {
     type Item = crate::models::ListLoyaltyProgramMembersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListLoyaltyRewardsResponse {
+    type Item = crate::models::ListLoyaltyRewardsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1093,6 +1408,69 @@ impl Paged for crate::models::ListMarketVariantTiersResponse {
     }
 }
 
+impl Paged for crate::models::ListMarketingCampaignSendsResponse {
+    type Item = crate::models::ListMarketingCampaignSendsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketingCampaignsResponse {
+    type Item = crate::models::ListMarketingCampaignsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketingFlowsResponse {
+    type Item = crate::models::ListMarketingFlowsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketingSegmentsResponse {
+    type Item = crate::models::ListMarketingSegmentsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketingSubscribersResponse {
+    type Item = crate::models::ListMarketingSubscribersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketplaceAdCampaignCandidatesResponse {
+    type Item = crate::models::ListMarketplaceAdCampaignCandidatesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketplaceAdCampaignListingsResponse {
+    type Item = crate::models::ListMarketplaceAdCampaignListingsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketplaceAdRulesResponse {
+    type Item = crate::models::ListMarketplaceAdRulesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMarketplaceAdsResponse {
+    type Item = crate::models::ListMarketplaceAdsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListMeTemplatesResponse {
     type Item = crate::models::ListMeTemplatesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -1100,8 +1478,50 @@ impl Paged for crate::models::ListMeTemplatesResponse {
     }
 }
 
+impl Paged for crate::models::ListMileagePlacesResponse {
+    type Item = crate::models::ListMileagePlacesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListMileageResponse {
+    type Item = crate::models::ListMileageItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListNetworkPoolLogResponse {
     type Item = crate::models::ListNetworkPoolLogItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListNotificationIntegrationsResponse {
+    type Item = crate::models::ListNotificationIntegrationsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListOfferRuleActivityResponse {
+    type Item = crate::models::ListOfferRuleActivityItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListOfferRulesResponse {
+    type Item = crate::models::ListOfferRulesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListOrderCancelRequestsResponse {
+    type Item = crate::models::ListOrderCancelRequestsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1130,6 +1550,13 @@ impl Paged for crate::models::ListOrderRefundsResponse {
 
 impl Paged for crate::models::ListOrderScanFormsResponse {
     type Item = crate::models::ListOrderScanFormsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListOrderShipGroupsResponse {
+    type Item = crate::models::ListOrderShipGroupsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1177,6 +1604,20 @@ impl Paged for crate::models::ListPayoutCompareResponse {
     }
 }
 
+impl Paged for crate::models::ListPlatformsResponse {
+    type Item = crate::models::ListPlatformsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListPolicyPresetAccountsResponse {
+    type Item = crate::models::ListPolicyPresetAccountsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListPolicyPresetsResponse {
     type Item = crate::models::ListPolicyPresetsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -1186,6 +1627,27 @@ impl Paged for crate::models::ListPolicyPresetsResponse {
 
 impl Paged for crate::models::ListPolicyReturnsResponse {
     type Item = crate::models::ListPolicyReturnsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::CreatePriceRulePreviewResponse {
+    type Item = crate::models::CreatePriceRulePreviewItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListPriceRulesResponse {
+    type Item = crate::models::ListPriceRulesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListPrintMailCredentialsResponse {
+    type Item = crate::models::ListPrintMailCredentialsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1219,6 +1681,34 @@ impl Paged for crate::models::ListProductSetsResponse {
     }
 }
 
+impl Paged for crate::models::ListProfileMilestonesResponse {
+    type Item = crate::models::ListProfileMilestonesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListProfileSourcesResponse {
+    type Item = crate::models::ListProfileSourcesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListProfileStatsResponse {
+    type Item = crate::models::ListProfileStatsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListPromoRulesResponse {
+    type Item = crate::models::ListPromoRulesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::CreateRentalBulkRentableResponse {
     type Item = crate::models::CreateRentalBulkRentableItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -1247,6 +1737,27 @@ impl Paged for crate::models::ListRentalsResponse {
     }
 }
 
+impl Paged for crate::models::ListRepricingAssignmentsResponse {
+    type Item = crate::models::ListRepricingAssignmentsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListRestockOrdersResponse {
+    type Item = crate::models::ListRestockOrdersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListRestockPromptsResponse {
+    type Item = crate::models::ListRestockPromptsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListReturnsResponse {
     type Item = crate::models::ListReturnsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -1261,6 +1772,13 @@ impl Paged for crate::models::ListSandboxEventsResponse {
     }
 }
 
+impl Paged for crate::models::ListSavedViewsResponse {
+    type Item = crate::models::ListSavedViewsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListShowroomItemSearchResponse {
     type Item = crate::models::ListShowroomItemSearchItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -1270,6 +1788,13 @@ impl Paged for crate::models::ListShowroomItemSearchResponse {
 
 impl Paged for crate::models::ListShowroomsResponse {
     type Item = crate::models::ListShowroomsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListSkuPresetsResponse {
+    type Item = crate::models::ListSkuPresetsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1478,8 +2003,50 @@ impl Paged for crate::models::ListStallMineResponse {
     }
 }
 
+impl Paged for crate::models::ListStockxCatalogVariantsResponse {
+    type Item = crate::models::ListStockxCatalogVariantsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStoreCreditResponse {
+    type Item = crate::models::ListStoreCreditItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStorefrontConsignmentConsignorsResponse {
+    type Item = crate::models::ListStorefrontConsignmentConsignorsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStorefrontConsignmentIntakesResponse {
+    type Item = crate::models::ListStorefrontConsignmentIntakesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListStorefrontHighlightsResponse {
     type Item = crate::models::ListStorefrontHighlightsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStorefrontReviewsResponse {
+    type Item = crate::models::ListStorefrontReviewsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStorefrontSitePostsResponse {
+    type Item = crate::models::ListStorefrontSitePostsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1508,6 +2075,20 @@ impl Paged for crate::models::ListStorefrontTeamAccessResponse {
 
 impl Paged for crate::models::ListStorefrontsResponse {
     type Item = crate::models::ListStorefrontsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::CreateStoryResponse {
+    type Item = crate::models::CreateStoryItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListStoryAutoResponse {
+    type Item = crate::models::ListStoryAutoItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1606,6 +2187,34 @@ impl Paged for crate::models::ListTcgNftsResponse {
 
 impl Paged for crate::models::ListTcgTournamentsResponse {
     type Item = crate::models::ListTcgTournamentsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListTeamInvitesResponse {
+    type Item = crate::models::ListTeamInvitesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListTeamMembersResponse {
+    type Item = crate::models::ListTeamMembersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListTeamRolesResponse {
+    type Item = crate::models::ListTeamRolesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListTeamStoresResponse {
+    type Item = crate::models::ListTeamStoresItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -1900,6 +2509,13 @@ impl Paged for crate::models::ListVaultMarketGradingResponse {
 
 impl Paged for crate::models::ListVaultMarketHallLendersResponse {
     type Item = crate::models::ListVaultMarketHallLendersItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListVaultMarketHoldingSellSourcesResponse {
+    type Item = crate::models::ListVaultMarketHoldingSellSourcesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }
@@ -2829,6 +3445,13 @@ impl Paged for crate::models::ListWeb3StoreWalletBalancesResponse {
     }
 }
 
+impl Paged for crate::models::ListWeb3StoreWalletMarketplacesResponse {
+    type Item = crate::models::ListWeb3StoreWalletMarketplacesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
 impl Paged for crate::models::ListWeb3StoreWalletsResponse {
     type Item = crate::models::ListWeb3StoreWalletsItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
@@ -2852,6 +3475,20 @@ impl Paged for crate::models::ListWeb3WatchlistResponse {
 
 impl Paged for crate::models::ListWebhookDeliveriesResponse {
     type Item = crate::models::ListWebhookDeliveriesItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListWebhookEventsResponse {
+    type Item = crate::models::ListWebhookEventsItem;
+    fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
+        (self.data, self.pagination.map(|p| *p))
+    }
+}
+
+impl Paged for crate::models::ListWebhookTypesResponse {
+    type Item = crate::models::ListWebhookTypesItem;
     fn into_page(self) -> (Vec<Self::Item>, Option<crate::models::Pagination>) {
         (self.data, self.pagination.map(|p| *p))
     }

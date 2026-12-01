@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,191 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_setup_store_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSetupStoreDismissParams {
+    pub step_id: String
+}
+
+/// struct for passing parameters to the method [`create_storefront`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontParams {
+    pub create_storefront_request: crate::models::CreateStorefrontRequest
+}
+
+/// struct for passing parameters to the method [`create_storefront_listing_move`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontListingMoveParams {
+    pub id: String,
+    pub platform_listing_id: String
+}
+
+/// struct for passing parameters to the method [`create_storefront_policy_from_term`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontPolicyFromTermParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_storefront_policy_use_shared`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontPolicyUseSharedParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_storefront_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontPublishParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_storefront_section_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStorefrontSectionByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_storefront`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteStorefrontParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_storefront_section_by_section_id`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteStorefrontSectionBySectionIdParams {
+    pub id: String,
+    pub section_id: String
+}
+
+/// struct for passing parameters to the method [`get_hub_setup`]
+#[derive(Clone, Debug, Default)]
+pub struct GetHubSetupParams {
+    pub section: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_brand_kit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontBrandKitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_policy`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontPolicyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_requirement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontRequirementParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontSettingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_storefront_slug_available`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStorefrontSlugAvailableParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_storefront_sections_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStorefrontSectionsByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_storefronts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStorefrontsParams {
+    pub include_archived: Option<bool>
+}
+
+/// struct for passing parameters to the method [`update_storefront_brand_kit`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontBrandKitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontByIdParams {
+    pub id: String,
+    pub update_storefront_by_id_request: crate::models::UpdateStorefrontByIdRequest
+}
+
+/// struct for passing parameters to the method [`update_storefront_currency`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontCurrencyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_default`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontDefaultParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_policy`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontPolicyParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_section_by_section_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontSectionBySectionIdParams {
+    pub id: String,
+    pub section_id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_section_reorder_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontSectionReorderByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontSettingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_slug`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontSlugParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_storefront_status`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStorefrontStatusParams {
+    pub id: String
+}
+
+
+/// struct for typed errors of method [`create_setup_store_dismiss`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSetupStoreDismissError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`create_storefront`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -158,10 +343,49 @@ pub enum DeleteStorefrontTeamAccessError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_hub_capability`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetHubCapabilityError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_hub_setup`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetHubSetupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_setup_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSetupStoreError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_storefront_brand_kit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStorefrontBrandKitError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -288,10 +512,36 @@ pub enum ListStorefrontsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_storefront_brand_kit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateStorefrontBrandKitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_storefront_by_id`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateStorefrontByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_storefront_currency`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateStorefrontCurrencyError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -406,12 +656,16 @@ pub enum UpdateStorefrontTeamAccessError {
 }
 
 
-pub async fn create_storefront(configuration: &configuration::Configuration, ) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontError>> {
+pub async fn create_setup_store_dismiss(configuration: &configuration::Configuration, params: CreateSetupStoreDismissParams) -> Result<crate::models::GetSetupStoreResponse, Error<CreateSetupStoreDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let step_id = params.step_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/storefronts", local_var_configuration.base_path);
+    let local_var_uri_str = format!("{}/v1/setup/store/{stepId}/dismiss", local_var_configuration.base_path, stepId=crate::apis::urlencode(step_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -430,14 +684,54 @@ pub async fn create_storefront(configuration: &configuration::Configuration, ) -
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<CreateSetupStoreDismissError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_storefront(configuration: &configuration::Configuration, params: CreateStorefrontParams) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_storefront_request = params.create_storefront_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/storefronts", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_storefront_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<CreateStorefrontError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_storefront_listing_move(configuration: &configuration::Configuration, id: &str, platform_listing_id: &str) -> Result<crate::models::OkResponse, Error<CreateStorefrontListingMoveError>> {
+pub async fn create_storefront_listing_move(configuration: &configuration::Configuration, params: CreateStorefrontListingMoveParams) -> Result<crate::models::OkResponse, Error<CreateStorefrontListingMoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform_listing_id = params.platform_listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -466,8 +760,11 @@ pub async fn create_storefront_listing_move(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_storefront_onboarding_skip(configuration: &configuration::Configuration, ) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontOnboardingSkipError>> {
+pub async fn create_storefront_onboarding_skip(configuration: &configuration::Configuration) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontOnboardingSkipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -496,8 +793,11 @@ pub async fn create_storefront_onboarding_skip(configuration: &configuration::Co
     }
 }
 
-pub async fn create_storefront_onboarding_suggest(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateStorefrontOnboardingSuggestResponse, Error<CreateStorefrontOnboardingSuggestError>> {
+pub async fn create_storefront_onboarding_suggest(configuration: &configuration::Configuration) -> Result<crate::models::CreateStorefrontOnboardingSuggestResponse, Error<CreateStorefrontOnboardingSuggestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -526,8 +826,12 @@ pub async fn create_storefront_onboarding_suggest(configuration: &configuration:
     }
 }
 
-pub async fn create_storefront_policy_from_term(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateStorefrontPolicyFromTermResponse, Error<CreateStorefrontPolicyFromTermError>> {
+pub async fn create_storefront_policy_from_term(configuration: &configuration::Configuration, params: CreateStorefrontPolicyFromTermParams) -> Result<crate::models::CreateStorefrontPolicyFromTermResponse, Error<CreateStorefrontPolicyFromTermError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -556,8 +860,12 @@ pub async fn create_storefront_policy_from_term(configuration: &configuration::C
     }
 }
 
-pub async fn create_storefront_policy_use_shared(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateStorefrontSettingResponse, Error<CreateStorefrontPolicyUseSharedError>> {
+pub async fn create_storefront_policy_use_shared(configuration: &configuration::Configuration, params: CreateStorefrontPolicyUseSharedParams) -> Result<crate::models::UpdateStorefrontSettingResponse, Error<CreateStorefrontPolicyUseSharedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -586,8 +894,12 @@ pub async fn create_storefront_policy_use_shared(configuration: &configuration::
     }
 }
 
-pub async fn create_storefront_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontPublishError>> {
+pub async fn create_storefront_publish(configuration: &configuration::Configuration, params: CreateStorefrontPublishParams) -> Result<crate::models::StorefrontResponse, Error<CreateStorefrontPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -616,8 +928,12 @@ pub async fn create_storefront_publish(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_storefront_section_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontSectionResponse, Error<CreateStorefrontSectionByIdError>> {
+pub async fn create_storefront_section_by_id(configuration: &configuration::Configuration, params: CreateStorefrontSectionByIdParams) -> Result<crate::models::StorefrontSectionResponse, Error<CreateStorefrontSectionByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -646,8 +962,12 @@ pub async fn create_storefront_section_by_id(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_storefront(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<DeleteStorefrontError>> {
+pub async fn delete_storefront(configuration: &configuration::Configuration, params: DeleteStorefrontParams) -> Result<crate::models::StorefrontResponse, Error<DeleteStorefrontError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -676,8 +996,13 @@ pub async fn delete_storefront(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn delete_storefront_section_by_section_id(configuration: &configuration::Configuration, id: &str, section_id: &str) -> Result<crate::models::OkResponse, Error<DeleteStorefrontSectionBySectionIdError>> {
+pub async fn delete_storefront_section_by_section_id(configuration: &configuration::Configuration, params: DeleteStorefrontSectionBySectionIdParams) -> Result<crate::models::OkResponse, Error<DeleteStorefrontSectionBySectionIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let section_id = params.section_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -706,8 +1031,11 @@ pub async fn delete_storefront_section_by_section_id(configuration: &configurati
     }
 }
 
-pub async fn delete_storefront_team_access(configuration: &configuration::Configuration, ) -> Result<crate::models::OkResponse, Error<DeleteStorefrontTeamAccessError>> {
+pub async fn delete_storefront_team_access(configuration: &configuration::Configuration) -> Result<crate::models::OkResponse, Error<DeleteStorefrontTeamAccessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -736,8 +1064,45 @@ pub async fn delete_storefront_team_access(configuration: &configuration::Config
     }
 }
 
-pub async fn get_hub_setup(configuration: &configuration::Configuration, section: &str) -> Result<crate::models::GetHubSetupResponse, Error<GetHubSetupError>> {
+pub async fn get_hub_capability(configuration: &configuration::Configuration) -> Result<crate::models::GetHubCapabilityResponse, Error<GetHubCapabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/hub/capabilities", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetHubCapabilityError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_hub_setup(configuration: &configuration::Configuration, params: GetHubSetupParams) -> Result<crate::models::GetHubSetupResponse, Error<GetHubSetupError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let section = params.section;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -766,8 +1131,79 @@ pub async fn get_hub_setup(configuration: &configuration::Configuration, section
     }
 }
 
-pub async fn get_storefront_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<GetStorefrontByIdError>> {
+pub async fn get_setup_store(configuration: &configuration::Configuration) -> Result<crate::models::GetSetupStoreResponse, Error<GetSetupStoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/setup/store", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetSetupStoreError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_storefront_brand_kit(configuration: &configuration::Configuration, params: GetStorefrontBrandKitParams) -> Result<crate::models::GetStorefrontBrandKitResponse, Error<GetStorefrontBrandKitError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/storefronts/{id}/brand-kit", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStorefrontBrandKitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_storefront_by_id(configuration: &configuration::Configuration, params: GetStorefrontByIdParams) -> Result<crate::models::StorefrontResponse, Error<GetStorefrontByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -796,8 +1232,11 @@ pub async fn get_storefront_by_id(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_storefront_onboarding(configuration: &configuration::Configuration, ) -> Result<crate::models::GetStorefrontOnboardingResponse, Error<GetStorefrontOnboardingError>> {
+pub async fn get_storefront_onboarding(configuration: &configuration::Configuration) -> Result<crate::models::GetStorefrontOnboardingResponse, Error<GetStorefrontOnboardingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -826,8 +1265,12 @@ pub async fn get_storefront_onboarding(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_storefront_policy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetStorefrontPolicyResponse, Error<GetStorefrontPolicyError>> {
+pub async fn get_storefront_policy(configuration: &configuration::Configuration, params: GetStorefrontPolicyParams) -> Result<crate::models::GetStorefrontPolicyResponse, Error<GetStorefrontPolicyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -856,8 +1299,12 @@ pub async fn get_storefront_policy(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_storefront_requirement(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetStorefrontRequirementResponse, Error<GetStorefrontRequirementError>> {
+pub async fn get_storefront_requirement(configuration: &configuration::Configuration, params: GetStorefrontRequirementParams) -> Result<crate::models::GetStorefrontRequirementResponse, Error<GetStorefrontRequirementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -886,8 +1333,12 @@ pub async fn get_storefront_requirement(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_storefront_setting(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetStorefrontSettingResponse, Error<GetStorefrontSettingError>> {
+pub async fn get_storefront_setting(configuration: &configuration::Configuration, params: GetStorefrontSettingParams) -> Result<crate::models::GetStorefrontSettingResponse, Error<GetStorefrontSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -916,14 +1367,19 @@ pub async fn get_storefront_setting(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_storefront_slug_available(configuration: &configuration::Configuration, ) -> Result<crate::models::GetStorefrontSlugAvailableResponse, Error<GetStorefrontSlugAvailableError>> {
+pub async fn get_storefront_slug_available(configuration: &configuration::Configuration, params: GetStorefrontSlugAvailableParams) -> Result<crate::models::GetStorefrontSlugAvailableResponse, Error<GetStorefrontSlugAvailableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/storefronts/slug-available", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("slug", &slug.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -946,8 +1402,12 @@ pub async fn get_storefront_slug_available(configuration: &configuration::Config
     }
 }
 
-pub async fn list_storefront_sections_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse4, Error<ListStorefrontSectionsByIdError>> {
+pub async fn list_storefront_sections_by_id(configuration: &configuration::Configuration, params: ListStorefrontSectionsByIdParams) -> Result<crate::models::StorefrontResponse4, Error<ListStorefrontSectionsByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -976,8 +1436,11 @@ pub async fn list_storefront_sections_by_id(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_storefront_team_access(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStorefrontTeamAccessResponse, Error<ListStorefrontTeamAccessError>> {
+pub async fn list_storefront_team_access(configuration: &configuration::Configuration) -> Result<crate::models::ListStorefrontTeamAccessResponse, Error<ListStorefrontTeamAccessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1006,14 +1469,21 @@ pub async fn list_storefront_team_access(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_storefronts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStorefrontsResponse, Error<ListStorefrontsError>> {
+pub async fn list_storefronts(configuration: &configuration::Configuration, params: ListStorefrontsParams) -> Result<crate::models::ListStorefrontsResponse, Error<ListStorefrontsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let include_archived = params.include_archived;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/storefronts", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = include_archived {
+        local_var_req_builder = local_var_req_builder.query(&[("includeArchived", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1036,13 +1506,17 @@ pub async fn list_storefronts(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn update_storefront_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontByIdError>> {
+pub async fn update_storefront_brand_kit(configuration: &configuration::Configuration, params: UpdateStorefrontBrandKitParams) -> Result<crate::models::GetStorefrontBrandKitResponse, Error<UpdateStorefrontBrandKitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/storefronts/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+    let local_var_uri_str = format!("{}/v1/storefronts/{id}/brand-kit", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -1060,14 +1534,88 @@ pub async fn update_storefront_by_id(configuration: &configuration::Configuratio
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<UpdateStorefrontBrandKitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_storefront_by_id(configuration: &configuration::Configuration, params: UpdateStorefrontByIdParams) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_storefront_by_id_request = params.update_storefront_by_id_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/storefronts/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_storefront_by_id_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<UpdateStorefrontByIdError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn update_storefront_default(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontDefaultError>> {
+pub async fn update_storefront_currency(configuration: &configuration::Configuration, params: UpdateStorefrontCurrencyParams) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontCurrencyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/storefronts/{id}/currency", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateStorefrontCurrencyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_storefront_default(configuration: &configuration::Configuration, params: UpdateStorefrontDefaultParams) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontDefaultError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1096,8 +1644,12 @@ pub async fn update_storefront_default(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_storefront_policy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetStorefrontPolicyResponse, Error<UpdateStorefrontPolicyError>> {
+pub async fn update_storefront_policy(configuration: &configuration::Configuration, params: UpdateStorefrontPolicyParams) -> Result<crate::models::GetStorefrontPolicyResponse, Error<UpdateStorefrontPolicyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1126,8 +1678,13 @@ pub async fn update_storefront_policy(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_storefront_section_by_section_id(configuration: &configuration::Configuration, id: &str, section_id: &str) -> Result<crate::models::StorefrontSectionResponse, Error<UpdateStorefrontSectionBySectionIdError>> {
+pub async fn update_storefront_section_by_section_id(configuration: &configuration::Configuration, params: UpdateStorefrontSectionBySectionIdParams) -> Result<crate::models::StorefrontSectionResponse, Error<UpdateStorefrontSectionBySectionIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let section_id = params.section_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1156,8 +1713,12 @@ pub async fn update_storefront_section_by_section_id(configuration: &configurati
     }
 }
 
-pub async fn update_storefront_section_reorder_by_id(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse4, Error<UpdateStorefrontSectionReorderByIdError>> {
+pub async fn update_storefront_section_reorder_by_id(configuration: &configuration::Configuration, params: UpdateStorefrontSectionReorderByIdParams) -> Result<crate::models::StorefrontResponse4, Error<UpdateStorefrontSectionReorderByIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1186,8 +1747,12 @@ pub async fn update_storefront_section_reorder_by_id(configuration: &configurati
     }
 }
 
-pub async fn update_storefront_setting(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateStorefrontSettingResponse, Error<UpdateStorefrontSettingError>> {
+pub async fn update_storefront_setting(configuration: &configuration::Configuration, params: UpdateStorefrontSettingParams) -> Result<crate::models::UpdateStorefrontSettingResponse, Error<UpdateStorefrontSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1216,8 +1781,12 @@ pub async fn update_storefront_setting(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_storefront_slug(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontSlugError>> {
+pub async fn update_storefront_slug(configuration: &configuration::Configuration, params: UpdateStorefrontSlugParams) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontSlugError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1246,8 +1815,12 @@ pub async fn update_storefront_slug(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_storefront_status(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontStatusError>> {
+pub async fn update_storefront_status(configuration: &configuration::Configuration, params: UpdateStorefrontStatusParams) -> Result<crate::models::StorefrontResponse, Error<UpdateStorefrontStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1276,8 +1849,11 @@ pub async fn update_storefront_status(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_storefront_team_access(configuration: &configuration::Configuration, ) -> Result<crate::models::OkResponse, Error<UpdateStorefrontTeamAccessError>> {
+pub async fn update_storefront_team_access(configuration: &configuration::Configuration) -> Result<crate::models::OkResponse, Error<UpdateStorefrontTeamAccessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

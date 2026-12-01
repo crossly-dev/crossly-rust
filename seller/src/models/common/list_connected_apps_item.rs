@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,10 +36,28 @@ pub struct ListConnectedAppsItem {
     /// The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.
     #[serde(rename = "revShareBps", skip_serializing_if = "Option::is_none")]
     pub rev_share_bps: Option<f32>,
+    /// Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.
+    #[serde(rename = "publisherName", skip_serializing_if = "Option::is_none")]
+    pub publisher_name: Option<String>,
+    /// \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.
+    #[serde(rename = "tagline", skip_serializing_if = "Option::is_none")]
+    pub tagline: Option<String>,
+    #[serde(rename = "slug", skip_serializing_if = "Option::is_none")]
+    pub slug: Option<String>,
+    #[serde(rename = "listed")]
+    pub listed: bool,
+    #[serde(rename = "verified")]
+    pub verified: bool,
+    #[serde(rename = "supportUrl", skip_serializing_if = "Option::is_none")]
+    pub support_url: Option<String>,
+    #[serde(rename = "privacyUrl", skip_serializing_if = "Option::is_none")]
+    pub privacy_url: Option<String>,
+    #[serde(rename = "termsUrl", skip_serializing_if = "Option::is_none")]
+    pub terms_url: Option<String>,
 }
 
 impl ListConnectedAppsItem {
-    pub fn new(grant_id: String, scopes: Vec<String>, connected_at: String, app_id: String, app_name: String, developer_email: String) -> ListConnectedAppsItem {
+    pub fn new(grant_id: String, scopes: Vec<String>, connected_at: String, app_id: String, app_name: String, developer_email: String, listed: bool, verified: bool) -> ListConnectedAppsItem {
         ListConnectedAppsItem {
             grant_id,
             scopes,
@@ -52,6 +70,14 @@ impl ListConnectedAppsItem {
             developer_name: None,
             developer_email,
             rev_share_bps: None,
+            publisher_name: None,
+            tagline: None,
+            slug: None,
+            listed,
+            verified,
+            support_url: None,
+            privacy_url: None,
+            terms_url: None,
         }
     }
 }

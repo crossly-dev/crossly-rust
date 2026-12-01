@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,6 +35,11 @@ pub struct UpdateLoyaltyProgramResponseData {
     pub grace_days: f32,
     #[serde(rename = "paidMembership")]
     pub paid_membership: Box<crate::models::GetLoyaltyProgramResponseDataPaidMembership>,
+    #[serde(rename = "earnRules")]
+    pub earn_rules: Box<crate::models::GetLoyaltyProgramResponseDataEarnRules>,
+    /// E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+    #[serde(rename = "rewards")]
+    pub rewards: Vec<crate::models::GetLoyaltyProgramResponseDataRewards>,
     #[serde(rename = "evaluatedAt", skip_serializing_if = "Option::is_none")]
     pub evaluated_at: Option<String>,
     #[serde(rename = "memberCount")]
@@ -44,7 +49,7 @@ pub struct UpdateLoyaltyProgramResponseData {
 }
 
 impl UpdateLoyaltyProgramResponseData {
-    pub fn new(id: String, name: String, active: bool, qualification: Qualification, window: String, points_per_dollar: f32, join_mode: String, downgrade: String, grace_days: f32, paid_membership: crate::models::GetLoyaltyProgramResponseDataPaidMembership, member_count: f32, tiers: Vec<crate::models::GetLoyaltyProgramResponseDataTiers>) -> UpdateLoyaltyProgramResponseData {
+    pub fn new(id: String, name: String, active: bool, qualification: Qualification, window: String, points_per_dollar: f32, join_mode: String, downgrade: String, grace_days: f32, paid_membership: crate::models::GetLoyaltyProgramResponseDataPaidMembership, earn_rules: crate::models::GetLoyaltyProgramResponseDataEarnRules, rewards: Vec<crate::models::GetLoyaltyProgramResponseDataRewards>, member_count: f32, tiers: Vec<crate::models::GetLoyaltyProgramResponseDataTiers>) -> UpdateLoyaltyProgramResponseData {
         UpdateLoyaltyProgramResponseData {
             id,
             name,
@@ -57,6 +62,8 @@ impl UpdateLoyaltyProgramResponseData {
             downgrade,
             grace_days,
             paid_membership: Box::new(paid_membership),
+            earn_rules: Box::new(earn_rules),
+            rewards,
             evaluated_at: None,
             member_count,
             tiers,

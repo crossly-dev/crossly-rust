@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,119 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_drop_table`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceDropTableParams {
+    pub experience_id: String,
+    pub create_world_experience_drop_table_request: Option<crate::models::CreateWorldExperienceDropTableRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_product`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceProductParams {
+    pub experience_id: String,
+    pub create_world_experience_product_request: Option<crate::models::CreateWorldExperienceProductRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_product_archive`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceProductArchiveParams {
+    pub experience_id: String,
+    pub product_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePurchaseParams {
+    pub experience_id: String,
+    pub create_world_experience_purchase_request: Option<crate::models::CreateWorldExperiencePurchaseRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_receipt_ack`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceReceiptAckParams {
+    pub experience_id: String,
+    pub order_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_me_receipt_refund`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMeReceiptRefundParams {
+    pub receipt_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_me_subscription_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMeSubscriptionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_me_subscription_private_server_code`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldMeSubscriptionPrivateServerCodeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_world_purchase_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPurchaseCancelParams {
+    pub intent_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_revenue`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceRevenueParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_store`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceStoreParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_purchase`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPurchaseParams {
+    pub intent_id: String
+}
+
+/// struct for passing parameters to the method [`list_world_earning_ledger`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldEarningLedgerParams {
+    pub cursor: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_world_experience_drop_tables`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceDropTablesParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_products`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceProductsParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_receipts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceReceiptsParams {
+    pub experience_id: String,
+    pub cursor: Option<String>,
+    pub limit: Option<f32>,
+    pub since: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_product`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceProductParams {
+    pub experience_id: String,
+    pub product_id: String,
+    pub update_world_experience_product_request: Option<crate::models::UpdateWorldExperienceProductRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_earning_payout_account_onboard`]
@@ -328,8 +441,11 @@ pub enum UpdateWorldExperienceProductError {
 }
 
 
-pub async fn create_world_earning_payout_account_onboard(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateWorldEarningPayoutAccountOnboardResponse, Error<CreateWorldEarningPayoutAccountOnboardError>> {
+pub async fn create_world_earning_payout_account_onboard(configuration: &configuration::Configuration) -> Result<crate::models::CreateWorldEarningPayoutAccountOnboardResponse, Error<CreateWorldEarningPayoutAccountOnboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -358,8 +474,13 @@ pub async fn create_world_earning_payout_account_onboard(configuration: &configu
     }
 }
 
-pub async fn create_world_experience_drop_table(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceDropTableResponse, Error<CreateWorldExperienceDropTableError>> {
+pub async fn create_world_experience_drop_table(configuration: &configuration::Configuration, params: CreateWorldExperienceDropTableParams) -> Result<crate::models::CreateWorldExperienceDropTableResponse, Error<CreateWorldExperienceDropTableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_drop_table_request = params.create_world_experience_drop_table_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -372,6 +493,7 @@ pub async fn create_world_experience_drop_table(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_drop_table_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -388,8 +510,13 @@ pub async fn create_world_experience_drop_table(configuration: &configuration::C
     }
 }
 
-pub async fn create_world_experience_product(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::WorldExperienceProductResponse, Error<CreateWorldExperienceProductError>> {
+pub async fn create_world_experience_product(configuration: &configuration::Configuration, params: CreateWorldExperienceProductParams) -> Result<crate::models::WorldExperienceProductResponse, Error<CreateWorldExperienceProductError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_product_request = params.create_world_experience_product_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -402,6 +529,7 @@ pub async fn create_world_experience_product(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_product_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -418,8 +546,13 @@ pub async fn create_world_experience_product(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_world_experience_product_archive(configuration: &configuration::Configuration, experience_id: &str, product_id: &str) -> Result<crate::models::WorldExperienceProductResponse, Error<CreateWorldExperienceProductArchiveError>> {
+pub async fn create_world_experience_product_archive(configuration: &configuration::Configuration, params: CreateWorldExperienceProductArchiveParams) -> Result<crate::models::WorldExperienceProductResponse, Error<CreateWorldExperienceProductArchiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let product_id = params.product_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -448,8 +581,13 @@ pub async fn create_world_experience_product_archive(configuration: &configurati
     }
 }
 
-pub async fn create_world_experience_purchase(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperiencePurchaseResponse, Error<CreateWorldExperiencePurchaseError>> {
+pub async fn create_world_experience_purchase(configuration: &configuration::Configuration, params: CreateWorldExperiencePurchaseParams) -> Result<crate::models::CreateWorldExperiencePurchaseResponse, Error<CreateWorldExperiencePurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_purchase_request = params.create_world_experience_purchase_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -462,6 +600,7 @@ pub async fn create_world_experience_purchase(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_purchase_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -478,8 +617,13 @@ pub async fn create_world_experience_purchase(configuration: &configuration::Con
     }
 }
 
-pub async fn create_world_experience_receipt_ack(configuration: &configuration::Configuration, experience_id: &str, order_id: &str) -> Result<crate::models::CreateWorldExperienceReceiptAckResponse, Error<CreateWorldExperienceReceiptAckError>> {
+pub async fn create_world_experience_receipt_ack(configuration: &configuration::Configuration, params: CreateWorldExperienceReceiptAckParams) -> Result<crate::models::CreateWorldExperienceReceiptAckResponse, Error<CreateWorldExperienceReceiptAckError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let order_id = params.order_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -508,8 +652,12 @@ pub async fn create_world_experience_receipt_ack(configuration: &configuration::
     }
 }
 
-pub async fn create_world_me_receipt_refund(configuration: &configuration::Configuration, receipt_id: &str) -> Result<crate::models::CreateWorldMeReceiptRefundResponse, Error<CreateWorldMeReceiptRefundError>> {
+pub async fn create_world_me_receipt_refund(configuration: &configuration::Configuration, params: CreateWorldMeReceiptRefundParams) -> Result<crate::models::CreateWorldMeReceiptRefundResponse, Error<CreateWorldMeReceiptRefundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let receipt_id = params.receipt_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -538,8 +686,12 @@ pub async fn create_world_me_receipt_refund(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_world_me_subscription_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldMeSubscriptionCancelResponse, Error<CreateWorldMeSubscriptionCancelError>> {
+pub async fn create_world_me_subscription_cancel(configuration: &configuration::Configuration, params: CreateWorldMeSubscriptionCancelParams) -> Result<crate::models::CreateWorldMeSubscriptionCancelResponse, Error<CreateWorldMeSubscriptionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -568,8 +720,12 @@ pub async fn create_world_me_subscription_cancel(configuration: &configuration::
     }
 }
 
-pub async fn create_world_me_subscription_private_server_code(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorldMeSubscriptionPrivateServerCodeResponse, Error<CreateWorldMeSubscriptionPrivateServerCodeError>> {
+pub async fn create_world_me_subscription_private_server_code(configuration: &configuration::Configuration, params: CreateWorldMeSubscriptionPrivateServerCodeParams) -> Result<crate::models::CreateWorldMeSubscriptionPrivateServerCodeResponse, Error<CreateWorldMeSubscriptionPrivateServerCodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -598,8 +754,12 @@ pub async fn create_world_me_subscription_private_server_code(configuration: &co
     }
 }
 
-pub async fn create_world_purchase_cancel(configuration: &configuration::Configuration, intent_id: &str) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateWorldPurchaseCancelError>> {
+pub async fn create_world_purchase_cancel(configuration: &configuration::Configuration, params: CreateWorldPurchaseCancelParams) -> Result<crate::models::CreateWorldSpaceJoinResponse, Error<CreateWorldPurchaseCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let intent_id = params.intent_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -628,8 +788,11 @@ pub async fn create_world_purchase_cancel(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_world_earning(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldEarningResponse, Error<GetWorldEarningError>> {
+pub async fn get_world_earning(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldEarningResponse, Error<GetWorldEarningError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -658,8 +821,11 @@ pub async fn get_world_earning(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_world_earning_payout_account(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldEarningPayoutAccountResponse, Error<GetWorldEarningPayoutAccountError>> {
+pub async fn get_world_earning_payout_account(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldEarningPayoutAccountResponse, Error<GetWorldEarningPayoutAccountError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -688,8 +854,11 @@ pub async fn get_world_earning_payout_account(configuration: &configuration::Con
     }
 }
 
-pub async fn get_world_economy(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldEconomyResponse, Error<GetWorldEconomyError>> {
+pub async fn get_world_economy(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldEconomyResponse, Error<GetWorldEconomyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -718,8 +887,12 @@ pub async fn get_world_economy(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_world_experience_revenue(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceRevenueResponse, Error<GetWorldExperienceRevenueError>> {
+pub async fn get_world_experience_revenue(configuration: &configuration::Configuration, params: GetWorldExperienceRevenueParams) -> Result<crate::models::GetWorldExperienceRevenueResponse, Error<GetWorldExperienceRevenueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -748,8 +921,12 @@ pub async fn get_world_experience_revenue(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_world_experience_store(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceStoreResponse, Error<GetWorldExperienceStoreError>> {
+pub async fn get_world_experience_store(configuration: &configuration::Configuration, params: GetWorldExperienceStoreParams) -> Result<crate::models::GetWorldExperienceStoreResponse, Error<GetWorldExperienceStoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -778,8 +955,12 @@ pub async fn get_world_experience_store(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_purchase(configuration: &configuration::Configuration, intent_id: &str) -> Result<crate::models::GetWorldPurchaseResponse, Error<GetWorldPurchaseError>> {
+pub async fn get_world_purchase(configuration: &configuration::Configuration, params: GetWorldPurchaseParams) -> Result<crate::models::GetWorldPurchaseResponse, Error<GetWorldPurchaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let intent_id = params.intent_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -808,8 +989,11 @@ pub async fn get_world_purchase(configuration: &configuration::Configuration, in
     }
 }
 
-pub async fn list_world_earning_affiliate(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldEarningAffiliateResponse, Error<ListWorldEarningAffiliateError>> {
+pub async fn list_world_earning_affiliate(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldEarningAffiliateResponse, Error<ListWorldEarningAffiliateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -838,14 +1022,25 @@ pub async fn list_world_earning_affiliate(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_world_earning_ledger(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldEarningLedgerResponse, Error<ListWorldEarningLedgerError>> {
+pub async fn list_world_earning_ledger(configuration: &configuration::Configuration, params: ListWorldEarningLedgerParams) -> Result<crate::models::ListWorldEarningLedgerResponse, Error<ListWorldEarningLedgerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/earnings/ledger", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -868,8 +1063,11 @@ pub async fn list_world_earning_ledger(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_earning_payouts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldEarningPayoutsResponse, Error<ListWorldEarningPayoutsError>> {
+pub async fn list_world_earning_payouts(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldEarningPayoutsResponse, Error<ListWorldEarningPayoutsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -898,8 +1096,12 @@ pub async fn list_world_earning_payouts(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_world_experience_drop_tables(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceDropTablesResponse, Error<ListWorldExperienceDropTablesError>> {
+pub async fn list_world_experience_drop_tables(configuration: &configuration::Configuration, params: ListWorldExperienceDropTablesParams) -> Result<crate::models::ListWorldExperienceDropTablesResponse, Error<ListWorldExperienceDropTablesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -928,8 +1130,12 @@ pub async fn list_world_experience_drop_tables(configuration: &configuration::Co
     }
 }
 
-pub async fn list_world_experience_products(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceProductsResponse, Error<ListWorldExperienceProductsError>> {
+pub async fn list_world_experience_products(configuration: &configuration::Configuration, params: ListWorldExperienceProductsParams) -> Result<crate::models::ListWorldExperienceProductsResponse, Error<ListWorldExperienceProductsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -958,14 +1164,30 @@ pub async fn list_world_experience_products(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_experience_receipts(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceReceiptsResponse, Error<ListWorldExperienceReceiptsError>> {
+pub async fn list_world_experience_receipts(configuration: &configuration::Configuration, params: ListWorldExperienceReceiptsParams) -> Result<crate::models::ListWorldExperienceReceiptsResponse, Error<ListWorldExperienceReceiptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let cursor = params.cursor;
+    let limit = params.limit;
+    let since = params.since;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/receipts", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = since {
+        local_var_req_builder = local_var_req_builder.query(&[("since", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -988,8 +1210,11 @@ pub async fn list_world_experience_receipts(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_me_subscriptions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldMeSubscriptionsResponse, Error<ListWorldMeSubscriptionsError>> {
+pub async fn list_world_me_subscriptions(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldMeSubscriptionsResponse, Error<ListWorldMeSubscriptionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1018,8 +1243,14 @@ pub async fn list_world_me_subscriptions(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_world_experience_product(configuration: &configuration::Configuration, experience_id: &str, product_id: &str) -> Result<crate::models::WorldExperienceProductResponse, Error<UpdateWorldExperienceProductError>> {
+pub async fn update_world_experience_product(configuration: &configuration::Configuration, params: UpdateWorldExperienceProductParams) -> Result<crate::models::WorldExperienceProductResponse, Error<UpdateWorldExperienceProductError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let product_id = params.product_id;
+    let update_world_experience_product_request = params.update_world_experience_product_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1032,6 +1263,7 @@ pub async fn update_world_experience_product(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_product_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

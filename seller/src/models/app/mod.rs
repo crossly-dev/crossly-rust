@@ -12,7 +12,5 @@ pub mod list_apps_item;
 pub use self::list_apps_item::ListAppsItem;
 pub mod list_apps_item_capabilities;
 pub use self::list_apps_item_capabilities::ListAppsItemCapabilities;
-pub mod list_apps_item_docs_links;
-pub use self::list_apps_item_docs_links::ListAppsItemDocsLinks;
 pub mod list_apps_response;
 pub use self::list_apps_response::ListAppsResponse;

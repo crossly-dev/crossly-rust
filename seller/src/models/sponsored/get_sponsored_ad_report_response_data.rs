@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,7 +14,7 @@
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetSponsoredAdReportResponseData {
     #[serde(rename = "range")]
-    pub range: Box<crate::models::FromTo2>,
+    pub range: Box<crate::models::CreateListingTagRenameRequest>,
     #[serde(rename = "totals")]
     pub totals: Box<crate::models::SponsoredAdCampaignResponseDataStats>,
     #[serde(rename = "daily")]
@@ -27,7 +27,7 @@ pub struct GetSponsoredAdReportResponseData {
 }
 
 impl GetSponsoredAdReportResponseData {
-    pub fn new(range: crate::models::FromTo2, totals: crate::models::SponsoredAdCampaignResponseDataStats, daily: Vec<crate::models::GetSponsoredAdReportResponseDataDaily>, campaigns: Vec<crate::models::GetSponsoredAdReportResponseDataCampaignsItem>, catalogs: Vec<crate::models::GetSponsoredAdReportResponseDataCatalogs>) -> GetSponsoredAdReportResponseData {
+    pub fn new(range: crate::models::CreateListingTagRenameRequest, totals: crate::models::SponsoredAdCampaignResponseDataStats, daily: Vec<crate::models::GetSponsoredAdReportResponseDataDaily>, campaigns: Vec<crate::models::GetSponsoredAdReportResponseDataCampaignsItem>, catalogs: Vec<crate::models::GetSponsoredAdReportResponseDataCatalogs>) -> GetSponsoredAdReportResponseData {
         GetSponsoredAdReportResponseData {
             range: Box::new(range),
             totals: Box::new(totals),

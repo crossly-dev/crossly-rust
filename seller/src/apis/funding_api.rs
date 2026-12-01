@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,141 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_funding_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingApplyParams {
+    pub create_funding_apply_request: crate::models::CreateFundingApplyRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_draw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingDrawParams {
+    pub create_funding_draw_request: crate::models::CreateFundingDrawRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_draw_approve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingDrawApproveParams {
+    pub id: String,
+    pub note_request: Option<crate::models::NoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_funding_draw_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingDrawQuoteParams {
+    pub create_funding_draw_quote_request: crate::models::CreateFundingDrawQuoteRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_draw_reject`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingDrawRejectParams {
+    pub id: String,
+    pub note_request: Option<crate::models::NoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_funding_draw_use`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingDrawUseParams {
+    pub create_funding_draw_use_request: crate::models::CreateFundingDrawUseRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_invoice_file`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingInvoiceFileParams {
+    pub create_funding_invoice_file_request: crate::models::CreateFundingInvoiceFileRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pay_crossly_fee`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPayCrosslyFeeParams {
+    pub create_funding_pay_crossly_fee_request: crate::models::CreateFundingPayCrosslyFeeRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pay_shipping_label`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPayShippingLabelParams {
+    pub create_funding_pay_shipping_label_request: crate::models::CreateFundingPayShippingLabelRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pay_vault_fee`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPayVaultFeeParams {
+    pub create_funding_pay_vault_fee_request: crate::models::CreateFundingPayVaultFeeRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pool_stake`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPoolStakeParams {
+    pub create_funding_pool_stake_request: crate::models::CreateFundingPoolStakeRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pool_unstake`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPoolUnstakeParams {
+    pub create_funding_pool_unstake_request: crate::models::CreateFundingPoolUnstakeRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_pool_unstake_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingPoolUnstakeCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_funding_repay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingRepayParams {
+    pub create_funding_repay_request: crate::models::CreateFundingRepayRequest
+}
+
+/// struct for passing parameters to the method [`create_funding_waitlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateFundingWaitlistParams {
+    pub create_funding_waitlist_request: Option<crate::models::CreateFundingWaitlistRequest>
+}
+
+/// struct for passing parameters to the method [`delete_funding_member`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteFundingMemberParams {
+    pub member_user_id: String
+}
+
+/// struct for passing parameters to the method [`get_funding_draw`]
+#[derive(Clone, Debug, Default)]
+pub struct GetFundingDrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_funding_draw_invoice`]
+#[derive(Clone, Debug, Default)]
+pub struct GetFundingDrawInvoiceParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_funding_receipts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListFundingReceiptsParams {
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_funding_autorepay`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateFundingAutorepayParams {
+    pub update_funding_autorepay_request: crate::models::UpdateFundingAutorepayRequest
+}
+
+/// struct for passing parameters to the method [`update_funding_control`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateFundingControlParams {
+    pub update_funding_control_request: crate::models::UpdateFundingControlRequest
+}
+
+/// struct for passing parameters to the method [`update_funding_member`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateFundingMemberParams {
+    pub member_user_id: String,
+    pub update_funding_member_request: crate::models::UpdateFundingMemberRequest
+}
 
 
 /// struct for typed errors of method [`create_funding_apply`]
@@ -210,6 +345,19 @@ pub enum CreateFundingRepayError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_funding_waitlist`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateFundingWaitlistError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_funding_member`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -253,6 +401,19 @@ pub enum GetFundingDrawError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetFundingDrawInvoiceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_funding_invoice_advance_eligibility`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetFundingInvoiceAdvanceEligibilityError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -432,8 +593,12 @@ pub enum UpdateFundingMemberError {
 }
 
 
-pub async fn create_funding_apply(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingApplyResponse, Error<CreateFundingApplyError>> {
+pub async fn create_funding_apply(configuration: &configuration::Configuration, params: CreateFundingApplyParams) -> Result<crate::models::CreateFundingApplyResponse, Error<CreateFundingApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_apply_request = params.create_funding_apply_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -446,6 +611,7 @@ pub async fn create_funding_apply(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_apply_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -462,8 +628,12 @@ pub async fn create_funding_apply(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_funding_draw(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingDrawResponse, Error<CreateFundingDrawError>> {
+pub async fn create_funding_draw(configuration: &configuration::Configuration, params: CreateFundingDrawParams) -> Result<crate::models::CreateFundingDrawResponse, Error<CreateFundingDrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_draw_request = params.create_funding_draw_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -476,6 +646,7 @@ pub async fn create_funding_draw(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_draw_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -492,8 +663,13 @@ pub async fn create_funding_draw(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_funding_draw_approve(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateFundingDrawRejectResponse, Error<CreateFundingDrawApproveError>> {
+pub async fn create_funding_draw_approve(configuration: &configuration::Configuration, params: CreateFundingDrawApproveParams) -> Result<crate::models::CreateFundingDrawRejectResponse, Error<CreateFundingDrawApproveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let note_request = params.note_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -506,6 +682,7 @@ pub async fn create_funding_draw_approve(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&note_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -522,8 +699,12 @@ pub async fn create_funding_draw_approve(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_funding_draw_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingDrawQuoteResponse, Error<CreateFundingDrawQuoteError>> {
+pub async fn create_funding_draw_quote(configuration: &configuration::Configuration, params: CreateFundingDrawQuoteParams) -> Result<crate::models::CreateFundingDrawQuoteResponse, Error<CreateFundingDrawQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_draw_quote_request = params.create_funding_draw_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -536,6 +717,7 @@ pub async fn create_funding_draw_quote(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_draw_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -552,8 +734,13 @@ pub async fn create_funding_draw_quote(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_funding_draw_reject(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateFundingDrawRejectResponse, Error<CreateFundingDrawRejectError>> {
+pub async fn create_funding_draw_reject(configuration: &configuration::Configuration, params: CreateFundingDrawRejectParams) -> Result<crate::models::CreateFundingDrawRejectResponse, Error<CreateFundingDrawRejectError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let note_request = params.note_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -566,6 +753,7 @@ pub async fn create_funding_draw_reject(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&note_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -582,8 +770,12 @@ pub async fn create_funding_draw_reject(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_funding_draw_use(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingDrawUseResponse, Error<CreateFundingDrawUseError>> {
+pub async fn create_funding_draw_use(configuration: &configuration::Configuration, params: CreateFundingDrawUseParams) -> Result<crate::models::CreateFundingDrawUseResponse, Error<CreateFundingDrawUseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_draw_use_request = params.create_funding_draw_use_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -596,6 +788,7 @@ pub async fn create_funding_draw_use(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_draw_use_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -612,8 +805,12 @@ pub async fn create_funding_draw_use(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_funding_invoice_file(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingInvoiceFileResponse, Error<CreateFundingInvoiceFileError>> {
+pub async fn create_funding_invoice_file(configuration: &configuration::Configuration, params: CreateFundingInvoiceFileParams) -> Result<crate::models::CreateFundingInvoiceFileResponse, Error<CreateFundingInvoiceFileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_invoice_file_request = params.create_funding_invoice_file_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -626,6 +823,7 @@ pub async fn create_funding_invoice_file(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_invoice_file_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -642,8 +840,12 @@ pub async fn create_funding_invoice_file(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_funding_pay_crossly_fee(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingPayCrosslyFeeResponse, Error<CreateFundingPayCrosslyFeeError>> {
+pub async fn create_funding_pay_crossly_fee(configuration: &configuration::Configuration, params: CreateFundingPayCrosslyFeeParams) -> Result<crate::models::CreateFundingPayCrosslyFeeResponse, Error<CreateFundingPayCrosslyFeeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_pay_crossly_fee_request = params.create_funding_pay_crossly_fee_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -656,6 +858,7 @@ pub async fn create_funding_pay_crossly_fee(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_pay_crossly_fee_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -672,8 +875,12 @@ pub async fn create_funding_pay_crossly_fee(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_funding_pay_shipping_label(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingPayShippingLabelResponse, Error<CreateFundingPayShippingLabelError>> {
+pub async fn create_funding_pay_shipping_label(configuration: &configuration::Configuration, params: CreateFundingPayShippingLabelParams) -> Result<crate::models::CreateFundingPayShippingLabelResponse, Error<CreateFundingPayShippingLabelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_pay_shipping_label_request = params.create_funding_pay_shipping_label_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -686,6 +893,7 @@ pub async fn create_funding_pay_shipping_label(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_pay_shipping_label_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -702,8 +910,12 @@ pub async fn create_funding_pay_shipping_label(configuration: &configuration::Co
     }
 }
 
-pub async fn create_funding_pay_vault_fee(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingPayVaultFeeResponse, Error<CreateFundingPayVaultFeeError>> {
+pub async fn create_funding_pay_vault_fee(configuration: &configuration::Configuration, params: CreateFundingPayVaultFeeParams) -> Result<crate::models::CreateFundingPayVaultFeeResponse, Error<CreateFundingPayVaultFeeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_pay_vault_fee_request = params.create_funding_pay_vault_fee_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -716,6 +928,7 @@ pub async fn create_funding_pay_vault_fee(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_pay_vault_fee_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -732,8 +945,12 @@ pub async fn create_funding_pay_vault_fee(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_funding_pool_stake(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingPoolStakeResponse, Error<CreateFundingPoolStakeError>> {
+pub async fn create_funding_pool_stake(configuration: &configuration::Configuration, params: CreateFundingPoolStakeParams) -> Result<crate::models::CreateFundingPoolStakeResponse, Error<CreateFundingPoolStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_pool_stake_request = params.create_funding_pool_stake_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -746,6 +963,7 @@ pub async fn create_funding_pool_stake(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_pool_stake_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -762,8 +980,12 @@ pub async fn create_funding_pool_stake(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_funding_pool_unstake(configuration: &configuration::Configuration, ) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolUnstakeError>> {
+pub async fn create_funding_pool_unstake(configuration: &configuration::Configuration, params: CreateFundingPoolUnstakeParams) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolUnstakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_pool_unstake_request = params.create_funding_pool_unstake_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -776,6 +998,7 @@ pub async fn create_funding_pool_unstake(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_pool_unstake_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -792,8 +1015,12 @@ pub async fn create_funding_pool_unstake(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_funding_pool_unstake_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolUnstakeCancelError>> {
+pub async fn create_funding_pool_unstake_cancel(configuration: &configuration::Configuration, params: CreateFundingPoolUnstakeCancelParams) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolUnstakeCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -822,8 +1049,11 @@ pub async fn create_funding_pool_unstake_cancel(configuration: &configuration::C
     }
 }
 
-pub async fn create_funding_pool_waitlist(configuration: &configuration::Configuration, ) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolWaitlistError>> {
+pub async fn create_funding_pool_waitlist(configuration: &configuration::Configuration) -> Result<crate::models::FundingPoolResponse, Error<CreateFundingPoolWaitlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -852,8 +1082,12 @@ pub async fn create_funding_pool_waitlist(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_funding_repay(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateFundingRepayResponse, Error<CreateFundingRepayError>> {
+pub async fn create_funding_repay(configuration: &configuration::Configuration, params: CreateFundingRepayParams) -> Result<crate::models::CreateFundingRepayResponse, Error<CreateFundingRepayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_repay_request = params.create_funding_repay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -866,6 +1100,7 @@ pub async fn create_funding_repay(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_repay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -882,8 +1117,47 @@ pub async fn create_funding_repay(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn delete_funding_member(configuration: &configuration::Configuration, member_user_id: &str) -> Result<crate::models::DeleteFundingMemberResponse, Error<DeleteFundingMemberError>> {
+pub async fn create_funding_waitlist(configuration: &configuration::Configuration, params: CreateFundingWaitlistParams) -> Result<crate::models::CreateFundingWaitlistResponse, Error<CreateFundingWaitlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_funding_waitlist_request = params.create_funding_waitlist_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/funding/waitlist", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_funding_waitlist_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateFundingWaitlistError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_funding_member(configuration: &configuration::Configuration, params: DeleteFundingMemberParams) -> Result<crate::models::DeleteFundingMemberResponse, Error<DeleteFundingMemberError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let member_user_id = params.member_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -912,8 +1186,11 @@ pub async fn delete_funding_member(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_funding_control(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingControlResponse, Error<GetFundingControlError>> {
+pub async fn get_funding_control(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingControlResponse, Error<GetFundingControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -942,8 +1219,12 @@ pub async fn get_funding_control(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_funding_draw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetFundingDrawResponse, Error<GetFundingDrawError>> {
+pub async fn get_funding_draw(configuration: &configuration::Configuration, params: GetFundingDrawParams) -> Result<crate::models::GetFundingDrawResponse, Error<GetFundingDrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -972,8 +1253,12 @@ pub async fn get_funding_draw(configuration: &configuration::Configuration, id: 
     }
 }
 
-pub async fn get_funding_draw_invoice(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetFundingDrawInvoiceResponse, Error<GetFundingDrawInvoiceError>> {
+pub async fn get_funding_draw_invoice(configuration: &configuration::Configuration, params: GetFundingDrawInvoiceParams) -> Result<crate::models::GetFundingDrawInvoiceResponse, Error<GetFundingDrawInvoiceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1002,8 +1287,44 @@ pub async fn get_funding_draw_invoice(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_funding_line(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingLineResponse, Error<GetFundingLineError>> {
+pub async fn get_funding_invoice_advance_eligibility(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingInvoiceAdvanceEligibilityResponse, Error<GetFundingInvoiceAdvanceEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/funding/invoice-advance-eligibility", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetFundingInvoiceAdvanceEligibilityError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_funding_line(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingLineResponse, Error<GetFundingLineError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1032,8 +1353,11 @@ pub async fn get_funding_line(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_funding_offer(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingOfferResponse, Error<GetFundingOfferError>> {
+pub async fn get_funding_offer(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingOfferResponse, Error<GetFundingOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1062,8 +1386,11 @@ pub async fn get_funding_offer(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_funding_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingPoolResponse, Error<GetFundingPoolError>> {
+pub async fn get_funding_pool(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingPoolResponse, Error<GetFundingPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1092,8 +1419,11 @@ pub async fn get_funding_pool(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_funding_pool_stake(configuration: &configuration::Configuration, ) -> Result<crate::models::FundingPoolResponse, Error<GetFundingPoolStakeError>> {
+pub async fn get_funding_pool_stake(configuration: &configuration::Configuration) -> Result<crate::models::FundingPoolResponse, Error<GetFundingPoolStakeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1122,8 +1452,11 @@ pub async fn get_funding_pool_stake(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_funding_spendable(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingSpendableResponse, Error<GetFundingSpendableError>> {
+pub async fn get_funding_spendable(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingSpendableResponse, Error<GetFundingSpendableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1152,8 +1485,11 @@ pub async fn get_funding_spendable(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_funding_statement(configuration: &configuration::Configuration, ) -> Result<crate::models::GetFundingStatementResponse, Error<GetFundingStatementError>> {
+pub async fn get_funding_statement(configuration: &configuration::Configuration) -> Result<crate::models::GetFundingStatementResponse, Error<GetFundingStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1182,8 +1518,11 @@ pub async fn get_funding_statement(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_funding_approvals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFundingApprovalsResponse, Error<ListFundingApprovalsError>> {
+pub async fn list_funding_approvals(configuration: &configuration::Configuration) -> Result<crate::models::ListFundingApprovalsResponse, Error<ListFundingApprovalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1212,8 +1551,11 @@ pub async fn list_funding_approvals(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_funding_draws(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFundingDrawsResponse, Error<ListFundingDrawsError>> {
+pub async fn list_funding_draws(configuration: &configuration::Configuration) -> Result<crate::models::ListFundingDrawsResponse, Error<ListFundingDrawsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1242,14 +1584,21 @@ pub async fn list_funding_draws(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_funding_receipts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFundingReceiptsResponse, Error<ListFundingReceiptsError>> {
+pub async fn list_funding_receipts(configuration: &configuration::Configuration, params: ListFundingReceiptsParams) -> Result<crate::models::ListFundingReceiptsResponse, Error<ListFundingReceiptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/funding/receipts", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1272,8 +1621,11 @@ pub async fn list_funding_receipts(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_funding_repayments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListFundingRepaymentsResponse, Error<ListFundingRepaymentsError>> {
+pub async fn list_funding_repayments(configuration: &configuration::Configuration) -> Result<crate::models::ListFundingRepaymentsResponse, Error<ListFundingRepaymentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1302,8 +1654,12 @@ pub async fn list_funding_repayments(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn update_funding_autorepay(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateFundingAutorepayResponse, Error<UpdateFundingAutorepayError>> {
+pub async fn update_funding_autorepay(configuration: &configuration::Configuration, params: UpdateFundingAutorepayParams) -> Result<crate::models::UpdateFundingAutorepayResponse, Error<UpdateFundingAutorepayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_funding_autorepay_request = params.update_funding_autorepay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1316,6 +1672,7 @@ pub async fn update_funding_autorepay(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_funding_autorepay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1332,8 +1689,12 @@ pub async fn update_funding_autorepay(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_funding_control(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateFundingControlResponse, Error<UpdateFundingControlError>> {
+pub async fn update_funding_control(configuration: &configuration::Configuration, params: UpdateFundingControlParams) -> Result<crate::models::UpdateFundingControlResponse, Error<UpdateFundingControlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_funding_control_request = params.update_funding_control_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1346,6 +1707,7 @@ pub async fn update_funding_control(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_funding_control_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1362,8 +1724,13 @@ pub async fn update_funding_control(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_funding_member(configuration: &configuration::Configuration, member_user_id: &str) -> Result<crate::models::UpdateFundingMemberResponse, Error<UpdateFundingMemberError>> {
+pub async fn update_funding_member(configuration: &configuration::Configuration, params: UpdateFundingMemberParams) -> Result<crate::models::UpdateFundingMemberResponse, Error<UpdateFundingMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let member_user_id = params.member_user_id;
+    let update_funding_member_request = params.update_funding_member_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1376,6 +1743,7 @@ pub async fn update_funding_member(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_funding_member_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

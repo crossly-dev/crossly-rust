@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,10 +13,10 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct ListProductFeedsItemFilters {
-    /// Only these top-level categories (listing category `main`).
+    /// Only listings in one of these categories, at ANY level (main, sub or leaf name).
     #[serde(rename = "includeCategories", skip_serializing_if = "Option::is_none")]
     pub include_categories: Option<Vec<String>>,
-    /// Never these top-level categories.
+    /// Never listings in one of these categories, at any level.
     #[serde(rename = "excludeCategories", skip_serializing_if = "Option::is_none")]
     pub exclude_categories: Option<Vec<String>>,
     /// Only these brands.
@@ -25,21 +25,45 @@ pub struct ListProductFeedsItemFilters {
     /// Never these brands.
     #[serde(rename = "excludeBrands", skip_serializing_if = "Option::is_none")]
     pub exclude_brands: Option<Vec<String>>,
+    /// Only listings carrying at least one of these tags.
+    #[serde(rename = "includeTags", skip_serializing_if = "Option::is_none")]
+    pub include_tags: Option<Vec<String>>,
+    /// Never listings carrying any of these tags.
+    #[serde(rename = "excludeTags", skip_serializing_if = "Option::is_none")]
+    pub exclude_tags: Option<Vec<String>>,
     /// Only these listings (listing ids).
     #[serde(rename = "includeListingIds", skip_serializing_if = "Option::is_none")]
     pub include_listing_ids: Option<Vec<String>>,
-    /// Never these listings (listing ids) — the per-item \"block\" switch.
+    /// Never these listings (listing ids) — the per-item \"leave out\" switch.
     #[serde(rename = "excludeListingIds", skip_serializing_if = "Option::is_none")]
     pub exclude_listing_ids: Option<Vec<String>>,
-    /// Price floor in DOLLARS of the shop price (USD).
+    /// Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price.
     #[serde(rename = "minPrice", skip_serializing_if = "Option::is_none")]
     pub min_price: Option<f32>,
-    /// Price ceiling in DOLLARS of the shop price (USD).
+    /// Price ceiling in the feed's currency.
     #[serde(rename = "maxPrice", skip_serializing_if = "Option::is_none")]
     pub max_price: Option<f32>,
     /// Keep listings with no stock as availability=out_of_stock (default true). Off drops them.
     #[serde(rename = "includeOutOfStock", skip_serializing_if = "Option::is_none")]
     pub include_out_of_stock: Option<bool>,
+    /// Only listings with at least this many in stock (0/absent = no floor).
+    #[serde(rename = "minQuantity", skip_serializing_if = "Option::is_none")]
+    pub min_quantity: Option<f32>,
+    /// Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it.
+    #[serde(rename = "statuses", skip_serializing_if = "Option::is_none")]
+    pub statuses: Option<Vec<crate::models::ListProductFeedsItemFiltersStatusesItem>>,
+    /// Item condition as the channels read it: empty = all.
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<crate::models::ListProductFeedsItemFiltersConditionsItem>>,
+    /// Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay').
+    #[serde(rename = "onPlatforms", skip_serializing_if = "Option::is_none")]
+    pub on_platforms: Option<Vec<String>>,
+    /// Never listings live on any of these marketplaces.
+    #[serde(rename = "notOnPlatforms", skip_serializing_if = "Option::is_none")]
+    pub not_on_platforms: Option<Vec<String>>,
+    /// Only listings put on the storefront in the last N days (new arrivals).
+    #[serde(rename = "listedWithinDays", skip_serializing_if = "Option::is_none")]
+    pub listed_within_days: Option<f32>,
 }
 
 impl ListProductFeedsItemFilters {
@@ -49,11 +73,19 @@ impl ListProductFeedsItemFilters {
             exclude_categories: None,
             include_brands: None,
             exclude_brands: None,
+            include_tags: None,
+            exclude_tags: None,
             include_listing_ids: None,
             exclude_listing_ids: None,
             min_price: None,
             max_price: None,
             include_out_of_stock: None,
+            min_quantity: None,
+            statuses: None,
+            conditions: None,
+            on_platforms: None,
+            not_on_platforms: None,
+            listed_within_days: None,
         }
     }
 }

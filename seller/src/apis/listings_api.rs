@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,954 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_ai_detection_dispute`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAiDetectionDisputeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_event`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEventParams {
+    pub create_event_request: crate::models::CreateEventRequest
+}
+
+/// struct for passing parameters to the method [`create_event_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEventPublishParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingParams {
+    pub create_listing_request: crate::models::CreateListingRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkParams {
+    pub create_listing_bulk_request: crate::models::CreateListingBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_check_status`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkCheckStatusParams {
+    pub create_listing_bulk_delete_request: crate::models::CreateListingBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_crosspost`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkCrosspostParams {
+    pub create_listing_bulk_crosspost_request: crate::models::CreateListingBulkCrosspostRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_crosspost_preflight`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkCrosspostPreflightParams {
+    pub create_listing_bulk_crosspost_preflight_request: crate::models::CreateListingBulkCrosspostPreflightRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkDeleteParams {
+    pub create_listing_bulk_delete_request: crate::models::CreateListingBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_delist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkDelistParams {
+    pub create_listing_bulk_delete_request: crate::models::CreateListingBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_delist_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkDelistPreviewParams {
+    pub create_listing_bulk_delete_request: crate::models::CreateListingBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkDuplicateParams {
+    pub create_listing_bulk_duplicate_request: crate::models::CreateListingBulkDuplicateRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_hard_delete`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkHardDeleteParams {
+    pub create_listing_bulk_delete_request: crate::models::CreateListingBulkDeleteRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_relist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkRelistParams {
+    pub create_listing_bulk_relist_request: crate::models::CreateListingBulkRelistRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_update`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkUpdateParams {
+    pub create_listing_bulk_update_request: crate::models::CreateListingBulkUpdateRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_bulk_update_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingBulkUpdatePreviewParams {
+    pub create_listing_bulk_update_preview_request: crate::models::CreateListingBulkUpdatePreviewRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingByIdParams {
+    pub create_listing_by_id_request: crate::models::CreateListingByIdRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_change_set_revert`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingChangeSetRevertParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_listing_check_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCheckDuplicateParams {
+    pub create_listing_check_duplicate_request: Option<crate::models::CreateListingCheckDuplicateRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_combine`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCombineParams {
+    pub create_listing_merge_request: crate::models::CreateListingMergeRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_csv_import_commit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCsvImportCommitParams {
+    pub create_listing_csv_import_commit_request: crate::models::CreateListingCsvImportCommitRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_csv_import_validate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingCsvImportValidateParams {
+    pub create_listing_csv_import_commit_request: crate::models::CreateListingCsvImportCommitRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_delist_outcome_retry`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingDelistOutcomeRetryParams {
+    pub id: String,
+    pub create_listing_delist_outcome_retry_request: crate::models::CreateListingDelistOutcomeRetryRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_discrepancy_resolve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingDiscrepancyResolveParams {
+    pub id: String,
+    pub discrepancy_id: String,
+    pub create_listing_discrepancy_resolve_request: crate::models::CreateListingDiscrepancyResolveRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingDuplicateParams {
+    pub id: String,
+    pub create_listing_duplicate_request: crate::models::CreateListingDuplicateRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_import_by_url`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingImportByUrlParams {
+    pub id: String,
+    pub create_listing_import_by_url_request: crate::models::CreateListingImportByUrlRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_issue_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingIssueDismissParams {
+    /// The issue key (from GET /api/v1/listings/issues).
+    pub key: String,
+    pub create_listing_issue_dismiss_request: crate::models::CreateListingIssueDismissRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_issue_fix`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingIssueFixParams {
+    /// The issue key (from GET /api/v1/listings/issues).
+    pub key: String
+}
+
+/// struct for passing parameters to the method [`create_listing_magic_fill`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingMagicFillParams {
+    pub id: String,
+    pub create_listing_magic_fill_request: crate::models::CreateListingMagicFillRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_marketplace_fit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingMarketplaceFitParams {
+    pub create_listing_marketplace_fit_request: crate::models::CreateListingMarketplaceFitRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_merge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingMergeParams {
+    pub create_listing_merge_request: crate::models::CreateListingMergeRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_photo_cleanup`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPhotoCleanupParams {
+    pub create_listing_photo_cleanup_request: crate::models::CreateListingPhotoCleanupRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_photo_variant_revert`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPhotoVariantRevertParams {
+    pub variant_id: String
+}
+
+/// struct for passing parameters to the method [`create_listing_proposal`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingProposalParams {
+    pub create_listing_proposal_request: Option<crate::models::CreateListingProposalRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_proposal_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingProposalApplyParams {
+    pub id: String,
+    pub create_listing_proposal_apply_request: Option<crate::models::CreateListingProposalApplyRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_proposal_regenerate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingProposalRegenerateParams {
+    pub id: String,
+    pub create_listing_proposal_regenerate_request: Option<crate::models::CreateListingProposalRegenerateRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_proposal_reject`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingProposalRejectParams {
+    pub id: String,
+    pub create_inventory_csv_export_request: Option<crate::models::CreateInventoryCsvExportRequest>
+}
+
+/// struct for passing parameters to the method [`create_listing_publish_task_discard`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPublishTaskDiscardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_listing_publish_task_retry`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingPublishTaskRetryParams {
+    pub create_listing_publish_task_retry_request: crate::models::CreateListingPublishTaskRetryRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_revision_restore`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingRevisionRestoreParams {
+    pub id: String,
+    pub revision_id: String
+}
+
+/// struct for passing parameters to the method [`create_listing_schedule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingScheduleParams {
+    pub create_listing_schedule_request: crate::models::CreateListingScheduleRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_search_parse`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingSearchParseParams {
+    pub create_listing_search_parse_request: crate::models::CreateListingSearchParseRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_tag_bulk`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingTagBulkParams {
+    pub create_listing_tag_bulk_request: crate::models::CreateListingTagBulkRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_tag_rename`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingTagRenameParams {
+    pub create_listing_tag_rename_request: crate::models::CreateListingTagRenameRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_unschedule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingUnscheduleParams {
+    pub id: String,
+    pub create_listing_unschedule_request: crate::models::CreateListingUnscheduleRequest
+}
+
+/// struct for passing parameters to the method [`create_live_destination`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveDestinationParams {
+    pub create_live_destination_request: Option<crate::models::CreateLiveDestinationRequest>
+}
+
+/// struct for passing parameters to the method [`create_live_destination_test`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveDestinationTestParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_stream`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamParams {
+    pub create_live_stream_request: crate::models::CreateLiveStreamRequest
+}
+
+/// struct for passing parameters to the method [`create_live_stream_clip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamClipParams {
+    pub id: String,
+    pub create_live_stream_clip_request: Option<crate::models::CreateLiveStreamClipRequest>
+}
+
+/// struct for passing parameters to the method [`create_live_stream_connection`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamConnectionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_stream_connection_rotate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamConnectionRotateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_stream_end`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamEndParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_stream_next_lineup`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamNextLineupParams {
+    pub create_live_stream_next_lineup_request: crate::models::CreateLiveStreamNextLineupRequest
+}
+
+/// struct for passing parameters to the method [`create_live_stream_pin_launch`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamPinLaunchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_live_stream_start`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateLiveStreamStartParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_passport`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportParams {
+    pub create_passport_request: crate::models::CreatePassportRequest
+}
+
+/// struct for passing parameters to the method [`create_passport_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportDraftParams {
+    pub create_passport_draft_request: Option<crate::models::CreatePassportDraftRequest>
+}
+
+/// struct for passing parameters to the method [`create_passport_draft_activate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportDraftActivateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_passport_draft_capture_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportDraftCaptureLinkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_passport_print`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportPrintParams {
+    pub create_passport_print_request: Option<crate::models::CreatePassportPrintRequest>
+}
+
+/// struct for passing parameters to the method [`create_passport_revoke`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportRevokeParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_passport_tag`]
+#[derive(Clone, Debug, Default)]
+pub struct CreatePassportTagParams {
+    pub id: String,
+    pub create_passport_tag_request: crate::models::CreatePassportTagRequest
+}
+
+/// struct for passing parameters to the method [`create_rental_bulk_rentable`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateRentalBulkRentableParams {
+    pub create_rental_bulk_rentable_request: crate::models::CreateRentalBulkRentableRequest
+}
+
+/// struct for passing parameters to the method [`create_shop_limit_request`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateShopLimitRequestParams {
+    pub create_shop_limit_request_request: crate::models::CreateShopLimitRequestRequest
+}
+
+/// struct for passing parameters to the method [`create_story`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateStoryParams {
+    pub create_story_request: crate::models::CreateStoryRequest
+}
+
+/// struct for passing parameters to the method [`create_variation_group`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVariationGroupParams {
+    pub create_variation_group_request: crate::models::CreateVariationGroupRequest
+}
+
+/// struct for passing parameters to the method [`create_variation_group_generate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVariationGroupGenerateParams {
+    pub create_variation_group_generate_request: crate::models::CreateVariationGroupGenerateRequest
+}
+
+/// struct for passing parameters to the method [`create_variation_group_generate_matrix`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVariationGroupGenerateMatrixParams {
+    pub create_variation_group_generate_matrix_request: crate::models::CreateVariationGroupGenerateMatrixRequest
+}
+
+/// struct for passing parameters to the method [`create_variation_group_publish`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVariationGroupPublishParams {
+    pub id: String,
+    pub create_variation_group_publish_request: crate::models::CreateVariationGroupPublishRequest
+}
+
+/// struct for passing parameters to the method [`create_video_studio_finalize`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVideoStudioFinalizeParams {
+    pub create_video_studio_finalize_request: Option<crate::models::CreateVideoStudioFinalizeRequest>
+}
+
+/// struct for passing parameters to the method [`delete_event`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteListingParams {
+    pub id: String,
+    /// Comma-separated platform slugs to limit the delist fan-out.
+    pub platforms: Option<String>,
+    /// Comma-separated platform listing ids — end only those copies (e.g. one eBay site's copy).
+    pub platform_listing_ids: Option<String>
+}
+
+/// struct for passing parameters to the method [`delete_listing_tag`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteListingTagParams {
+    pub tag: String
+}
+
+/// struct for passing parameters to the method [`delete_listing_word_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteListingWordRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_live_clip`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLiveClipParams {
+    pub clip_id: String
+}
+
+/// struct for passing parameters to the method [`delete_live_destination`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLiveDestinationParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_live_stream_pin_launch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteLiveStreamPinLaunchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_rental_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteRentalOfferParams {
+    pub platform_listing_id: String
+}
+
+/// struct for passing parameters to the method [`delete_story`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteStoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_variation_group`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteVariationGroupParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_event_analytic`]
+#[derive(Clone, Debug, Default)]
+pub struct GetEventAnalyticParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_change_set`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingChangeSetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_photo_cleanup`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingPhotoCleanupParams {
+    pub job_id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_proposal`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingProposalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_listing_readiness`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingReadinessParams {
+    pub id: String,
+    /// Comma-separated platform ids.
+    pub platforms: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_listing_sku_exist`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingSkuExistParams {
+    pub sku: String
+}
+
+/// struct for passing parameters to the method [`get_live_show_upcoming`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLiveShowUpcomingParams {
+    pub include: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_live_stream_analytic`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLiveStreamAnalyticParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_live_stream_destination`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLiveStreamDestinationParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_live_stream_promote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLiveStreamPromoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_live_stream_recap`]
+#[derive(Clone, Debug, Default)]
+pub struct GetLiveStreamRecapParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_passport`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPassportParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_passport_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPassportDraftParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_passport_print`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPassportPrintParams {
+    pub job_id: String
+}
+
+/// struct for passing parameters to the method [`get_pricing_sold_comp`]
+#[derive(Clone, Debug, Default)]
+pub struct GetPricingSoldCompParams {
+    pub market_sku_id: Option<String>,
+    pub condition: Option<String>,
+    pub listing_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_rental_policy`]
+#[derive(Clone, Debug, Default)]
+pub struct GetRentalPolicyParams {
+    pub listing_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_stockx_catalog`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStockxCatalogParams {
+    pub q: String,
+    pub page: Option<i32>,
+    pub page_size: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_stockx_catalog_variant_market_data`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStockxCatalogVariantMarketDataParams {
+    pub product_id: String,
+    pub variant_id: String,
+    pub currency: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_story_analytic`]
+#[derive(Clone, Debug, Default)]
+pub struct GetStoryAnalyticParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_calendar`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCalendarParams {
+    /// Start: YYYY-MM-DD or an ISO 8601 date-time.
+    pub from: Option<String>,
+    /// End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
+    pub to: Option<String>,
+    /// Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+    pub kinds: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_event_attendees`]
+#[derive(Clone, Debug, Default)]
+pub struct ListEventAttendeesParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_listing_ai_detections`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingAiDetectionsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_listing_change_sets`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingChangeSetsParams {
+    pub limit: Option<f32>,
+    pub before: Option<String>,
+    pub source: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_delist_outcomes`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingDelistOutcomesParams {
+    /// Only sales from this time on (ISO date or date-time).
+    pub from: Option<String>,
+    pub status: Option<String>,
+    /// Only this listing's sales.
+    pub listing_id: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_listing_discrepancies`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingDiscrepanciesParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_listing_issues`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingIssuesParams {
+    pub _type: Option<String>,
+    /// Only this listing's issues.
+    pub listing_id: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_listing_proposals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingProposalsParams {
+    pub status: Option<String>,
+    pub source: Option<String>,
+    pub limit: Option<f32>,
+    pub before: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_publish_tasks`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingPublishTasksParams {
+    pub state: Option<String>,
+    pub limit: Option<f32>,
+    pub cursor: Option<String>,
+    pub platform: Option<String>,
+    pub listing_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_revisions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingRevisionsParams {
+    pub id: String,
+    pub limit: Option<f32>,
+    pub before: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_scheduled`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingScheduledParams {
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub verb: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_tag_suggest`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingTagSuggestParams {
+    pub listing_id: String
+}
+
+/// struct for passing parameters to the method [`list_listing_tags`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingTagsParams {
+    pub q: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingsParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>,
+    pub platform: Option<String>,
+    pub status: Option<String>,
+    /// Exact SKU match: look up the row a supplier product maps to.
+    pub sku: Option<String>,
+    /// Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
+    pub updated_since: Option<String>,
+    /// Physical goods or Web3 assets (NFT listings). Omit for both.
+    pub kind: Option<String>,
+    /// Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.
+    pub tag: Option<Vec<String>>,
+    /// Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
+    pub still_live: Option<bool>,
+    /// Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    pub assignee: Option<String>,
+    /// Order (default created_at). health = quality score (asc = worst first); days_listed = days since first listed (desc = stalest first); last_price_change = when the price last changed (asc = longest unchanged); likes / watchers / views = current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first).
+    pub sort_by: Option<String>,
+    /// Default desc.
+    pub sort_order: Option<String>,
+    /// Listed at least this many days.
+    pub listed_days_min: Option<i32>,
+    /// Listed at most this many days.
+    pub listed_days_max: Option<i32>,
+    /// The price has not changed for at least this many days.
+    pub no_price_change_days: Option<i32>,
+    /// At least this many likes + watchers across the listing's marketplaces.
+    pub engagement_min: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_live_stream_clips`]
+#[derive(Clone, Debug, Default)]
+pub struct ListLiveStreamClipsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_passport_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListPassportEventsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_passports`]
+#[derive(Clone, Debug, Default)]
+pub struct ListPassportsParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub custody: Option<String>,
+    pub tag: Option<String>,
+    pub printed: Option<String>,
+    pub item_id: Option<String>,
+    pub platform_listing_id: Option<String>,
+    pub cursor: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_stockx_catalog_variants`]
+#[derive(Clone, Debug, Default)]
+pub struct ListStockxCatalogVariantsParams {
+    pub product_id: String
+}
+
+/// struct for passing parameters to the method [`update_event`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateEventParams {
+    pub id: String,
+    pub update_event_request: crate::models::UpdateEventRequest
+}
+
+/// struct for passing parameters to the method [`update_hotspot`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateHotspotParams {
+    pub update_hotspot_request: crate::models::UpdateHotspotRequest
+}
+
+/// struct for passing parameters to the method [`update_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingParams {
+    pub id: String,
+    pub update_listing_request: crate::models::UpdateListingRequest
+}
+
+/// struct for passing parameters to the method [`update_listing_assignee_by_id`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingAssigneeByIdParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_listing_custom`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingCustomParams {
+    pub id: String,
+    pub update_listing_custom_request: crate::models::UpdateListingCustomRequest
+}
+
+/// struct for passing parameters to the method [`update_listing_platform_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingPlatformListingParams {
+    pub id: String,
+    pub pl_id: String,
+    pub update_listing_platform_listing_request: crate::models::UpdateListingPlatformListingRequest
+}
+
+/// struct for passing parameters to the method [`update_listing_word_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingWordRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_live_destination`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveDestinationParams {
+    pub id: String,
+    pub update_live_destination_request: Option<crate::models::UpdateLiveDestinationRequest>
+}
+
+/// struct for passing parameters to the method [`update_live_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveSettingParams {
+    pub update_live_setting_request: Option<crate::models::UpdateLiveSettingRequest>
+}
+
+/// struct for passing parameters to the method [`update_live_stream`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveStreamParams {
+    pub id: String,
+    pub update_live_stream_request: Option<crate::models::UpdateLiveStreamRequest>
+}
+
+/// struct for passing parameters to the method [`update_live_stream_destination`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveStreamDestinationParams {
+    pub id: String,
+    pub update_live_stream_destination_request: Option<crate::models::UpdateLiveStreamDestinationRequest>
+}
+
+/// struct for passing parameters to the method [`update_live_stream_lineup`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveStreamLineupParams {
+    pub id: String,
+    pub update_live_stream_lineup_request: crate::models::UpdateLiveStreamLineupRequest
+}
+
+/// struct for passing parameters to the method [`update_live_stream_promote`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveStreamPromoteParams {
+    pub id: String,
+    pub update_live_stream_promote_request: Option<crate::models::UpdateLiveStreamPromoteRequest>
+}
+
+/// struct for passing parameters to the method [`update_live_stream_promote_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateLiveStreamPromoteSettingParams {
+    pub update_live_stream_promote_setting_request: Option<crate::models::UpdateLiveStreamPromoteSettingRequest>
+}
+
+/// struct for passing parameters to the method [`update_passport`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePassportParams {
+    pub id: String,
+    pub update_passport_request: Option<crate::models::UpdatePassportRequest>
+}
+
+/// struct for passing parameters to the method [`update_passport_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePassportDraftParams {
+    pub id: String,
+    pub update_passport_draft_request: Option<crate::models::UpdatePassportDraftRequest>
+}
+
+/// struct for passing parameters to the method [`update_pricing_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdatePricingSettingParams {
+    pub update_pricing_setting_request: crate::models::UpdatePricingSettingRequest
+}
+
+/// struct for passing parameters to the method [`update_rental_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateRentalOfferParams {
+    pub platform_listing_id: String,
+    pub update_rental_offer_request: crate::models::UpdateRentalOfferRequest
+}
+
+/// struct for passing parameters to the method [`update_rental_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateRentalSettingParams {
+    pub update_rental_setting_request: Option<crate::models::UpdateRentalSettingRequest>
+}
+
+/// struct for passing parameters to the method [`update_story_auto`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateStoryAutoParams {
+    pub kind: String,
+    pub enabled_request: crate::models::EnabledRequest
+}
+
+/// struct for passing parameters to the method [`update_variation_group`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateVariationGroupParams {
+    pub id: String,
+    pub update_variation_group_request: Option<crate::models::UpdateVariationGroupRequest>
+}
 
 
 /// struct for typed errors of method [`create_ai_detection_dispute`]
@@ -80,6 +1028,45 @@ pub enum CreateListingBulkError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_bulk_attach_show`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkAttachShowError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_bulk_automation`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkAutomationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_bulk_automation_preview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkAutomationPreviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_bulk_check_status`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -97,6 +1084,19 @@ pub enum CreateListingBulkCheckStatusError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateListingBulkCrosspostError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_bulk_crosspost_preflight`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkCrosspostPreflightError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -145,6 +1145,19 @@ pub enum CreateListingBulkDelistPreviewError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_bulk_duplicate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkDuplicateError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_bulk_hard_delete`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -184,10 +1197,36 @@ pub enum CreateListingBulkUpdateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_bulk_update_preview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingBulkUpdatePreviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_by_id`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateListingByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_change_set_revert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingChangeSetRevertError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -223,10 +1262,75 @@ pub enum CreateListingCombineError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_csv_export`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingCsvExportError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_csv_import_commit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingCsvImportCommitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_csv_import_validate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingCsvImportValidateError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_delist_outcome_retry`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingDelistOutcomeRetryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_discrepancy_resolve`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateListingDiscrepancyResolveError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_duplicate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingDuplicateError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -249,6 +1353,32 @@ pub enum CreateListingImportByUrlError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_issue_dismiss`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingIssueDismissError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_issue_fix`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingIssueFixError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_magic_fill`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -262,10 +1392,166 @@ pub enum CreateListingMagicFillError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_marketplace_fit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingMarketplaceFitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_listing_merge`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateListingMergeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_photo_cleanup`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingPhotoCleanupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_photo_variant_revert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingPhotoVariantRevertError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_proposal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingProposalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_proposal_apply`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingProposalApplyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_proposal_regenerate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingProposalRegenerateError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_proposal_reject`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingProposalRejectError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_publish_task_discard`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingPublishTaskDiscardError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_publish_task_retry`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingPublishTaskRetryError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_revision_restore`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingRevisionRestoreError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingScheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_search_parse`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingSearchParseError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -301,10 +1587,88 @@ pub enum CreateListingTagRenameError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_listing_unschedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingUnscheduleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_word_check`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingWordCheckError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_listing_word_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateListingWordRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_live_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLiveDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_live_destination_test`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLiveDestinationTestError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_live_stream`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateLiveStreamError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_live_stream_clip`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLiveStreamClipError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -344,6 +1708,19 @@ pub enum CreateLiveStreamConnectionRotateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateLiveStreamEndError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_live_stream_next_lineup`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLiveStreamNextLineupError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -626,6 +2003,45 @@ pub enum DeleteListingTagError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_listing_word_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteListingWordRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_live_clip`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteLiveClipError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_live_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteLiveDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_live_stream_pin_launch`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -717,6 +2133,45 @@ pub enum GetListingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_listing_change_set`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingChangeSetError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_listing_csv_column`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingCsvColumnError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_listing_default`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingDefaultError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_listing_facet`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -730,10 +2185,153 @@ pub enum GetListingFacetError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_listing_photo_cleanup`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingPhotoCleanupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_listing_proposal`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingProposalError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_listing_readiness`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingReadinessError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_listing_sku_exist`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetListingSkuExistError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_listing_word_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetListingWordRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_show_upcoming`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveShowUpcomingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_stream_analytic`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveStreamAnalyticError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_stream_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveStreamDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_stream_promote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveStreamPromoteError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_live_stream_promote_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLiveStreamPromoteSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -821,6 +2419,19 @@ pub enum GetPricingSoldCompError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_rental_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetRentalPolicyError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_rental_setting`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -838,6 +2449,58 @@ pub enum GetRentalSettingError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetShopLimitError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_stockx_catalog`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStockxCatalogError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_stockx_catalog_variant_market_data`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStockxCatalogVariantMarketDataError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_story_analytic`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetStoryAnalyticError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_calendar`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListCalendarError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -886,6 +2549,32 @@ pub enum ListListingAiDetectionsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_listing_change_sets`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingChangeSetsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_delist_outcomes`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingDelistOutcomesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_listing_discrepancies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -903,6 +2592,71 @@ pub enum ListListingDiscrepanciesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListListingIdsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_issues`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingIssuesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_proposals`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingProposalsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_publish_tasks`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingPublishTasksError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_revisions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingRevisionsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_listing_scheduled`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListListingScheduledError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -942,6 +2696,19 @@ pub enum ListListingTagsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListListingsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_live_stream_clips`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLiveStreamClipsError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1016,10 +2783,36 @@ pub enum ListRentalOffersError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_stockx_catalog_variants`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListStockxCatalogVariantsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_stories`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListStoriesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_story_auto`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListStoryAutoError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1068,10 +2861,62 @@ pub enum UpdateListingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_listing_assignee`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateListingAssigneeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_listing_assignee_by_id`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateListingAssigneeByIdError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_listing_csv_preset`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateListingCsvPresetError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_listing_custom`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateListingCustomError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_listing_default`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateListingDefaultError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1094,6 +2939,45 @@ pub enum UpdateListingPlatformListingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_listing_word_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateListingWordRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_live_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLiveDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_live_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLiveSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_live_stream`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1107,10 +2991,49 @@ pub enum UpdateLiveStreamError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_live_stream_destination`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLiveStreamDestinationError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_live_stream_lineup`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateLiveStreamLineupError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_live_stream_promote`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLiveStreamPromoteError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_live_stream_promote_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLiveStreamPromoteSettingError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1185,6 +3108,19 @@ pub enum UpdateRentalSettingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_story_auto`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateStoryAutoError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_variation_group`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1199,8 +3135,12 @@ pub enum UpdateVariationGroupError {
 }
 
 
-pub async fn create_ai_detection_dispute(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateAiDetectionDisputeResponse, Error<CreateAiDetectionDisputeError>> {
+pub async fn create_ai_detection_dispute(configuration: &configuration::Configuration, params: CreateAiDetectionDisputeParams) -> Result<crate::models::CreateAiDetectionDisputeResponse, Error<CreateAiDetectionDisputeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1229,8 +3169,12 @@ pub async fn create_ai_detection_dispute(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_event(configuration: &configuration::Configuration, ) -> Result<crate::models::EventResponse, Error<CreateEventError>> {
+pub async fn create_event(configuration: &configuration::Configuration, params: CreateEventParams) -> Result<crate::models::EventResponse, Error<CreateEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_event_request = params.create_event_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1243,6 +3187,7 @@ pub async fn create_event(configuration: &configuration::Configuration, ) -> Res
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_event_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1259,8 +3204,12 @@ pub async fn create_event(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn create_event_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::EventResponse, Error<CreateEventPublishError>> {
+pub async fn create_event_publish(configuration: &configuration::Configuration, params: CreateEventPublishParams) -> Result<crate::models::EventResponse, Error<CreateEventPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1290,8 +3239,12 @@ pub async fn create_event_publish(configuration: &configuration::Configuration, 
 }
 
 /// Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/categories/search), `itemSpecifics` (validated against GET /v1/categories/:id/aspects; `warnings` lists soft problems), `condition`, `brand`, per-marketplace `overrides` and `policies` (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
-pub async fn create_listing(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingResponse, Error<CreateListingError>> {
+pub async fn create_listing(configuration: &configuration::Configuration, params: CreateListingParams) -> Result<crate::models::CreateListingResponse, Error<CreateListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_request = params.create_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1304,6 +3257,7 @@ pub async fn create_listing(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1321,8 +3275,12 @@ pub async fn create_listing(configuration: &configuration::Configuration, ) -> R
 }
 
 /// Each item is a POST /v1/listings body plus a required `clientReferenceId` (your id for it). Items run in order and independently: `data[i].status` is `created`, `existing` (that reference was already used — the listing is returned, nothing is created) or `error` with the code the single route would give. `error` means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is `created`, with that platform in `skipped` (reason, code, details). `meta` counts each. Retrying a batch only creates what is missing.
-pub async fn create_listing_bulk(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkResponse, Error<CreateListingBulkError>> {
+pub async fn create_listing_bulk(configuration: &configuration::Configuration, params: CreateListingBulkParams) -> Result<crate::models::CreateListingBulkResponse, Error<CreateListingBulkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_request = params.create_listing_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1335,6 +3293,7 @@ pub async fn create_listing_bulk(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1351,8 +3310,113 @@ pub async fn create_listing_bulk(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn create_listing_bulk_check_status(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkCheckStatusError>> {
+pub async fn create_listing_bulk_attach_show(configuration: &configuration::Configuration) -> Result<crate::models::CreateListingBulkAttachShowResponse, Error<CreateListingBulkAttachShowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-attach-show", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkAttachShowError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+pub async fn create_listing_bulk_automation(configuration: &configuration::Configuration) -> Result<crate::models::CreateListingBulkAutomationResponse, Error<CreateListingBulkAutomationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-automation", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkAutomationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+pub async fn create_listing_bulk_automation_preview(configuration: &configuration::Configuration) -> Result<crate::models::CreateAiExtractReceiptResponse, Error<CreateListingBulkAutomationPreviewError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-automation/preview", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkAutomationPreviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_bulk_check_status(configuration: &configuration::Configuration, params: CreateListingBulkCheckStatusParams) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkCheckStatusError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_delete_request = params.create_listing_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1365,6 +3429,7 @@ pub async fn create_listing_bulk_check_status(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1381,8 +3446,12 @@ pub async fn create_listing_bulk_check_status(configuration: &configuration::Con
     }
 }
 
-pub async fn create_listing_bulk_crosspost(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkCrosspostError>> {
+pub async fn create_listing_bulk_crosspost(configuration: &configuration::Configuration, params: CreateListingBulkCrosspostParams) -> Result<crate::models::CreateListingBulkCrosspostResponse, Error<CreateListingBulkCrosspostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_crosspost_request = params.create_listing_bulk_crosspost_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1395,6 +3464,7 @@ pub async fn create_listing_bulk_crosspost(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_crosspost_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1411,8 +3481,47 @@ pub async fn create_listing_bulk_crosspost(configuration: &configuration::Config
     }
 }
 
-pub async fn create_listing_bulk_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkDeleteError>> {
+pub async fn create_listing_bulk_crosspost_preflight(configuration: &configuration::Configuration, params: CreateListingBulkCrosspostPreflightParams) -> Result<crate::models::CreateListingBulkCrosspostPreflightResponse, Error<CreateListingBulkCrosspostPreflightError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_crosspost_preflight_request = params.create_listing_bulk_crosspost_preflight_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-crosspost/preflight", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_crosspost_preflight_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkCrosspostPreflightError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_bulk_delete(configuration: &configuration::Configuration, params: CreateListingBulkDeleteParams) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkDeleteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_delete_request = params.create_listing_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1425,6 +3534,7 @@ pub async fn create_listing_bulk_delete(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1441,8 +3551,12 @@ pub async fn create_listing_bulk_delete(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_bulk_delist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkDelistError>> {
+pub async fn create_listing_bulk_delist(configuration: &configuration::Configuration, params: CreateListingBulkDelistParams) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkDelistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_delete_request = params.create_listing_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1455,6 +3569,7 @@ pub async fn create_listing_bulk_delist(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1471,8 +3586,12 @@ pub async fn create_listing_bulk_delist(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_bulk_delist_preview(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDelistPreviewResponse, Error<CreateListingBulkDelistPreviewError>> {
+pub async fn create_listing_bulk_delist_preview(configuration: &configuration::Configuration, params: CreateListingBulkDelistPreviewParams) -> Result<crate::models::CreateListingBulkDelistPreviewResponse, Error<CreateListingBulkDelistPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_delete_request = params.create_listing_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1485,6 +3604,7 @@ pub async fn create_listing_bulk_delist_preview(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1501,8 +3621,47 @@ pub async fn create_listing_bulk_delist_preview(configuration: &configuration::C
     }
 }
 
-pub async fn create_listing_bulk_hard_delete(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkHardDeleteResponse, Error<CreateListingBulkHardDeleteError>> {
+pub async fn create_listing_bulk_duplicate(configuration: &configuration::Configuration, params: CreateListingBulkDuplicateParams) -> Result<crate::models::CreateListingBulkDuplicateResponse, Error<CreateListingBulkDuplicateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_duplicate_request = params.create_listing_bulk_duplicate_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-duplicate", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_duplicate_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkDuplicateError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_bulk_hard_delete(configuration: &configuration::Configuration, params: CreateListingBulkHardDeleteParams) -> Result<crate::models::CreateListingBulkHardDeleteResponse, Error<CreateListingBulkHardDeleteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_delete_request = params.create_listing_bulk_delete_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1515,6 +3674,7 @@ pub async fn create_listing_bulk_hard_delete(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_delete_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1531,8 +3691,12 @@ pub async fn create_listing_bulk_hard_delete(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_listing_bulk_relist(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkRelistError>> {
+pub async fn create_listing_bulk_relist(configuration: &configuration::Configuration, params: CreateListingBulkRelistParams) -> Result<crate::models::CreateListingBulkDeleteResponse, Error<CreateListingBulkRelistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_relist_request = params.create_listing_bulk_relist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1545,6 +3709,7 @@ pub async fn create_listing_bulk_relist(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_relist_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1561,8 +3726,12 @@ pub async fn create_listing_bulk_relist(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_bulk_update(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingBulkUpdateResponse, Error<CreateListingBulkUpdateError>> {
+pub async fn create_listing_bulk_update(configuration: &configuration::Configuration, params: CreateListingBulkUpdateParams) -> Result<crate::models::CreateListingBulkUpdateResponse, Error<CreateListingBulkUpdateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_update_request = params.create_listing_bulk_update_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1575,6 +3744,7 @@ pub async fn create_listing_bulk_update(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_update_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1591,8 +3761,47 @@ pub async fn create_listing_bulk_update(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_by_id(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingByIdResponse, Error<CreateListingByIdError>> {
+pub async fn create_listing_bulk_update_preview(configuration: &configuration::Configuration, params: CreateListingBulkUpdatePreviewParams) -> Result<crate::models::CreateListingBulkUpdatePreviewResponse, Error<CreateListingBulkUpdatePreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_bulk_update_preview_request = params.create_listing_bulk_update_preview_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/bulk-update/preview", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_bulk_update_preview_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingBulkUpdatePreviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_by_id(configuration: &configuration::Configuration, params: CreateListingByIdParams) -> Result<crate::models::CreateListingByIdResponse, Error<CreateListingByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_by_id_request = params.create_listing_by_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1605,6 +3814,7 @@ pub async fn create_listing_by_id(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_by_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1621,8 +3831,47 @@ pub async fn create_listing_by_id(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_listing_check_duplicate(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingCheckDuplicateResponse, Error<CreateListingCheckDuplicateError>> {
+/// Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+pub async fn create_listing_change_set_revert(configuration: &configuration::Configuration, params: CreateListingChangeSetRevertParams) -> Result<crate::models::CreateListingChangeSetRevertResponse, Error<CreateListingChangeSetRevertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/change-sets/{id}/revert", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingChangeSetRevertError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_check_duplicate(configuration: &configuration::Configuration, params: CreateListingCheckDuplicateParams) -> Result<crate::models::CreateListingCheckDuplicateResponse, Error<CreateListingCheckDuplicateError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_check_duplicate_request = params.create_listing_check_duplicate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1635,6 +3884,7 @@ pub async fn create_listing_check_duplicate(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_check_duplicate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1651,8 +3901,12 @@ pub async fn create_listing_check_duplicate(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_listing_combine(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingCombineResponse, Error<CreateListingCombineError>> {
+pub async fn create_listing_combine(configuration: &configuration::Configuration, params: CreateListingCombineParams) -> Result<crate::models::CreateListingCombineResponse, Error<CreateListingCombineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_merge_request = params.create_listing_merge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1665,6 +3919,7 @@ pub async fn create_listing_combine(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_merge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1681,8 +3936,154 @@ pub async fn create_listing_combine(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_listing_discrepancy_resolve(configuration: &configuration::Configuration, id: &str, discrepancy_id: &str) -> Result<crate::models::CreateListingDiscrepancyResolveResponse, Error<CreateListingDiscrepancyResolveError>> {
+pub async fn create_listing_csv_export(configuration: &configuration::Configuration) -> Result<String, Error<CreateListingCsvExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/csv/export", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingCsvExportError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_csv_import_commit(configuration: &configuration::Configuration, params: CreateListingCsvImportCommitParams) -> Result<crate::models::CreateListingCsvImportCommitResponse, Error<CreateListingCsvImportCommitError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_csv_import_commit_request = params.create_listing_csv_import_commit_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/csv/import/commit", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_csv_import_commit_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingCsvImportCommitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_csv_import_validate(configuration: &configuration::Configuration, params: CreateListingCsvImportValidateParams) -> Result<crate::models::CreateListingCsvImportValidateResponse, Error<CreateListingCsvImportValidateError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_csv_import_commit_request = params.create_listing_csv_import_commit_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/csv/import/validate", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_csv_import_commit_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingCsvImportValidateError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+pub async fn create_listing_delist_outcome_retry(configuration: &configuration::Configuration, params: CreateListingDelistOutcomeRetryParams) -> Result<crate::models::CreateListingDelistOutcomeRetryResponse, Error<CreateListingDelistOutcomeRetryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_delist_outcome_retry_request = params.create_listing_delist_outcome_retry_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/delist-outcomes/{id}/retry", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_delist_outcome_retry_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingDelistOutcomeRetryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_discrepancy_resolve(configuration: &configuration::Configuration, params: CreateListingDiscrepancyResolveParams) -> Result<crate::models::CreateListingDiscrepancyResolveResponse, Error<CreateListingDiscrepancyResolveError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let discrepancy_id = params.discrepancy_id;
+    let create_listing_discrepancy_resolve_request = params.create_listing_discrepancy_resolve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1695,6 +4096,7 @@ pub async fn create_listing_discrepancy_resolve(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_discrepancy_resolve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1711,8 +4113,49 @@ pub async fn create_listing_discrepancy_resolve(configuration: &configuration::C
     }
 }
 
-pub async fn create_listing_import_by_url(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateListingImportByUrlResponse, Error<CreateListingImportByUrlError>> {
+pub async fn create_listing_duplicate(configuration: &configuration::Configuration, params: CreateListingDuplicateParams) -> Result<crate::models::CreateListingDuplicateResponse, Error<CreateListingDuplicateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_duplicate_request = params.create_listing_duplicate_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/{id}/duplicate", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_duplicate_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingDuplicateError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_import_by_url(configuration: &configuration::Configuration, params: CreateListingImportByUrlParams) -> Result<crate::models::CreateListingImportByUrlResponse, Error<CreateListingImportByUrlError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_import_by_url_request = params.create_listing_import_by_url_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1725,6 +4168,7 @@ pub async fn create_listing_import_by_url(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_import_by_url_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1741,8 +4185,85 @@ pub async fn create_listing_import_by_url(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_listing_magic_fill(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateListingMagicFillResponse, Error<CreateListingMagicFillError>> {
+/// Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+pub async fn create_listing_issue_dismiss(configuration: &configuration::Configuration, params: CreateListingIssueDismissParams) -> Result<crate::models::CreateListingIssueDismissResponse, Error<CreateListingIssueDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let key = params.key;
+    let create_listing_issue_dismiss_request = params.create_listing_issue_dismiss_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/issues/{key}/dismiss", local_var_configuration.base_path, key=crate::apis::urlencode(key));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_issue_dismiss_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingIssueDismissError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+pub async fn create_listing_issue_fix(configuration: &configuration::Configuration, params: CreateListingIssueFixParams) -> Result<crate::models::CreateListingIssueFixResponse, Error<CreateListingIssueFixError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let key = params.key;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/issues/{key}/fix", local_var_configuration.base_path, key=crate::apis::urlencode(key));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingIssueFixError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_magic_fill(configuration: &configuration::Configuration, params: CreateListingMagicFillParams) -> Result<crate::models::CreateListingMagicFillResponse, Error<CreateListingMagicFillError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_magic_fill_request = params.create_listing_magic_fill_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1755,6 +4276,7 @@ pub async fn create_listing_magic_fill(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_magic_fill_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1771,8 +4293,48 @@ pub async fn create_listing_magic_fill(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_listing_merge(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingMergeResponse, Error<CreateListingMergeError>> {
+/// Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+pub async fn create_listing_marketplace_fit(configuration: &configuration::Configuration, params: CreateListingMarketplaceFitParams) -> Result<crate::models::CreateListingMarketplaceFitResponse, Error<CreateListingMarketplaceFitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_marketplace_fit_request = params.create_listing_marketplace_fit_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/marketplace-fit", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_marketplace_fit_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingMarketplaceFitError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_merge(configuration: &configuration::Configuration, params: CreateListingMergeParams) -> Result<crate::models::CreateListingMergeResponse, Error<CreateListingMergeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_merge_request = params.create_listing_merge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1785,6 +4347,7 @@ pub async fn create_listing_merge(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_merge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1801,8 +4364,406 @@ pub async fn create_listing_merge(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_listing_tag_bulk(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingTagBulkResponse, Error<CreateListingTagBulkError>> {
+pub async fn create_listing_photo_cleanup(configuration: &configuration::Configuration, params: CreateListingPhotoCleanupParams) -> Result<crate::models::CreateListingPhotoCleanupResponse, Error<CreateListingPhotoCleanupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_photo_cleanup_request = params.create_listing_photo_cleanup_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/photos/cleanup", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_photo_cleanup_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingPhotoCleanupError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_photo_variant_revert(configuration: &configuration::Configuration, params: CreateListingPhotoVariantRevertParams) -> Result<crate::models::CreateListingPhotoVariantRevertResponse, Error<CreateListingPhotoVariantRevertError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let variant_id = params.variant_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/photos/variants/{variantId}/revert", local_var_configuration.base_path, variantId=crate::apis::urlencode(variant_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingPhotoVariantRevertError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+pub async fn create_listing_proposal(configuration: &configuration::Configuration, params: CreateListingProposalParams) -> Result<crate::models::ListingProposalResponse, Error<CreateListingProposalError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_proposal_request = params.create_listing_proposal_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_proposal_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingProposalError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+pub async fn create_listing_proposal_apply(configuration: &configuration::Configuration, params: CreateListingProposalApplyParams) -> Result<crate::models::CreateListingProposalApplyResponse, Error<CreateListingProposalApplyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_proposal_apply_request = params.create_listing_proposal_apply_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals/{id}/apply", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_proposal_apply_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingProposalApplyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+pub async fn create_listing_proposal_regenerate(configuration: &configuration::Configuration, params: CreateListingProposalRegenerateParams) -> Result<crate::models::ListingProposalResponse, Error<CreateListingProposalRegenerateError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_proposal_regenerate_request = params.create_listing_proposal_regenerate_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals/{id}/regenerate", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_proposal_regenerate_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingProposalRegenerateError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+pub async fn create_listing_proposal_reject(configuration: &configuration::Configuration, params: CreateListingProposalRejectParams) -> Result<crate::models::ListingProposalResponse, Error<CreateListingProposalRejectError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_inventory_csv_export_request = params.create_inventory_csv_export_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals/{id}/reject", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_inventory_csv_export_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingProposalRejectError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+pub async fn create_listing_publish_task_discard(configuration: &configuration::Configuration, params: CreateListingPublishTaskDiscardParams) -> Result<crate::models::CreateListingPublishTaskDiscardResponse, Error<CreateListingPublishTaskDiscardError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/publish-tasks/{id}/discard", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingPublishTaskDiscardError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+pub async fn create_listing_publish_task_retry(configuration: &configuration::Configuration, params: CreateListingPublishTaskRetryParams) -> Result<crate::models::CreateListingPublishTaskRetryResponse, Error<CreateListingPublishTaskRetryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_publish_task_retry_request = params.create_listing_publish_task_retry_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/publish-tasks/retry", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_publish_task_retry_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingPublishTaskRetryError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+pub async fn create_listing_revision_restore(configuration: &configuration::Configuration, params: CreateListingRevisionRestoreParams) -> Result<crate::models::CreateListingChangeSetRevertResponse, Error<CreateListingRevisionRestoreError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let revision_id = params.revision_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/{id}/revisions/{revisionId}/restore", local_var_configuration.base_path, id=crate::apis::urlencode(id), revisionId=crate::apis::urlencode(revision_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingRevisionRestoreError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+pub async fn create_listing_schedule(configuration: &configuration::Configuration, params: CreateListingScheduleParams) -> Result<crate::models::CreateListingScheduleResponse, Error<CreateListingScheduleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_schedule_request = params.create_listing_schedule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/schedule", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_schedule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingScheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_search_parse(configuration: &configuration::Configuration, params: CreateListingSearchParseParams) -> Result<crate::models::CreateListingSearchParseResponse, Error<CreateListingSearchParseError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_search_parse_request = params.create_listing_search_parse_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/search/parse", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_search_parse_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingSearchParseError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_listing_tag_bulk(configuration: &configuration::Configuration, params: CreateListingTagBulkParams) -> Result<crate::models::CreateListingTagBulkResponse, Error<CreateListingTagBulkError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_tag_bulk_request = params.create_listing_tag_bulk_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1815,6 +4776,7 @@ pub async fn create_listing_tag_bulk(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_tag_bulk_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1831,8 +4793,12 @@ pub async fn create_listing_tag_bulk(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_listing_tag_rename(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingTagRenameResponse, Error<CreateListingTagRenameError>> {
+pub async fn create_listing_tag_rename(configuration: &configuration::Configuration, params: CreateListingTagRenameParams) -> Result<crate::models::CreateListingTagRenameResponse, Error<CreateListingTagRenameError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_tag_rename_request = params.create_listing_tag_rename_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1845,6 +4811,7 @@ pub async fn create_listing_tag_rename(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_tag_rename_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1861,12 +4828,53 @@ pub async fn create_listing_tag_rename(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_live_stream(configuration: &configuration::Configuration, ) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamError>> {
+/// Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
+pub async fn create_listing_unschedule(configuration: &configuration::Configuration, params: CreateListingUnscheduleParams) -> Result<crate::models::CreateListingUnscheduleResponse, Error<CreateListingUnscheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_listing_unschedule_request = params.create_listing_unschedule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/live-streams", local_var_configuration.base_path);
+    let local_var_uri_str = format!("{}/v1/listings/{id}/unschedule", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_unschedule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingUnscheduleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+pub async fn create_listing_word_check(configuration: &configuration::Configuration) -> Result<crate::models::CreateListingWordCheckResponse, Error<CreateListingWordCheckError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/word-check", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -1885,14 +4893,192 @@ pub async fn create_live_stream(configuration: &configuration::Configuration, ) 
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<CreateListingWordCheckError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+pub async fn create_listing_word_rule(configuration: &configuration::Configuration) -> Result<crate::models::CreateListingWordRuleResponse, Error<CreateListingWordRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-word-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateListingWordRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_live_destination(configuration: &configuration::Configuration, params: CreateLiveDestinationParams) -> Result<crate::models::LiveDestinationResponse, Error<CreateLiveDestinationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_live_destination_request = params.create_live_destination_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/destinations", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_live_destination_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLiveDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_live_destination_test(configuration: &configuration::Configuration, params: CreateLiveDestinationTestParams) -> Result<crate::models::LiveDestinationResponse, Error<CreateLiveDestinationTestError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/destinations/{id}/test", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLiveDestinationTestError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_live_stream(configuration: &configuration::Configuration, params: CreateLiveStreamParams) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_live_stream_request = params.create_live_stream_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_live_stream_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<CreateLiveStreamError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_live_stream_connection(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLiveStreamConnectionResponse, Error<CreateLiveStreamConnectionError>> {
+pub async fn create_live_stream_clip(configuration: &configuration::Configuration, params: CreateLiveStreamClipParams) -> Result<crate::models::CreateLiveStreamClipResponse, Error<CreateLiveStreamClipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_live_stream_clip_request = params.create_live_stream_clip_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/clips", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_live_stream_clip_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLiveStreamClipError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_live_stream_connection(configuration: &configuration::Configuration, params: CreateLiveStreamConnectionParams) -> Result<crate::models::CreateLiveStreamConnectionResponse, Error<CreateLiveStreamConnectionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1921,8 +5107,12 @@ pub async fn create_live_stream_connection(configuration: &configuration::Config
     }
 }
 
-pub async fn create_live_stream_connection_rotate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateLiveStreamConnectionResponse, Error<CreateLiveStreamConnectionRotateError>> {
+pub async fn create_live_stream_connection_rotate(configuration: &configuration::Configuration, params: CreateLiveStreamConnectionRotateParams) -> Result<crate::models::CreateLiveStreamConnectionResponse, Error<CreateLiveStreamConnectionRotateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1951,8 +5141,12 @@ pub async fn create_live_stream_connection_rotate(configuration: &configuration:
     }
 }
 
-pub async fn create_live_stream_end(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamEndError>> {
+pub async fn create_live_stream_end(configuration: &configuration::Configuration, params: CreateLiveStreamEndParams) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamEndError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1981,8 +5175,47 @@ pub async fn create_live_stream_end(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_live_stream_pin_launch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateLiveStreamPinLaunchError>> {
+pub async fn create_live_stream_next_lineup(configuration: &configuration::Configuration, params: CreateLiveStreamNextLineupParams) -> Result<crate::models::CreateLiveStreamNextLineupResponse, Error<CreateLiveStreamNextLineupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_live_stream_next_lineup_request = params.create_live_stream_next_lineup_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/next/lineup", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_live_stream_next_lineup_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateLiveStreamNextLineupError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_live_stream_pin_launch(configuration: &configuration::Configuration, params: CreateLiveStreamPinLaunchParams) -> Result<crate::models::OkResponse, Error<CreateLiveStreamPinLaunchError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2011,8 +5244,12 @@ pub async fn create_live_stream_pin_launch(configuration: &configuration::Config
     }
 }
 
-pub async fn create_live_stream_start(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamStartError>> {
+pub async fn create_live_stream_start(configuration: &configuration::Configuration, params: CreateLiveStreamStartParams) -> Result<crate::models::LiveStreamResponse, Error<CreateLiveStreamStartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2041,8 +5278,12 @@ pub async fn create_live_stream_start(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_passport(configuration: &configuration::Configuration, ) -> Result<crate::models::PassportResponse, Error<CreatePassportError>> {
+pub async fn create_passport(configuration: &configuration::Configuration, params: CreatePassportParams) -> Result<crate::models::PassportResponse, Error<CreatePassportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_passport_request = params.create_passport_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2055,6 +5296,7 @@ pub async fn create_passport(configuration: &configuration::Configuration, ) -> 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_passport_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2071,8 +5313,12 @@ pub async fn create_passport(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn create_passport_draft(configuration: &configuration::Configuration, ) -> Result<crate::models::PassportDraftResponse, Error<CreatePassportDraftError>> {
+pub async fn create_passport_draft(configuration: &configuration::Configuration, params: CreatePassportDraftParams) -> Result<crate::models::PassportDraftResponse, Error<CreatePassportDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_passport_draft_request = params.create_passport_draft_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2085,6 +5331,7 @@ pub async fn create_passport_draft(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_passport_draft_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2101,8 +5348,12 @@ pub async fn create_passport_draft(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_passport_draft_activate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::PassportDraftResponse, Error<CreatePassportDraftActivateError>> {
+pub async fn create_passport_draft_activate(configuration: &configuration::Configuration, params: CreatePassportDraftActivateParams) -> Result<crate::models::PassportDraftResponse, Error<CreatePassportDraftActivateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2131,8 +5382,12 @@ pub async fn create_passport_draft_activate(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_passport_draft_capture_link(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreatePassportDraftCaptureLinkResponse, Error<CreatePassportDraftCaptureLinkError>> {
+pub async fn create_passport_draft_capture_link(configuration: &configuration::Configuration, params: CreatePassportDraftCaptureLinkParams) -> Result<crate::models::CreatePassportDraftCaptureLinkResponse, Error<CreatePassportDraftCaptureLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2161,8 +5416,12 @@ pub async fn create_passport_draft_capture_link(configuration: &configuration::C
     }
 }
 
-pub async fn create_passport_print(configuration: &configuration::Configuration, ) -> Result<crate::models::CreatePassportPrintResponse, Error<CreatePassportPrintError>> {
+pub async fn create_passport_print(configuration: &configuration::Configuration, params: CreatePassportPrintParams) -> Result<crate::models::CreatePassportPrintResponse, Error<CreatePassportPrintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_passport_print_request = params.create_passport_print_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2175,6 +5434,7 @@ pub async fn create_passport_print(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_passport_print_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2191,8 +5451,12 @@ pub async fn create_passport_print(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_passport_revoke(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::PassportResponse, Error<CreatePassportRevokeError>> {
+pub async fn create_passport_revoke(configuration: &configuration::Configuration, params: CreatePassportRevokeParams) -> Result<crate::models::PassportResponse, Error<CreatePassportRevokeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2221,8 +5485,13 @@ pub async fn create_passport_revoke(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_passport_tag(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::PassportResponse, Error<CreatePassportTagError>> {
+pub async fn create_passport_tag(configuration: &configuration::Configuration, params: CreatePassportTagParams) -> Result<crate::models::PassportResponse, Error<CreatePassportTagError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_passport_tag_request = params.create_passport_tag_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2235,6 +5504,7 @@ pub async fn create_passport_tag(configuration: &configuration::Configuration, i
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_passport_tag_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2251,8 +5521,12 @@ pub async fn create_passport_tag(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_rental_bulk_rentable(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateRentalBulkRentableResponse, Error<CreateRentalBulkRentableError>> {
+pub async fn create_rental_bulk_rentable(configuration: &configuration::Configuration, params: CreateRentalBulkRentableParams) -> Result<crate::models::CreateRentalBulkRentableResponse, Error<CreateRentalBulkRentableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_rental_bulk_rentable_request = params.create_rental_bulk_rentable_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2265,6 +5539,7 @@ pub async fn create_rental_bulk_rentable(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_rental_bulk_rentable_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2282,8 +5557,12 @@ pub async fn create_rental_bulk_rentable(configuration: &configuration::Configur
 }
 
 /// One pending request at a time (409 otherwise). Approved on the spot when your last 90 days are clean (no auto-cancelled orders, disputes lost or chargebacks lost) and every number asked is at most twice your current limit; otherwise Crossly staff review it. `valueCents` is US cents.
-pub async fn create_shop_limit_request(configuration: &configuration::Configuration, create_shop_limit_request_request: crate::models::CreateShopLimitRequestRequest) -> Result<crate::models::CreateShopLimitRequestResponse, Error<CreateShopLimitRequestError>> {
+pub async fn create_shop_limit_request(configuration: &configuration::Configuration, params: CreateShopLimitRequestParams) -> Result<crate::models::CreateShopLimitRequestResponse, Error<CreateShopLimitRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_shop_limit_request_request = params.create_shop_limit_request_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2313,8 +5592,12 @@ pub async fn create_shop_limit_request(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_story(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateStoryResponse, Error<CreateStoryError>> {
+pub async fn create_story(configuration: &configuration::Configuration, params: CreateStoryParams) -> Result<crate::models::CreateStoryResponse, Error<CreateStoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_story_request = params.create_story_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2327,6 +5610,7 @@ pub async fn create_story(configuration: &configuration::Configuration, ) -> Res
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_story_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2343,8 +5627,12 @@ pub async fn create_story(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn create_variation_group(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVariationGroupResponse, Error<CreateVariationGroupError>> {
+pub async fn create_variation_group(configuration: &configuration::Configuration, params: CreateVariationGroupParams) -> Result<crate::models::CreateVariationGroupResponse, Error<CreateVariationGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_variation_group_request = params.create_variation_group_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2357,6 +5645,7 @@ pub async fn create_variation_group(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_variation_group_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2373,8 +5662,12 @@ pub async fn create_variation_group(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_variation_group_generate(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVariationGroupGenerateResponse, Error<CreateVariationGroupGenerateError>> {
+pub async fn create_variation_group_generate(configuration: &configuration::Configuration, params: CreateVariationGroupGenerateParams) -> Result<crate::models::CreateVariationGroupGenerateResponse, Error<CreateVariationGroupGenerateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_variation_group_generate_request = params.create_variation_group_generate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2387,6 +5680,7 @@ pub async fn create_variation_group_generate(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_variation_group_generate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2403,8 +5697,12 @@ pub async fn create_variation_group_generate(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_variation_group_generate_matrix(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVariationGroupGenerateMatrixResponse, Error<CreateVariationGroupGenerateMatrixError>> {
+pub async fn create_variation_group_generate_matrix(configuration: &configuration::Configuration, params: CreateVariationGroupGenerateMatrixParams) -> Result<crate::models::CreateVariationGroupGenerateMatrixResponse, Error<CreateVariationGroupGenerateMatrixError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_variation_group_generate_matrix_request = params.create_variation_group_generate_matrix_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2417,6 +5715,7 @@ pub async fn create_variation_group_generate_matrix(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_variation_group_generate_matrix_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2433,8 +5732,13 @@ pub async fn create_variation_group_generate_matrix(configuration: &configuratio
     }
 }
 
-pub async fn create_variation_group_publish(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVariationGroupPublishResponse, Error<CreateVariationGroupPublishError>> {
+pub async fn create_variation_group_publish(configuration: &configuration::Configuration, params: CreateVariationGroupPublishParams) -> Result<crate::models::CreateVariationGroupPublishResponse, Error<CreateVariationGroupPublishError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_variation_group_publish_request = params.create_variation_group_publish_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2447,6 +5751,7 @@ pub async fn create_variation_group_publish(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_variation_group_publish_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2463,8 +5768,12 @@ pub async fn create_variation_group_publish(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_video_studio_finalize(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVideoStudioFinalizeResponse, Error<CreateVideoStudioFinalizeError>> {
+pub async fn create_video_studio_finalize(configuration: &configuration::Configuration, params: CreateVideoStudioFinalizeParams) -> Result<crate::models::CreateVideoStudioFinalizeResponse, Error<CreateVideoStudioFinalizeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_video_studio_finalize_request = params.create_video_studio_finalize_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2477,6 +5786,7 @@ pub async fn create_video_studio_finalize(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_video_studio_finalize_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -2493,8 +5803,11 @@ pub async fn create_video_studio_finalize(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_video_studio_upload_url(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVideoStudioUploadUrlResponse, Error<CreateVideoStudioUploadUrlError>> {
+pub async fn create_video_studio_upload_url(configuration: &configuration::Configuration) -> Result<crate::models::CreateVideoStudioUploadUrlResponse, Error<CreateVideoStudioUploadUrlError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2523,8 +5836,12 @@ pub async fn create_video_studio_upload_url(configuration: &configuration::Confi
     }
 }
 
-pub async fn delete_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteEventResponse, Error<DeleteEventError>> {
+pub async fn delete_event(configuration: &configuration::Configuration, params: DeleteEventParams) -> Result<crate::models::DeleteEventResponse, Error<DeleteEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2553,8 +5870,14 @@ pub async fn delete_event(configuration: &configuration::Configuration, id: &str
     }
 }
 
-pub async fn delete_listing(configuration: &configuration::Configuration, id: &str, platforms: Option<&str>, platform_listing_ids: Option<&str>) -> Result<crate::models::DeleteListingResponse, Error<DeleteListingError>> {
+pub async fn delete_listing(configuration: &configuration::Configuration, params: DeleteListingParams) -> Result<crate::models::DeleteListingResponse, Error<DeleteListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platforms = params.platforms;
+    let platform_listing_ids = params.platform_listing_ids;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2589,8 +5912,12 @@ pub async fn delete_listing(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn delete_listing_tag(configuration: &configuration::Configuration, tag: &str) -> Result<crate::models::UpdatedResponse, Error<DeleteListingTagError>> {
+pub async fn delete_listing_tag(configuration: &configuration::Configuration, params: DeleteListingTagParams) -> Result<crate::models::UpdatedResponse, Error<DeleteListingTagError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let tag = params.tag;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2619,8 +5946,115 @@ pub async fn delete_listing_tag(configuration: &configuration::Configuration, ta
     }
 }
 
-pub async fn delete_live_stream_pin_launch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteLiveStreamPinLaunchError>> {
+/// Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+pub async fn delete_listing_word_rule(configuration: &configuration::Configuration, params: DeleteListingWordRuleParams) -> Result<crate::models::DeleteListingWordRuleResponse, Error<DeleteListingWordRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-word-rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteListingWordRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_live_clip(configuration: &configuration::Configuration, params: DeleteLiveClipParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteLiveClipError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let clip_id = params.clip_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-clips/{clipId}", local_var_configuration.base_path, clipId=crate::apis::urlencode(clip_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteLiveClipError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_live_destination(configuration: &configuration::Configuration, params: DeleteLiveDestinationParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteLiveDestinationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/destinations/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteLiveDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_live_stream_pin_launch(configuration: &configuration::Configuration, params: DeleteLiveStreamPinLaunchParams) -> Result<crate::models::OkResponse, Error<DeleteLiveStreamPinLaunchError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2649,8 +6083,12 @@ pub async fn delete_live_stream_pin_launch(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_rental_offer(configuration: &configuration::Configuration, platform_listing_id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteRentalOfferError>> {
+pub async fn delete_rental_offer(configuration: &configuration::Configuration, params: DeleteRentalOfferParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteRentalOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform_listing_id = params.platform_listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2679,8 +6117,12 @@ pub async fn delete_rental_offer(configuration: &configuration::Configuration, p
     }
 }
 
-pub async fn delete_story(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteStoryResponse, Error<DeleteStoryError>> {
+pub async fn delete_story(configuration: &configuration::Configuration, params: DeleteStoryParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteStoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2709,8 +6151,12 @@ pub async fn delete_story(configuration: &configuration::Configuration, id: &str
     }
 }
 
-pub async fn delete_variation_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateGroupBuyResponse, Error<DeleteVariationGroupError>> {
+pub async fn delete_variation_group(configuration: &configuration::Configuration, params: DeleteVariationGroupParams) -> Result<crate::models::DeleteLiveClipResponse, Error<DeleteVariationGroupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2739,8 +6185,12 @@ pub async fn delete_variation_group(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::EventResponse, Error<GetEventError>> {
+pub async fn get_event(configuration: &configuration::Configuration, params: GetEventParams) -> Result<crate::models::EventResponse, Error<GetEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2769,8 +6219,12 @@ pub async fn get_event(configuration: &configuration::Configuration, id: &str) -
     }
 }
 
-pub async fn get_event_analytic(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetEventAnalyticResponse, Error<GetEventAnalyticError>> {
+pub async fn get_event_analytic(configuration: &configuration::Configuration, params: GetEventAnalyticParams) -> Result<crate::models::GetEventAnalyticResponse, Error<GetEventAnalyticError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2799,8 +6253,12 @@ pub async fn get_event_analytic(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_listing(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetListingResponse, Error<GetListingError>> {
+pub async fn get_listing(configuration: &configuration::Configuration, params: GetListingParams) -> Result<crate::models::GetListingResponse, Error<GetListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2829,8 +6287,113 @@ pub async fn get_listing(configuration: &configuration::Configuration, id: &str)
     }
 }
 
-pub async fn get_listing_facet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetListingFacetResponse, Error<GetListingFacetError>> {
+/// The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+pub async fn get_listing_change_set(configuration: &configuration::Configuration, params: GetListingChangeSetParams) -> Result<crate::models::GetListingChangeSetResponse, Error<GetListingChangeSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/change-sets/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingChangeSetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_listing_csv_column(configuration: &configuration::Configuration) -> Result<crate::models::GetListingCsvColumnResponse, Error<GetListingCsvColumnError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/csv/columns", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingCsvColumnError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// `ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+pub async fn get_listing_default(configuration: &configuration::Configuration) -> Result<crate::models::GetListingDefaultResponse, Error<GetListingDefaultError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-defaults", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingDefaultError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_listing_facet(configuration: &configuration::Configuration) -> Result<crate::models::GetListingFacetResponse, Error<GetListingFacetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2859,8 +6422,119 @@ pub async fn get_listing_facet(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_listing_sku_exist(configuration: &configuration::Configuration, sku: &str) -> Result<crate::models::GetListingSkuExistResponse, Error<GetListingSkuExistError>> {
+pub async fn get_listing_photo_cleanup(configuration: &configuration::Configuration, params: GetListingPhotoCleanupParams) -> Result<crate::models::GetListingPhotoCleanupResponse, Error<GetListingPhotoCleanupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let job_id = params.job_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/photos/cleanup/{jobId}", local_var_configuration.base_path, jobId=crate::apis::urlencode(job_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingPhotoCleanupError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+pub async fn get_listing_proposal(configuration: &configuration::Configuration, params: GetListingProposalParams) -> Result<crate::models::ListingProposalResponse, Error<GetListingProposalError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingProposalError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_listing_readiness(configuration: &configuration::Configuration, params: GetListingReadinessParams) -> Result<crate::models::GetListingReadinessResponse, Error<GetListingReadinessError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platforms = params.platforms;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/{id}/readiness", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = platforms {
+        local_var_req_builder = local_var_req_builder.query(&[("platforms", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingReadinessError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_listing_sku_exist(configuration: &configuration::Configuration, params: GetListingSkuExistParams) -> Result<crate::models::GetListingSkuExistResponse, Error<GetListingSkuExistError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let sku = params.sku;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2890,8 +6564,284 @@ pub async fn get_listing_sku_exist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_live_stream_recap(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetLiveStreamRecapResponse, Error<GetLiveStreamRecapError>> {
+/// `rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+pub async fn get_listing_word_rule(configuration: &configuration::Configuration) -> Result<crate::models::GetListingWordRuleResponse, Error<GetListingWordRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-word-rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetListingWordRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_destination(configuration: &configuration::Configuration) -> Result<crate::models::GetLiveDestinationResponse, Error<GetLiveDestinationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/destinations", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetLiveSettingResponse, Error<GetLiveSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_show_upcoming(configuration: &configuration::Configuration, params: GetLiveShowUpcomingParams) -> Result<crate::models::GetLiveShowUpcomingResponse, Error<GetLiveShowUpcomingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let include = params.include;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/shows/upcoming", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = include {
+        local_var_req_builder = local_var_req_builder.query(&[("include", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveShowUpcomingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_stream_analytic(configuration: &configuration::Configuration, params: GetLiveStreamAnalyticParams) -> Result<crate::models::GetLiveStreamAnalyticResponse, Error<GetLiveStreamAnalyticError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/analytics", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveStreamAnalyticError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_stream_destination(configuration: &configuration::Configuration, params: GetLiveStreamDestinationParams) -> Result<crate::models::GetLiveStreamDestinationResponse, Error<GetLiveStreamDestinationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/destinations", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveStreamDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_stream_promote(configuration: &configuration::Configuration, params: GetLiveStreamPromoteParams) -> Result<crate::models::GetLiveStreamPromoteResponse, Error<GetLiveStreamPromoteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/promote", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveStreamPromoteError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_stream_promote_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetLiveStreamPromoteSettingResponse, Error<GetLiveStreamPromoteSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/promote-settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetLiveStreamPromoteSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_live_stream_recap(configuration: &configuration::Configuration, params: GetLiveStreamRecapParams) -> Result<crate::models::GetLiveStreamRecapResponse, Error<GetLiveStreamRecapError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2920,8 +6870,12 @@ pub async fn get_live_stream_recap(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_passport(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetPassportResponse, Error<GetPassportError>> {
+pub async fn get_passport(configuration: &configuration::Configuration, params: GetPassportParams) -> Result<crate::models::GetPassportResponse, Error<GetPassportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2950,8 +6904,12 @@ pub async fn get_passport(configuration: &configuration::Configuration, id: &str
     }
 }
 
-pub async fn get_passport_draft(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::PassportDraftResponse, Error<GetPassportDraftError>> {
+pub async fn get_passport_draft(configuration: &configuration::Configuration, params: GetPassportDraftParams) -> Result<crate::models::PassportDraftResponse, Error<GetPassportDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -2980,8 +6938,12 @@ pub async fn get_passport_draft(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_passport_print(configuration: &configuration::Configuration, job_id: &str) -> Result<crate::models::GetPassportPrintResponse, Error<GetPassportPrintError>> {
+pub async fn get_passport_print(configuration: &configuration::Configuration, params: GetPassportPrintParams) -> Result<crate::models::GetPassportPrintResponse, Error<GetPassportPrintError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let job_id = params.job_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3010,8 +6972,11 @@ pub async fn get_passport_print(configuration: &configuration::Configuration, jo
     }
 }
 
-pub async fn get_pricing_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPricingSettingResponse, Error<GetPricingSettingError>> {
+pub async fn get_pricing_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetPricingSettingResponse, Error<GetPricingSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3040,14 +7005,29 @@ pub async fn get_pricing_setting(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_pricing_sold_comp(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPricingSoldCompResponse, Error<GetPricingSoldCompError>> {
+pub async fn get_pricing_sold_comp(configuration: &configuration::Configuration, params: GetPricingSoldCompParams) -> Result<crate::models::GetPricingSoldCompResponse, Error<GetPricingSoldCompError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let market_sku_id = params.market_sku_id;
+    let condition = params.condition;
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/pricing/sold-comps", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = market_sku_id {
+        local_var_req_builder = local_var_req_builder.query(&[("marketSkuId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = condition {
+        local_var_req_builder = local_var_req_builder.query(&[("condition", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3070,8 +7050,48 @@ pub async fn get_pricing_sold_comp(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_rental_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetRentalSettingResponse, Error<GetRentalSettingError>> {
+pub async fn get_rental_policy(configuration: &configuration::Configuration, params: GetRentalPolicyParams) -> Result<crate::models::GetRentalPolicyResponse, Error<GetRentalPolicyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_id = params.listing_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/rentals/policy", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetRentalPolicyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_rental_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetRentalSettingResponse, Error<GetRentalSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3101,8 +7121,11 @@ pub async fn get_rental_setting(configuration: &configuration::Configuration, ) 
 }
 
 /// Per seller account, shared by all your stores. Counts live + scheduled Crossly Shop listings once each; value is the US-dollar shop price x quantity (an auction at max(start, reserve, buy-now)). Drafts, sold/ended listings and Trade Block posts are not counted, and selling frees space at once. `unlimited` is true for sandbox sellers.
-pub async fn get_shop_limit(configuration: &configuration::Configuration, ) -> Result<crate::models::GetShopLimitResponse, Error<GetShopLimitError>> {
+pub async fn get_shop_limit(configuration: &configuration::Configuration) -> Result<crate::models::GetShopLimitResponse, Error<GetShopLimitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3131,8 +7154,174 @@ pub async fn get_shop_limit(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_event_attendees(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListEventAttendeesResponse, Error<ListEventAttendeesError>> {
+pub async fn get_stockx_catalog(configuration: &configuration::Configuration, params: GetStockxCatalogParams) -> Result<crate::models::GetStockxCatalogResponse, Error<GetStockxCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/stockx/catalog", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    local_var_req_builder = local_var_req_builder.query(&[("q", &q.to_string())]);
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStockxCatalogError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_stockx_catalog_variant_market_data(configuration: &configuration::Configuration, params: GetStockxCatalogVariantMarketDataParams) -> Result<crate::models::GetStockxCatalogVariantMarketDataResponse, Error<GetStockxCatalogVariantMarketDataError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let product_id = params.product_id;
+    let variant_id = params.variant_id;
+    let currency = params.currency;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/stockx/catalog/{productId}/variants/{variantId}/market-data", local_var_configuration.base_path, productId=crate::apis::urlencode(product_id), variantId=crate::apis::urlencode(variant_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = currency {
+        local_var_req_builder = local_var_req_builder.query(&[("currency", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStockxCatalogVariantMarketDataError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_story_analytic(configuration: &configuration::Configuration, params: GetStoryAnalyticParams) -> Result<crate::models::GetStoryAnalyticResponse, Error<GetStoryAnalyticError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/stories/{id}/analytics", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetStoryAnalyticError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+pub async fn list_calendar(configuration: &configuration::Configuration, params: ListCalendarParams) -> Result<crate::models::ListCalendarResponse, Error<ListCalendarError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+    let kinds = params.kinds;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/calendar", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = kinds {
+        local_var_req_builder = local_var_req_builder.query(&[("kinds", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListCalendarError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_event_attendees(configuration: &configuration::Configuration, params: ListEventAttendeesParams) -> Result<crate::models::ListEventAttendeesResponse, Error<ListEventAttendeesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3161,8 +7350,11 @@ pub async fn list_event_attendees(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListEventsResponse, Error<ListEventsError>> {
+pub async fn list_events(configuration: &configuration::Configuration) -> Result<crate::models::ListEventsResponse, Error<ListEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3191,8 +7383,12 @@ pub async fn list_events(configuration: &configuration::Configuration, ) -> Resu
     }
 }
 
-pub async fn list_listing_ai_detections(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListListingAiDetectionsResponse, Error<ListListingAiDetectionsError>> {
+pub async fn list_listing_ai_detections(configuration: &configuration::Configuration, params: ListListingAiDetectionsParams) -> Result<crate::models::ListListingAiDetectionsResponse, Error<ListListingAiDetectionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3221,8 +7417,112 @@ pub async fn list_listing_ai_detections(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_listing_discrepancies(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListListingDiscrepanciesResponse, Error<ListListingDiscrepanciesError>> {
+/// Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+pub async fn list_listing_change_sets(configuration: &configuration::Configuration, params: ListListingChangeSetsParams) -> Result<crate::models::ListListingChangeSetsResponse, Error<ListListingChangeSetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+    let before = params.before;
+    let source = params.source;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/change-sets", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = source {
+        local_var_req_builder = local_var_req_builder.query(&[("source", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingChangeSetsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+pub async fn list_listing_delist_outcomes(configuration: &configuration::Configuration, params: ListListingDelistOutcomesParams) -> Result<crate::models::ListListingDelistOutcomesResponse, Error<ListListingDelistOutcomesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let status = params.status;
+    let listing_id = params.listing_id;
+    let page = params.page;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/delist-outcomes", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingDelistOutcomesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_listing_discrepancies(configuration: &configuration::Configuration, params: ListListingDiscrepanciesParams) -> Result<crate::models::ListListingDiscrepanciesResponse, Error<ListListingDiscrepanciesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3251,8 +7551,11 @@ pub async fn list_listing_discrepancies(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_listing_ids(configuration: &configuration::Configuration, ) -> Result<crate::models::ListListingIdsResponse, Error<ListListingIdsError>> {
+pub async fn list_listing_ids(configuration: &configuration::Configuration) -> Result<crate::models::ListListingIdsResponse, Error<ListListingIdsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3281,8 +7584,255 @@ pub async fn list_listing_ids(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_listing_tag_suggest(configuration: &configuration::Configuration, listing_id: &str) -> Result<crate::models::ListListingTagSuggestResponse, Error<ListListingTagSuggestError>> {
+/// Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+pub async fn list_listing_issues(configuration: &configuration::Configuration, params: ListListingIssuesParams) -> Result<crate::models::ListListingIssuesResponse, Error<ListListingIssuesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let _type = params._type;
+    let listing_id = params.listing_id;
+    let page = params.page;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/issues", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = _type {
+        local_var_req_builder = local_var_req_builder.query(&[("type", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingIssuesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+pub async fn list_listing_proposals(configuration: &configuration::Configuration, params: ListListingProposalsParams) -> Result<crate::models::ListListingProposalsResponse, Error<ListListingProposalsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let source = params.source;
+    let limit = params.limit;
+    let before = params.before;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/proposals", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = source {
+        local_var_req_builder = local_var_req_builder.query(&[("source", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingProposalsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+pub async fn list_listing_publish_tasks(configuration: &configuration::Configuration, params: ListListingPublishTasksParams) -> Result<crate::models::ListListingPublishTasksResponse, Error<ListListingPublishTasksError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let state = params.state;
+    let limit = params.limit;
+    let cursor = params.cursor;
+    let platform = params.platform;
+    let listing_id = params.listing_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/publish-tasks", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = state {
+        local_var_req_builder = local_var_req_builder.query(&[("state", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingPublishTasksError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+pub async fn list_listing_revisions(configuration: &configuration::Configuration, params: ListListingRevisionsParams) -> Result<crate::models::ListListingRevisionsResponse, Error<ListListingRevisionsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let limit = params.limit;
+    let before = params.before;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/{id}/revisions", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingRevisionsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+pub async fn list_listing_scheduled(configuration: &configuration::Configuration, params: ListListingScheduledParams) -> Result<crate::models::ListListingScheduledResponse, Error<ListListingScheduledError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+    let verb = params.verb;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/scheduled", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = verb {
+        local_var_req_builder = local_var_req_builder.query(&[("verb", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListListingScheduledError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_listing_tag_suggest(configuration: &configuration::Configuration, params: ListListingTagSuggestParams) -> Result<crate::models::ListListingTagSuggestResponse, Error<ListListingTagSuggestError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3312,8 +7862,13 @@ pub async fn list_listing_tag_suggest(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_listing_tags(configuration: &configuration::Configuration, q: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListListingTagsResponse, Error<ListListingTagsError>> {
+pub async fn list_listing_tags(configuration: &configuration::Configuration, params: ListListingTagsParams) -> Result<crate::models::ListListingTagsResponse, Error<ListListingTagsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3349,8 +7904,27 @@ pub async fn list_listing_tags(configuration: &configuration::Configuration, q: 
 }
 
 /// Each row carries `pricing`: `avgAsking` (average price across its active marketplace rows, per-platform overrides and price rules applied) and `avgSale` (average price per unit sold, refunds netted), each `{ amount, currency, count }` or null. Never averaged across currencies.
-pub async fn list_listings(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>, platform: Option<&str>, status: Option<&str>, sku: Option<&str>, updated_since: Option<String>, kind: Option<&str>, tag: Option<crate::models::AnyOfstringarray>, still_live: Option<bool>) -> Result<crate::models::ListListingsResponse, Error<ListListingsError>> {
+pub async fn list_listings(configuration: &configuration::Configuration, params: ListListingsParams) -> Result<crate::models::ListListingsResponse, Error<ListListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+    let platform = params.platform;
+    let status = params.status;
+    let sku = params.sku;
+    let updated_since = params.updated_since;
+    let kind = params.kind;
+    let tag = params.tag;
+    let still_live = params.still_live;
+    let assignee = params.assignee;
+    let sort_by = params.sort_by;
+    let sort_order = params.sort_order;
+    let listed_days_min = params.listed_days_min;
+    let listed_days_max = params.listed_days_max;
+    let no_price_change_days = params.no_price_change_days;
+    let engagement_min = params.engagement_min;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3379,10 +7953,34 @@ pub async fn list_listings(configuration: &configuration::Configuration, page: O
         local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = tag {
-        local_var_req_builder = local_var_req_builder.query(&[("tag", &local_var_str.to_string())]);
+        local_var_req_builder = match "multi" {
+            "multi" => local_var_req_builder.query(&local_var_str.into_iter().map(|p| ("tag".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => local_var_req_builder.query(&[("tag", &local_var_str.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
     }
     if let Some(ref local_var_str) = still_live {
         local_var_req_builder = local_var_req_builder.query(&[("stillLive", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = assignee {
+        local_var_req_builder = local_var_req_builder.query(&[("assignee", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_by {
+        local_var_req_builder = local_var_req_builder.query(&[("sortBy", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort_order {
+        local_var_req_builder = local_var_req_builder.query(&[("sortOrder", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed_days_min {
+        local_var_req_builder = local_var_req_builder.query(&[("listedDaysMin", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed_days_max {
+        local_var_req_builder = local_var_req_builder.query(&[("listedDaysMax", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = no_price_change_days {
+        local_var_req_builder = local_var_req_builder.query(&[("noPriceChangeDays", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = engagement_min {
+        local_var_req_builder = local_var_req_builder.query(&[("engagementMin", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -3406,8 +8004,45 @@ pub async fn list_listings(configuration: &configuration::Configuration, page: O
     }
 }
 
-pub async fn list_live_streams(configuration: &configuration::Configuration, ) -> Result<crate::models::ListLiveStreamsResponse, Error<ListLiveStreamsError>> {
+pub async fn list_live_stream_clips(configuration: &configuration::Configuration, params: ListLiveStreamClipsParams) -> Result<crate::models::ListLiveStreamClipsResponse, Error<ListLiveStreamClipsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/clips", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListLiveStreamClipsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_live_streams(configuration: &configuration::Configuration) -> Result<crate::models::ListLiveStreamsResponse, Error<ListLiveStreamsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3436,8 +8071,12 @@ pub async fn list_live_streams(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_passport_events(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListPassportEventsResponse, Error<ListPassportEventsError>> {
+pub async fn list_passport_events(configuration: &configuration::Configuration, params: ListPassportEventsParams) -> Result<crate::models::ListPassportEventsResponse, Error<ListPassportEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3466,8 +8105,11 @@ pub async fn list_passport_events(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_passport_print_targets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListPassportPrintTargetsResponse, Error<ListPassportPrintTargetsError>> {
+pub async fn list_passport_print_targets(configuration: &configuration::Configuration) -> Result<crate::models::ListPassportPrintTargetsResponse, Error<ListPassportPrintTargetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3496,14 +8138,53 @@ pub async fn list_passport_print_targets(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_passports(configuration: &configuration::Configuration, ) -> Result<crate::models::ListPassportsResponse, Error<ListPassportsError>> {
+pub async fn list_passports(configuration: &configuration::Configuration, params: ListPassportsParams) -> Result<crate::models::ListPassportsResponse, Error<ListPassportsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let custody = params.custody;
+    let tag = params.tag;
+    let printed = params.printed;
+    let item_id = params.item_id;
+    let platform_listing_id = params.platform_listing_id;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/passports", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = custody {
+        local_var_req_builder = local_var_req_builder.query(&[("custody", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tag {
+        local_var_req_builder = local_var_req_builder.query(&[("tag", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = printed {
+        local_var_req_builder = local_var_req_builder.query(&[("printed", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = item_id {
+        local_var_req_builder = local_var_req_builder.query(&[("itemId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform_listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("platformListingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -3526,8 +8207,11 @@ pub async fn list_passports(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_rental_offers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListRentalOffersResponse, Error<ListRentalOffersError>> {
+pub async fn list_rental_offers(configuration: &configuration::Configuration) -> Result<crate::models::ListRentalOffersResponse, Error<ListRentalOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3556,8 +8240,45 @@ pub async fn list_rental_offers(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_stories(configuration: &configuration::Configuration, ) -> Result<crate::models::ListStoriesResponse, Error<ListStoriesError>> {
+pub async fn list_stockx_catalog_variants(configuration: &configuration::Configuration, params: ListStockxCatalogVariantsParams) -> Result<crate::models::ListStockxCatalogVariantsResponse, Error<ListStockxCatalogVariantsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let product_id = params.product_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/stockx/catalog/{productId}/variants", local_var_configuration.base_path, productId=crate::apis::urlencode(product_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListStockxCatalogVariantsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_stories(configuration: &configuration::Configuration) -> Result<crate::models::ListStoriesResponse, Error<ListStoriesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3586,13 +8307,16 @@ pub async fn list_stories(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn update_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::EventResponse, Error<UpdateEventError>> {
+pub async fn list_story_auto(configuration: &configuration::Configuration) -> Result<crate::models::ListStoryAutoResponse, Error<ListStoryAutoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
-    let local_var_uri_str = format!("{}/v1/events/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
-    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+    let local_var_uri_str = format!("{}/v1/stories/auto", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
@@ -3610,14 +8334,54 @@ pub async fn update_event(configuration: &configuration::Configuration, id: &str
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
+        let local_var_entity: Option<ListStoryAutoError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_event(configuration: &configuration::Configuration, params: UpdateEventParams) -> Result<crate::models::EventResponse, Error<UpdateEventError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_event_request = params.update_event_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/events/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_event_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
         let local_var_entity: Option<UpdateEventError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn update_hotspot(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateHotspotResponse, Error<UpdateHotspotError>> {
+pub async fn update_hotspot(configuration: &configuration::Configuration, params: UpdateHotspotParams) -> Result<crate::models::UpdateHotspotResponse, Error<UpdateHotspotError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_hotspot_request = params.update_hotspot_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3630,6 +8394,7 @@ pub async fn update_hotspot(configuration: &configuration::Configuration, ) -> R
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_hotspot_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3647,8 +8412,13 @@ pub async fn update_hotspot(configuration: &configuration::Configuration, ) -> R
 }
 
 /// The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live.
-pub async fn update_listing(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateListingResponse, Error<UpdateListingError>> {
+pub async fn update_listing(configuration: &configuration::Configuration, params: UpdateListingParams) -> Result<crate::models::UpdateListingResponse, Error<UpdateListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_listing_request = params.update_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3661,6 +8431,7 @@ pub async fn update_listing(configuration: &configuration::Configuration, id: &s
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3677,8 +8448,113 @@ pub async fn update_listing(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn update_listing_custom(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateListingCustomResponse, Error<UpdateListingCustomError>> {
+pub async fn update_listing_assignee(configuration: &configuration::Configuration) -> Result<crate::models::UpdateOrderAssigneeResponse, Error<UpdateListingAssigneeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/assignee", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateListingAssigneeError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_listing_assignee_by_id(configuration: &configuration::Configuration, params: UpdateListingAssigneeByIdParams) -> Result<crate::models::UpdateOrderAssigneeByIdResponse, Error<UpdateListingAssigneeByIdError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/{id}/assignee", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateListingAssigneeByIdError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_listing_csv_preset(configuration: &configuration::Configuration) -> Result<crate::models::UpdateListingCsvPresetResponse, Error<UpdateListingCsvPresetError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listings/csv/presets", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateListingCsvPresetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_listing_custom(configuration: &configuration::Configuration, params: UpdateListingCustomParams) -> Result<crate::models::UpdateListingCustomResponse, Error<UpdateListingCustomError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_listing_custom_request = params.update_listing_custom_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3691,6 +8567,7 @@ pub async fn update_listing_custom(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_listing_custom_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3707,8 +8584,48 @@ pub async fn update_listing_custom(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_listing_platform_listing(configuration: &configuration::Configuration, id: &str, pl_id: &str) -> Result<crate::models::UpdateListingPlatformListingResponse, Error<UpdateListingPlatformListingError>> {
+/// Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+pub async fn update_listing_default(configuration: &configuration::Configuration) -> Result<crate::models::UpdateListingDefaultResponse, Error<UpdateListingDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-defaults", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateListingDefaultError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_listing_platform_listing(configuration: &configuration::Configuration, params: UpdateListingPlatformListingParams) -> Result<crate::models::UpdateListingPlatformListingResponse, Error<UpdateListingPlatformListingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let pl_id = params.pl_id;
+    let update_listing_platform_listing_request = params.update_listing_platform_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3721,6 +8638,7 @@ pub async fn update_listing_platform_listing(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_listing_platform_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3737,8 +8655,119 @@ pub async fn update_listing_platform_listing(configuration: &configuration::Conf
     }
 }
 
-pub async fn update_live_stream(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::LiveStreamResponse, Error<UpdateLiveStreamError>> {
+/// Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+pub async fn update_listing_word_rule(configuration: &configuration::Configuration, params: UpdateListingWordRuleParams) -> Result<crate::models::CreateListingWordRuleResponse, Error<UpdateListingWordRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/listing-word-rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateListingWordRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_live_destination(configuration: &configuration::Configuration, params: UpdateLiveDestinationParams) -> Result<crate::models::LiveDestinationResponse, Error<UpdateLiveDestinationError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_live_destination_request = params.update_live_destination_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live/destinations/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_live_destination_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLiveDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_live_setting(configuration: &configuration::Configuration, params: UpdateLiveSettingParams) -> Result<crate::models::GetLiveSettingResponse, Error<UpdateLiveSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_live_setting_request = params.update_live_setting_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_live_setting_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLiveSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_live_stream(configuration: &configuration::Configuration, params: UpdateLiveStreamParams) -> Result<crate::models::LiveStreamResponse, Error<UpdateLiveStreamError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_live_stream_request = params.update_live_stream_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3751,6 +8780,7 @@ pub async fn update_live_stream(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_live_stream_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3767,8 +8797,49 @@ pub async fn update_live_stream(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn update_live_stream_lineup(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateLiveStreamLineupResponse, Error<UpdateLiveStreamLineupError>> {
+pub async fn update_live_stream_destination(configuration: &configuration::Configuration, params: UpdateLiveStreamDestinationParams) -> Result<crate::models::GetLiveStreamDestinationResponse, Error<UpdateLiveStreamDestinationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_live_stream_destination_request = params.update_live_stream_destination_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/destinations", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_live_stream_destination_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLiveStreamDestinationError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_live_stream_lineup(configuration: &configuration::Configuration, params: UpdateLiveStreamLineupParams) -> Result<crate::models::UpdateLiveStreamLineupResponse, Error<UpdateLiveStreamLineupError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_live_stream_lineup_request = params.update_live_stream_lineup_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3781,6 +8852,7 @@ pub async fn update_live_stream_lineup(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_live_stream_lineup_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3797,8 +8869,84 @@ pub async fn update_live_stream_lineup(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_passport(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdatePassportResponse, Error<UpdatePassportError>> {
+pub async fn update_live_stream_promote(configuration: &configuration::Configuration, params: UpdateLiveStreamPromoteParams) -> Result<crate::models::GetLiveStreamPromoteResponse, Error<UpdateLiveStreamPromoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_live_stream_promote_request = params.update_live_stream_promote_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/{id}/promote", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_live_stream_promote_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLiveStreamPromoteError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_live_stream_promote_setting(configuration: &configuration::Configuration, params: UpdateLiveStreamPromoteSettingParams) -> Result<crate::models::GetLiveStreamPromoteSettingResponse, Error<UpdateLiveStreamPromoteSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_live_stream_promote_setting_request = params.update_live_stream_promote_setting_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/live-streams/promote-settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_live_stream_promote_setting_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateLiveStreamPromoteSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_passport(configuration: &configuration::Configuration, params: UpdatePassportParams) -> Result<crate::models::UpdatePassportResponse, Error<UpdatePassportError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_passport_request = params.update_passport_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3811,6 +8959,7 @@ pub async fn update_passport(configuration: &configuration::Configuration, id: &
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_passport_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3827,8 +8976,13 @@ pub async fn update_passport(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn update_passport_draft(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::PassportDraftResponse, Error<UpdatePassportDraftError>> {
+pub async fn update_passport_draft(configuration: &configuration::Configuration, params: UpdatePassportDraftParams) -> Result<crate::models::PassportDraftResponse, Error<UpdatePassportDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_passport_draft_request = params.update_passport_draft_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3841,6 +8995,7 @@ pub async fn update_passport_draft(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_passport_draft_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3857,8 +9012,12 @@ pub async fn update_passport_draft(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_pricing_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetPricingSettingResponse, Error<UpdatePricingSettingError>> {
+pub async fn update_pricing_setting(configuration: &configuration::Configuration, params: UpdatePricingSettingParams) -> Result<crate::models::GetPricingSettingResponse, Error<UpdatePricingSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_pricing_setting_request = params.update_pricing_setting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3871,6 +9030,7 @@ pub async fn update_pricing_setting(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_pricing_setting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3887,8 +9047,13 @@ pub async fn update_pricing_setting(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_rental_offer(configuration: &configuration::Configuration, platform_listing_id: &str) -> Result<crate::models::UpdateRentalOfferResponse, Error<UpdateRentalOfferError>> {
+pub async fn update_rental_offer(configuration: &configuration::Configuration, params: UpdateRentalOfferParams) -> Result<crate::models::UpdateRentalOfferResponse, Error<UpdateRentalOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform_listing_id = params.platform_listing_id;
+    let update_rental_offer_request = params.update_rental_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3901,6 +9066,7 @@ pub async fn update_rental_offer(configuration: &configuration::Configuration, p
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_rental_offer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3917,8 +9083,12 @@ pub async fn update_rental_offer(configuration: &configuration::Configuration, p
     }
 }
 
-pub async fn update_rental_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetRentalSettingResponse, Error<UpdateRentalSettingError>> {
+pub async fn update_rental_setting(configuration: &configuration::Configuration, params: UpdateRentalSettingParams) -> Result<crate::models::GetRentalSettingResponse, Error<UpdateRentalSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_rental_setting_request = params.update_rental_setting_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3931,6 +9101,7 @@ pub async fn update_rental_setting(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_rental_setting_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -3947,8 +9118,49 @@ pub async fn update_rental_setting(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_variation_group(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVariationGroupResponse, Error<UpdateVariationGroupError>> {
+pub async fn update_story_auto(configuration: &configuration::Configuration, params: UpdateStoryAutoParams) -> Result<crate::models::UpdateStoryAutoResponse, Error<UpdateStoryAutoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let enabled_request = params.enabled_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/stories/auto/{kind}", local_var_configuration.base_path, kind=crate::apis::urlencode(kind));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&enabled_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateStoryAutoError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_variation_group(configuration: &configuration::Configuration, params: UpdateVariationGroupParams) -> Result<crate::models::CreateVariationGroupResponse, Error<UpdateVariationGroupError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_variation_group_request = params.update_variation_group_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -3961,6 +9173,7 @@ pub async fn update_variation_group(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_variation_group_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

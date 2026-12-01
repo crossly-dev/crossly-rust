@@ -80,12 +80,12 @@ impl BuyerWholesaleQuoteResponseData {
 /// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
+    #[serde(rename = "expired")]
+    Expired,
     #[serde(rename = "accepted")]
     Accepted,
     #[serde(rename = "declined")]
     Declined,
-    #[serde(rename = "expired")]
-    Expired,
     #[serde(rename = "requested")]
     Requested,
     #[serde(rename = "withdrawn")]
@@ -96,7 +96,7 @@ pub enum Status {
 
 impl Default for Status {
     fn default() -> Status {
-        Self::Accepted
+        Self::Expired
     }
 }
 

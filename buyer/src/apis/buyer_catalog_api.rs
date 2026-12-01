@@ -14,6 +14,169 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_identify`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerIdentifyParams {
+    pub create_buyer_identify_request: crate::models::CreateBuyerIdentifyRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_lockon`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLockonParams {
+    pub create_buyer_lockon_request: crate::models::CreateBuyerLockonRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_lockon_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLockonConfirmParams {
+    pub id: String,
+    pub create_buyer_lockon_confirm_request: crate::models::CreateBuyerLockonConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_lockon_observe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLockonObserveParams {
+    pub id: String,
+    pub create_buyer_lockon_observe_request: Option<crate::models::CreateBuyerLockonObserveRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_scan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerScanParams {
+    pub create_buyer_scan_request: crate::models::CreateBuyerScanRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_scan_session`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerScanSessionParams {
+    pub create_buyer_scan_session_request: Option<crate::models::CreateBuyerScanSessionRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_scan_session_end`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerScanSessionEndParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_anywhere`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerAnywhereParams {
+    /// An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+    pub ns: String,
+    pub value: String,
+    /// What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+    pub page_price_cents: Option<f32>,
+    pub currency: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing_availability`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingAvailabilityParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing_shipping`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingShippingParams {
+    pub slug: String,
+    pub zip: Option<String>,
+    pub state: Option<String>,
+    pub country: Option<String>,
+    pub quantity: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_landed_cost`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingLandedCostParams {
+    pub country: String,
+    pub slug: String,
+    pub postal_code: Option<String>,
+    pub quantity: Option<i32>
+}
+
+/// struct for passing parameters to the method [`get_buyer_scan_session`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerScanSessionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_catalog_browse`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCatalogBrowseParams {
+    /// Free text; every word must appear in the title or brand.
+    pub q: Option<String>,
+    /// auction, buy_it_now, or offers (accepts offers).
+    pub format: Option<String>,
+    /// true = only listings that accept returns.
+    pub returns: Option<String>,
+    /// true = recent sales instead of live listings.
+    pub sold: Option<String>,
+    /// Exact size, case-insensitive (M does not match XL).
+    pub size: Option<String>,
+    /// Exact colour, case-insensitive.
+    pub color: Option<String>,
+    /// ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing's shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or `any`, means no destination filter — the storefront grid defaults to the buyer's country, this endpoint does not.
+    pub ships_to: Option<String>,
+    /// Default best_match with q, newest without.
+    pub sort: Option<String>,
+    /// Lowest price, in cents.
+    pub min_price_cents: Option<i32>,
+    /// Highest price, in cents.
+    pub max_price_cents: Option<i32>,
+    /// 1-indexed page.
+    pub page: Option<i32>,
+    /// Rows per page.
+    pub limit: Option<i32>,
+    pub brand: Option<String>,
+    pub condition: Option<String>,
+    pub category: Option<String>,
+    pub subcategory: Option<String>,
+    pub free_shipping: Option<String>,
+    pub local_pickup: Option<String>,
+    pub deals: Option<String>,
+    pub state: Option<String>,
+    pub zip: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_catalog_listing_sold_history`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCatalogListingSoldHistoryParams {
+    /// The listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_catalog_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCatalogSearchParams {
+    pub q: Option<String>,
+    pub brand: Option<String>,
+    pub category: Option<String>,
+    pub condition: Option<String>,
+    pub seller: Option<String>,
+    pub min_price_cents: Option<f32>,
+    pub max_price_cents: Option<f32>,
+    pub listed_after: Option<String>,
+    pub in_stock_only: Option<String>,
+    pub sort: Option<String>,
+    pub limit: Option<f32>,
+    pub cursor: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_catalog_sellers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCatalogSellersParams {
+    /// At least two characters of a handle or shop name.
+    pub q: String,
+    /// How many shops to return.
+    pub limit: Option<i32>
+}
+
 
 /// struct for typed errors of method [`create_buyer_identify`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -277,8 +440,12 @@ pub enum ListBuyerScanSessionsError {
 
 
 /// The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). `hud` is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
-pub async fn create_buyer_identify(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerIdentifyResponse, Error<CreateBuyerIdentifyError>> {
+pub async fn create_buyer_identify(configuration: &configuration::Configuration, params: CreateBuyerIdentifyParams) -> Result<crate::models::CreateBuyerIdentifyResponse, Error<CreateBuyerIdentifyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_identify_request = params.create_buyer_identify_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -291,6 +458,7 @@ pub async fn create_buyer_identify(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_identify_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -308,8 +476,12 @@ pub async fn create_buyer_identify(configuration: &configuration::Configuration,
 }
 
 /// Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
-pub async fn create_buyer_lockon(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerLockonResponse, Error<CreateBuyerLockonError>> {
+pub async fn create_buyer_lockon(configuration: &configuration::Configuration, params: CreateBuyerLockonParams) -> Result<crate::models::CreateBuyerLockonResponse, Error<CreateBuyerLockonError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_lockon_request = params.create_buyer_lockon_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -322,6 +494,7 @@ pub async fn create_buyer_lockon(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_lockon_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -339,8 +512,13 @@ pub async fn create_buyer_lockon(configuration: &configuration::Configuration, )
 }
 
 /// Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
-pub async fn create_buyer_lockon_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerLockonConfirmResponse, Error<CreateBuyerLockonConfirmError>> {
+pub async fn create_buyer_lockon_confirm(configuration: &configuration::Configuration, params: CreateBuyerLockonConfirmParams) -> Result<crate::models::CreateBuyerLockonConfirmResponse, Error<CreateBuyerLockonConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_lockon_confirm_request = params.create_buyer_lockon_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -353,6 +531,7 @@ pub async fn create_buyer_lockon_confirm(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_lockon_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -370,8 +549,13 @@ pub async fn create_buyer_lockon_confirm(configuration: &configuration::Configur
 }
 
 /// Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed > barcode > ocr > visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, `candidates` comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
-pub async fn create_buyer_lockon_observe(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerLockonConfirmResponse, Error<CreateBuyerLockonObserveError>> {
+pub async fn create_buyer_lockon_observe(configuration: &configuration::Configuration, params: CreateBuyerLockonObserveParams) -> Result<crate::models::CreateBuyerLockonConfirmResponse, Error<CreateBuyerLockonObserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_lockon_observe_request = params.create_buyer_lockon_observe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -384,6 +568,7 @@ pub async fn create_buyer_lockon_observe(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_lockon_observe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -401,8 +586,12 @@ pub async fn create_buyer_lockon_observe(configuration: &configuration::Configur
 }
 
 /// Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, `comparable` is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
-pub async fn create_buyer_scan(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerScanResponse, Error<CreateBuyerScanError>> {
+pub async fn create_buyer_scan(configuration: &configuration::Configuration, params: CreateBuyerScanParams) -> Result<crate::models::CreateBuyerScanResponse, Error<CreateBuyerScanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_scan_request = params.create_buyer_scan_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -415,6 +604,7 @@ pub async fn create_buyer_scan(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_scan_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -432,8 +622,12 @@ pub async fn create_buyer_scan(configuration: &configuration::Configuration, ) -
 }
 
 /// Call this when the glasses connect, then pass the returned id as `sessionId` on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
-pub async fn create_buyer_scan_session(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerScanSessionResponse, Error<CreateBuyerScanSessionError>> {
+pub async fn create_buyer_scan_session(configuration: &configuration::Configuration, params: CreateBuyerScanSessionParams) -> Result<crate::models::CreateBuyerScanSessionResponse, Error<CreateBuyerScanSessionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_scan_session_request = params.create_buyer_scan_session_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -446,6 +640,7 @@ pub async fn create_buyer_scan_session(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_scan_session_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -462,8 +657,12 @@ pub async fn create_buyer_scan_session(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_buyer_scan_session_end(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerScanSessionEndResponse, Error<CreateBuyerScanSessionEndError>> {
+pub async fn create_buyer_scan_session_end(configuration: &configuration::Configuration, params: CreateBuyerScanSessionEndParams) -> Result<crate::models::CreateBuyerScanSessionEndResponse, Error<CreateBuyerScanSessionEndError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -493,14 +692,29 @@ pub async fn create_buyer_scan_session_end(configuration: &configuration::Config
 }
 
 /// Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. `shippingUnknown: true` means a compared price omitted postage, so present the result as \"before postage\" rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
-pub async fn get_buyer_anywhere(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerAnywhereResponse, Error<GetBuyerAnywhereError>> {
+pub async fn get_buyer_anywhere(configuration: &configuration::Configuration, params: GetBuyerAnywhereParams) -> Result<crate::models::GetBuyerAnywhereResponse, Error<GetBuyerAnywhereError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let ns = params.ns;
+    let value = params.value;
+    let page_price_cents = params.page_price_cents;
+    let currency = params.currency;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/anywhere", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("ns", &ns.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("value", &value.to_string())]);
+    if let Some(ref local_var_str) = page_price_cents {
+        local_var_req_builder = local_var_req_builder.query(&[("pagePriceCents", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = currency {
+        local_var_req_builder = local_var_req_builder.query(&[("currency", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -524,8 +738,11 @@ pub async fn get_buyer_anywhere(configuration: &configuration::Configuration, ) 
 }
 
 /// The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
-pub async fn get_buyer_catalog_facet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerCatalogFacetResponse, Error<GetBuyerCatalogFacetError>> {
+pub async fn get_buyer_catalog_facet(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerCatalogFacetResponse, Error<GetBuyerCatalogFacetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -555,8 +772,11 @@ pub async fn get_buyer_catalog_facet(configuration: &configuration::Configuratio
 }
 
 /// ECB daily reference rates rebased to US dollars: `rates.EUR = 0.92` means $1 ≈ €0.92. `asOf` is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
-pub async fn get_buyer_catalog_fx(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerCatalogFxResponse, Error<GetBuyerCatalogFxError>> {
+pub async fn get_buyer_catalog_fx(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerCatalogFxResponse, Error<GetBuyerCatalogFxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -585,8 +805,12 @@ pub async fn get_buyer_catalog_fx(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_buyer_catalog_listing(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerCatalogListingResponse, Error<GetBuyerCatalogListingError>> {
+pub async fn get_buyer_catalog_listing(configuration: &configuration::Configuration, params: GetBuyerCatalogListingParams) -> Result<crate::models::GetBuyerCatalogListingResponse, Error<GetBuyerCatalogListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -616,8 +840,12 @@ pub async fn get_buyer_catalog_listing(configuration: &configuration::Configurat
 }
 
 /// The cheapest endpoint here, and the one to poll if you are going to poll — a single indexed row, no joins beyond stock, and an ETag so an unchanged answer is a 304. If you want to be TOLD instead of asking, create a monitor.
-pub async fn get_buyer_catalog_listing_availability(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerCatalogListingAvailabilityResponse, Error<GetBuyerCatalogListingAvailabilityError>> {
+pub async fn get_buyer_catalog_listing_availability(configuration: &configuration::Configuration, params: GetBuyerCatalogListingAvailabilityParams) -> Result<crate::models::GetBuyerCatalogListingAvailabilityResponse, Error<GetBuyerCatalogListingAvailabilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -647,8 +875,16 @@ pub async fn get_buyer_catalog_listing_availability(configuration: &configuratio
 }
 
 /// Lists every shipping service the seller offers to `country` (default: the seller’s own country) with its price for `quantity` units and its delivery window in business days (handling included). `zip` is required for a domestic quote; `state` is optional. `shipsToCountry: false` means the seller does not ship there (`noShipMessage` says why); `partial: true` means a ZIP or postcode could change the answer. Pass a service `id` as `shippingServiceId` to POST /api/v1/buyer/checkout, or in `shippingServiceBySeller` to POST /api/v1/buyer/cart/quote. A seller on \"buyer pays: calculated\" prices each allowed carrier service from the live label rate for this parcel plus their handling fee (rates cached 15 minutes): those services carry `carrier` and `carrierService`, and `calculatedAtCheckout: true` means a ZIP is needed first.
-pub async fn get_buyer_catalog_listing_shipping(configuration: &configuration::Configuration, slug: &str, zip: Option<&str>, state: Option<&str>, country: Option<&str>, quantity: Option<i32>) -> Result<crate::models::GetBuyerCatalogListingShippingResponse, Error<GetBuyerCatalogListingShippingError>> {
+pub async fn get_buyer_catalog_listing_shipping(configuration: &configuration::Configuration, params: GetBuyerCatalogListingShippingParams) -> Result<crate::models::GetBuyerCatalogListingShippingResponse, Error<GetBuyerCatalogListingShippingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let zip = params.zip;
+    let state = params.state;
+    let country = params.country;
+    let quantity = params.quantity;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -690,8 +926,15 @@ pub async fn get_buyer_catalog_listing_shipping(configuration: &configuration::C
 }
 
 /// Quotes the import duties, import taxes and fees for this listing shipped to `country` (ISO 3166-1 alpha-2), using the cheapest shipping service the seller offers there. `status: included` means checkout charges them now and the parcel ships DDP — no bill at the door; `unavailable` means it ships DDU and `notice` says the carrier or customs may charge on delivery; `none` means the parcel does not cross a border. Amounts are US-dollar cents. Answers 503 with `missingEnv` when landed-cost quoting is not configured on this deployment.
-pub async fn get_buyer_listing_landed_cost(configuration: &configuration::Configuration, country: &str, slug: &str, postal_code: Option<&str>, quantity: Option<i32>) -> Result<crate::models::GetBuyerListingLandedCostResponse, Error<GetBuyerListingLandedCostError>> {
+pub async fn get_buyer_listing_landed_cost(configuration: &configuration::Configuration, params: GetBuyerListingLandedCostParams) -> Result<crate::models::GetBuyerListingLandedCostResponse, Error<GetBuyerListingLandedCostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let country = params.country;
+    let slug = params.slug;
+    let postal_code = params.postal_code;
+    let quantity = params.quantity;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -728,8 +971,12 @@ pub async fn get_buyer_listing_landed_cost(configuration: &configuration::Config
 }
 
 /// Verdicts are returned EXACTLY as they were given at the time, not re-priced. A history screen that silently refreshes old prices shows a saving that was never actually on offer.
-pub async fn get_buyer_scan_session(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerScanSessionResponse, Error<GetBuyerScanSessionError>> {
+pub async fn get_buyer_scan_session(configuration: &configuration::Configuration, params: GetBuyerScanSessionParams) -> Result<crate::models::GetBuyerScanSessionResponse, Error<GetBuyerScanSessionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -759,8 +1006,32 @@ pub async fn get_buyer_scan_session(configuration: &configuration::Configuration
 }
 
 /// Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (`minPriceCents=2500` is $25.00). `sold=true` returns recent sales of matching listings (last 90 days) with `soldPriceCents` and `soldAt`, instead of live stock.
-pub async fn list_buyer_catalog_browse(configuration: &configuration::Configuration, q: Option<&str>, format: Option<&str>, returns: Option<&str>, sold: Option<&str>, size: Option<&str>, color: Option<&str>, ships_to: Option<&str>, sort: Option<&str>, min_price_cents: Option<i32>, max_price_cents: Option<i32>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListBuyerCatalogBrowseResponse, Error<ListBuyerCatalogBrowseError>> {
+pub async fn list_buyer_catalog_browse(configuration: &configuration::Configuration, params: ListBuyerCatalogBrowseParams) -> Result<crate::models::ListBuyerCatalogBrowseResponse, Error<ListBuyerCatalogBrowseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let format = params.format;
+    let returns = params.returns;
+    let sold = params.sold;
+    let size = params.size;
+    let color = params.color;
+    let ships_to = params.ships_to;
+    let sort = params.sort;
+    let min_price_cents = params.min_price_cents;
+    let max_price_cents = params.max_price_cents;
+    let page = params.page;
+    let limit = params.limit;
+    let brand = params.brand;
+    let condition = params.condition;
+    let category = params.category;
+    let subcategory = params.subcategory;
+    let free_shipping = params.free_shipping;
+    let local_pickup = params.local_pickup;
+    let deals = params.deals;
+    let state = params.state;
+    let zip = params.zip;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -803,6 +1074,33 @@ pub async fn list_buyer_catalog_browse(configuration: &configuration::Configurat
     if let Some(ref local_var_str) = limit {
         local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
     }
+    if let Some(ref local_var_str) = brand {
+        local_var_req_builder = local_var_req_builder.query(&[("brand", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = condition {
+        local_var_req_builder = local_var_req_builder.query(&[("condition", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = subcategory {
+        local_var_req_builder = local_var_req_builder.query(&[("subcategory", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = free_shipping {
+        local_var_req_builder = local_var_req_builder.query(&[("freeShipping", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = local_pickup {
+        local_var_req_builder = local_var_req_builder.query(&[("localPickup", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = deals {
+        local_var_req_builder = local_var_req_builder.query(&[("deals", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = state {
+        local_var_req_builder = local_var_req_builder.query(&[("state", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = zip {
+        local_var_req_builder = local_var_req_builder.query(&[("zip", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -826,8 +1124,12 @@ pub async fn list_buyer_catalog_browse(configuration: &configuration::Configurat
 }
 
 /// This listing only — never \"similar items\", which would mean matching other listings by resemblance. Prices are per unit, in cents, excluding shipping and tax.
-pub async fn list_buyer_catalog_listing_sold_history(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerCatalogListingSoldHistoryResponse, Error<ListBuyerCatalogListingSoldHistoryError>> {
+pub async fn list_buyer_catalog_listing_sold_history(configuration: &configuration::Configuration, params: ListBuyerCatalogListingSoldHistoryParams) -> Result<crate::models::ListBuyerCatalogListingSoldHistoryResponse, Error<ListBuyerCatalogListingSoldHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -857,14 +1159,65 @@ pub async fn list_buyer_catalog_listing_sold_history(configuration: &configurati
 }
 
 /// Keyset-paginated. Pass the `nextCursor` you were given back as `cursor`; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. `sort=popular` is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
-pub async fn list_buyer_catalog_search(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerCatalogSearchResponse, Error<ListBuyerCatalogSearchError>> {
+pub async fn list_buyer_catalog_search(configuration: &configuration::Configuration, params: ListBuyerCatalogSearchParams) -> Result<crate::models::ListBuyerCatalogSearchResponse, Error<ListBuyerCatalogSearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let brand = params.brand;
+    let category = params.category;
+    let condition = params.condition;
+    let seller = params.seller;
+    let min_price_cents = params.min_price_cents;
+    let max_price_cents = params.max_price_cents;
+    let listed_after = params.listed_after;
+    let in_stock_only = params.in_stock_only;
+    let sort = params.sort;
+    let limit = params.limit;
+    let cursor = params.cursor;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/catalog/search", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = brand {
+        local_var_req_builder = local_var_req_builder.query(&[("brand", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = condition {
+        local_var_req_builder = local_var_req_builder.query(&[("condition", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = seller {
+        local_var_req_builder = local_var_req_builder.query(&[("seller", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = min_price_cents {
+        local_var_req_builder = local_var_req_builder.query(&[("minPriceCents", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = max_price_cents {
+        local_var_req_builder = local_var_req_builder.query(&[("maxPriceCents", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listed_after {
+        local_var_req_builder = local_var_req_builder.query(&[("listedAfter", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = in_stock_only {
+        local_var_req_builder = local_var_req_builder.query(&[("inStockOnly", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -888,8 +1241,13 @@ pub async fn list_buyer_catalog_search(configuration: &configuration::Configurat
 }
 
 /// Only shops that have listed on Crossly. Exact matches first, then prefix, then by live listing count.
-pub async fn list_buyer_catalog_sellers(configuration: &configuration::Configuration, q: &str, limit: Option<i32>) -> Result<crate::models::ListBuyerCatalogSellersResponse, Error<ListBuyerCatalogSellersError>> {
+pub async fn list_buyer_catalog_sellers(configuration: &configuration::Configuration, params: ListBuyerCatalogSellersParams) -> Result<crate::models::ListBuyerCatalogSellersResponse, Error<ListBuyerCatalogSellersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -922,8 +1280,11 @@ pub async fn list_buyer_catalog_sellers(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_scan_sessions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerScanSessionsResponse, Error<ListBuyerScanSessionsError>> {
+pub async fn list_buyer_scan_sessions(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerScanSessionsResponse, Error<ListBuyerScanSessionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

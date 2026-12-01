@@ -193,7 +193,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_category_search
 
-> crate::models::ListCategorySearchResponse list_category_search(q, path, limit)
+> crate::models::ListCategorySearchResponse list_category_search(q, node_path, limit)
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
 
 `q` matches the category name and path. `path` (e.g. \"Clothing & Shoes > Men\") limits to one branch. Without `q`, `meta.branches` lists the next level under `path` (the root when omitted) so a client can walk the tree down to a leaf.
@@ -204,7 +204,7 @@ Search or browse Crossly's canonical categories (the ids listings take as catego
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **q** | Option<**String**> |  |  |
-**path** | Option<**String**> |  |  |
+**node_path** | Option<**String**> |  |  |
 **limit** | Option<**i32**> |  |  |[default to 25]
 
 ### Return type

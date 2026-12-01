@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,10 +13,8 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetVaultMarketFeeQuoteResponse {
-    #[serde(rename = "paidOnTop")]
-    pub paid_on_top: bool,
-    #[serde(rename = "programs")]
-    pub programs: Box<crate::models::GetVaultMarketFeeQuoteResponsePrograms>,
+    #[serde(rename = "bookKey")]
+    pub book_key: String,
     #[serde(rename = "side")]
     pub side: Side,
     #[serde(rename = "priceCents")]
@@ -29,22 +27,25 @@ pub struct GetVaultMarketFeeQuoteResponse {
     pub taker: Box<crate::models::GetVaultMarketFeeQuoteResponseMaker>,
     #[serde(rename = "floorBps")]
     pub floor_bps: f32,
-    #[serde(rename = "bookKey")]
-    pub book_key: String,
+    /// True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.
+    #[serde(rename = "paidOnTop")]
+    pub paid_on_top: bool,
+    #[serde(rename = "programs")]
+    pub programs: Box<crate::models::GetVaultMarketFeeQuoteResponsePrograms>,
 }
 
 impl GetVaultMarketFeeQuoteResponse {
-    pub fn new(paid_on_top: bool, programs: crate::models::GetVaultMarketFeeQuoteResponsePrograms, side: Side, price_cents: f32, quantity: f32, maker: crate::models::GetVaultMarketFeeQuoteResponseMaker, taker: crate::models::GetVaultMarketFeeQuoteResponseMaker, floor_bps: f32, book_key: String) -> GetVaultMarketFeeQuoteResponse {
+    pub fn new(book_key: String, side: Side, price_cents: f32, quantity: f32, maker: crate::models::GetVaultMarketFeeQuoteResponseMaker, taker: crate::models::GetVaultMarketFeeQuoteResponseMaker, floor_bps: f32, paid_on_top: bool, programs: crate::models::GetVaultMarketFeeQuoteResponsePrograms) -> GetVaultMarketFeeQuoteResponse {
         GetVaultMarketFeeQuoteResponse {
-            paid_on_top,
-            programs: Box::new(programs),
+            book_key,
             side,
             price_cents,
             quantity,
             maker: Box::new(maker),
             taker: Box::new(taker),
             floor_bps,
-            book_key,
+            paid_on_top,
+            programs: Box::new(programs),
         }
     }
 }

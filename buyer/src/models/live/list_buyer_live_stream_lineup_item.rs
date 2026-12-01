@@ -29,10 +29,12 @@ pub struct ListBuyerLiveStreamLineupItem {
     pub available: bool,
     #[serde(rename = "pinned")]
     pub pinned: bool,
+    #[serde(rename = "fromVault")]
+    pub from_vault: bool,
 }
 
 impl ListBuyerLiveStreamLineupItem {
-    pub fn new(platform_listing_id: String, position: f32, price_cents: f32, available: bool, pinned: bool) -> ListBuyerLiveStreamLineupItem {
+    pub fn new(platform_listing_id: String, position: f32, price_cents: f32, available: bool, pinned: bool, from_vault: bool) -> ListBuyerLiveStreamLineupItem {
         ListBuyerLiveStreamLineupItem {
             platform_listing_id,
             position,
@@ -42,6 +44,7 @@ impl ListBuyerLiveStreamLineupItem {
             image_url: None,
             available,
             pinned,
+            from_vault,
         }
     }
 }

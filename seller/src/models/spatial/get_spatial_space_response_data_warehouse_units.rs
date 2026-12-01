@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -45,12 +45,12 @@ impl GetSpatialSpaceResponseDataWarehouseUnits {
 /// What this unit contributes to a location code. A rack contributes its number, a shelf its level. A zone contributes a letter.  `null` means the unit is scenery and adds nothing — a workbench or a door is part of the room without being part of an address.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum SegmentKind {
-    #[serde(rename = "level")]
-    Level,
     #[serde(rename = "bin")]
     Bin,
     #[serde(rename = "zone")]
     Zone,
+    #[serde(rename = "level")]
+    Level,
     #[serde(rename = "aisle")]
     Aisle,
     #[serde(rename = "bay")]
@@ -59,7 +59,7 @@ pub enum SegmentKind {
 
 impl Default for SegmentKind {
     fn default() -> SegmentKind {
-        Self::Level
+        Self::Bin
     }
 }
 

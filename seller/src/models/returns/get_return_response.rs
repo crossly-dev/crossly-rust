@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,14 +23,16 @@ pub struct GetReturnResponse {
     pub status: String,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
     #[serde(rename = "refundAmount", skip_serializing_if = "Option::is_none")]
     pub refund_amount: Option<String>,
     #[serde(rename = "orderId")]
     pub order_id: String,
-    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
-    pub reason: Option<String>,
     #[serde(rename = "receivedAt", skip_serializing_if = "Option::is_none")]
     pub received_at: Option<String>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
     #[serde(rename = "restockedToInventoryItemId", skip_serializing_if = "Option::is_none")]
     pub restocked_to_inventory_item_id: Option<String>,
     #[serde(rename = "requestedAt")]
@@ -47,20 +49,41 @@ pub struct GetReturnResponse {
     pub restocked_at: Option<String>,
     #[serde(rename = "disputeCaseId", skip_serializing_if = "Option::is_none")]
     pub dispute_case_id: Option<String>,
+    #[serde(rename = "reasonCode", skip_serializing_if = "Option::is_none")]
+    pub reason_code: Option<String>,
+    #[serde(rename = "restockingFeeCents", skip_serializing_if = "Option::is_none")]
+    pub restocking_fee_cents: Option<f32>,
+    #[serde(rename = "refundOnReceipt")]
+    pub refund_on_receipt: bool,
+    #[serde(rename = "refundIssuedAt", skip_serializing_if = "Option::is_none")]
+    pub refund_issued_at: Option<String>,
+    #[serde(rename = "returnLabelId", skip_serializing_if = "Option::is_none")]
+    pub return_label_id: Option<String>,
+    #[serde(rename = "returnLabelUrl", skip_serializing_if = "Option::is_none")]
+    pub return_label_url: Option<String>,
+    #[serde(rename = "returnTrackingNumber", skip_serializing_if = "Option::is_none")]
+    pub return_tracking_number: Option<String>,
+    #[serde(rename = "returnCarrier", skip_serializing_if = "Option::is_none")]
+    pub return_carrier: Option<String>,
+    #[serde(rename = "returnLabelCostCents", skip_serializing_if = "Option::is_none")]
+    pub return_label_cost_cents: Option<f32>,
+    #[serde(rename = "returnLabelPurchasedAt", skip_serializing_if = "Option::is_none")]
+    pub return_label_purchased_at: Option<String>,
 }
 
 impl GetReturnResponse {
-    pub fn new(id: String, created_at: String, user_id: String, status: String, order_id: String, requested_at: String, identity_check: String) -> GetReturnResponse {
+    pub fn new(id: String, created_at: String, user_id: String, status: String, order_id: String, requested_at: String, identity_check: String, refund_on_receipt: bool) -> GetReturnResponse {
         GetReturnResponse {
             id,
             created_at,
             user_id,
             status,
             notes: None,
+            assignee_member_id: None,
             refund_amount: None,
             order_id,
-            reason: None,
             received_at: None,
+            reason: None,
             restocked_to_inventory_item_id: None,
             requested_at,
             inspected_at: None,
@@ -69,6 +92,16 @@ impl GetReturnResponse {
             identity_check,
             restocked_at: None,
             dispute_case_id: None,
+            reason_code: None,
+            restocking_fee_cents: None,
+            refund_on_receipt,
+            refund_issued_at: None,
+            return_label_id: None,
+            return_label_url: None,
+            return_tracking_number: None,
+            return_carrier: None,
+            return_label_cost_cents: None,
+            return_label_purchased_at: None,
         }
     }
 }

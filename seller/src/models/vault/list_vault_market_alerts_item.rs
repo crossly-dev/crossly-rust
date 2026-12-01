@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,14 +19,14 @@ pub struct ListVaultMarketAlertsItem {
     pub created_at: String,
     #[serde(rename = "userId")]
     pub user_id: String,
+    #[serde(rename = "firedAt", skip_serializing_if = "Option::is_none")]
+    pub fired_at: Option<String>,
     #[serde(rename = "thresholdCents")]
     pub threshold_cents: f32,
     #[serde(rename = "bookKey")]
     pub book_key: String,
     #[serde(rename = "direction")]
     pub direction: String,
-    #[serde(rename = "firedAt", skip_serializing_if = "Option::is_none")]
-    pub fired_at: Option<String>,
 }
 
 impl ListVaultMarketAlertsItem {
@@ -35,10 +35,10 @@ impl ListVaultMarketAlertsItem {
             id,
             created_at,
             user_id,
+            fired_at: None,
             threshold_cents,
             book_key,
             direction,
-            fired_at: None,
         }
     }
 }

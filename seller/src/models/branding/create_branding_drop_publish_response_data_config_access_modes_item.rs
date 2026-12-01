@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,16 +14,16 @@
 pub enum CreateBrandingDropPublishResponseDataConfigAccessModesItem {
     #[serde(rename = "public")]
     Public,
-    #[serde(rename = "loyalty_tier")]
-    LoyaltyTier,
     #[serde(rename = "followers")]
     Followers,
+    #[serde(rename = "loyalty_tier")]
+    LoyaltyTier,
+    #[serde(rename = "wholesale_buyers")]
+    WholesaleBuyers,
     #[serde(rename = "token_holders")]
     TokenHolders,
     #[serde(rename = "invite")]
     Invite,
-    #[serde(rename = "wholesale_buyers")]
-    WholesaleBuyers,
     #[serde(rename = "verified_buyers")]
     VerifiedBuyers,
 
@@ -33,11 +33,11 @@ impl ToString for CreateBrandingDropPublishResponseDataConfigAccessModesItem {
     fn to_string(&self) -> String {
         match self {
             Self::Public => String::from("public"),
-            Self::LoyaltyTier => String::from("loyalty_tier"),
             Self::Followers => String::from("followers"),
+            Self::LoyaltyTier => String::from("loyalty_tier"),
+            Self::WholesaleBuyers => String::from("wholesale_buyers"),
             Self::TokenHolders => String::from("token_holders"),
             Self::Invite => String::from("invite"),
-            Self::WholesaleBuyers => String::from("wholesale_buyers"),
             Self::VerifiedBuyers => String::from("verified_buyers"),
         }
     }

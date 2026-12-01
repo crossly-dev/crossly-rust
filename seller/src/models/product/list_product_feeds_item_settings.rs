@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -19,6 +19,36 @@ pub struct ListProductFeedsItemSettings {
     /// Prefix added to every item id, so two feeds into one catalogue cannot collide.
     #[serde(rename = "idPrefix", skip_serializing_if = "Option::is_none")]
     pub id_prefix: Option<String>,
+    /// Per output column: where its value comes from (absent column = Crossly's own mapping).
+    #[serde(rename = "fieldMap", skip_serializing_if = "Option::is_none")]
+    pub field_map: Option<::std::collections::HashMap<String, serde_json::Value>>,
+    /// Google product category id sent when none can be derived from the listing's category.
+    #[serde(rename = "defaultGoogleCategory", skip_serializing_if = "Option::is_none")]
+    pub default_google_category: Option<String>,
+    /// Generic CSV / JSON / RSS feeds: which columns, in order (absent = all).
+    #[serde(rename = "columns", skip_serializing_if = "Option::is_none")]
+    pub columns: Option<Vec<String>>,
+    /// ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion.
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    /// ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).
+    #[serde(rename = "targetCountry", skip_serializing_if = "Option::is_none")]
+    pub target_country: Option<String>,
+    /// BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it.
+    #[serde(rename = "language", skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+    /// Flat shipping rates to state per item.
+    #[serde(rename = "shipping", skip_serializing_if = "Option::is_none")]
+    pub shipping: Option<Vec<crate::models::ListProductFeedsItemSettingsShipping>>,
+    #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
+    pub images: Option<Box<crate::models::ListProductFeedsItemSettingsImages>>,
+    #[serde(rename = "utm", skip_serializing_if = "Option::is_none")]
+    pub utm: Option<Box<crate::models::ListProductFeedsItemSettingsUtm>>,
+    #[serde(rename = "refresh", skip_serializing_if = "Option::is_none")]
+    pub refresh: Option<Box<crate::models::ListProductFeedsItemSettingsRefresh>>,
+    /// Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once).
+    #[serde(rename = "rotationGraceHours", skip_serializing_if = "Option::is_none")]
+    pub rotation_grace_hours: Option<f32>,
 }
 
 impl ListProductFeedsItemSettings {
@@ -26,6 +56,17 @@ impl ListProductFeedsItemSettings {
         ListProductFeedsItemSettings {
             fallback_brand: None,
             id_prefix: None,
+            field_map: None,
+            default_google_category: None,
+            columns: None,
+            currency: None,
+            target_country: None,
+            language: None,
+            shipping: None,
+            images: None,
+            utm: None,
+            refresh: None,
+            rotation_grace_hours: None,
         }
     }
 }

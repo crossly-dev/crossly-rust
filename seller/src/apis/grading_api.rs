@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,103 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_grading_run_reserve`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGradingRunReserveParams {
+    pub id: String,
+    pub create_grading_run_reserve_request: Option<crate::models::CreateGradingRunReserveRequest>
+}
+
+/// struct for passing parameters to the method [`create_grading_submission_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGradingSubmissionCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_grading_submission_shipped`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGradingSubmissionShippedParams {
+    pub id: String,
+    pub create_grading_submission_shipped_request: Option<crate::models::CreateGradingSubmissionShippedRequest>
+}
+
+/// struct for passing parameters to the method [`create_grading_verify_cert`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateGradingVerifyCertParams {
+    pub create_grading_verify_cert_request: Option<crate::models::CreateGradingVerifyCertRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grading_order`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradingOrderParams {
+    pub create_vault_market_grading_order_request: Option<crate::models::CreateVaultMarketGradingOrderRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grading_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradingOrderCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grading_order_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradingOrderPayParams {
+    pub id: String,
+    pub create_vault_market_grading_order_pay_request: Option<crate::models::CreateVaultMarketGradingOrderPayRequest>
+}
+
+/// struct for passing parameters to the method [`create_vault_market_grading_order_pay_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateVaultMarketGradingOrderPayConfirmParams {
+    pub id: String,
+    pub create_vault_market_grading_order_pay_confirm_request: Option<crate::models::CreateVaultMarketGradingOrderPayConfirmRequest>
+}
+
+/// struct for passing parameters to the method [`get_grading_worth`]
+#[derive(Clone, Debug, Default)]
+pub struct GetGradingWorthParams {
+    pub inventory_item_id: String
+}
+
+/// struct for passing parameters to the method [`get_vault_market_grading_order`]
+#[derive(Clone, Debug, Default)]
+pub struct GetVaultMarketGradingOrderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_grading_submissions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListGradingSubmissionsParams {
+    /// Only cards that have not finished.
+    pub active: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_grading_candidates`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketGradingCandidatesParams {
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_vault_market_grading_orders`]
+#[derive(Clone, Debug, Default)]
+pub struct ListVaultMarketGradingOrdersParams {
+    pub status: Option<String>,
+    pub active: Option<String>,
+    pub grader: Option<String>,
+    pub tier: Option<String>,
+    pub q: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_grading_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateGradingSettingParams {
+    pub update_grading_setting_request: Option<crate::models::UpdateGradingSettingRequest>
+}
 
 
 /// struct for typed errors of method [`create_grading_run_reserve`]
@@ -132,6 +229,19 @@ pub enum GetGradingPriceBookError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_grading_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetGradingSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_grading_worth`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -223,9 +333,27 @@ pub enum ListVaultMarketGradingOrdersError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_grading_setting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateGradingSettingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_grading_run_reserve(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdResponse, Error<CreateGradingRunReserveError>> {
+
+pub async fn create_grading_run_reserve(configuration: &configuration::Configuration, params: CreateGradingRunReserveParams) -> Result<crate::models::IdResponse, Error<CreateGradingRunReserveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_grading_run_reserve_request = params.create_grading_run_reserve_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -238,6 +366,7 @@ pub async fn create_grading_run_reserve(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_grading_run_reserve_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -254,8 +383,12 @@ pub async fn create_grading_run_reserve(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_grading_submission_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateGradingSubmissionCancelError>> {
+pub async fn create_grading_submission_cancel(configuration: &configuration::Configuration, params: CreateGradingSubmissionCancelParams) -> Result<crate::models::OkResponse, Error<CreateGradingSubmissionCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -284,8 +417,13 @@ pub async fn create_grading_submission_cancel(configuration: &configuration::Con
     }
 }
 
-pub async fn create_grading_submission_shipped(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<CreateGradingSubmissionShippedError>> {
+pub async fn create_grading_submission_shipped(configuration: &configuration::Configuration, params: CreateGradingSubmissionShippedParams) -> Result<crate::models::OkResponse, Error<CreateGradingSubmissionShippedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_grading_submission_shipped_request = params.create_grading_submission_shipped_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -298,6 +436,7 @@ pub async fn create_grading_submission_shipped(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_grading_submission_shipped_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -314,8 +453,12 @@ pub async fn create_grading_submission_shipped(configuration: &configuration::Co
     }
 }
 
-pub async fn create_grading_verify_cert(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateGradingVerifyCertResponse, Error<CreateGradingVerifyCertError>> {
+pub async fn create_grading_verify_cert(configuration: &configuration::Configuration, params: CreateGradingVerifyCertParams) -> Result<crate::models::CreateGradingVerifyCertResponse, Error<CreateGradingVerifyCertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_grading_verify_cert_request = params.create_grading_verify_cert_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -328,6 +471,7 @@ pub async fn create_grading_verify_cert(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_grading_verify_cert_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -344,8 +488,12 @@ pub async fn create_grading_verify_cert(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_vault_market_grading_order(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateVaultMarketGradingOrderResponse, Error<CreateVaultMarketGradingOrderError>> {
+pub async fn create_vault_market_grading_order(configuration: &configuration::Configuration, params: CreateVaultMarketGradingOrderParams) -> Result<crate::models::CreateVaultMarketGradingOrderResponse, Error<CreateVaultMarketGradingOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_vault_market_grading_order_request = params.create_vault_market_grading_order_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -358,6 +506,7 @@ pub async fn create_vault_market_grading_order(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grading_order_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -374,8 +523,12 @@ pub async fn create_vault_market_grading_order(configuration: &configuration::Co
     }
 }
 
-pub async fn create_vault_market_grading_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingOrderCancelError>> {
+pub async fn create_vault_market_grading_order_cancel(configuration: &configuration::Configuration, params: CreateVaultMarketGradingOrderCancelParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -404,8 +557,13 @@ pub async fn create_vault_market_grading_order_cancel(configuration: &configurat
     }
 }
 
-pub async fn create_vault_market_grading_order_pay(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateVaultMarketGradingOrderPayResponse, Error<CreateVaultMarketGradingOrderPayError>> {
+pub async fn create_vault_market_grading_order_pay(configuration: &configuration::Configuration, params: CreateVaultMarketGradingOrderPayParams) -> Result<crate::models::CreateVaultMarketGradingOrderPayResponse, Error<CreateVaultMarketGradingOrderPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_grading_order_pay_request = params.create_vault_market_grading_order_pay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -418,6 +576,7 @@ pub async fn create_vault_market_grading_order_pay(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grading_order_pay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -434,8 +593,13 @@ pub async fn create_vault_market_grading_order_pay(configuration: &configuration
     }
 }
 
-pub async fn create_vault_market_grading_order_pay_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingOrderPayConfirmError>> {
+pub async fn create_vault_market_grading_order_pay_confirm(configuration: &configuration::Configuration, params: CreateVaultMarketGradingOrderPayConfirmParams) -> Result<crate::models::StatusResponse, Error<CreateVaultMarketGradingOrderPayConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_vault_market_grading_order_pay_confirm_request = params.create_vault_market_grading_order_pay_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -448,6 +612,7 @@ pub async fn create_vault_market_grading_order_pay_confirm(configuration: &confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_vault_market_grading_order_pay_confirm_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -464,8 +629,11 @@ pub async fn create_vault_market_grading_order_pay_confirm(configuration: &confi
     }
 }
 
-pub async fn get_grading_price_book(configuration: &configuration::Configuration, ) -> Result<crate::models::GetGradingPriceBookResponse, Error<GetGradingPriceBookError>> {
+pub async fn get_grading_price_book(configuration: &configuration::Configuration) -> Result<crate::models::GetGradingPriceBookResponse, Error<GetGradingPriceBookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -494,8 +662,45 @@ pub async fn get_grading_price_book(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_grading_worth(configuration: &configuration::Configuration, inventory_item_id: &str) -> Result<crate::models::GetGradingWorthResponse, Error<GetGradingWorthError>> {
+pub async fn get_grading_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetGradingSettingResponse, Error<GetGradingSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/grading/settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetGradingSettingError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_grading_worth(configuration: &configuration::Configuration, params: GetGradingWorthParams) -> Result<crate::models::GetGradingWorthResponse, Error<GetGradingWorthError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let inventory_item_id = params.inventory_item_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -524,8 +729,12 @@ pub async fn get_grading_worth(configuration: &configuration::Configuration, inv
     }
 }
 
-pub async fn get_vault_market_grading_order(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetVaultMarketGradingOrderResponse, Error<GetVaultMarketGradingOrderError>> {
+pub async fn get_vault_market_grading_order(configuration: &configuration::Configuration, params: GetVaultMarketGradingOrderParams) -> Result<crate::models::GetVaultMarketGradingOrderResponse, Error<GetVaultMarketGradingOrderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -554,8 +763,11 @@ pub async fn get_vault_market_grading_order(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_grading_rate_card(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGradingRateCardResponse, Error<ListGradingRateCardError>> {
+pub async fn list_grading_rate_card(configuration: &configuration::Configuration) -> Result<crate::models::ListGradingRateCardResponse, Error<ListGradingRateCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -584,8 +796,11 @@ pub async fn list_grading_rate_card(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_grading_runs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListGradingRunsResponse, Error<ListGradingRunsError>> {
+pub async fn list_grading_runs(configuration: &configuration::Configuration) -> Result<crate::models::ListGradingRunsResponse, Error<ListGradingRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -614,8 +829,12 @@ pub async fn list_grading_runs(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_grading_submissions(configuration: &configuration::Configuration, active: Option<&str>) -> Result<crate::models::ListGradingSubmissionsResponse, Error<ListGradingSubmissionsError>> {
+pub async fn list_grading_submissions(configuration: &configuration::Configuration, params: ListGradingSubmissionsParams) -> Result<crate::models::ListGradingSubmissionsResponse, Error<ListGradingSubmissionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let active = params.active;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -647,14 +866,21 @@ pub async fn list_grading_submissions(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_vault_market_grading_candidates(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGradingCandidatesResponse, Error<ListVaultMarketGradingCandidatesError>> {
+pub async fn list_vault_market_grading_candidates(configuration: &configuration::Configuration, params: ListVaultMarketGradingCandidatesParams) -> Result<crate::models::ListVaultMarketGradingCandidatesResponse, Error<ListVaultMarketGradingCandidatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/grading/candidates", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -677,14 +903,53 @@ pub async fn list_vault_market_grading_candidates(configuration: &configuration:
     }
 }
 
-pub async fn list_vault_market_grading_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListVaultMarketGradingOrdersResponse, Error<ListVaultMarketGradingOrdersError>> {
+pub async fn list_vault_market_grading_orders(configuration: &configuration::Configuration, params: ListVaultMarketGradingOrdersParams) -> Result<crate::models::ListVaultMarketGradingOrdersResponse, Error<ListVaultMarketGradingOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let active = params.active;
+    let grader = params.grader;
+    let tier = params.tier;
+    let q = params.q;
+    let from = params.from;
+    let to = params.to;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/vault-markets/grading/orders", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = active {
+        local_var_req_builder = local_var_req_builder.query(&[("active", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = grader {
+        local_var_req_builder = local_var_req_builder.query(&[("grader", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = tier {
+        local_var_req_builder = local_var_req_builder.query(&[("tier", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -702,6 +967,41 @@ pub async fn list_vault_market_grading_orders(configuration: &configuration::Con
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<ListVaultMarketGradingOrdersError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_grading_setting(configuration: &configuration::Configuration, params: UpdateGradingSettingParams) -> Result<crate::models::GetGradingSettingResponse, Error<UpdateGradingSettingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_grading_setting_request = params.update_grading_setting_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/grading/settings", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_grading_setting_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateGradingSettingError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,8 +27,12 @@ pub struct ListInventoryItem {
     pub status: String,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "source")]
     pub source: String,
+    #[serde(rename = "images")]
+    pub images: Vec<String>,
     #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
     pub sku: Option<String>,
     #[serde(rename = "quantity")]
@@ -65,8 +69,6 @@ pub struct ListInventoryItem {
     pub color: Vec<String>,
     #[serde(rename = "defaultTitle")]
     pub default_title: String,
-    #[serde(rename = "images")]
-    pub images: Vec<String>,
     #[serde(rename = "videoUrl", skip_serializing_if = "Option::is_none")]
     pub video_url: Option<String>,
     #[serde(rename = "provenanceReceiptId", skip_serializing_if = "Option::is_none")]
@@ -83,6 +85,8 @@ pub struct ListInventoryItem {
     pub storage_bin: Option<String>,
     #[serde(rename = "storageNote", skip_serializing_if = "Option::is_none")]
     pub storage_note: Option<String>,
+    #[serde(rename = "locationId", skip_serializing_if = "Option::is_none")]
+    pub location_id: Option<String>,
     #[serde(rename = "marketSkuId", skip_serializing_if = "Option::is_none")]
     pub market_sku_id: Option<String>,
     #[serde(rename = "marketVariantId", skip_serializing_if = "Option::is_none")]
@@ -105,6 +109,16 @@ pub struct ListInventoryItem {
     pub price_floor_cents: Option<f32>,
     #[serde(rename = "floorIsNet")]
     pub floor_is_net: bool,
+    #[serde(rename = "reorderPoint", skip_serializing_if = "Option::is_none")]
+    pub reorder_point: Option<f32>,
+    #[serde(rename = "parLevel", skip_serializing_if = "Option::is_none")]
+    pub par_level: Option<f32>,
+    #[serde(rename = "preferredSupplier", skip_serializing_if = "Option::is_none")]
+    pub preferred_supplier: Option<String>,
+    #[serde(rename = "reorderAlertedAt", skip_serializing_if = "Option::is_none")]
+    pub reorder_alerted_at: Option<String>,
+    #[serde(rename = "isKit")]
+    pub is_kit: bool,
     #[serde(rename = "acquiredAt", skip_serializing_if = "Option::is_none")]
     pub acquired_at: Option<String>,
     #[serde(rename = "acquiredSource", skip_serializing_if = "Option::is_none")]
@@ -119,14 +133,20 @@ pub struct ListInventoryItem {
     pub dimension_win: Option<String>,
     #[serde(rename = "dimensionHIn", skip_serializing_if = "Option::is_none")]
     pub dimension_hin: Option<String>,
+    #[serde(rename = "parcelSource", skip_serializing_if = "Option::is_none")]
+    pub parcel_source: Option<String>,
     #[serde(rename = "allowanceAppId", skip_serializing_if = "Option::is_none")]
     pub allowance_app_id: Option<String>,
+    #[serde(rename = "assigneeMemberId", skip_serializing_if = "Option::is_none")]
+    pub assignee_member_id: Option<String>,
+    #[serde(rename = "consignorId", skip_serializing_if = "Option::is_none")]
+    pub consignor_id: Option<String>,
     #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
     pub category: Option<Box<crate::models::MainSub>>,
 }
 
 impl ListInventoryItem {
-    pub fn new(id: String, created_at: String, updated_at: String, user_id: String, status: String, source: String, quantity: f32, quantity_available: f32, quantity_reserved: f32, wholesale_reserve: f32, quantity_sold: f32, color: Vec<String>, default_title: String, images: Vec<String>, tags: Vec<String>, labels: Vec<String>, include_tax_in_landed: bool, floor_is_net: bool) -> ListInventoryItem {
+    pub fn new(id: String, created_at: String, updated_at: String, user_id: String, status: String, source: String, images: Vec<String>, quantity: f32, quantity_available: f32, quantity_reserved: f32, wholesale_reserve: f32, quantity_sold: f32, color: Vec<String>, default_title: String, tags: Vec<String>, labels: Vec<String>, include_tax_in_landed: bool, floor_is_net: bool, is_kit: bool) -> ListInventoryItem {
         ListInventoryItem {
             id,
             brand: None,
@@ -135,7 +155,9 @@ impl ListInventoryItem {
             user_id,
             status,
             notes: None,
+            storefront_id: None,
             source,
+            images,
             sku: None,
             quantity,
             quantity_available,
@@ -154,7 +176,6 @@ impl ListInventoryItem {
             size_system: None,
             color,
             default_title,
-            images,
             video_url: None,
             provenance_receipt_id: None,
             tags,
@@ -163,6 +184,7 @@ impl ListInventoryItem {
             warehouse_location: None,
             storage_bin: None,
             storage_note: None,
+            location_id: None,
             market_sku_id: None,
             market_variant_id: None,
             grade_key: None,
@@ -174,6 +196,11 @@ impl ListInventoryItem {
             supplier: None,
             price_floor_cents: None,
             floor_is_net,
+            reorder_point: None,
+            par_level: None,
+            preferred_supplier: None,
+            reorder_alerted_at: None,
+            is_kit,
             acquired_at: None,
             acquired_source: None,
             weight_lb: None,
@@ -181,7 +208,10 @@ impl ListInventoryItem {
             dimension_lin: None,
             dimension_win: None,
             dimension_hin: None,
+            parcel_source: None,
             allowance_app_id: None,
+            assignee_member_id: None,
+            consignor_id: None,
             category: None,
         }
     }

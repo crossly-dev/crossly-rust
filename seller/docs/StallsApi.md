@@ -133,7 +133,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_stall_street_aerial
 
-> crate::models::GetStallStreetAerialResponse get_stall_street_aerial(slug)
+> crate::models::GetStallStreetAerialResponse get_stall_street_aerial(slug, from, days)
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
 
 ### Parameters
@@ -142,6 +142,8 @@ A street from above for booking: every spot with its owner, booth size, counter 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **slug** | **String** |  | [required] |
+**from** | Option<**String**> |  |  |
+**days** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -267,7 +269,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_stall_booking
 
-> crate::models::CreateStallBookResponse update_stall_booking(id)
+> crate::models::CreateStallBookResponse update_stall_booking(id, update_stall_booking_request)
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
 
 ### Parameters
@@ -276,6 +278,7 @@ Change a booked stall before or while it is up: listingIds (up to 6 of your live
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**update_stall_booking_request** | Option<**UpdateStallBookingRequest**> |  |  |
 
 ### Return type
 
@@ -287,7 +290,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

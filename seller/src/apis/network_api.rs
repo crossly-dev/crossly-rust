@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,18 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`list_network_pool_log`]
+#[derive(Clone, Debug, Default)]
+pub struct ListNetworkPoolLogParams {
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_network_pool`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateNetworkPoolParams {
+    pub update_network_pool_request: crate::models::UpdateNetworkPoolRequest
+}
 
 
 /// struct for typed errors of method [`create_network_pool`]
@@ -94,8 +106,11 @@ pub enum UpdateNetworkPoolError {
 }
 
 
-pub async fn create_network_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateNetworkPoolResponse, Error<CreateNetworkPoolError>> {
+pub async fn create_network_pool(configuration: &configuration::Configuration) -> Result<crate::models::CreateNetworkPoolResponse, Error<CreateNetworkPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -124,8 +139,11 @@ pub async fn create_network_pool(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn delete_network_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::OkResponse, Error<DeleteNetworkPoolError>> {
+pub async fn delete_network_pool(configuration: &configuration::Configuration) -> Result<crate::models::OkResponse, Error<DeleteNetworkPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -154,8 +172,11 @@ pub async fn delete_network_pool(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn get_network_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::GetNetworkPoolResponse, Error<GetNetworkPoolError>> {
+pub async fn get_network_pool(configuration: &configuration::Configuration) -> Result<crate::models::GetNetworkPoolResponse, Error<GetNetworkPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -184,8 +205,11 @@ pub async fn get_network_pool(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_network_pool_size(configuration: &configuration::Configuration, ) -> Result<crate::models::GetNetworkPoolSizeResponse, Error<GetNetworkPoolSizeError>> {
+pub async fn get_network_pool_size(configuration: &configuration::Configuration) -> Result<crate::models::GetNetworkPoolSizeResponse, Error<GetNetworkPoolSizeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -214,8 +238,12 @@ pub async fn get_network_pool_size(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_network_pool_log(configuration: &configuration::Configuration, limit: Option<i32>) -> Result<crate::models::ListNetworkPoolLogResponse, Error<ListNetworkPoolLogError>> {
+pub async fn list_network_pool_log(configuration: &configuration::Configuration, params: ListNetworkPoolLogParams) -> Result<crate::models::ListNetworkPoolLogResponse, Error<ListNetworkPoolLogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -247,8 +275,12 @@ pub async fn list_network_pool_log(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_network_pool(configuration: &configuration::Configuration, ) -> Result<crate::models::OkResponse, Error<UpdateNetworkPoolError>> {
+pub async fn update_network_pool(configuration: &configuration::Configuration, params: UpdateNetworkPoolParams) -> Result<crate::models::OkResponse, Error<UpdateNetworkPoolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_network_pool_request = params.update_network_pool_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -261,6 +293,7 @@ pub async fn update_network_pool(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_network_pool_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

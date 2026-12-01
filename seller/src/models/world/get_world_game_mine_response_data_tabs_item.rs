@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,6 +26,8 @@ pub enum GetWorldGameMineResponseDataTabsItem {
     Access,
     #[serde(rename = "places")]
     Places,
+    #[serde(rename = "localization")]
+    Localization,
     #[serde(rename = "versions")]
     Versions,
     #[serde(rename = "assets")]
@@ -53,6 +55,7 @@ impl ToString for GetWorldGameMineResponseDataTabsItem {
             Self::Rewards => String::from("rewards"),
             Self::Access => String::from("access"),
             Self::Places => String::from("places"),
+            Self::Localization => String::from("localization"),
             Self::Versions => String::from("versions"),
             Self::Assets => String::from("assets"),
             Self::Safety => String::from("safety"),

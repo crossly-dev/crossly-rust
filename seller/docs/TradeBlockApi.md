@@ -47,12 +47,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_trade_block_evolution_recipe
 
-> crate::models::CreateTradeBlockEvolutionRecipeResponse create_trade_block_evolution_recipe()
+> crate::models::CreateTradeBlockEvolutionRecipeResponse create_trade_block_evolution_recipe(create_trade_block_evolution_recipe_request)
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_trade_block_evolution_recipe_request** | **CreateTradeBlockEvolutionRecipeRequest** |  | [required] |
 
 ### Return type
 
@@ -64,7 +67,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -72,7 +75,7 @@ This endpoint does not need any parameter.
 
 ## create_trade_block_offer_respond
 
-> crate::models::CreateTradeBlockOfferRespondResponse create_trade_block_offer_respond(id)
+> crate::models::CreateTradeBlockOfferRespondResponse create_trade_block_offer_respond(id, create_trade_block_offer_respond_request)
 Accept, decline, counter, or withdraw a Trade Block offer.
 
 ### Parameters
@@ -81,6 +84,7 @@ Accept, decline, counter, or withdraw a Trade Block offer.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_trade_block_offer_respond_request** | **CreateTradeBlockOfferRespondRequest** |  | [required] |
 
 ### Return type
 
@@ -92,7 +96,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -128,7 +132,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_trade_block_post_offer
 
-> crate::models::IdResponse create_trade_block_post_offer(id)
+> crate::models::IdResponse create_trade_block_post_offer(id, create_trade_block_post_offer_request)
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
 ### Parameters
@@ -137,6 +141,7 @@ Respond to a post with a concrete swap: items on each side (0..N), optional cash
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
+**create_trade_block_post_offer_request** | **CreateTradeBlockPostOfferRequest** |  | [required] |
 
 ### Return type
 
@@ -148,7 +153,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -156,12 +161,15 @@ Name | Type | Description  | Required | Notes
 
 ## create_trade_block_set_recipe
 
-> crate::models::CreateTradeBlockSetRecipeResponse create_trade_block_set_recipe()
+> crate::models::CreateTradeBlockSetRecipeResponse create_trade_block_set_recipe(create_trade_block_set_recipe_request)
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_trade_block_set_recipe_request** | **CreateTradeBlockSetRecipeRequest** |  | [required] |
 
 ### Return type
 
@@ -173,7 +181,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

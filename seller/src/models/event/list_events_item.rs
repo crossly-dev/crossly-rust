@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -48,7 +48,7 @@ pub struct ListEventsItem {
     #[serde(rename = "liveStreamId", skip_serializing_if = "Option::is_none")]
     pub live_stream_id: Option<String>,
     #[serde(rename = "dropRef", skip_serializing_if = "Option::is_none")]
-    pub drop_ref: Option<Box<crate::models::ListEventsItemDropRef>>,
+    pub drop_ref: Option<Box<crate::models::TypeId2>>,
     #[serde(rename = "discountCodeId", skip_serializing_if = "Option::is_none")]
     pub discount_code_id: Option<String>,
     #[serde(rename = "featureOnStorefront")]
@@ -108,10 +108,10 @@ impl ListEventsItem {
 pub enum Phase {
     #[serde(rename = "live")]
     Live,
-    #[serde(rename = "ended")]
-    Ended,
     #[serde(rename = "upcoming")]
     Upcoming,
+    #[serde(rename = "ended")]
+    Ended,
 }
 
 impl Default for Phase {

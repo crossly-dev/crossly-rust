@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,12 +27,12 @@ pub struct ListFieldRulesItem {
     pub platform: String,
     #[serde(rename = "accountSlot", skip_serializing_if = "Option::is_none")]
     pub account_slot: Option<f32>,
+    #[serde(rename = "enabled")]
+    pub enabled: bool,
     #[serde(rename = "position")]
     pub position: f32,
     #[serde(rename = "target")]
     pub target: String,
-    #[serde(rename = "enabled")]
-    pub enabled: bool,
     #[serde(rename = "targetKey", skip_serializing_if = "Option::is_none")]
     pub target_key: Option<String>,
     #[serde(rename = "stopAfter")]
@@ -40,7 +40,7 @@ pub struct ListFieldRulesItem {
 }
 
 impl ListFieldRulesItem {
-    pub fn new(id: String, name: String, created_at: String, updated_at: String, user_id: String, platform: String, position: f32, target: String, enabled: bool, stop_after: bool) -> ListFieldRulesItem {
+    pub fn new(id: String, name: String, created_at: String, updated_at: String, user_id: String, platform: String, enabled: bool, position: f32, target: String, stop_after: bool) -> ListFieldRulesItem {
         ListFieldRulesItem {
             id,
             name,
@@ -49,9 +49,9 @@ impl ListFieldRulesItem {
             user_id,
             platform,
             account_slot: None,
+            enabled,
             position,
             target,
-            enabled,
             target_key: None,
             stop_after,
         }

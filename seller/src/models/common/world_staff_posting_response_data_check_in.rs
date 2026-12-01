@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,13 +13,10 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct WorldStaffPostingResponseDataCheckIn {
-    /// How early a worker may check in, and how late before it counts as missed.
     #[serde(rename = "graceMinutes")]
     pub grace_minutes: f32,
-    /// Share of the shift (less unpaid breaks) the server must see the worker in the place.
     #[serde(rename = "presenceRatio")]
     pub presence_ratio: f32,
-    /// In-world: the worker must check in at the place (true), or presence alone counts (false).
     #[serde(rename = "requireCheckIn")]
     pub require_check_in: bool,
 }

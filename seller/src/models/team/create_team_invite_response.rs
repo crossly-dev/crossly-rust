@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,45 +13,16 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct CreateTeamInviteResponse {
-    #[serde(rename = "id")]
-    pub id: String,
-    #[serde(rename = "inviteeEmail")]
-    pub invitee_email: String,
-    #[serde(rename = "role")]
-    pub role: Role,
-    #[serde(rename = "scopes")]
-    pub scopes: Vec<String>,
-    #[serde(rename = "expiresAt")]
-    pub expires_at: String,
-    #[serde(rename = "acceptUrl", skip_serializing_if = "Option::is_none")]
-    pub accept_url: Option<String>,
+    #[serde(rename = "data")]
+    pub data: Box<crate::models::CreateTeamInviteResponseData>,
 }
 
 impl CreateTeamInviteResponse {
-    pub fn new(id: String, invitee_email: String, role: Role, scopes: Vec<String>, expires_at: String) -> CreateTeamInviteResponse {
+    pub fn new(data: crate::models::CreateTeamInviteResponseData) -> CreateTeamInviteResponse {
         CreateTeamInviteResponse {
-            id,
-            invitee_email,
-            role,
-            scopes,
-            expires_at,
-            accept_url: None,
+            data: Box::new(data),
         }
     }
 }
 
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum Role {
-    #[serde(rename = "va")]
-    Va,
-    #[serde(rename = "admin")]
-    Admin,
-}
-
-impl Default for Role {
-    fn default() -> Role {
-        Self::Va
-    }
-}
 

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,14 +17,16 @@ pub struct CreateCosmCosmeticBuyCbxResponseDataOwnership {
     pub id: String,
     #[serde(rename = "acquiredAt")]
     pub acquired_at: String,
-    #[serde(rename = "cosmeticId")]
-    pub cosmetic_id: String,
     #[serde(rename = "merchantId")]
     pub merchant_id: String,
-    #[serde(rename = "retiredAt", skip_serializing_if = "Option::is_none")]
-    pub retired_at: Option<String>,
     #[serde(rename = "subjectId")]
     pub subject_id: String,
+    #[serde(rename = "paymentRef", skip_serializing_if = "Option::is_none")]
+    pub payment_ref: Option<String>,
+    #[serde(rename = "cosmeticId")]
+    pub cosmetic_id: String,
+    #[serde(rename = "retiredAt", skip_serializing_if = "Option::is_none")]
+    pub retired_at: Option<String>,
     #[serde(rename = "acquiredVia")]
     pub acquired_via: String,
     #[serde(rename = "bound")]
@@ -35,8 +37,6 @@ pub struct CreateCosmCosmeticBuyCbxResponseDataOwnership {
     pub ledger_id: Option<String>,
     #[serde(rename = "editionNumber", skip_serializing_if = "Option::is_none")]
     pub edition_number: Option<f32>,
-    #[serde(rename = "paymentRef", skip_serializing_if = "Option::is_none")]
-    pub payment_ref: Option<String>,
     #[serde(rename = "retiredReason", skip_serializing_if = "Option::is_none")]
     pub retired_reason: Option<String>,
     #[serde(rename = "requestRef", skip_serializing_if = "Option::is_none")]
@@ -44,20 +44,20 @@ pub struct CreateCosmCosmeticBuyCbxResponseDataOwnership {
 }
 
 impl CreateCosmCosmeticBuyCbxResponseDataOwnership {
-    pub fn new(id: String, acquired_at: String, cosmetic_id: String, merchant_id: String, subject_id: String, acquired_via: String, bound: bool) -> CreateCosmCosmeticBuyCbxResponseDataOwnership {
+    pub fn new(id: String, acquired_at: String, merchant_id: String, subject_id: String, cosmetic_id: String, acquired_via: String, bound: bool) -> CreateCosmCosmeticBuyCbxResponseDataOwnership {
         CreateCosmCosmeticBuyCbxResponseDataOwnership {
             id,
             acquired_at,
-            cosmetic_id,
             merchant_id,
-            retired_at: None,
             subject_id,
+            payment_ref: None,
+            cosmetic_id,
+            retired_at: None,
             acquired_via,
             bound,
             paid_cents: None,
             ledger_id: None,
             edition_number: None,
-            payment_ref: None,
             retired_reason: None,
             request_ref: None,
         }

@@ -33,7 +33,7 @@ Method | HTTP request | Description
 
 ## create_cosm_designer_chain_auto_unlock
 
-> crate::models::CreateCosmDesignerChainAutoUnlockResponse create_cosm_designer_chain_auto_unlock(request_body)
+> crate::models::CreateCosmDesignerChainAutoUnlockResponse create_cosm_designer_chain_auto_unlock(create_cosm_designer_chain_auto_unlock_request)
 
 
 Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
@@ -43,7 +43,7 @@ Opt a design in or out of the free chain unlock a popular limited design earns (
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_chain_auto_unlock_request** | **CreateCosmDesignerChainAutoUnlockRequest** |  | [required] |
 
 ### Return type
 
@@ -63,7 +63,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_chain_unlock
 
-> crate::models::CreateCosmDesignerChainUnlockResponse create_cosm_designer_chain_unlock(request_body)
+> crate::models::CreateCosmDesignerChainUnlockResponse create_cosm_designer_chain_unlock(create_cosm_designer_chain_unlock_request)
 
 
 Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
@@ -73,7 +73,7 @@ Burn COSM to make a design mintable on chain. Designer-only and idempotent: payi
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_chain_unlock_request** | **CreateCosmDesignerChainUnlockRequest** |  | [required] |
 
 ### Return type
 
@@ -93,7 +93,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_materialise
 
-> crate::models::CreateCosmDesignerMaterialiseResponse create_cosm_designer_materialise(request_body)
+> crate::models::CreateCosmDesignerMaterialiseResponse create_cosm_designer_materialise(create_cosm_designer_materialise_request)
 
 
 Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
@@ -103,7 +103,7 @@ Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. On
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_materialise_request** | **CreateCosmDesignerMaterialiseRequest** |  | [required] |
 
 ### Return type
 
@@ -123,7 +123,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_materialise_confirm
 
-> crate::models::CreateCosmDesignerMaterialiseConfirmResponse create_cosm_designer_materialise_confirm(request_body)
+> crate::models::CreateCosmDesignerMaterialiseConfirmResponse create_cosm_designer_materialise_confirm(create_cosm_designer_materialise_confirm_request)
 
 
 Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
@@ -133,7 +133,7 @@ Record a confirmed mint and void the in-world copy, in one transaction. The call
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_materialise_confirm_request** | **CreateCosmDesignerMaterialiseConfirmRequest** |  | [required] |
 
 ### Return type
 
@@ -153,7 +153,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_materialise_release
 
-> crate::models::CreateWorldJobShiftReleaseResponse create_cosm_designer_materialise_release(request_body)
+> crate::models::CreateWorldJobShiftReleaseResponse create_cosm_designer_materialise_release(create_cosm_designer_materialise_release_request)
 
 
 Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
@@ -163,7 +163,7 @@ Release a mint lock that was never signed. The ordinary outcome of somebody clos
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_materialise_release_request** | **CreateCosmDesignerMaterialiseReleaseRequest** |  | [required] |
 
 ### Return type
 
@@ -183,7 +183,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_submit_for_review
 
-> crate::models::CreateCosmDesignerSubmitForReviewResponse create_cosm_designer_submit_for_review(request_body)
+> crate::models::CreateCosmDesignerSubmitForReviewResponse create_cosm_designer_submit_for_review(create_cosm_designer_chain_unlock_request)
 
 
 Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
@@ -193,7 +193,7 @@ Submit a user-authored design for moderation. Designer-only, and refuses a desig
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_chain_unlock_request** | **CreateCosmDesignerChainUnlockRequest** |  | [required] |
 
 ### Return type
 
@@ -213,7 +213,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_cosm_designer_term
 
-> crate::models::CreateCosmDesignerTermResponse create_cosm_designer_term(request_body)
+> crate::models::CreateCosmDesignerTermResponse create_cosm_designer_term(create_cosm_designer_term_request)
 
 
 Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
@@ -223,7 +223,7 @@ Publish terms for a design. Never edits: every change is a new version, and a co
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**request_body** | **::std::collections::HashMap<String, serde_json::Value>** |  | [required] |
+**create_cosm_designer_term_request** | **CreateCosmDesignerTermRequest** |  | [required] |
 
 ### Return type
 

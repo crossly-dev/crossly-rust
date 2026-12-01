@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,12 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_neighbourhood`]
+#[derive(Clone, Debug, Default)]
+pub struct GetNeighbourhoodParams {
+    pub slug: String
+}
 
 
 /// struct for typed errors of method [`get_neighbourhood`]
@@ -42,8 +48,12 @@ pub enum ListNeighbourhoodsError {
 }
 
 
-pub async fn get_neighbourhood(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetNeighbourhoodResponse, Error<GetNeighbourhoodError>> {
+pub async fn get_neighbourhood(configuration: &configuration::Configuration, params: GetNeighbourhoodParams) -> Result<crate::models::GetNeighbourhoodResponse, Error<GetNeighbourhoodError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -72,8 +82,11 @@ pub async fn get_neighbourhood(configuration: &configuration::Configuration, slu
     }
 }
 
-pub async fn list_neighbourhoods(configuration: &configuration::Configuration, ) -> Result<crate::models::ListNeighbourhoodsResponse, Error<ListNeighbourhoodsError>> {
+pub async fn list_neighbourhoods(configuration: &configuration::Configuration) -> Result<crate::models::ListNeighbourhoodsResponse, Error<ListNeighbourhoodsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

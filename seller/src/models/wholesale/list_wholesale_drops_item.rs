@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,20 +27,20 @@ pub struct ListWholesaleDropsItem {
     pub status: String,
     #[serde(rename = "releasedAt", skip_serializing_if = "Option::is_none")]
     pub released_at: Option<String>,
-    #[serde(rename = "published")]
-    pub published: bool,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
+    #[serde(rename = "published")]
+    pub published: bool,
     #[serde(rename = "endsAt", skip_serializing_if = "Option::is_none")]
     pub ends_at: Option<String>,
-    #[serde(rename = "eventId", skip_serializing_if = "Option::is_none")]
-    pub event_id: Option<String>,
+    #[serde(rename = "supplierName", skip_serializing_if = "Option::is_none")]
+    pub supplier_name: Option<String>,
+    #[serde(rename = "sellerUserId")]
+    pub seller_user_id: String,
     #[serde(rename = "format")]
     pub format: String,
     #[serde(rename = "config")]
     pub config: ::std::collections::HashMap<String, serde_json::Value>,
-    #[serde(rename = "sellerUserId")]
-    pub seller_user_id: String,
     #[serde(rename = "coverImageUrl", skip_serializing_if = "Option::is_none")]
     pub cover_image_url: Option<String>,
     #[serde(rename = "platformListingIds", skip_serializing_if = "Option::is_none")]
@@ -53,8 +53,6 @@ pub struct ListWholesaleDropsItem {
     pub wholesale_unit_cost_cents: Option<f32>,
     #[serde(rename = "unitsPurchased", skip_serializing_if = "Option::is_none")]
     pub units_purchased: Option<f32>,
-    #[serde(rename = "supplierName", skip_serializing_if = "Option::is_none")]
-    pub supplier_name: Option<String>,
     #[serde(rename = "poReference", skip_serializing_if = "Option::is_none")]
     pub po_reference: Option<String>,
     #[serde(rename = "retailUnitPriceCents", skip_serializing_if = "Option::is_none")]
@@ -81,6 +79,8 @@ pub struct ListWholesaleDropsItem {
     pub paused_at: Option<String>,
     #[serde(rename = "liveStreamId", skip_serializing_if = "Option::is_none")]
     pub live_stream_id: Option<String>,
+    #[serde(rename = "eventId", skip_serializing_if = "Option::is_none")]
+    pub event_id: Option<String>,
     #[serde(rename = "spatialDropId", skip_serializing_if = "Option::is_none")]
     pub spatial_drop_id: Option<String>,
     #[serde(rename = "timezone", skip_serializing_if = "Option::is_none")]
@@ -108,7 +108,7 @@ pub struct ListWholesaleDropsItem {
 }
 
 impl ListWholesaleDropsItem {
-    pub fn new(id: String, name: String, created_at: String, updated_at: String, status: String, published: bool, format: String, config: ::std::collections::HashMap<String, serde_json::Value>, seller_user_id: String, drop_at: String, buyer_api_enabled: bool, placements: Vec<String>, audience: String, drop_kind: String, listing_count: f32, reservations: crate::models::ListWholesaleDropsItemReservations) -> ListWholesaleDropsItem {
+    pub fn new(id: String, name: String, created_at: String, updated_at: String, status: String, published: bool, seller_user_id: String, format: String, config: ::std::collections::HashMap<String, serde_json::Value>, drop_at: String, buyer_api_enabled: bool, placements: Vec<String>, audience: String, drop_kind: String, listing_count: f32, reservations: crate::models::ListWholesaleDropsItemReservations) -> ListWholesaleDropsItem {
         ListWholesaleDropsItem {
             id,
             name,
@@ -117,20 +117,19 @@ impl ListWholesaleDropsItem {
             description: None,
             status,
             released_at: None,
-            published,
             storefront_id: None,
+            published,
             ends_at: None,
-            event_id: None,
+            supplier_name: None,
+            seller_user_id,
             format,
             config,
-            seller_user_id,
             cover_image_url: None,
             platform_listing_ids: None,
             drop_at,
             partner_id: None,
             wholesale_unit_cost_cents: None,
             units_purchased: None,
-            supplier_name: None,
             po_reference: None,
             retail_unit_price_cents: None,
             buyer_api_enabled,
@@ -144,6 +143,7 @@ impl ListWholesaleDropsItem {
             countdown_at: None,
             paused_at: None,
             live_stream_id: None,
+            event_id: None,
             spatial_drop_id: None,
             timezone: None,
             featured_status: None,

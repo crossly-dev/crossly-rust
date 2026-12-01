@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,307 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_action_log_export`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateActionLogExportParams {
+    pub create_action_log_export_request: crate::models::CreateActionLogExportRequest
+}
+
+/// struct for passing parameters to the method [`create_action_log_search_translate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateActionLogSearchTranslateParams {
+    pub create_action_log_search_translate_request: crate::models::CreateActionLogSearchTranslateRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_event_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventEventConfirmParams {
+    pub id: String,
+    pub create_detected_event_event_confirm_request: crate::models::CreateDetectedEventEventConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_event_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventEventDismissParams {
+    pub id: String,
+    pub create_detected_event_event_dismiss_request: crate::models::CreateDetectedEventEventDismissRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_event_reject`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventEventRejectParams {
+    pub id: String,
+    pub create_detected_event_event_reject_request: crate::models::CreateDetectedEventEventRejectRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_event_undo`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventEventUndoParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_detected_event_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventRuleParams {
+    pub create_detected_event_rule_request: crate::models::CreateDetectedEventRuleRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_rule_copy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventRuleCopyParams {
+    /// A rule id, or default.<key> (default:<key> works).
+    pub _ref: String,
+    pub create_detected_event_rule_copy_request: crate::models::CreateDetectedEventRuleCopyRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_rule_place`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventRulePlaceParams {
+    pub create_detected_event_rule_place_request: crate::models::CreateDetectedEventRulePlaceRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_rule_reorder`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventRuleReorderParams {
+    pub create_detected_event_rule_reorder_request: crate::models::CreateDetectedEventRuleReorderRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_rule_reset_default`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventRuleResetDefaultParams {
+    pub create_detected_event_rule_reset_default_request: crate::models::CreateDetectedEventRuleResetDefaultRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_simulate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventSimulateParams {
+    pub create_detected_event_simulate_request: crate::models::CreateDetectedEventSimulateRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_simulate_impact`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventSimulateImpactParams {
+    pub create_detected_event_simulate_impact_request: crate::models::CreateDetectedEventSimulateImpactRequest
+}
+
+/// struct for passing parameters to the method [`create_detected_event_starting_point_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateDetectedEventStartingPointPreviewParams {
+    pub update_detected_event_starting_point_request: crate::models::UpdateDetectedEventStartingPointRequest
+}
+
+/// struct for passing parameters to the method [`create_email_event_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEmailEventConfirmParams {
+    pub id: String,
+    pub create_email_event_confirm_request: crate::models::CreateEmailEventConfirmRequest
+}
+
+/// struct for passing parameters to the method [`create_email_event_dismiss`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEmailEventDismissParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_email_event_reprocess`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEmailEventReprocessParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_event_policy_decision_confirm`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateEventPolicyDecisionConfirmParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_detected_event_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteDetectedEventRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_event_policy_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteEventPolicyRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_action_log`]
+#[derive(Clone, Debug, Default)]
+pub struct GetActionLogParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_action_log_export`]
+#[derive(Clone, Debug, Default)]
+pub struct GetActionLogExportParams {
+    pub export_id: String
+}
+
+/// struct for passing parameters to the method [`get_action_log_export_download`]
+#[derive(Clone, Debug, Default)]
+pub struct GetActionLogExportDownloadParams {
+    pub export_id: String
+}
+
+/// struct for passing parameters to the method [`get_detected_event_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDetectedEventEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_detected_event_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetDetectedEventRuleParams {
+    /// A stored rule id (uuid), or default.<key> for a situation default (default:<key> also works).
+    pub _ref: String
+}
+
+/// struct for passing parameters to the method [`get_email_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetEmailEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_email_event_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct GetEmailEventPreviewParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_event_policy`]
+#[derive(Clone, Debug, Default)]
+pub struct GetEventPolicyParams {
+    pub platform: Option<String>,
+    pub app_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_action_log`]
+#[derive(Clone, Debug, Default)]
+pub struct ListActionLogParams {
+    /// Platform id (`ebay`, `poshmark`, ...).
+    pub platform: Option<String>,
+    /// A canonical action key (`listing.delist`, see the public action catalog) or a legacy action word.
+    pub action: Option<String>,
+    pub category: Option<String>,
+    /// A seller area: every action of that area (the grouped filter of the dashboard).
+    pub area: Option<String>,
+    pub status: Option<String>,
+    pub source: Option<String>,
+    /// With targetId: events about that object (any of their targets).
+    pub target_type: Option<String>,
+    pub target_id: Option<String>,
+    /// Only what one team member did.
+    pub actor_user_id: Option<String>,
+    /// A search in the activity query language (`action:listing.* -outcome:failure \"free text\"`), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one.
+    pub q: Option<String>,
+    /// Inclusive lower bound on when the action happened.
+    pub since: Option<String>,
+    /// Exclusive upper bound.
+    pub until: Option<String>,
+    /// Jump to a time: the page starts at the newest event at or before it.
+    pub at: Option<String>,
+    /// `pagination.nextCursor` of the previous page.
+    pub cursor: Option<String>,
+    pub limit: Option<i32>,
+    /// Deprecated: use cursor. offset + limit may reach at most 1000 events.
+    pub offset: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_action_log_calls`]
+#[derive(Clone, Debug, Default)]
+pub struct ListActionLogCallsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_action_log_histogram`]
+#[derive(Clone, Debug, Default)]
+pub struct ListActionLogHistogramParams {
+    /// Platform id (`ebay`, `poshmark`, ...).
+    pub platform: Option<String>,
+    /// A canonical action key (`listing.delist`, see the public action catalog) or a legacy action word.
+    pub action: Option<String>,
+    pub category: Option<String>,
+    /// A seller area: every action of that area (the grouped filter of the dashboard).
+    pub area: Option<String>,
+    pub status: Option<String>,
+    pub source: Option<String>,
+    /// With targetId: events about that object (any of their targets).
+    pub target_type: Option<String>,
+    pub target_id: Option<String>,
+    /// Only what one team member did.
+    pub actor_user_id: Option<String>,
+    /// A search in the activity query language (`action:listing.* -outcome:failure \"free text\"`), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one.
+    pub q: Option<String>,
+    /// Inclusive lower bound on when the action happened.
+    pub since: Option<String>,
+    /// Exclusive upper bound.
+    pub until: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_detected_event_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListDetectedEventEventsParams {
+    pub kinds: Option<String>,
+    pub platforms: Option<String>,
+    /// Comma-separated platform account ids (scope.account).
+    pub accounts: Option<String>,
+    /// Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed
+    pub statuses: Option<String>,
+    /// Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual
+    pub channels: Option<String>,
+    /// Only events about this inventory item.
+    pub item_id: Option<String>,
+    /// Only events about this platform listing.
+    pub listing_id: Option<String>,
+    /// Only events about this order.
+    pub order_id: Option<String>,
+    /// Only events this rule decided (a rule id, or default:<key>).
+    pub rule_id: Option<String>,
+    /// Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked).
+    pub ownership: Option<String>,
+    pub since: Option<String>,
+    pub cursor: Option<String>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_email_events`]
+#[derive(Clone, Debug, Default)]
+pub struct ListEmailEventsParams {
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_event_policy_decisions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListEventPolicyDecisionsParams {
+    pub cursor: Option<String>,
+    pub limit: Option<i32>,
+    pub event: Option<String>,
+    pub ownership: Option<String>,
+    pub platform: Option<String>,
+    pub outcome: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_detected_event_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDetectedEventRuleParams {
+    pub id: String,
+    pub create_detected_event_rule_request: crate::models::CreateDetectedEventRuleRequest
+}
+
+/// struct for passing parameters to the method [`update_detected_event_starting_point`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateDetectedEventStartingPointParams {
+    pub update_detected_event_starting_point_request: crate::models::UpdateDetectedEventStartingPointRequest
+}
+
+/// struct for passing parameters to the method [`update_event_policy_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateEventPolicyRuleParams {
+    pub update_event_policy_rule_request: crate::models::UpdateEventPolicyRuleRequest
+}
 
 
 /// struct for typed errors of method [`create_action_log_export`]
@@ -54,6 +355,32 @@ pub enum CreateDetectedEventEventConfirmError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_detected_event_event_dismiss`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDetectedEventEventDismissError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_detected_event_event_reject`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDetectedEventEventRejectError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_detected_event_event_undo`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -71,6 +398,19 @@ pub enum CreateDetectedEventEventUndoError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateDetectedEventRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_detected_event_rule_copy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDetectedEventRuleCopyError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -145,6 +485,19 @@ pub enum CreateDetectedEventSimulateImpactError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_detected_event_starting_point_preview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDetectedEventStartingPointPreviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_email_event_confirm`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -162,6 +515,19 @@ pub enum CreateEmailEventConfirmError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateEmailEventDismissError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_email_event_reprocess`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateEmailEventReprocessError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -275,6 +641,71 @@ pub enum GetDetectedEventEventError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_detected_event_overview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDetectedEventOverviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_detected_event_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDetectedEventRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_detected_event_starting_point`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDetectedEventStartingPointError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_email_event`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetEmailEventError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_email_event_preview`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetEmailEventPreviewError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_event_policy`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -353,6 +784,19 @@ pub enum ListDetectedEventRulesError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_detected_event_situations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDetectedEventSituationsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_email_events`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -392,6 +836,19 @@ pub enum UpdateDetectedEventRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_detected_event_starting_point`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDetectedEventStartingPointError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_event_policy_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -406,8 +863,12 @@ pub enum UpdateEventPolicyRuleError {
 }
 
 
-pub async fn create_action_log_export(configuration: &configuration::Configuration, create_action_log_export_request: crate::models::CreateActionLogExportRequest) -> Result<crate::models::GetActionLogExportResponse, Error<CreateActionLogExportError>> {
+pub async fn create_action_log_export(configuration: &configuration::Configuration, params: CreateActionLogExportParams) -> Result<crate::models::GetActionLogExportResponse, Error<CreateActionLogExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_action_log_export_request = params.create_action_log_export_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -437,8 +898,12 @@ pub async fn create_action_log_export(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_action_log_search_translate(configuration: &configuration::Configuration, create_action_log_search_translate_request: crate::models::CreateActionLogSearchTranslateRequest) -> Result<crate::models::CreateActionLogSearchTranslateResponse, Error<CreateActionLogSearchTranslateError>> {
+pub async fn create_action_log_search_translate(configuration: &configuration::Configuration, params: CreateActionLogSearchTranslateParams) -> Result<crate::models::CreateActionLogSearchTranslateResponse, Error<CreateActionLogSearchTranslateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_action_log_search_translate_request = params.create_action_log_search_translate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -468,8 +933,13 @@ pub async fn create_action_log_search_translate(configuration: &configuration::C
     }
 }
 
-pub async fn create_detected_event_event_confirm(configuration: &configuration::Configuration, id: &str, create_detected_event_event_confirm_request: crate::models::CreateDetectedEventEventConfirmRequest) -> Result<crate::models::CreateDetectedEventEventUndoResponse, Error<CreateDetectedEventEventConfirmError>> {
+pub async fn create_detected_event_event_confirm(configuration: &configuration::Configuration, params: CreateDetectedEventEventConfirmParams) -> Result<crate::models::DetectedEventEventResponse, Error<CreateDetectedEventEventConfirmError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_detected_event_event_confirm_request = params.create_detected_event_event_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -499,8 +969,84 @@ pub async fn create_detected_event_event_confirm(configuration: &configuration::
     }
 }
 
-pub async fn create_detected_event_event_undo(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateDetectedEventEventUndoResponse, Error<CreateDetectedEventEventUndoError>> {
+pub async fn create_detected_event_event_dismiss(configuration: &configuration::Configuration, params: CreateDetectedEventEventDismissParams) -> Result<crate::models::DetectedEventEventResponse, Error<CreateDetectedEventEventDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_detected_event_event_dismiss_request = params.create_detected_event_event_dismiss_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/events/{id}/dismiss", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_detected_event_event_dismiss_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDetectedEventEventDismissError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_detected_event_event_reject(configuration: &configuration::Configuration, params: CreateDetectedEventEventRejectParams) -> Result<crate::models::DetectedEventEventResponse, Error<CreateDetectedEventEventRejectError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_detected_event_event_reject_request = params.create_detected_event_event_reject_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/events/{id}/reject", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_detected_event_event_reject_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDetectedEventEventRejectError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_detected_event_event_undo(configuration: &configuration::Configuration, params: CreateDetectedEventEventUndoParams) -> Result<crate::models::DetectedEventEventResponse, Error<CreateDetectedEventEventUndoError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -529,8 +1075,12 @@ pub async fn create_detected_event_event_undo(configuration: &configuration::Con
     }
 }
 
-pub async fn create_detected_event_rule(configuration: &configuration::Configuration, create_detected_event_rule_request: crate::models::CreateDetectedEventRuleRequest) -> Result<crate::models::CreateDetectedEventRuleResponse, Error<CreateDetectedEventRuleError>> {
+pub async fn create_detected_event_rule(configuration: &configuration::Configuration, params: CreateDetectedEventRuleParams) -> Result<crate::models::CreateDetectedEventRuleResponse, Error<CreateDetectedEventRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_rule_request = params.create_detected_event_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -560,8 +1110,48 @@ pub async fn create_detected_event_rule(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_detected_event_rule_place(configuration: &configuration::Configuration, create_detected_event_rule_place_request: crate::models::CreateDetectedEventRulePlaceRequest) -> Result<crate::models::CreateDetectedEventRulePlaceResponse, Error<CreateDetectedEventRulePlaceError>> {
+pub async fn create_detected_event_rule_copy(configuration: &configuration::Configuration, params: CreateDetectedEventRuleCopyParams) -> Result<crate::models::CreateDetectedEventRuleCopyResponse, Error<CreateDetectedEventRuleCopyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let _ref = params._ref;
+    let create_detected_event_rule_copy_request = params.create_detected_event_rule_copy_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/rules/{ref}/copy", local_var_configuration.base_path, ref=crate::apis::urlencode(_ref));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_detected_event_rule_copy_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDetectedEventRuleCopyError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_detected_event_rule_place(configuration: &configuration::Configuration, params: CreateDetectedEventRulePlaceParams) -> Result<crate::models::CreateDetectedEventRulePlaceResponse, Error<CreateDetectedEventRulePlaceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_rule_place_request = params.create_detected_event_rule_place_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -591,8 +1181,12 @@ pub async fn create_detected_event_rule_place(configuration: &configuration::Con
     }
 }
 
-pub async fn create_detected_event_rule_reorder(configuration: &configuration::Configuration, create_detected_event_rule_reorder_request: crate::models::CreateDetectedEventRuleReorderRequest) -> Result<crate::models::CreateDetectedEventRuleReorderResponse, Error<CreateDetectedEventRuleReorderError>> {
+pub async fn create_detected_event_rule_reorder(configuration: &configuration::Configuration, params: CreateDetectedEventRuleReorderParams) -> Result<crate::models::CreateDetectedEventRuleReorderResponse, Error<CreateDetectedEventRuleReorderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_rule_reorder_request = params.create_detected_event_rule_reorder_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -622,8 +1216,12 @@ pub async fn create_detected_event_rule_reorder(configuration: &configuration::C
     }
 }
 
-pub async fn create_detected_event_rule_reset_default(configuration: &configuration::Configuration, create_detected_event_rule_reset_default_request: crate::models::CreateDetectedEventRuleResetDefaultRequest) -> Result<crate::models::CreateDetectedEventRuleReorderResponse, Error<CreateDetectedEventRuleResetDefaultError>> {
+pub async fn create_detected_event_rule_reset_default(configuration: &configuration::Configuration, params: CreateDetectedEventRuleResetDefaultParams) -> Result<crate::models::CreateDetectedEventRuleReorderResponse, Error<CreateDetectedEventRuleResetDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_rule_reset_default_request = params.create_detected_event_rule_reset_default_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -653,8 +1251,12 @@ pub async fn create_detected_event_rule_reset_default(configuration: &configurat
     }
 }
 
-pub async fn create_detected_event_simulate(configuration: &configuration::Configuration, create_detected_event_simulate_request: crate::models::CreateDetectedEventSimulateRequest) -> Result<crate::models::CreateDetectedEventSimulateResponse, Error<CreateDetectedEventSimulateError>> {
+pub async fn create_detected_event_simulate(configuration: &configuration::Configuration, params: CreateDetectedEventSimulateParams) -> Result<crate::models::CreateDetectedEventSimulateResponse, Error<CreateDetectedEventSimulateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_simulate_request = params.create_detected_event_simulate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -684,8 +1286,12 @@ pub async fn create_detected_event_simulate(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_detected_event_simulate_impact(configuration: &configuration::Configuration, create_detected_event_simulate_impact_request: crate::models::CreateDetectedEventSimulateImpactRequest) -> Result<crate::models::CreateDetectedEventSimulateImpactResponse, Error<CreateDetectedEventSimulateImpactError>> {
+pub async fn create_detected_event_simulate_impact(configuration: &configuration::Configuration, params: CreateDetectedEventSimulateImpactParams) -> Result<crate::models::CreateDetectedEventSimulateImpactResponse, Error<CreateDetectedEventSimulateImpactError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_detected_event_simulate_impact_request = params.create_detected_event_simulate_impact_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -715,8 +1321,48 @@ pub async fn create_detected_event_simulate_impact(configuration: &configuration
     }
 }
 
-pub async fn create_email_event_confirm(configuration: &configuration::Configuration, id: &str, create_email_event_confirm_request: crate::models::CreateEmailEventConfirmRequest) -> Result<crate::models::CreateEmailEventConfirmResponse, Error<CreateEmailEventConfirmError>> {
+pub async fn create_detected_event_starting_point_preview(configuration: &configuration::Configuration, params: CreateDetectedEventStartingPointPreviewParams) -> Result<crate::models::CreateDetectedEventStartingPointPreviewResponse, Error<CreateDetectedEventStartingPointPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_detected_event_starting_point_request = params.update_detected_event_starting_point_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/starting-point/preview", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_detected_event_starting_point_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateDetectedEventStartingPointPreviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_email_event_confirm(configuration: &configuration::Configuration, params: CreateEmailEventConfirmParams) -> Result<crate::models::CreateEmailEventConfirmResponse, Error<CreateEmailEventConfirmError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_email_event_confirm_request = params.create_email_event_confirm_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -746,8 +1392,12 @@ pub async fn create_email_event_confirm(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_email_event_dismiss(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::IdStatusResponse, Error<CreateEmailEventDismissError>> {
+pub async fn create_email_event_dismiss(configuration: &configuration::Configuration, params: CreateEmailEventDismissParams) -> Result<crate::models::IdStatusResponse, Error<CreateEmailEventDismissError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -776,8 +1426,46 @@ pub async fn create_email_event_dismiss(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_event_policy_decision_confirm(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateEventPolicyDecisionConfirmResponse, Error<CreateEventPolicyDecisionConfirmError>> {
+pub async fn create_email_event_reprocess(configuration: &configuration::Configuration, params: CreateEmailEventReprocessParams) -> Result<crate::models::GetEmailEventResponse, Error<CreateEmailEventReprocessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/email-events/{id}/reprocess", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateEmailEventReprocessError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_event_policy_decision_confirm(configuration: &configuration::Configuration, params: CreateEventPolicyDecisionConfirmParams) -> Result<crate::models::CreateEventPolicyDecisionConfirmResponse, Error<CreateEventPolicyDecisionConfirmError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -806,8 +1494,12 @@ pub async fn create_event_policy_decision_confirm(configuration: &configuration:
     }
 }
 
-pub async fn delete_detected_event_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteStoryResponse, Error<DeleteDetectedEventRuleError>> {
+pub async fn delete_detected_event_rule(configuration: &configuration::Configuration, params: DeleteDetectedEventRuleParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteDetectedEventRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -836,8 +1528,12 @@ pub async fn delete_detected_event_rule(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_event_policy_rule(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteStoryResponse, Error<DeleteEventPolicyRuleError>> {
+pub async fn delete_event_policy_rule(configuration: &configuration::Configuration, params: DeleteEventPolicyRuleParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteEventPolicyRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -866,8 +1562,12 @@ pub async fn delete_event_policy_rule(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_action_log(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListActionLogItem, Error<GetActionLogError>> {
+pub async fn get_action_log(configuration: &configuration::Configuration, params: GetActionLogParams) -> Result<crate::models::ListActionLogItem, Error<GetActionLogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -896,8 +1596,12 @@ pub async fn get_action_log(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn get_action_log_export(configuration: &configuration::Configuration, export_id: &str) -> Result<crate::models::GetActionLogExportResponse, Error<GetActionLogExportError>> {
+pub async fn get_action_log_export(configuration: &configuration::Configuration, params: GetActionLogExportParams) -> Result<crate::models::GetActionLogExportResponse, Error<GetActionLogExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let export_id = params.export_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -926,8 +1630,12 @@ pub async fn get_action_log_export(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_action_log_export_download(configuration: &configuration::Configuration, export_id: &str) -> Result<crate::models::GetActionLogExportDownloadResponse, Error<GetActionLogExportDownloadError>> {
+pub async fn get_action_log_export_download(configuration: &configuration::Configuration, params: GetActionLogExportDownloadParams) -> Result<crate::models::GetActionLogExportDownloadResponse, Error<GetActionLogExportDownloadError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let export_id = params.export_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -956,8 +1664,11 @@ pub async fn get_action_log_export_download(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_action_log_facet(configuration: &configuration::Configuration, ) -> Result<crate::models::GetActionLogFacetResponse, Error<GetActionLogFacetError>> {
+pub async fn get_action_log_facet(configuration: &configuration::Configuration) -> Result<crate::models::GetActionLogFacetResponse, Error<GetActionLogFacetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -986,8 +1697,12 @@ pub async fn get_action_log_facet(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_detected_event_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetDetectedEventEventResponse, Error<GetDetectedEventEventError>> {
+pub async fn get_detected_event_event(configuration: &configuration::Configuration, params: GetDetectedEventEventParams) -> Result<crate::models::GetDetectedEventEventResponse, Error<GetDetectedEventEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1016,8 +1731,181 @@ pub async fn get_detected_event_event(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_event_policy(configuration: &configuration::Configuration, platform: Option<&str>, app_id: Option<&str>) -> Result<crate::models::GetEventPolicyResponse, Error<GetEventPolicyError>> {
+pub async fn get_detected_event_overview(configuration: &configuration::Configuration) -> Result<crate::models::GetDetectedEventOverviewResponse, Error<GetDetectedEventOverviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/overview", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDetectedEventOverviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_detected_event_rule(configuration: &configuration::Configuration, params: GetDetectedEventRuleParams) -> Result<crate::models::GetDetectedEventRuleResponse, Error<GetDetectedEventRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let _ref = params._ref;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/rules/{ref}", local_var_configuration.base_path, ref=crate::apis::urlencode(_ref));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDetectedEventRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_detected_event_starting_point(configuration: &configuration::Configuration) -> Result<crate::models::GetDetectedEventStartingPointResponse, Error<GetDetectedEventStartingPointError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/starting-point", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetDetectedEventStartingPointError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_email_event(configuration: &configuration::Configuration, params: GetEmailEventParams) -> Result<crate::models::GetEmailEventResponse, Error<GetEmailEventError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/email-events/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetEmailEventError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_email_event_preview(configuration: &configuration::Configuration, params: GetEmailEventPreviewParams) -> Result<crate::models::GetEmailEventPreviewResponse, Error<GetEmailEventPreviewError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/email-events/{id}/preview", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetEmailEventPreviewError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_event_policy(configuration: &configuration::Configuration, params: GetEventPolicyParams) -> Result<crate::models::GetEventPolicyResponse, Error<GetEventPolicyError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let app_id = params.app_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1052,8 +1940,27 @@ pub async fn get_event_policy(configuration: &configuration::Configuration, plat
     }
 }
 
-pub async fn list_action_log(configuration: &configuration::Configuration, platform: Option<&str>, action: Option<&str>, category: Option<&str>, area: Option<&str>, status: Option<&str>, source: Option<&str>, target_type: Option<&str>, target_id: Option<&str>, actor_user_id: Option<&str>, q: Option<&str>, since: Option<String>, until: Option<String>, at: Option<String>, cursor: Option<&str>, limit: Option<i32>, offset: Option<i32>) -> Result<crate::models::ListActionLogResponse, Error<ListActionLogError>> {
+pub async fn list_action_log(configuration: &configuration::Configuration, params: ListActionLogParams) -> Result<crate::models::ListActionLogResponse, Error<ListActionLogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let action = params.action;
+    let category = params.category;
+    let area = params.area;
+    let status = params.status;
+    let source = params.source;
+    let target_type = params.target_type;
+    let target_id = params.target_id;
+    let actor_user_id = params.actor_user_id;
+    let q = params.q;
+    let since = params.since;
+    let until = params.until;
+    let at = params.at;
+    let cursor = params.cursor;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1130,8 +2037,12 @@ pub async fn list_action_log(configuration: &configuration::Configuration, platf
     }
 }
 
-pub async fn list_action_log_calls(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListActionLogCallsResponse, Error<ListActionLogCallsError>> {
+pub async fn list_action_log_calls(configuration: &configuration::Configuration, params: ListActionLogCallsParams) -> Result<crate::models::ListActionLogCallsResponse, Error<ListActionLogCallsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1160,8 +2071,23 @@ pub async fn list_action_log_calls(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_action_log_histogram(configuration: &configuration::Configuration, platform: Option<&str>, action: Option<&str>, category: Option<&str>, area: Option<&str>, status: Option<&str>, source: Option<&str>, target_type: Option<&str>, target_id: Option<&str>, actor_user_id: Option<&str>, q: Option<&str>, since: Option<String>, until: Option<String>) -> Result<crate::models::ListActionLogHistogramResponse, Error<ListActionLogHistogramError>> {
+pub async fn list_action_log_histogram(configuration: &configuration::Configuration, params: ListActionLogHistogramParams) -> Result<crate::models::ListActionLogHistogramResponse, Error<ListActionLogHistogramError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let action = params.action;
+    let category = params.category;
+    let area = params.area;
+    let status = params.status;
+    let source = params.source;
+    let target_type = params.target_type;
+    let target_id = params.target_id;
+    let actor_user_id = params.actor_user_id;
+    let q = params.q;
+    let since = params.since;
+    let until = params.until;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1226,8 +2152,24 @@ pub async fn list_action_log_histogram(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_detected_event_events(configuration: &configuration::Configuration, kinds: Option<&str>, platforms: Option<&str>, accounts: Option<&str>, statuses: Option<&str>, since: Option<String>, cursor: Option<&str>, limit: Option<i32>) -> Result<crate::models::ListDetectedEventEventsResponse, Error<ListDetectedEventEventsError>> {
+pub async fn list_detected_event_events(configuration: &configuration::Configuration, params: ListDetectedEventEventsParams) -> Result<crate::models::ListDetectedEventEventsResponse, Error<ListDetectedEventEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kinds = params.kinds;
+    let platforms = params.platforms;
+    let accounts = params.accounts;
+    let statuses = params.statuses;
+    let channels = params.channels;
+    let item_id = params.item_id;
+    let listing_id = params.listing_id;
+    let order_id = params.order_id;
+    let rule_id = params.rule_id;
+    let ownership = params.ownership;
+    let since = params.since;
+    let cursor = params.cursor;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1245,6 +2187,24 @@ pub async fn list_detected_event_events(configuration: &configuration::Configura
     }
     if let Some(ref local_var_str) = statuses {
         local_var_req_builder = local_var_req_builder.query(&[("statuses", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = channels {
+        local_var_req_builder = local_var_req_builder.query(&[("channels", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = item_id {
+        local_var_req_builder = local_var_req_builder.query(&[("itemId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = listing_id {
+        local_var_req_builder = local_var_req_builder.query(&[("listingId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = order_id {
+        local_var_req_builder = local_var_req_builder.query(&[("orderId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = rule_id {
+        local_var_req_builder = local_var_req_builder.query(&[("ruleId", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = ownership {
+        local_var_req_builder = local_var_req_builder.query(&[("ownership", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = since {
         local_var_req_builder = local_var_req_builder.query(&[("since", &local_var_str.to_string())]);
@@ -1277,8 +2237,11 @@ pub async fn list_detected_event_events(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_detected_event_rules(configuration: &configuration::Configuration, ) -> Result<crate::models::ListDetectedEventRulesResponse, Error<ListDetectedEventRulesError>> {
+pub async fn list_detected_event_rules(configuration: &configuration::Configuration) -> Result<crate::models::ListDetectedEventRulesResponse, Error<ListDetectedEventRulesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1307,8 +2270,45 @@ pub async fn list_detected_event_rules(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_email_events(configuration: &configuration::Configuration, status: Option<&str>) -> Result<crate::models::ListEmailEventsResponse, Error<ListEmailEventsError>> {
+pub async fn list_detected_event_situations(configuration: &configuration::Configuration) -> Result<crate::models::ListDetectedEventSituationsResponse, Error<ListDetectedEventSituationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/situations", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListDetectedEventSituationsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_email_events(configuration: &configuration::Configuration, params: ListEmailEventsParams) -> Result<crate::models::ListEmailEventsResponse, Error<ListEmailEventsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1340,8 +2340,17 @@ pub async fn list_email_events(configuration: &configuration::Configuration, sta
     }
 }
 
-pub async fn list_event_policy_decisions(configuration: &configuration::Configuration, cursor: Option<&str>, limit: Option<i32>, event: Option<&str>, ownership: Option<&str>, platform: Option<&str>, outcome: Option<&str>) -> Result<crate::models::ListEventPolicyDecisionsResponse, Error<ListEventPolicyDecisionsError>> {
+pub async fn list_event_policy_decisions(configuration: &configuration::Configuration, params: ListEventPolicyDecisionsParams) -> Result<crate::models::ListEventPolicyDecisionsResponse, Error<ListEventPolicyDecisionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cursor = params.cursor;
+    let limit = params.limit;
+    let event = params.event;
+    let ownership = params.ownership;
+    let platform = params.platform;
+    let outcome = params.outcome;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1388,8 +2397,13 @@ pub async fn list_event_policy_decisions(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_detected_event_rule(configuration: &configuration::Configuration, id: &str, create_detected_event_rule_request: crate::models::CreateDetectedEventRuleRequest) -> Result<crate::models::CreateDetectedEventRuleResponse, Error<UpdateDetectedEventRuleError>> {
+pub async fn update_detected_event_rule(configuration: &configuration::Configuration, params: UpdateDetectedEventRuleParams) -> Result<crate::models::CreateDetectedEventRuleResponse, Error<UpdateDetectedEventRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_detected_event_rule_request = params.create_detected_event_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1419,8 +2433,47 @@ pub async fn update_detected_event_rule(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_event_policy_rule(configuration: &configuration::Configuration, update_event_policy_rule_request: crate::models::UpdateEventPolicyRuleRequest) -> Result<crate::models::UpdateEventPolicyRuleResponse, Error<UpdateEventPolicyRuleError>> {
+pub async fn update_detected_event_starting_point(configuration: &configuration::Configuration, params: UpdateDetectedEventStartingPointParams) -> Result<crate::models::GetDetectedEventStartingPointResponse, Error<UpdateDetectedEventStartingPointError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_detected_event_starting_point_request = params.update_detected_event_starting_point_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/detected-events/starting-point", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_detected_event_starting_point_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateDetectedEventStartingPointError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_event_policy_rule(configuration: &configuration::Configuration, params: UpdateEventPolicyRuleParams) -> Result<crate::models::UpdateEventPolicyRuleResponse, Error<UpdateEventPolicyRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_event_policy_rule_request = params.update_event_policy_rule_request;
+
 
     let local_var_client = &local_var_configuration.client;
 

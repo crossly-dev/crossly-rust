@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,48 +13,49 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct GetVaultMarketAlertPrefResponseMatrix {
-    #[serde(rename = "account")]
-    pub account: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "price")]
-    pub price: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
     #[serde(rename = "fill")]
-    pub fill: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "auction")]
-    pub auction: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "prediction")]
-    pub prediction: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "option_expiry")]
-    pub option_expiry: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "margin_call")]
-    pub margin_call: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "adl")]
-    pub adl: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "p2p_loan")]
-    pub p2p_loan: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "market_open")]
-    pub market_open: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "receipt_token")]
-    pub receipt_token: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
-    #[serde(rename = "set_goal")]
-    pub set_goal: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub fill: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "account")]
+    pub account: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "price")]
+    pub price: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
     #[serde(rename = "follow")]
-    pub follow: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub follow: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "auction")]
+    pub auction: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "prediction")]
+    pub prediction: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "option_expiry")]
+    pub option_expiry: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "margin_call")]
+    pub margin_call: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "adl")]
+    pub adl: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "p2p_loan")]
+    pub p2p_loan: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "market_open")]
+    pub market_open: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "receipt_token")]
+    pub receipt_token: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
+    #[serde(rename = "set_goal")]
+    pub set_goal: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
     #[serde(rename = "share_offering")]
-    pub share_offering: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub share_offering: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
     #[serde(rename = "share_vote")]
-    pub share_vote: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub share_vote: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
     #[serde(rename = "option_settlement")]
-    pub option_settlement: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub option_settlement: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
     #[serde(rename = "prediction_odds")]
-    pub prediction_odds: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixAccount>,
+    pub prediction_odds: Box<crate::models::GetVaultMarketAlertPrefResponseMatrixFill>,
 }
 
 impl GetVaultMarketAlertPrefResponseMatrix {
-    pub fn new(account: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, price: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, fill: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, auction: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, prediction: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, option_expiry: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, margin_call: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, adl: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, p2p_loan: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, market_open: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, receipt_token: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, set_goal: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, follow: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, share_offering: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, share_vote: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, option_settlement: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount, prediction_odds: crate::models::GetVaultMarketAlertPrefResponseMatrixAccount) -> GetVaultMarketAlertPrefResponseMatrix {
+    pub fn new(fill: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, account: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, price: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, follow: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, auction: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, prediction: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, option_expiry: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, margin_call: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, adl: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, p2p_loan: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, market_open: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, receipt_token: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, set_goal: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, share_offering: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, share_vote: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, option_settlement: crate::models::GetVaultMarketAlertPrefResponseMatrixFill, prediction_odds: crate::models::GetVaultMarketAlertPrefResponseMatrixFill) -> GetVaultMarketAlertPrefResponseMatrix {
         GetVaultMarketAlertPrefResponseMatrix {
+            fill: Box::new(fill),
             account: Box::new(account),
             price: Box::new(price),
-            fill: Box::new(fill),
+            follow: Box::new(follow),
             auction: Box::new(auction),
             prediction: Box::new(prediction),
             option_expiry: Box::new(option_expiry),
@@ -64,7 +65,6 @@ impl GetVaultMarketAlertPrefResponseMatrix {
             market_open: Box::new(market_open),
             receipt_token: Box::new(receipt_token),
             set_goal: Box::new(set_goal),
-            follow: Box::new(follow),
             share_offering: Box::new(share_offering),
             share_vote: Box::new(share_vote),
             option_settlement: Box::new(option_settlement),

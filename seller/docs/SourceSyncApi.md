@@ -125,7 +125,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_source_sync
 
-> crate::models::ListSourceSyncItem update_source_sync(platform)
+> crate::models::ListSourceSyncItem update_source_sync(platform, update_source_sync_request)
 Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
 
 ### Parameters
@@ -134,6 +134,7 @@ Update a store's source-sync settings: on/off, source-owned fields, deletion han
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **platform** | **String** |  | [required] |
+**update_source_sync_request** | Option<**UpdateSourceSyncRequest**> |  |  |
 
 ### Return type
 
@@ -145,7 +146,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

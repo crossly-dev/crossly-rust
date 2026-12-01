@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,91 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_place_package`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlacePackageParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_package_request: Option<crate::models::CreateWorldExperiencePlacePackageRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_package_update`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlacePackageUpdateParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_id: String,
+    pub create_world_experience_place_package_update_request: Option<crate::models::CreateWorldExperiencePlacePackageUpdateRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_package`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPackageParams {
+    pub create_world_package_request: Option<crate::models::CreateWorldPackageRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_package_toolbox`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPackageToolboxParams {
+    pub package_id: String,
+    pub create_world_package_toolbox_request: Option<crate::models::CreateWorldPackageToolboxRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_package_version`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldPackageVersionParams {
+    pub package_id: String,
+    pub create_world_package_version_request: Option<crate::models::CreateWorldPackageVersionRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_package`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldPackageParams {
+    pub package_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_package`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPackageParams {
+    pub package_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_package_version`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPackageVersionParams {
+    pub package_id: String,
+    pub number: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_place_packages`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperiencePlacePackagesParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`list_world_packages`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldPackagesParams {
+    pub archived: Option<bool>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_place_package`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperiencePlacePackageParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_id: String,
+    pub update_world_experience_place_package_request: Option<crate::models::UpdateWorldExperiencePlacePackageRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_package`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldPackageParams {
+    pub package_id: String,
+    pub update_world_package_request: Option<crate::models::UpdateWorldPackageRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_experience_place_package`]
@@ -172,8 +257,14 @@ pub enum UpdateWorldPackageError {
 }
 
 
-pub async fn create_world_experience_place_package(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlacePackageResponse, Error<CreateWorldExperiencePlacePackageError>> {
+pub async fn create_world_experience_place_package(configuration: &configuration::Configuration, params: CreateWorldExperiencePlacePackageParams) -> Result<crate::models::CreateWorldExperiencePlacePackageResponse, Error<CreateWorldExperiencePlacePackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_package_request = params.create_world_experience_place_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -186,6 +277,7 @@ pub async fn create_world_experience_place_package(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -202,8 +294,15 @@ pub async fn create_world_experience_place_package(configuration: &configuration
     }
 }
 
-pub async fn create_world_experience_place_package_update(configuration: &configuration::Configuration, experience_id: &str, place_id: &str, node_id: &str) -> Result<crate::models::CreateWorldExperiencePlacePackageUpdateResponse, Error<CreateWorldExperiencePlacePackageUpdateError>> {
+pub async fn create_world_experience_place_package_update(configuration: &configuration::Configuration, params: CreateWorldExperiencePlacePackageUpdateParams) -> Result<crate::models::CreateWorldExperiencePlacePackageUpdateResponse, Error<CreateWorldExperiencePlacePackageUpdateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_id = params.node_id;
+    let create_world_experience_place_package_update_request = params.create_world_experience_place_package_update_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -216,6 +315,7 @@ pub async fn create_world_experience_place_package_update(configuration: &config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_package_update_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -232,8 +332,12 @@ pub async fn create_world_experience_place_package_update(configuration: &config
     }
 }
 
-pub async fn create_world_package(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldPackageResponse, Error<CreateWorldPackageError>> {
+pub async fn create_world_package(configuration: &configuration::Configuration, params: CreateWorldPackageParams) -> Result<crate::models::GetWorldPackageResponse, Error<CreateWorldPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_world_package_request = params.create_world_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -246,6 +350,7 @@ pub async fn create_world_package(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -262,8 +367,13 @@ pub async fn create_world_package(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_world_package_toolbox(configuration: &configuration::Configuration, package_id: &str) -> Result<crate::models::CreateWorldPackageToolboxResponse, Error<CreateWorldPackageToolboxError>> {
+pub async fn create_world_package_toolbox(configuration: &configuration::Configuration, params: CreateWorldPackageToolboxParams) -> Result<crate::models::CreateWorldPackageToolboxResponse, Error<CreateWorldPackageToolboxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+    let create_world_package_toolbox_request = params.create_world_package_toolbox_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -276,6 +386,7 @@ pub async fn create_world_package_toolbox(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_package_toolbox_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -292,8 +403,13 @@ pub async fn create_world_package_toolbox(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_world_package_version(configuration: &configuration::Configuration, package_id: &str) -> Result<crate::models::CreateWorldPackageVersionResponse, Error<CreateWorldPackageVersionError>> {
+pub async fn create_world_package_version(configuration: &configuration::Configuration, params: CreateWorldPackageVersionParams) -> Result<crate::models::CreateWorldPackageVersionResponse, Error<CreateWorldPackageVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+    let create_world_package_version_request = params.create_world_package_version_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -306,6 +422,7 @@ pub async fn create_world_package_version(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_package_version_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -322,8 +439,12 @@ pub async fn create_world_package_version(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_world_package(configuration: &configuration::Configuration, package_id: &str) -> Result<crate::models::DeleteWorldPackageResponse, Error<DeleteWorldPackageError>> {
+pub async fn delete_world_package(configuration: &configuration::Configuration, params: DeleteWorldPackageParams) -> Result<crate::models::DeleteWorldPackageResponse, Error<DeleteWorldPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -352,8 +473,12 @@ pub async fn delete_world_package(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_package(configuration: &configuration::Configuration, package_id: &str) -> Result<crate::models::GetWorldPackageResponse, Error<GetWorldPackageError>> {
+pub async fn get_world_package(configuration: &configuration::Configuration, params: GetWorldPackageParams) -> Result<crate::models::GetWorldPackageResponse, Error<GetWorldPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -382,8 +507,13 @@ pub async fn get_world_package(configuration: &configuration::Configuration, pac
     }
 }
 
-pub async fn get_world_package_version(configuration: &configuration::Configuration, package_id: &str, number: &str) -> Result<crate::models::GetWorldPackageVersionResponse, Error<GetWorldPackageVersionError>> {
+pub async fn get_world_package_version(configuration: &configuration::Configuration, params: GetWorldPackageVersionParams) -> Result<crate::models::GetWorldPackageVersionResponse, Error<GetWorldPackageVersionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+    let number = params.number;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -412,8 +542,13 @@ pub async fn get_world_package_version(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_experience_place_packages(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::ListWorldExperiencePlacePackagesResponse, Error<ListWorldExperiencePlacePackagesError>> {
+pub async fn list_world_experience_place_packages(configuration: &configuration::Configuration, params: ListWorldExperiencePlacePackagesParams) -> Result<crate::models::ListWorldExperiencePlacePackagesResponse, Error<ListWorldExperiencePlacePackagesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -442,14 +577,21 @@ pub async fn list_world_experience_place_packages(configuration: &configuration:
     }
 }
 
-pub async fn list_world_packages(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldPackagesResponse, Error<ListWorldPackagesError>> {
+pub async fn list_world_packages(configuration: &configuration::Configuration, params: ListWorldPackagesParams) -> Result<crate::models::ListWorldPackagesResponse, Error<ListWorldPackagesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let archived = params.archived;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/packages", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = archived {
+        local_var_req_builder = local_var_req_builder.query(&[("archived", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -472,8 +614,15 @@ pub async fn list_world_packages(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn update_world_experience_place_package(configuration: &configuration::Configuration, experience_id: &str, place_id: &str, node_id: &str) -> Result<crate::models::UpdateWorldExperiencePlacePackageResponse, Error<UpdateWorldExperiencePlacePackageError>> {
+pub async fn update_world_experience_place_package(configuration: &configuration::Configuration, params: UpdateWorldExperiencePlacePackageParams) -> Result<crate::models::UpdateWorldExperiencePlacePackageResponse, Error<UpdateWorldExperiencePlacePackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_id = params.node_id;
+    let update_world_experience_place_package_request = params.update_world_experience_place_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -486,6 +635,7 @@ pub async fn update_world_experience_place_package(configuration: &configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_place_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -502,8 +652,13 @@ pub async fn update_world_experience_place_package(configuration: &configuration
     }
 }
 
-pub async fn update_world_package(configuration: &configuration::Configuration, package_id: &str) -> Result<crate::models::DeleteWorldPackageResponse, Error<UpdateWorldPackageError>> {
+pub async fn update_world_package(configuration: &configuration::Configuration, params: UpdateWorldPackageParams) -> Result<crate::models::DeleteWorldPackageResponse, Error<UpdateWorldPackageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let package_id = params.package_id;
+    let update_world_package_request = params.update_world_package_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -516,6 +671,7 @@ pub async fn update_world_package(configuration: &configuration::Configuration, 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_package_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

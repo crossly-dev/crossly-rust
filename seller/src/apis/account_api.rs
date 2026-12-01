@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,66 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_account_identity_verification_start`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAccountIdentityVerificationStartParams {
+    pub create_account_identity_verification_start_request: crate::models::CreateAccountIdentityVerificationStartRequest
+}
+
+/// struct for passing parameters to the method [`create_account_reconfirm_deletion`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAccountReconfirmDeletionParams {
+    pub create_account_reconfirm_deletion_request: Option<crate::models::CreateAccountReconfirmDeletionRequest>
+}
+
+/// struct for passing parameters to the method [`create_account_request_deletion`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAccountRequestDeletionParams {
+    pub create_account_request_deletion_request: Option<crate::models::CreateAccountRequestDeletionRequest>
+}
+
+/// struct for passing parameters to the method [`create_auth_session_sign_out`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAuthSessionSignOutParams {
+    pub create_auth_session_sign_out_request: crate::models::CreateAuthSessionSignOutRequest
+}
+
+/// struct for passing parameters to the method [`delete_auth_session_by_session_id`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteAuthSessionBySessionIdParams {
+    pub session_id: String
+}
+
+/// struct for passing parameters to the method [`delete_connected_app`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteConnectedAppParams {
+    pub grant_id: String
+}
+
+/// struct for passing parameters to the method [`list_auth_sessions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListAuthSessionsParams {
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub device_type: Option<String>,
+    pub from: Option<String>,
+    pub to: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`update_account_notification_preference`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAccountNotificationPreferenceParams {
+    pub update_account_notification_preference_request: crate::models::UpdateAccountNotificationPreferenceRequest
+}
+
+/// struct for passing parameters to the method [`update_account_notification_preference2`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAccountNotificationPreference2Params {
+    pub update_account_notification_preference2_request: crate::models::UpdateAccountNotificationPreference2Request
+}
 
 
 /// struct for typed errors of method [`create_account_cancel_deletion`]
@@ -71,6 +131,19 @@ pub enum CreateAccountReconfirmDeletionError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateAccountRequestDeletionError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_auth_session_sign_out`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAuthSessionSignOutError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -158,6 +231,32 @@ pub enum GetAccountIdentityVerificationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_account_notification_preference`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAccountNotificationPreferenceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_account_sign_in_identity`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAccountSignInIdentityError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_me`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -210,9 +309,38 @@ pub enum ListConnectedAppsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_account_notification_preference`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAccountNotificationPreferenceError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn create_account_cancel_deletion(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAccountCancelDeletionResponse, Error<CreateAccountCancelDeletionError>> {
+/// struct for typed errors of method [`update_account_notification_preference2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAccountNotificationPreference2Error {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+
+pub async fn create_account_cancel_deletion(configuration: &configuration::Configuration) -> Result<crate::models::CreateAccountCancelDeletionResponse, Error<CreateAccountCancelDeletionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -242,8 +370,12 @@ pub async fn create_account_cancel_deletion(configuration: &configuration::Confi
 }
 
 /// alreadyVerified:true when there is nothing to do. Nothing is verified until a person completes the link.
-pub async fn create_account_identity_verification_start(configuration: &configuration::Configuration, create_account_identity_verification_start_request: crate::models::CreateAccountIdentityVerificationStartRequest) -> Result<crate::models::CreateWorldMatureVerifyResponse, Error<CreateAccountIdentityVerificationStartError>> {
+pub async fn create_account_identity_verification_start(configuration: &configuration::Configuration, params: CreateAccountIdentityVerificationStartParams) -> Result<crate::models::CreateWorldMatureVerifyResponse, Error<CreateAccountIdentityVerificationStartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_account_identity_verification_start_request = params.create_account_identity_verification_start_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -273,8 +405,11 @@ pub async fn create_account_identity_verification_start(configuration: &configur
     }
 }
 
-pub async fn create_account_logout_all(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAccountLogoutAllResponse, Error<CreateAccountLogoutAllError>> {
+pub async fn create_account_logout_all(configuration: &configuration::Configuration) -> Result<crate::models::CreateAccountLogoutAllResponse, Error<CreateAccountLogoutAllError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -303,8 +438,12 @@ pub async fn create_account_logout_all(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_account_reconfirm_deletion(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAccountReconfirmDeletionResponse, Error<CreateAccountReconfirmDeletionError>> {
+pub async fn create_account_reconfirm_deletion(configuration: &configuration::Configuration, params: CreateAccountReconfirmDeletionParams) -> Result<crate::models::CreateAccountReconfirmDeletionResponse, Error<CreateAccountReconfirmDeletionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_account_reconfirm_deletion_request = params.create_account_reconfirm_deletion_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -317,6 +456,7 @@ pub async fn create_account_reconfirm_deletion(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_account_reconfirm_deletion_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -333,8 +473,12 @@ pub async fn create_account_reconfirm_deletion(configuration: &configuration::Co
     }
 }
 
-pub async fn create_account_request_deletion(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAccountRequestDeletionResponse, Error<CreateAccountRequestDeletionError>> {
+pub async fn create_account_request_deletion(configuration: &configuration::Configuration, params: CreateAccountRequestDeletionParams) -> Result<crate::models::CreateAccountRequestDeletionResponse, Error<CreateAccountRequestDeletionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_account_request_deletion_request = params.create_account_request_deletion_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -347,6 +491,7 @@ pub async fn create_account_request_deletion(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_account_request_deletion_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -363,8 +508,46 @@ pub async fn create_account_request_deletion(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_auth_session(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteAuthSessionResponse, Error<DeleteAuthSessionError>> {
+pub async fn create_auth_session_sign_out(configuration: &configuration::Configuration, params: CreateAuthSessionSignOutParams) -> Result<crate::models::CreateAuthSessionSignOutResponse, Error<CreateAuthSessionSignOutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_auth_session_sign_out_request = params.create_auth_session_sign_out_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/auth/sessions/sign-out", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_auth_session_sign_out_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateAuthSessionSignOutError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn delete_auth_session(configuration: &configuration::Configuration) -> Result<crate::models::DeleteAuthSessionResponse, Error<DeleteAuthSessionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -393,8 +576,12 @@ pub async fn delete_auth_session(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn delete_auth_session_by_session_id(configuration: &configuration::Configuration, session_id: &str) -> Result<crate::models::SuccessResponse, Error<DeleteAuthSessionBySessionIdError>> {
+pub async fn delete_auth_session_by_session_id(configuration: &configuration::Configuration, params: DeleteAuthSessionBySessionIdParams) -> Result<crate::models::SuccessResponse, Error<DeleteAuthSessionBySessionIdError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let session_id = params.session_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -423,8 +610,12 @@ pub async fn delete_auth_session_by_session_id(configuration: &configuration::Co
     }
 }
 
-pub async fn delete_connected_app(configuration: &configuration::Configuration, grant_id: &str) -> Result<crate::models::OkResponse, Error<DeleteConnectedAppError>> {
+pub async fn delete_connected_app(configuration: &configuration::Configuration, params: DeleteConnectedAppParams) -> Result<crate::models::OkResponse, Error<DeleteConnectedAppError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let grant_id = params.grant_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -453,8 +644,11 @@ pub async fn delete_connected_app(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_account_closure_checklist(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAccountClosureChecklistResponse, Error<GetAccountClosureChecklistError>> {
+pub async fn get_account_closure_checklist(configuration: &configuration::Configuration) -> Result<crate::models::GetAccountClosureChecklistResponse, Error<GetAccountClosureChecklistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -483,8 +677,11 @@ pub async fn get_account_closure_checklist(configuration: &configuration::Config
     }
 }
 
-pub async fn get_account_deletion_status(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAccountDeletionStatusResponse, Error<GetAccountDeletionStatusError>> {
+pub async fn get_account_deletion_status(configuration: &configuration::Configuration) -> Result<crate::models::GetAccountDeletionStatusResponse, Error<GetAccountDeletionStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -514,8 +711,11 @@ pub async fn get_account_deletion_status(configuration: &configuration::Configur
 }
 
 /// status is unverified, requires_input, processing, verified or canceled. requires_input with a lastError { code, reason } is a failed try the person can redo on the same link (start returns it); processing is being reviewed; neither is a decline, only canceled is. attempts counts the failed tries. ageVerified passes the age-restricted checkout gate. message is the next step in words (null once verified).
-pub async fn get_account_identity_verification(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAccountIdentityVerificationResponse, Error<GetAccountIdentityVerificationError>> {
+pub async fn get_account_identity_verification(configuration: &configuration::Configuration) -> Result<crate::models::GetAccountIdentityVerificationResponse, Error<GetAccountIdentityVerificationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -544,8 +744,77 @@ pub async fn get_account_identity_verification(configuration: &configuration::Co
     }
 }
 
-pub async fn get_me(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMeResponse, Error<GetMeError>> {
+pub async fn get_account_notification_preference(configuration: &configuration::Configuration) -> Result<crate::models::GetAccountNotificationPreferenceResponse, Error<GetAccountNotificationPreferenceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/account/notification-preferences", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAccountNotificationPreferenceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_account_sign_in_identity(configuration: &configuration::Configuration) -> Result<crate::models::GetAccountSignInIdentityResponse, Error<GetAccountSignInIdentityError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/account/sign-in-identity", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetAccountSignInIdentityError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_me(configuration: &configuration::Configuration) -> Result<crate::models::GetMeResponse, Error<GetMeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -575,8 +844,11 @@ pub async fn get_me(configuration: &configuration::Configuration, ) -> Result<cr
 }
 
 /// Returns the active tier (or null), the period end, and the concrete benefit values for that tier. Benefits are the single source of truth shared with the web and mobile clients.
-pub async fn get_membership(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMembershipResponse, Error<GetMembershipError>> {
+pub async fn get_membership(configuration: &configuration::Configuration) -> Result<crate::models::GetMembershipResponse, Error<GetMembershipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -605,14 +877,45 @@ pub async fn get_membership(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn list_auth_sessions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListAuthSessionsResponse, Error<ListAuthSessionsError>> {
+pub async fn list_auth_sessions(configuration: &configuration::Configuration, params: ListAuthSessionsParams) -> Result<crate::models::ListAuthSessionsResponse, Error<ListAuthSessionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let status = params.status;
+    let device_type = params.device_type;
+    let from = params.from;
+    let to = params.to;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/auth/sessions", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = device_type {
+        local_var_req_builder = local_var_req_builder.query(&[("deviceType", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -635,8 +938,11 @@ pub async fn list_auth_sessions(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_connected_apps(configuration: &configuration::Configuration, ) -> Result<crate::models::ListConnectedAppsResponse, Error<ListConnectedAppsError>> {
+pub async fn list_connected_apps(configuration: &configuration::Configuration) -> Result<crate::models::ListConnectedAppsResponse, Error<ListConnectedAppsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -660,6 +966,76 @@ pub async fn list_connected_apps(configuration: &configuration::Configuration, )
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
         let local_var_entity: Option<ListConnectedAppsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_account_notification_preference(configuration: &configuration::Configuration, params: UpdateAccountNotificationPreferenceParams) -> Result<crate::models::GetAccountNotificationPreferenceResponse, Error<UpdateAccountNotificationPreferenceError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_account_notification_preference_request = params.update_account_notification_preference_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/account/notification-preferences", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_account_notification_preference_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAccountNotificationPreferenceError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_account_notification_preference2(configuration: &configuration::Configuration, params: UpdateAccountNotificationPreference2Params) -> Result<crate::models::GetAccountNotificationPreferenceResponse, Error<UpdateAccountNotificationPreference2Error>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_account_notification_preference2_request = params.update_account_notification_preference2_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/account/notification-preferences", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_account_notification_preference2_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateAccountNotificationPreference2Error> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }

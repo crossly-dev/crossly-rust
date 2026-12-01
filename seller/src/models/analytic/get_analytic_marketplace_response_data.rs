@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,16 +23,20 @@ pub struct GetAnalyticMarketplaceResponseData {
     pub health: Box<crate::models::GetAnalyticInventoryResponseDataHealth>,
     #[serde(rename = "insights")]
     pub insights: Vec<crate::models::GetAnalyticMarketplaceResponseDataInsights>,
+    /// Why things came back: the period's returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order's platform, the sold listing's main category and the return's reason, most returns first (top 50). A marketplace-reported return carries the platform's reason in words (api-orders returns/platform-return.ts); a return with none is `reason: null`.
+    #[serde(rename = "returnReasons")]
+    pub return_reasons: Vec<crate::models::GetAnalyticMarketplaceResponseDataReturnReasons>,
 }
 
 impl GetAnalyticMarketplaceResponseData {
-    pub fn new(period: crate::models::GetAnalyticInventoryResponseDataPeriod, rows: Vec<crate::models::GetAnalyticMarketplaceResponseDataRows>, health: crate::models::GetAnalyticInventoryResponseDataHealth, insights: Vec<crate::models::GetAnalyticMarketplaceResponseDataInsights>) -> GetAnalyticMarketplaceResponseData {
+    pub fn new(period: crate::models::GetAnalyticInventoryResponseDataPeriod, rows: Vec<crate::models::GetAnalyticMarketplaceResponseDataRows>, health: crate::models::GetAnalyticInventoryResponseDataHealth, insights: Vec<crate::models::GetAnalyticMarketplaceResponseDataInsights>, return_reasons: Vec<crate::models::GetAnalyticMarketplaceResponseDataReturnReasons>) -> GetAnalyticMarketplaceResponseData {
         GetAnalyticMarketplaceResponseData {
             period: Box::new(period),
             rows,
             head_to_head: None,
             health: Box::new(health),
             insights,
+            return_reasons,
         }
     }
 }

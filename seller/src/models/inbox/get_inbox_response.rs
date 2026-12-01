@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -53,6 +53,8 @@ pub struct GetInboxResponse {
     pub platform_listing_id: Option<String>,
     #[serde(rename = "buyerUsername", skip_serializing_if = "Option::is_none")]
     pub buyer_username: Option<String>,
+    #[serde(rename = "orderId", skip_serializing_if = "Option::is_none")]
+    pub order_id: Option<String>,
     #[serde(rename = "platformConversationId")]
     pub platform_conversation_id: String,
     #[serde(rename = "buyerPlatformId", skip_serializing_if = "Option::is_none")]
@@ -79,6 +81,12 @@ pub struct GetInboxResponse {
     pub superseded_at: Option<String>,
     #[serde(rename = "isStarred")]
     pub is_starred: bool,
+    #[serde(rename = "assigneeUserId", skip_serializing_if = "Option::is_none")]
+    pub assignee_user_id: Option<String>,
+    #[serde(rename = "snoozedUntil", skip_serializing_if = "Option::is_none")]
+    pub snoozed_until: Option<String>,
+    #[serde(rename = "firstUnansweredAt", skip_serializing_if = "Option::is_none")]
+    pub first_unanswered_at: Option<String>,
 }
 
 impl GetInboxResponse {
@@ -104,6 +112,7 @@ impl GetInboxResponse {
             inventory_item_id: None,
             platform_listing_id: None,
             buyer_username: None,
+            order_id: None,
             platform_conversation_id,
             buyer_platform_id: None,
             buyer_avatar_url: None,
@@ -117,6 +126,9 @@ impl GetInboxResponse {
             last_message_at: None,
             superseded_at: None,
             is_starred,
+            assignee_user_id: None,
+            snoozed_until: None,
+            first_unanswered_at: None,
         }
     }
 }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,20 +23,26 @@ pub struct GetProductFeedReportResponse {
     pub truncated: bool,
     /// Items with at least one issue (errors first), capped.
     #[serde(rename = "items")]
-    pub items: Vec<crate::models::GetProductFeedReportResponseItems>,
+    pub items: Vec<crate::models::GetProductFeedIssueResponseItems>,
     /// The first few items exactly as the channel will receive them.
     #[serde(rename = "sample")]
     pub sample: Vec<crate::models::GetProductFeedReportResponseSample>,
+    #[serde(rename = "store")]
+    pub store: Box<crate::models::GetProductFeedReportResponseStore>,
+    #[serde(rename = "currency")]
+    pub currency: Box<crate::models::GetProductFeedReportResponseCurrency>,
 }
 
 impl GetProductFeedReportResponse {
-    pub fn new(stats: crate::models::GetProductFeedReportResponseStats, scanned: f32, truncated: bool, items: Vec<crate::models::GetProductFeedReportResponseItems>, sample: Vec<crate::models::GetProductFeedReportResponseSample>) -> GetProductFeedReportResponse {
+    pub fn new(stats: crate::models::GetProductFeedReportResponseStats, scanned: f32, truncated: bool, items: Vec<crate::models::GetProductFeedIssueResponseItems>, sample: Vec<crate::models::GetProductFeedReportResponseSample>, store: crate::models::GetProductFeedReportResponseStore, currency: crate::models::GetProductFeedReportResponseCurrency) -> GetProductFeedReportResponse {
         GetProductFeedReportResponse {
             stats: Box::new(stats),
             scanned,
             truncated,
             items,
             sample,
+            store: Box::new(store),
+            currency: Box::new(currency),
         }
     }
 }

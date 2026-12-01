@@ -14,6 +14,1395 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_buyer_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerActivityParams {
+    pub create_buyer_activity_request: crate::models::CreateBuyerActivityRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_auction_bid`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAuctionBidParams {
+    /// The auction listing slug.
+    pub slug: String,
+    pub create_buyer_auction_bid_request: crate::models::CreateBuyerAuctionBidRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_auction_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAuctionPayParams {
+    /// The auction listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_auction_retract`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerAuctionRetractParams {
+    /// The auction listing slug.
+    pub slug: String,
+    pub create_buyer_auction_retract_request: crate::models::CreateBuyerAuctionRetractRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_board`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerBoardParams {
+    pub create_buyer_board_request: crate::models::CreateBuyerBoardRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_board_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerBoardItemParams {
+    pub id: String,
+    pub create_buyer_board_item_request: crate::models::CreateBuyerBoardItemRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_break_spot_hold`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerBreakSpotHoldParams {
+    pub id: String,
+    pub spot_id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_buyback_request`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerBuybackRequestParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_cart_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCartItemParams {
+    pub create_buyer_cart_item_request: crate::models::CreateBuyerCartItemRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_cart_item_save_for_later`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCartItemSaveForLaterParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_cart_optimizer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCartOptimizerParams {
+    pub create_buyer_cart_optimizer_request: crate::models::CreateBuyerCartOptimizerRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_cart_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCartQuoteParams {
+    pub create_buyer_cart_quote_request: Option<crate::models::CreateBuyerCartQuoteRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_cart_saved_move_to_cart`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCartSavedMoveToCartParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_case_counter`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCaseCounterParams {
+    /// The id.
+    pub id: String,
+    pub create_buyer_case_counter_request: crate::models::CreateBuyerCaseCounterRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_case_escalate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCaseEscalateParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_case_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCaseMessageParams {
+    /// The id.
+    pub id: String,
+    pub create_buyer_case_message_request: crate::models::CreateBuyerCaseMessageRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_case_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCaseRespondParams {
+    /// The id.
+    pub id: String,
+    pub create_buyer_case_respond_request: crate::models::CreateBuyerCaseRespondRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_case_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCaseWithdrawParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_catalog_listing_rental`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCatalogListingRentalParams {
+    pub slug: String,
+    pub create_buyer_catalog_listing_rental_request: crate::models::CreateBuyerCatalogListingRentalRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_catalog_listing_rental_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCatalogListingRentalQuoteParams {
+    pub slug: String,
+    pub create_buyer_catalog_listing_rental_request: crate::models::CreateBuyerCatalogListingRentalRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_catalog_listing_video_request`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCatalogListingVideoRequestParams {
+    pub slug: String,
+    pub create_buyer_catalog_listing_video_request_request: Option<crate::models::CreateBuyerCatalogListingVideoRequestRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_company_approval_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerCompanyApprovalDecideParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_conversation_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerConversationInviteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_conversation_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerConversationJoinParams {
+    pub token: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_event_rsvp`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerEventRsvpParams {
+    pub slug: String,
+    pub create_buyer_event_rsvp_request: Option<crate::models::CreateBuyerEventRsvpRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_feedback`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerFeedbackParams {
+    pub create_buyer_feedback_request: crate::models::CreateBuyerFeedbackRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_following_seller_seen`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerFollowingSellerSeenParams {
+    pub create_buyer_following_seller_seen_request: crate::models::CreateBuyerFollowingSellerSeenRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_gift_card`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerGiftCardParams {
+    pub create_buyer_gift_card_request: crate::models::CreateBuyerGiftCardRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_gift_card_redeem`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerGiftCardRedeemParams {
+    pub create_buyer_gift_card_redeem_request: crate::models::CreateBuyerGiftCardRedeemRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_group_buy_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerGroupBuyJoinParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_group_buy_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerGroupBuyLeaveParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_instant_offer_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerInstantOfferAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_layaway_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLayawayCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_layaway_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLayawayPayParams {
+    pub id: String,
+    pub create_buyer_layaway_pay_request: Option<crate::models::CreateBuyerLayawayPayRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_listing_audio_summary`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerListingAudioSummaryParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_listing_split`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerListingSplitParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_listing_subscribe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerListingSubscribeParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_listing_try_on`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerListingTryOnParams {
+    pub slug: String,
+    pub create_buyer_listing_try_on_request: crate::models::CreateBuyerListingTryOnRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_loyalty_reward_redeem`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerLoyaltyRewardRedeemParams {
+    pub club_id: String,
+    pub reward_id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOfferParams {
+    pub create_buyer_offer_request: crate::models::CreateBuyerOfferRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_offer_respond`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOfferRespondParams {
+    /// The offer id.
+    pub id: String,
+    pub create_buyer_offer_respond_request: crate::models::CreateBuyerOfferRespondRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_order_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOrderCancelParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_order_inr`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOrderInrParams {
+    /// The id.
+    pub id: String,
+    pub create_buyer_order_inr_request: crate::models::CreateBuyerOrderInrRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_order_received`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOrderReceivedParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_order_tip`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerOrderTipParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_pack_fairness_rotate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPackFairnessRotateParams {
+    pub create_buyer_pack_fairness_rotate_request: Option<crate::models::CreateBuyerPackFairnessRotateRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_pack_open`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPackOpenParams {
+    pub slug: String,
+    pub create_buyer_pack_open_request: crate::models::CreateBuyerPackOpenRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_pack_opening_sell_back`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPackOpeningSellBackParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_passport_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPassportClaimParams {
+    pub code: String,
+    pub create_buyer_passport_claim_request: Option<crate::models::CreateBuyerPassportClaimRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_protection_plan_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerProtectionPlanCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_purchase_fit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPurchaseFitParams {
+    pub id: String,
+    pub create_buyer_purchase_fit_request: crate::models::CreateBuyerPurchaseFitRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_purchase_return`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerPurchaseReturnParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_registry`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRegistryParams {
+    pub create_buyer_registry_request: Option<crate::models::CreateBuyerRegistryRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_registry_gift_thanked`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRegistryGiftThankedParams {
+    pub id: String,
+    pub gift_id: String,
+    pub create_buyer_registry_gift_thanked_request: crate::models::CreateBuyerRegistryGiftThankedRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_arrival_photo`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalArrivalPhotoParams {
+    pub id: String,
+    pub create_buyer_rental_arrival_photo_request: crate::models::CreateBuyerRentalArrivalPhotoRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_buyout`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalBuyoutParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_claim_response`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalClaimResponseParams {
+    pub id: String,
+    pub create_buyer_rental_claim_response_request: crate::models::CreateBuyerRentalClaimResponseRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_delivered`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalDeliveredParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_extension`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalExtensionParams {
+    pub id: String,
+    pub create_buyer_rental_extension_request: crate::models::CreateBuyerRentalExtensionRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_extension_pay`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalExtensionPayParams {
+    pub id: String,
+    pub extension_id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_rental_return_shipped`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerRentalReturnShippedParams {
+    pub id: String,
+    pub create_buyer_rental_return_shipped_request: Option<crate::models::CreateBuyerRentalReturnShippedRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_return_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerReturnCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_return_tracking`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerReturnTrackingParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_seller_club_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerSellerClubJoinParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_seller_loyalty_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerSellerLoyaltyJoinParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_seller_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerSellerReportParams {
+    /// The seller’s shop handle.
+    pub username: String,
+    pub create_buyer_seller_report_request: crate::models::CreateBuyerSellerReportRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_split_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerSplitCancelParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_store_report`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerStoreReportParams {
+    /// The store’s slug (its /shop/s/<slug> address).
+    pub slug: String,
+    pub create_buyer_seller_report_request: crate::models::CreateBuyerSellerReportRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_together_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTogetherItemParams {
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_together_item_vote`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTogetherItemVoteParams {
+    pub code: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_together_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTogetherJoinParams {
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_together_leave`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTogetherLeaveParams {
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_together_message`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTogetherMessageParams {
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_total_request`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerTotalRequestParams {
+    pub create_buyer_total_request_request: crate::models::CreateBuyerTotalRequestRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_vault_list`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerVaultListParams {
+    pub id: String,
+    pub create_buyer_vault_list_request: crate::models::CreateBuyerVaultListRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_vault_unlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerVaultUnlistParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_vault_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerVaultWithdrawParams {
+    pub id: String,
+    pub create_buyer_vault_withdraw_request: Option<crate::models::CreateBuyerVaultWithdrawRequest>
+}
+
+/// struct for passing parameters to the method [`create_buyer_wholesale_catalog_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWholesaleCatalogApplyParams {
+    pub store_slug: String,
+    pub catalog_slug: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wholesale_invoice_pay_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWholesaleInvoicePayLinkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wholesale_quote_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWholesaleQuoteAcceptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wholesale_quote_withdraw`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWholesaleQuoteWithdrawParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wishlist`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWishlistParams {
+    pub create_buyer_wishlist_request: crate::models::CreateBuyerWishlistRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_wishlist_invite`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWishlistInviteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wishlist_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWishlistItemParams {
+    pub id: String,
+    pub create_buyer_wishlist_item_request: crate::models::CreateBuyerWishlistItemRequest
+}
+
+/// struct for passing parameters to the method [`create_buyer_wishlist_join`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWishlistJoinParams {
+    pub token: String
+}
+
+/// struct for passing parameters to the method [`create_buyer_wishlist_share`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBuyerWishlistShareParams {
+    /// The id.
+    pub id: String,
+    pub create_buyer_wishlist_share_request: crate::models::CreateBuyerWishlistShareRequest
+}
+
+/// struct for passing parameters to the method [`delete_buyer_board`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerBoardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_board_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerBoardItemParams {
+    pub id: String,
+    pub platform_listing_id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_break_spot_hold`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerBreakSpotHoldParams {
+    pub id: String,
+    pub spot_id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_cart_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerCartItemParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_cart_saved`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerCartSavedParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_company_member`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerCompanyMemberParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_conversation_guest`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerConversationGuestParams {
+    pub id: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_creation_review`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerCreationReviewParams {
+    /// The creation format.
+    pub format: String,
+    /// The creation id (a card is <setId>.<slug>).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_event_rsvp`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerEventRsvpParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_fit_ref`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerFitRefParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_home_guestbook`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerHomeGuestbookParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_market_bid`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerMarketBidParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_market_watch`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerMarketWatchParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerOfferParams {
+    /// The offer id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_recently_viewed`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerRecentlyViewedParams {
+    /// The listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_registry`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerRegistryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_seller_club_join`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerSellerClubJoinParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_seller_loyalty_join`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerSellerLoyaltyJoinParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_together_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerTogetherItemParams {
+    pub code: String,
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_total_request`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerTotalRequestParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_try_on`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerTryOnParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_wholesale_order_sheet`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerWholesaleOrderSheetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_wishlist`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerWishlistParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_wishlist_item`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerWishlistItemParams {
+    /// The wishlist id.
+    pub id: String,
+    /// The listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`delete_buyer_wishlist_member`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteBuyerWishlistMemberParams {
+    pub id: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_auction_me`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerAuctionMeParams {
+    /// The auction listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_board`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerBoardParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_board_shared`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerBoardSharedParams {
+    pub token: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_break`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerBreakParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_case`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCaseParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing_my_size`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingMySizeParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing_price`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingPriceParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_catalog_listing_rental`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCatalogListingRentalParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_collection_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCollectionOfferParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_collection_set`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCollectionSetParams {
+    pub category: String,
+    pub brand: String,
+    pub model: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_creation`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCreationParams {
+    /// The creation format.
+    pub format: String,
+    /// The creation id (a card is <setId>.<slug>).
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_creator`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerCreatorParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerEventParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_group_buy_share_link`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerGroupBuyShareLinkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_layaway`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerLayawayParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_audio_summary`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingAudioSummaryParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_bought_together`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingBoughtTogetherParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_break`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingBreakParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_cert`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingCertParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_fit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingFitParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_group_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingGroupBuyParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_impact`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingImpactParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_resale_value`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingResaleValueParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_subscribe_offer`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingSubscribeOfferParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_listing_try_on`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerListingTryOnParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_live_stream_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerLiveStreamAuctionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_loyalty_reward`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerLoyaltyRewardParams {
+    pub club_id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_market_purchase_option`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerMarketPurchaseOptionParams {
+    pub variant_id: String,
+    pub condition: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_buyer_order_eligibility`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerOrderEligibilityParams {
+    /// The id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_order_export`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerOrderExportParams {
+    /// First day to include, YYYY-MM-DD.
+    pub from: Option<String>,
+    /// Last day to include, YYYY-MM-DD (inclusive).
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_buyer_order_price_protection`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerOrderPriceProtectionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_pack`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPackParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_party`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPartyParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_passport`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPassportParams {
+    pub code: String,
+    pub uid: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_buyer_purchase_delivery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPurchaseDeliveryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_purchase_live_moment`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPurchaseLiveMomentParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_purchase_return`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPurchaseReturnParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_purchase_story`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerPurchaseStoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_registry`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerRegistryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_registry_by_token`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerRegistryByTokenParams {
+    pub token: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_rental`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerRentalParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_seller_club`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerSellerClubParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_seller_loyalty`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerSellerLoyaltyParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_seller_trust`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerSellerTrustParams {
+    pub username: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_together`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerTogetherParams {
+    pub code: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_index`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketIndexParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_instant_exit`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketInstantExitParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_option_analytic`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketOptionAnalyticParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_option_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketOptionChainParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_option_iv`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketOptionIvParams {
+    pub underlying: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_prediction_event`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketPredictionEventParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_prediction_market`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketPredictionMarketParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_prediction_market_history`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketPredictionMarketHistoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_share_basket`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketShareBasketParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_share_sery`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketShareSeryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_share_sery_history`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketShareSeryHistoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_vault_market_share_sery_perk`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerVaultMarketShareSeryPerkParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_catalog_apply`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleCatalogApplyParams {
+    pub store_slug: String,
+    pub catalog_slug: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleDropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_invoice_pay_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleInvoicePayQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_order_sheet`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleOrderSheetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleQuoteParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_buyer_wholesale_reorder`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBuyerWholesaleReorderParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_auction_bids`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerAuctionBidsParams {
+    /// The auction listing slug.
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_auctions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerAuctionsParams {
+    /// bidding = still running; won = you are the winner; lost = ended, someone else won.
+    pub tab: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_cases`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCasesParams {
+    /// open = still being worked; closed = resolved or withdrawn; all = both.
+    pub status: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_cashback`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCashbackParams {
+    pub status: Option<String>,
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_buyer_catalog_listing_videos`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCatalogListingVideosParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_conversation_guests`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerConversationGuestsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_creation_reviewable`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerCreationReviewableParams {
+    /// Only the creation this purchase bought.
+    pub purchase_ref: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_hotspots`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerHotspotsParams {
+    pub target_type: String,
+    pub target_id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_listing_quick_questions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerListingQuickQuestionsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_listing_seller_reviews`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerListingSellerReviewsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_live_stream_lineup`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerLiveStreamLineupParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_loyalty_points`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerLoyaltyPointsParams {
+    pub club_id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_offers`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerOffersParams {
+    /// true returns only seller counters waiting on you.
+    pub awaiting_buyer: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_orders`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerOrdersParams {
+    pub page: Option<i32>,
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_buyer_party_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerPartyListingsParams {
+    pub slug: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_registry_gifts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerRegistryGiftsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_registry_search`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerRegistrySearchParams {
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_buyer_store_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerStoreListingsParams {
+    pub slug: String,
+    pub tag: Option<String>,
+    pub category: Option<String>,
+    pub sub: Option<String>,
+    pub q: Option<String>,
+    pub sort: Option<String>,
+    pub f: Option<String>,
+    pub limit: Option<f32>,
+    pub offset: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_buyer_wishlist_items`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerWishlistItemsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_buyer_wishlist_members`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBuyerWishlistMembersParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_board`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerBoardParams {
+    pub id: String,
+    pub update_buyer_board_request: crate::models::UpdateBuyerBoardRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_board_layout`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerBoardLayoutParams {
+    pub id: String,
+    pub update_buyer_board_layout_request: crate::models::UpdateBuyerBoardLayoutRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_collection_set_leaderboard`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerCollectionSetLeaderboardParams {
+    pub update_buyer_collection_set_leaderboard_request: crate::models::UpdateBuyerCollectionSetLeaderboardRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_company_member`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerCompanyMemberParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_creation_review`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerCreationReviewParams {
+    /// The creation format.
+    pub format: String,
+    /// The creation id (a card is <setId>.<slug>).
+    pub id: String,
+    pub update_buyer_creation_review_request: crate::models::UpdateBuyerCreationReviewRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_feedback`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerFeedbackParams {
+    /// The id.
+    pub id: String,
+    pub update_buyer_feedback_request: crate::models::UpdateBuyerFeedbackRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_home`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerHomeParams {
+    pub update_buyer_home_request: Option<crate::models::UpdateBuyerHomeRequest>
+}
+
+/// struct for passing parameters to the method [`update_buyer_home_builder`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerHomeBuilderParams {
+    pub update_buyer_home_builder_request: Option<crate::models::UpdateBuyerHomeBuilderRequest>
+}
+
+/// struct for passing parameters to the method [`update_buyer_home_layout`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerHomeLayoutParams {
+    pub update_buyer_home_layout_request: Option<crate::models::UpdateBuyerHomeLayoutRequest>
+}
+
+/// struct for passing parameters to the method [`update_buyer_home_pet_active`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerHomePetActiveParams {
+    pub update_buyer_home_pet_active_request: Option<crate::models::UpdateBuyerHomePetActiveRequest>
+}
+
+/// struct for passing parameters to the method [`update_buyer_hunt`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerHuntParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_payment_method_default`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerPaymentMethodDefaultParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_purchase_story`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerPurchaseStoryParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_registry`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerRegistryParams {
+    pub id: String,
+    pub create_buyer_registry_request: Option<crate::models::CreateBuyerRegistryRequest>
+}
+
+/// struct for passing parameters to the method [`update_buyer_registry_item`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerRegistryItemParams {
+    pub id: String,
+    pub platform_listing_id: String,
+    pub update_buyer_registry_item_request: crate::models::UpdateBuyerRegistryItemRequest
+}
+
+/// struct for passing parameters to the method [`update_buyer_subscription`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerSubscriptionParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_wholesale_order_sheet`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerWholesaleOrderSheetParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`update_buyer_wishlist`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBuyerWishlistParams {
+    /// The id.
+    pub id: String,
+    pub update_buyer_wishlist_request: crate::models::UpdateBuyerWishlistRequest
+}
+
 
 /// struct for typed errors of method [`create_buyer_activity`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -565,6 +1954,19 @@ pub enum CreateBuyerListingSubscribeError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateBuyerListingTryOnError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_buyer_loyalty_reward_redeem`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateBuyerLoyaltyRewardRedeemError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -1874,10 +3276,36 @@ pub enum GetBuyerGiftFinderOptionError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_buyer_group_buy_share_link`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBuyerGroupBuyShareLinkError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_buyer_home`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetBuyerHomeError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_buyer_home_pet`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBuyerHomePetError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -2060,6 +3488,19 @@ pub enum GetBuyerListingTryOnError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetBuyerLiveStreamAuctionError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_buyer_loyalty_reward`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetBuyerLoyaltyRewardError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -3187,6 +4628,19 @@ pub enum ListBuyerLoyaltyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_buyer_loyalty_points`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListBuyerLoyaltyPointsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_buyer_market_bids`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3412,6 +4866,19 @@ pub enum ListBuyerSizeMemorySizesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListBuyerSplitsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_buyer_store_credit`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListBuyerStoreCreditError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -4019,6 +5486,19 @@ pub enum UpdateBuyerHomeLayoutError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_buyer_home_pet_active`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateBuyerHomePetActiveError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_buyer_hunt`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4138,8 +5618,12 @@ pub enum UpdateBuyerWishlistError {
 
 
 /// Records the look and returns whether Crossly has the item and at what price. Send an identifier and a store DOMAIN — a full URL is refused. Nothing about the page itself is stored.
-pub async fn create_buyer_activity(configuration: &configuration::Configuration, create_buyer_activity_request: crate::models::CreateBuyerActivityRequest) -> Result<crate::models::CreateBuyerActivityResponse, Error<CreateBuyerActivityError>> {
+pub async fn create_buyer_activity(configuration: &configuration::Configuration, params: CreateBuyerActivityParams) -> Result<crate::models::CreateBuyerActivityResponse, Error<CreateBuyerActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_activity_request = params.create_buyer_activity_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4170,8 +5654,13 @@ pub async fn create_buyer_activity(configuration: &configuration::Configuration,
 }
 
 /// Spends money: if you win, your saved card is charged when the auction closes, with nobody present. Requires buyer:checkout:write AND this key switched on at PUT /v1/buyer/checkout/controls; the bid’s maximum (or amount) is checked against the key’s per-order and daily ceilings. Amounts are integer cents. `leading: false` means a standing proxy bid outbid you at once. Send an Idempotency-Key: a retried bid is a second bid.
-pub async fn create_buyer_auction_bid(configuration: &configuration::Configuration, slug: &str, create_buyer_auction_bid_request: crate::models::CreateBuyerAuctionBidRequest) -> Result<crate::models::CreateBuyerAuctionBidResponse, Error<CreateBuyerAuctionBidError>> {
+pub async fn create_buyer_auction_bid(configuration: &configuration::Configuration, params: CreateBuyerAuctionBidParams) -> Result<crate::models::CreateBuyerAuctionBidResponse, Error<CreateBuyerAuctionBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_auction_bid_request = params.create_buyer_auction_bid_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4202,8 +5691,12 @@ pub async fn create_buyer_auction_bid(configuration: &configuration::Configurati
 }
 
 /// Returns a Stripe client secret to confirm on the buyer’s device (3-D Secure, a new card). Charges nothing by itself. `paid: true` means there is nothing left to pay.
-pub async fn create_buyer_auction_pay(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerAuctionPayResponse, Error<CreateBuyerAuctionPayError>> {
+pub async fn create_buyer_auction_pay(configuration: &configuration::Configuration, params: CreateBuyerAuctionPayParams) -> Result<crate::models::CreateBuyerAuctionPayResponse, Error<CreateBuyerAuctionPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4233,8 +5726,13 @@ pub async fn create_buyer_auction_pay(configuration: &configuration::Configurati
 }
 
 /// With 12 hours or more left every bid of yours is withdrawn; inside 12 hours only bids placed in the last hour. Proxy answers your bid triggered are withdrawn with it.
-pub async fn create_buyer_auction_retract(configuration: &configuration::Configuration, slug: &str, create_buyer_auction_retract_request: crate::models::CreateBuyerAuctionRetractRequest) -> Result<crate::models::CreateBuyerAuctionRetractResponse, Error<CreateBuyerAuctionRetractError>> {
+pub async fn create_buyer_auction_retract(configuration: &configuration::Configuration, params: CreateBuyerAuctionRetractParams) -> Result<crate::models::CreateBuyerAuctionRetractResponse, Error<CreateBuyerAuctionRetractError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_auction_retract_request = params.create_buyer_auction_retract_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4264,8 +5762,12 @@ pub async fn create_buyer_auction_retract(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_board(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerBoardResponse, Error<CreateBuyerBoardError>> {
+pub async fn create_buyer_board(configuration: &configuration::Configuration, params: CreateBuyerBoardParams) -> Result<crate::models::CreateBuyerBoardResponse, Error<CreateBuyerBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_board_request = params.create_buyer_board_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4278,6 +5780,7 @@ pub async fn create_buyer_board(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_board_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4294,8 +5797,13 @@ pub async fn create_buyer_board(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn create_buyer_board_item(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerBoardItemError>> {
+pub async fn create_buyer_board_item(configuration: &configuration::Configuration, params: CreateBuyerBoardItemParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerBoardItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_board_item_request = params.create_buyer_board_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4308,6 +5816,7 @@ pub async fn create_buyer_board_item(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_board_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4324,8 +5833,13 @@ pub async fn create_buyer_board_item(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_buyer_break_spot_hold(configuration: &configuration::Configuration, id: &str, spot_id: &str) -> Result<crate::models::CreateBuyerBreakSpotHoldResponse, Error<CreateBuyerBreakSpotHoldError>> {
+pub async fn create_buyer_break_spot_hold(configuration: &configuration::Configuration, params: CreateBuyerBreakSpotHoldParams) -> Result<crate::models::CreateBuyerBreakSpotHoldResponse, Error<CreateBuyerBreakSpotHoldError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let spot_id = params.spot_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4354,8 +5868,12 @@ pub async fn create_buyer_break_spot_hold(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_buyback_request(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerBuybackRequestError>> {
+pub async fn create_buyer_buyback_request(configuration: &configuration::Configuration, params: CreateBuyerBuybackRequestParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerBuybackRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4384,8 +5902,12 @@ pub async fn create_buyer_buyback_request(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_cart_item(configuration: &configuration::Configuration, create_buyer_cart_item_request: crate::models::CreateBuyerCartItemRequest) -> Result<crate::models::CreateBuyerCartItemResponse, Error<CreateBuyerCartItemError>> {
+pub async fn create_buyer_cart_item(configuration: &configuration::Configuration, params: CreateBuyerCartItemParams) -> Result<crate::models::CreateBuyerCartItemResponse, Error<CreateBuyerCartItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_cart_item_request = params.create_buyer_cart_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4416,8 +5938,12 @@ pub async fn create_buyer_cart_item(configuration: &configuration::Configuration
 }
 
 /// Returns the whole saved list. A line from an accepted offer cannot be saved — its price only holds in the cart.
-pub async fn create_buyer_cart_item_save_for_later(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerCartResponse, Error<CreateBuyerCartItemSaveForLaterError>> {
+pub async fn create_buyer_cart_item_save_for_later(configuration: &configuration::Configuration, params: CreateBuyerCartItemSaveForLaterParams) -> Result<crate::models::BuyerCartResponse, Error<CreateBuyerCartItemSaveForLaterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4446,8 +5972,12 @@ pub async fn create_buyer_cart_item_save_for_later(configuration: &configuration
     }
 }
 
-pub async fn create_buyer_cart_optimizer(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerCartOptimizerResponse, Error<CreateBuyerCartOptimizerError>> {
+pub async fn create_buyer_cart_optimizer(configuration: &configuration::Configuration, params: CreateBuyerCartOptimizerParams) -> Result<crate::models::CreateBuyerCartOptimizerResponse, Error<CreateBuyerCartOptimizerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_cart_optimizer_request = params.create_buyer_cart_optimizer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4460,6 +5990,7 @@ pub async fn create_buyer_cart_optimizer(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_cart_optimizer_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4477,8 +6008,12 @@ pub async fn create_buyer_cart_optimizer(configuration: &configuration::Configur
 }
 
 /// Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. `taxComplete: false` means there is no saved delivery address, so the total is a floor rather than a final figure. `shippingOptions` lists each seller’s shipping services; send `shippingServiceBySeller` to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: `{ \"shippingServiceBySeller\": { \"<sellerUserId>\": \"<serviceId>\" } }` — omitted sellers get the cheapest service; `registryToken` prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
-pub async fn create_buyer_cart_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerCartQuoteResponse, Error<CreateBuyerCartQuoteError>> {
+pub async fn create_buyer_cart_quote(configuration: &configuration::Configuration, params: CreateBuyerCartQuoteParams) -> Result<crate::models::CreateBuyerCartQuoteResponse, Error<CreateBuyerCartQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_cart_quote_request = params.create_buyer_cart_quote_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4491,6 +6026,7 @@ pub async fn create_buyer_cart_quote(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_cart_quote_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4508,8 +6044,12 @@ pub async fn create_buyer_cart_quote(configuration: &configuration::Configuratio
 }
 
 /// Refused when the item has sold or delisted. Returns the remaining saved list.
-pub async fn create_buyer_cart_saved_move_to_cart(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerCartResponse, Error<CreateBuyerCartSavedMoveToCartError>> {
+pub async fn create_buyer_cart_saved_move_to_cart(configuration: &configuration::Configuration, params: CreateBuyerCartSavedMoveToCartParams) -> Result<crate::models::BuyerCartResponse, Error<CreateBuyerCartSavedMoveToCartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4539,8 +6079,13 @@ pub async fn create_buyer_cart_saved_move_to_cart(configuration: &configuration:
 }
 
 /// In cents, at most what you paid. The case goes back to the seller for 72 hours.
-pub async fn create_buyer_case_counter(configuration: &configuration::Configuration, id: &str, create_buyer_case_counter_request: crate::models::CreateBuyerCaseCounterRequest) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseCounterError>> {
+pub async fn create_buyer_case_counter(configuration: &configuration::Configuration, params: CreateBuyerCaseCounterParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseCounterError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_case_counter_request = params.create_buyer_case_counter_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4571,8 +6116,12 @@ pub async fn create_buyer_case_counter(configuration: &configuration::Configurat
 }
 
 /// Hands the case to Crossly’s reviewers. Refused once it is closed or already escalated.
-pub async fn create_buyer_case_escalate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseEscalateError>> {
+pub async fn create_buyer_case_escalate(configuration: &configuration::Configuration, params: CreateBuyerCaseEscalateParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseEscalateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4601,8 +6150,13 @@ pub async fn create_buyer_case_escalate(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_case_message(configuration: &configuration::Configuration, id: &str, create_buyer_case_message_request: crate::models::CreateBuyerCaseMessageRequest) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseMessageError>> {
+pub async fn create_buyer_case_message(configuration: &configuration::Configuration, params: CreateBuyerCaseMessageParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_case_message_request = params.create_buyer_case_message_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4633,8 +6187,13 @@ pub async fn create_buyer_case_message(configuration: &configuration::Configurat
 }
 
 /// Accepting refunds the offered amount and closes the case. Rejecting hands it back to the seller for 72 hours. To propose your own figure instead, use the counter endpoint.
-pub async fn create_buyer_case_respond(configuration: &configuration::Configuration, id: &str, create_buyer_case_respond_request: crate::models::CreateBuyerCaseRespondRequest) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseRespondError>> {
+pub async fn create_buyer_case_respond(configuration: &configuration::Configuration, params: CreateBuyerCaseRespondParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_case_respond_request = params.create_buyer_case_respond_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4665,8 +6224,12 @@ pub async fn create_buyer_case_respond(configuration: &configuration::Configurat
 }
 
 /// Closes it with no refund and lets the order complete normally. Cannot be reopened — one case per order.
-pub async fn create_buyer_case_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseWithdrawError>> {
+pub async fn create_buyer_case_withdraw(configuration: &configuration::Configuration, params: CreateBuyerCaseWithdrawParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerCaseWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4695,8 +6258,13 @@ pub async fn create_buyer_case_withdraw(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_catalog_listing_rental(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerCatalogListingRentalResponse, Error<CreateBuyerCatalogListingRentalError>> {
+pub async fn create_buyer_catalog_listing_rental(configuration: &configuration::Configuration, params: CreateBuyerCatalogListingRentalParams) -> Result<crate::models::CreateBuyerCatalogListingRentalResponse, Error<CreateBuyerCatalogListingRentalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_catalog_listing_rental_request = params.create_buyer_catalog_listing_rental_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4709,6 +6277,7 @@ pub async fn create_buyer_catalog_listing_rental(configuration: &configuration::
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_catalog_listing_rental_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4725,8 +6294,13 @@ pub async fn create_buyer_catalog_listing_rental(configuration: &configuration::
     }
 }
 
-pub async fn create_buyer_catalog_listing_rental_quote(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerCatalogListingRentalQuoteResponse, Error<CreateBuyerCatalogListingRentalQuoteError>> {
+pub async fn create_buyer_catalog_listing_rental_quote(configuration: &configuration::Configuration, params: CreateBuyerCatalogListingRentalQuoteParams) -> Result<crate::models::CreateBuyerCatalogListingRentalQuoteResponse, Error<CreateBuyerCatalogListingRentalQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_catalog_listing_rental_request = params.create_buyer_catalog_listing_rental_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4739,6 +6313,7 @@ pub async fn create_buyer_catalog_listing_rental_quote(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_catalog_listing_rental_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4755,8 +6330,13 @@ pub async fn create_buyer_catalog_listing_rental_quote(configuration: &configura
     }
 }
 
-pub async fn create_buyer_catalog_listing_video_request(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerCatalogListingVideoRequestResponse, Error<CreateBuyerCatalogListingVideoRequestError>> {
+pub async fn create_buyer_catalog_listing_video_request(configuration: &configuration::Configuration, params: CreateBuyerCatalogListingVideoRequestParams) -> Result<crate::models::CreateBuyerCatalogListingVideoRequestResponse, Error<CreateBuyerCatalogListingVideoRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_catalog_listing_video_request_request = params.create_buyer_catalog_listing_video_request_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4769,6 +6349,7 @@ pub async fn create_buyer_catalog_listing_video_request(configuration: &configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_catalog_listing_video_request_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4785,8 +6366,11 @@ pub async fn create_buyer_catalog_listing_video_request(configuration: &configur
     }
 }
 
-pub async fn create_buyer_company(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCompanyResponse, Error<CreateBuyerCompanyError>> {
+pub async fn create_buyer_company(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCompanyResponse, Error<CreateBuyerCompanyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4815,8 +6399,11 @@ pub async fn create_buyer_company(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_buyer_company_approval(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerCompanyApprovalResponse, Error<CreateBuyerCompanyApprovalError>> {
+pub async fn create_buyer_company_approval(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerCompanyApprovalResponse, Error<CreateBuyerCompanyApprovalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4845,8 +6432,12 @@ pub async fn create_buyer_company_approval(configuration: &configuration::Config
     }
 }
 
-pub async fn create_buyer_company_approval_decide(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerCompanyApprovalResponse, Error<CreateBuyerCompanyApprovalDecideError>> {
+pub async fn create_buyer_company_approval_decide(configuration: &configuration::Configuration, params: CreateBuyerCompanyApprovalDecideParams) -> Result<crate::models::CreateBuyerCompanyApprovalResponse, Error<CreateBuyerCompanyApprovalDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4875,8 +6466,11 @@ pub async fn create_buyer_company_approval_decide(configuration: &configuration:
     }
 }
 
-pub async fn create_buyer_company_member(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCompanyResponse, Error<CreateBuyerCompanyMemberError>> {
+pub async fn create_buyer_company_member(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCompanyResponse, Error<CreateBuyerCompanyMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4905,8 +6499,12 @@ pub async fn create_buyer_company_member(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_conversation_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerWishlistInviteResponse, Error<CreateBuyerConversationInviteError>> {
+pub async fn create_buyer_conversation_invite(configuration: &configuration::Configuration, params: CreateBuyerConversationInviteParams) -> Result<crate::models::CreateBuyerWishlistInviteResponse, Error<CreateBuyerConversationInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4935,8 +6533,12 @@ pub async fn create_buyer_conversation_invite(configuration: &configuration::Con
     }
 }
 
-pub async fn create_buyer_conversation_join(configuration: &configuration::Configuration, token: &str) -> Result<crate::models::CreateBuyerConversationJoinResponse, Error<CreateBuyerConversationJoinError>> {
+pub async fn create_buyer_conversation_join(configuration: &configuration::Configuration, params: CreateBuyerConversationJoinParams) -> Result<crate::models::CreateBuyerConversationJoinResponse, Error<CreateBuyerConversationJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let token = params.token;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4965,8 +6567,13 @@ pub async fn create_buyer_conversation_join(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_buyer_event_rsvp(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerEventRsvpResponse, Error<CreateBuyerEventRsvpError>> {
+pub async fn create_buyer_event_rsvp(configuration: &configuration::Configuration, params: CreateBuyerEventRsvpParams) -> Result<crate::models::CreateBuyerEventRsvpResponse, Error<CreateBuyerEventRsvpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_event_rsvp_request = params.create_buyer_event_rsvp_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -4979,6 +6586,7 @@ pub async fn create_buyer_event_rsvp(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_event_rsvp_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -4996,8 +6604,12 @@ pub async fn create_buyer_event_rsvp(configuration: &configuration::Configuratio
 }
 
 /// Each entry is checked on its own — one refused comment never sinks the others; read `data[].ok`. Orders to review come from GET /v1/buyer/feedback/pending.
-pub async fn create_buyer_feedback(configuration: &configuration::Configuration, create_buyer_feedback_request: crate::models::CreateBuyerFeedbackRequest) -> Result<crate::models::CreateBuyerFeedbackResponse, Error<CreateBuyerFeedbackError>> {
+pub async fn create_buyer_feedback(configuration: &configuration::Configuration, params: CreateBuyerFeedbackParams) -> Result<crate::models::CreateBuyerFeedbackResponse, Error<CreateBuyerFeedbackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_feedback_request = params.create_buyer_feedback_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5027,8 +6639,11 @@ pub async fn create_buyer_feedback(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_buyer_fit_ref(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerFitRefError>> {
+pub async fn create_buyer_fit_ref(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerFitRefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5057,8 +6672,12 @@ pub async fn create_buyer_fit_ref(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_buyer_following_seller_seen(configuration: &configuration::Configuration, create_buyer_following_seller_seen_request: crate::models::CreateBuyerFollowingSellerSeenRequest) -> Result<crate::models::CreateBuyerFollowingSellerSeenResponse, Error<CreateBuyerFollowingSellerSeenError>> {
+pub async fn create_buyer_following_seller_seen(configuration: &configuration::Configuration, params: CreateBuyerFollowingSellerSeenParams) -> Result<crate::models::CreateBuyerFollowingSellerSeenResponse, Error<CreateBuyerFollowingSellerSeenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_following_seller_seen_request = params.create_buyer_following_seller_seen_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5089,8 +6708,12 @@ pub async fn create_buyer_following_seller_seen(configuration: &configuration::C
 }
 
 /// Creates an unpaid card and a Stripe PaymentIntent, and returns its client secret. Nothing is charged until the PaymentIntent is confirmed; the code is emailed to the recipient once payment clears (at deliverAt, if given) and is never returned here. $10–$500. Cards and their credit expire 5 years after purchase. Idempotency-Key required.
-pub async fn create_buyer_gift_card(configuration: &configuration::Configuration, create_buyer_gift_card_request: crate::models::CreateBuyerGiftCardRequest) -> Result<crate::models::CreateBuyerGiftCardResponse, Error<CreateBuyerGiftCardError>> {
+pub async fn create_buyer_gift_card(configuration: &configuration::Configuration, params: CreateBuyerGiftCardParams) -> Result<crate::models::CreateBuyerGiftCardResponse, Error<CreateBuyerGiftCardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_gift_card_request = params.create_buyer_gift_card_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5121,8 +6744,12 @@ pub async fn create_buyer_gift_card(configuration: &configuration::Configuration
 }
 
 /// Adds the card’s value to the token owner’s Crossly balance (Crossly Bucks today; CBX granted balance when Crossly issues CBX), spendable at checkout. One redemption per card. The credit keeps the card’s expiry date. Refusals: 404 invalid_code, 409 already_redeemed / not_paid / void / expired.
-pub async fn create_buyer_gift_card_redeem(configuration: &configuration::Configuration, create_buyer_gift_card_redeem_request: crate::models::CreateBuyerGiftCardRedeemRequest) -> Result<crate::models::CreateBuyerGiftCardRedeemResponse, Error<CreateBuyerGiftCardRedeemError>> {
+pub async fn create_buyer_gift_card_redeem(configuration: &configuration::Configuration, params: CreateBuyerGiftCardRedeemParams) -> Result<crate::models::CreateBuyerGiftCardRedeemResponse, Error<CreateBuyerGiftCardRedeemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_gift_card_redeem_request = params.create_buyer_gift_card_redeem_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5152,8 +6779,12 @@ pub async fn create_buyer_gift_card_redeem(configuration: &configuration::Config
     }
 }
 
-pub async fn create_buyer_group_buy_join(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerGroupBuyJoinResponse, Error<CreateBuyerGroupBuyJoinError>> {
+pub async fn create_buyer_group_buy_join(configuration: &configuration::Configuration, params: CreateBuyerGroupBuyJoinParams) -> Result<crate::models::CreateBuyerGroupBuyJoinResponse, Error<CreateBuyerGroupBuyJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5182,8 +6813,12 @@ pub async fn create_buyer_group_buy_join(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_group_buy_leave(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerGroupBuyLeaveError>> {
+pub async fn create_buyer_group_buy_leave(configuration: &configuration::Configuration, params: CreateBuyerGroupBuyLeaveParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerGroupBuyLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5212,8 +6847,11 @@ pub async fn create_buyer_group_buy_leave(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_hunt(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerHuntError>> {
+pub async fn create_buyer_hunt(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerHuntError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5242,8 +6880,12 @@ pub async fn create_buyer_hunt(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_buyer_instant_offer_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerInstantOfferAcceptError>> {
+pub async fn create_buyer_instant_offer_accept(configuration: &configuration::Configuration, params: CreateBuyerInstantOfferAcceptParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerInstantOfferAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5272,8 +6914,12 @@ pub async fn create_buyer_instant_offer_accept(configuration: &configuration::Co
     }
 }
 
-pub async fn create_buyer_layaway_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerLayawayResponse, Error<CreateBuyerLayawayCancelError>> {
+pub async fn create_buyer_layaway_cancel(configuration: &configuration::Configuration, params: CreateBuyerLayawayCancelParams) -> Result<crate::models::BuyerLayawayResponse, Error<CreateBuyerLayawayCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5302,8 +6948,13 @@ pub async fn create_buyer_layaway_cancel(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_layaway_pay(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerLayawayResponse, Error<CreateBuyerLayawayPayError>> {
+pub async fn create_buyer_layaway_pay(configuration: &configuration::Configuration, params: CreateBuyerLayawayPayParams) -> Result<crate::models::BuyerLayawayResponse, Error<CreateBuyerLayawayPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_layaway_pay_request = params.create_buyer_layaway_pay_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5316,6 +6967,7 @@ pub async fn create_buyer_layaway_pay(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_layaway_pay_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5332,8 +6984,12 @@ pub async fn create_buyer_layaway_pay(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_buyer_listing_audio_summary(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingAudioSummaryResponse, Error<CreateBuyerListingAudioSummaryError>> {
+pub async fn create_buyer_listing_audio_summary(configuration: &configuration::Configuration, params: CreateBuyerListingAudioSummaryParams) -> Result<crate::models::GetBuyerListingAudioSummaryResponse, Error<CreateBuyerListingAudioSummaryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5362,8 +7018,12 @@ pub async fn create_buyer_listing_audio_summary(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_listing_split(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerListingSplitResponse, Error<CreateBuyerListingSplitError>> {
+pub async fn create_buyer_listing_split(configuration: &configuration::Configuration, params: CreateBuyerListingSplitParams) -> Result<crate::models::CreateBuyerListingSplitResponse, Error<CreateBuyerListingSplitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5392,8 +7052,12 @@ pub async fn create_buyer_listing_split(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_listing_subscribe(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerListingSubscribeError>> {
+pub async fn create_buyer_listing_subscribe(configuration: &configuration::Configuration, params: CreateBuyerListingSubscribeParams) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerListingSubscribeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5422,12 +7086,53 @@ pub async fn create_buyer_listing_subscribe(configuration: &configuration::Confi
     }
 }
 
-pub async fn create_buyer_listing_try_on(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerListingTryOnResponse, Error<CreateBuyerListingTryOnError>> {
+pub async fn create_buyer_listing_try_on(configuration: &configuration::Configuration, params: CreateBuyerListingTryOnParams) -> Result<crate::models::CreateBuyerListingTryOnResponse, Error<CreateBuyerListingTryOnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_listing_try_on_request = params.create_buyer_listing_try_on_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/listings/{slug}/try-on", local_var_configuration.base_path, slug=crate::apis::urlencode(slug));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_listing_try_on_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateBuyerListingTryOnError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_buyer_loyalty_reward_redeem(configuration: &configuration::Configuration, params: CreateBuyerLoyaltyRewardRedeemParams) -> Result<crate::models::CreateBuyerLoyaltyRewardRedeemResponse, Error<CreateBuyerLoyaltyRewardRedeemError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let club_id = params.club_id;
+    let reward_id = params.reward_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem", local_var_configuration.base_path, clubId=crate::apis::urlencode(club_id), rewardId=crate::apis::urlencode(reward_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
 
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
@@ -5446,14 +7151,17 @@ pub async fn create_buyer_listing_try_on(configuration: &configuration::Configur
     if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
         serde_json::from_str(&local_var_content).map_err(Error::from)
     } else {
-        let local_var_entity: Option<CreateBuyerListingTryOnError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_entity: Option<CreateBuyerLoyaltyRewardRedeemError> = serde_json::from_str(&local_var_content).ok();
         let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
         Err(Error::ResponseError(local_var_error))
     }
 }
 
-pub async fn create_buyer_market_bid(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerMarketBidResponse, Error<CreateBuyerMarketBidError>> {
+pub async fn create_buyer_market_bid(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerMarketBidResponse, Error<CreateBuyerMarketBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5482,8 +7190,11 @@ pub async fn create_buyer_market_bid(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_buyer_market_watch(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse, Error<CreateBuyerMarketWatchError>> {
+pub async fn create_buyer_market_watch(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse, Error<CreateBuyerMarketWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5513,8 +7224,12 @@ pub async fn create_buyer_market_watch(configuration: &configuration::Configurat
 }
 
 /// Sends an offer to the seller. Spends nothing — a seller accepting still leaves you to complete checkout. Offers at or above the asking price are refused; buy it instead.
-pub async fn create_buyer_offer(configuration: &configuration::Configuration, create_buyer_offer_request: crate::models::CreateBuyerOfferRequest) -> Result<crate::models::CreateBuyerOfferResponse, Error<CreateBuyerOfferError>> {
+pub async fn create_buyer_offer(configuration: &configuration::Configuration, params: CreateBuyerOfferParams) -> Result<crate::models::CreateBuyerOfferResponse, Error<CreateBuyerOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_offer_request = params.create_buyer_offer_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5545,8 +7260,13 @@ pub async fn create_buyer_offer(configuration: &configuration::Configuration, cr
 }
 
 /// Only an offer with `awaitingBuyer: true` can be answered. Accepting opens a 48-hour window to pay on Crossly; it charges nothing. A counter must be below the seller’s price (in cents) and becomes a new offer waiting on the seller.
-pub async fn create_buyer_offer_respond(configuration: &configuration::Configuration, id: &str, create_buyer_offer_respond_request: crate::models::CreateBuyerOfferRespondRequest) -> Result<crate::models::CreateBuyerOfferRespondResponse, Error<CreateBuyerOfferRespondError>> {
+pub async fn create_buyer_offer_respond(configuration: &configuration::Configuration, params: CreateBuyerOfferRespondParams) -> Result<crate::models::CreateBuyerOfferRespondResponse, Error<CreateBuyerOfferRespondError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_offer_respond_request = params.create_buyer_offer_respond_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5577,8 +7297,12 @@ pub async fn create_buyer_offer_respond(configuration: &configuration::Configura
 }
 
 /// Instant while the seller has not bought a label or shipped. Refused with 409 once they have (`details.shopCode`: already_shipped, label_purchased, disputed, already_refunded). Check GET /v1/buyer/orders/{id}/eligibility first.
-pub async fn create_buyer_order_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerOrderCancelResponse, Error<CreateBuyerOrderCancelError>> {
+pub async fn create_buyer_order_cancel(configuration: &configuration::Configuration, params: CreateBuyerOrderCancelParams) -> Result<crate::models::CreateBuyerOrderCancelResponse, Error<CreateBuyerOrderCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5608,8 +7332,13 @@ pub async fn create_buyer_order_cancel(configuration: &configuration::Configurat
 }
 
 /// Only after the expected delivery window — a 409 carries `details.reason` and `details.opensAt` when it is too early. The seller then has 72 hours to respond. One case per order, ever.
-pub async fn create_buyer_order_inr(configuration: &configuration::Configuration, id: &str, create_buyer_order_inr_request: crate::models::CreateBuyerOrderInrRequest) -> Result<crate::models::CreateBuyerOrderInrResponse, Error<CreateBuyerOrderInrError>> {
+pub async fn create_buyer_order_inr(configuration: &configuration::Configuration, params: CreateBuyerOrderInrParams) -> Result<crate::models::CreateBuyerOrderInrResponse, Error<CreateBuyerOrderInrError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_order_inr_request = params.create_buyer_order_inr_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5640,8 +7369,12 @@ pub async fn create_buyer_order_inr(configuration: &configuration::Configuration
 }
 
 /// Records receipt and opens feedback. It does NOT release the seller’s money sooner or shorten your buyer protection. Closes the item-not-received entry point.
-pub async fn create_buyer_order_received(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerOrderReceivedResponse, Error<CreateBuyerOrderReceivedError>> {
+pub async fn create_buyer_order_received(configuration: &configuration::Configuration, params: CreateBuyerOrderReceivedParams) -> Result<crate::models::CreateBuyerOrderReceivedResponse, Error<CreateBuyerOrderReceivedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5670,8 +7403,12 @@ pub async fn create_buyer_order_received(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_order_tip(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerOrderTipResponse, Error<CreateBuyerOrderTipError>> {
+pub async fn create_buyer_order_tip(configuration: &configuration::Configuration, params: CreateBuyerOrderTipParams) -> Result<crate::models::CreateBuyerOrderTipResponse, Error<CreateBuyerOrderTipError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5700,8 +7437,12 @@ pub async fn create_buyer_order_tip(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_buyer_pack_fairness_rotate(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerPackFairnessResponse, Error<CreateBuyerPackFairnessRotateError>> {
+pub async fn create_buyer_pack_fairness_rotate(configuration: &configuration::Configuration, params: CreateBuyerPackFairnessRotateParams) -> Result<crate::models::GetBuyerPackFairnessResponse, Error<CreateBuyerPackFairnessRotateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_pack_fairness_rotate_request = params.create_buyer_pack_fairness_rotate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5714,6 +7455,7 @@ pub async fn create_buyer_pack_fairness_rotate(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_pack_fairness_rotate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5730,8 +7472,13 @@ pub async fn create_buyer_pack_fairness_rotate(configuration: &configuration::Co
     }
 }
 
-pub async fn create_buyer_pack_open(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::CreateBuyerPackOpenResponse, Error<CreateBuyerPackOpenError>> {
+pub async fn create_buyer_pack_open(configuration: &configuration::Configuration, params: CreateBuyerPackOpenParams) -> Result<crate::models::CreateBuyerPackOpenResponse, Error<CreateBuyerPackOpenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_pack_open_request = params.create_buyer_pack_open_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5744,6 +7491,7 @@ pub async fn create_buyer_pack_open(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_pack_open_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5760,8 +7508,12 @@ pub async fn create_buyer_pack_open(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_buyer_pack_opening_sell_back(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerPackOpeningSellBackResponse, Error<CreateBuyerPackOpeningSellBackError>> {
+pub async fn create_buyer_pack_opening_sell_back(configuration: &configuration::Configuration, params: CreateBuyerPackOpeningSellBackParams) -> Result<crate::models::CreateBuyerPackOpeningSellBackResponse, Error<CreateBuyerPackOpeningSellBackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5790,8 +7542,13 @@ pub async fn create_buyer_pack_opening_sell_back(configuration: &configuration::
     }
 }
 
-pub async fn create_buyer_passport_claim(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::GetBuyerPassportResponse, Error<CreateBuyerPassportClaimError>> {
+pub async fn create_buyer_passport_claim(configuration: &configuration::Configuration, params: CreateBuyerPassportClaimParams) -> Result<crate::models::GetBuyerPassportResponse, Error<CreateBuyerPassportClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+    let create_buyer_passport_claim_request = params.create_buyer_passport_claim_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5804,6 +7561,7 @@ pub async fn create_buyer_passport_claim(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_passport_claim_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5820,8 +7578,12 @@ pub async fn create_buyer_passport_claim(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_protection_plan_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerProtectionPlanCancelResponse, Error<CreateBuyerProtectionPlanCancelError>> {
+pub async fn create_buyer_protection_plan_cancel(configuration: &configuration::Configuration, params: CreateBuyerProtectionPlanCancelParams) -> Result<crate::models::CreateBuyerProtectionPlanCancelResponse, Error<CreateBuyerProtectionPlanCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5850,8 +7612,13 @@ pub async fn create_buyer_protection_plan_cancel(configuration: &configuration::
     }
 }
 
-pub async fn create_buyer_purchase_fit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerPurchaseFitError>> {
+pub async fn create_buyer_purchase_fit(configuration: &configuration::Configuration, params: CreateBuyerPurchaseFitParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerPurchaseFitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_purchase_fit_request = params.create_buyer_purchase_fit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5864,6 +7631,7 @@ pub async fn create_buyer_purchase_fit(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_purchase_fit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5880,8 +7648,12 @@ pub async fn create_buyer_purchase_fit(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_buyer_purchase_return(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerPurchaseReturnError>> {
+pub async fn create_buyer_purchase_return(configuration: &configuration::Configuration, params: CreateBuyerPurchaseReturnParams) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerPurchaseReturnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5910,8 +7682,12 @@ pub async fn create_buyer_purchase_return(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_registry(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerRegistryResponse, Error<CreateBuyerRegistryError>> {
+pub async fn create_buyer_registry(configuration: &configuration::Configuration, params: CreateBuyerRegistryParams) -> Result<crate::models::CreateBuyerRegistryResponse, Error<CreateBuyerRegistryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_registry_request = params.create_buyer_registry_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5924,6 +7700,7 @@ pub async fn create_buyer_registry(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_registry_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5940,8 +7717,14 @@ pub async fn create_buyer_registry(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_buyer_registry_gift_thanked(configuration: &configuration::Configuration, id: &str, gift_id: &str) -> Result<crate::models::CreateBuyerRegistryGiftThankedResponse, Error<CreateBuyerRegistryGiftThankedError>> {
+pub async fn create_buyer_registry_gift_thanked(configuration: &configuration::Configuration, params: CreateBuyerRegistryGiftThankedParams) -> Result<crate::models::CreateBuyerRegistryGiftThankedResponse, Error<CreateBuyerRegistryGiftThankedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let gift_id = params.gift_id;
+    let create_buyer_registry_gift_thanked_request = params.create_buyer_registry_gift_thanked_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5954,6 +7737,7 @@ pub async fn create_buyer_registry_gift_thanked(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_registry_gift_thanked_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -5970,8 +7754,13 @@ pub async fn create_buyer_registry_gift_thanked(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_rental_arrival_photo(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalArrivalPhotoError>> {
+pub async fn create_buyer_rental_arrival_photo(configuration: &configuration::Configuration, params: CreateBuyerRentalArrivalPhotoParams) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalArrivalPhotoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_rental_arrival_photo_request = params.create_buyer_rental_arrival_photo_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -5984,6 +7773,7 @@ pub async fn create_buyer_rental_arrival_photo(configuration: &configuration::Co
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_rental_arrival_photo_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6000,8 +7790,12 @@ pub async fn create_buyer_rental_arrival_photo(configuration: &configuration::Co
     }
 }
 
-pub async fn create_buyer_rental_buyout(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerRentalBuyoutResponse, Error<CreateBuyerRentalBuyoutError>> {
+pub async fn create_buyer_rental_buyout(configuration: &configuration::Configuration, params: CreateBuyerRentalBuyoutParams) -> Result<crate::models::CreateBuyerRentalBuyoutResponse, Error<CreateBuyerRentalBuyoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6030,8 +7824,12 @@ pub async fn create_buyer_rental_buyout(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_rental_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerRentalCancelError>> {
+pub async fn create_buyer_rental_cancel(configuration: &configuration::Configuration, params: CreateBuyerRentalCancelParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerRentalCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6060,8 +7858,13 @@ pub async fn create_buyer_rental_cancel(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_rental_claim_response(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerRentalClaimResponseError>> {
+pub async fn create_buyer_rental_claim_response(configuration: &configuration::Configuration, params: CreateBuyerRentalClaimResponseParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerRentalClaimResponseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_rental_claim_response_request = params.create_buyer_rental_claim_response_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6074,6 +7877,7 @@ pub async fn create_buyer_rental_claim_response(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_rental_claim_response_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6090,8 +7894,12 @@ pub async fn create_buyer_rental_claim_response(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_rental_delivered(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalDeliveredError>> {
+pub async fn create_buyer_rental_delivered(configuration: &configuration::Configuration, params: CreateBuyerRentalDeliveredParams) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalDeliveredError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6120,8 +7928,13 @@ pub async fn create_buyer_rental_delivered(configuration: &configuration::Config
     }
 }
 
-pub async fn create_buyer_rental_extension(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerRentalExtensionResponse, Error<CreateBuyerRentalExtensionError>> {
+pub async fn create_buyer_rental_extension(configuration: &configuration::Configuration, params: CreateBuyerRentalExtensionParams) -> Result<crate::models::CreateBuyerRentalExtensionResponse, Error<CreateBuyerRentalExtensionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_rental_extension_request = params.create_buyer_rental_extension_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6134,6 +7947,7 @@ pub async fn create_buyer_rental_extension(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_rental_extension_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6150,8 +7964,13 @@ pub async fn create_buyer_rental_extension(configuration: &configuration::Config
     }
 }
 
-pub async fn create_buyer_rental_extension_pay(configuration: &configuration::Configuration, id: &str, extension_id: &str) -> Result<crate::models::CreateBuyerRentalExtensionPayResponse, Error<CreateBuyerRentalExtensionPayError>> {
+pub async fn create_buyer_rental_extension_pay(configuration: &configuration::Configuration, params: CreateBuyerRentalExtensionPayParams) -> Result<crate::models::CreateBuyerRentalExtensionPayResponse, Error<CreateBuyerRentalExtensionPayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let extension_id = params.extension_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6180,8 +7999,11 @@ pub async fn create_buyer_rental_extension_pay(configuration: &configuration::Co
     }
 }
 
-pub async fn create_buyer_rental_identity_start(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerRentalIdentityStartResponse, Error<CreateBuyerRentalIdentityStartError>> {
+pub async fn create_buyer_rental_identity_start(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerRentalIdentityStartResponse, Error<CreateBuyerRentalIdentityStartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6210,8 +8032,13 @@ pub async fn create_buyer_rental_identity_start(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_rental_return_shipped(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalReturnShippedError>> {
+pub async fn create_buyer_rental_return_shipped(configuration: &configuration::Configuration, params: CreateBuyerRentalReturnShippedParams) -> Result<crate::models::BuyerRentalResponse, Error<CreateBuyerRentalReturnShippedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_rental_return_shipped_request = params.create_buyer_rental_return_shipped_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6224,6 +8051,7 @@ pub async fn create_buyer_rental_return_shipped(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_rental_return_shipped_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6240,8 +8068,12 @@ pub async fn create_buyer_rental_return_shipped(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_return_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerReturnCancelError>> {
+pub async fn create_buyer_return_cancel(configuration: &configuration::Configuration, params: CreateBuyerReturnCancelParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerReturnCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6270,8 +8102,12 @@ pub async fn create_buyer_return_cancel(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_return_tracking(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerReturnTrackingError>> {
+pub async fn create_buyer_return_tracking(configuration: &configuration::Configuration, params: CreateBuyerReturnTrackingParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerReturnTrackingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6300,8 +8136,12 @@ pub async fn create_buyer_return_tracking(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_seller_club_join(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::CreateBuyerSellerClubJoinResponse, Error<CreateBuyerSellerClubJoinError>> {
+pub async fn create_buyer_seller_club_join(configuration: &configuration::Configuration, params: CreateBuyerSellerClubJoinParams) -> Result<crate::models::CreateBuyerSellerClubJoinResponse, Error<CreateBuyerSellerClubJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6330,8 +8170,12 @@ pub async fn create_buyer_seller_club_join(configuration: &configuration::Config
     }
 }
 
-pub async fn create_buyer_seller_loyalty_join(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::GetBuyerSellerLoyaltyResponse, Error<CreateBuyerSellerLoyaltyJoinError>> {
+pub async fn create_buyer_seller_loyalty_join(configuration: &configuration::Configuration, params: CreateBuyerSellerLoyaltyJoinParams) -> Result<crate::models::GetBuyerSellerLoyaltyResponse, Error<CreateBuyerSellerLoyaltyJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6361,8 +8205,13 @@ pub async fn create_buyer_seller_loyalty_join(configuration: &configuration::Con
 }
 
 /// A second report while your first is still under review updates that report instead of filing another. `purchaseId` is attached only if it is your order from this seller.
-pub async fn create_buyer_seller_report(configuration: &configuration::Configuration, username: &str, create_buyer_seller_report_request: crate::models::CreateBuyerSellerReportRequest) -> Result<crate::models::CreateBuyerStoreReportResponse, Error<CreateBuyerSellerReportError>> {
+pub async fn create_buyer_seller_report(configuration: &configuration::Configuration, params: CreateBuyerSellerReportParams) -> Result<crate::models::CreateBuyerStoreReportResponse, Error<CreateBuyerSellerReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let username = params.username;
+    let create_buyer_seller_report_request = params.create_buyer_seller_report_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6392,8 +8241,12 @@ pub async fn create_buyer_seller_report(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_split_cancel(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerSplitCancelError>> {
+pub async fn create_buyer_split_cancel(configuration: &configuration::Configuration, params: CreateBuyerSplitCancelParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerSplitCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6423,8 +8276,13 @@ pub async fn create_buyer_split_cancel(configuration: &configuration::Configurat
 }
 
 /// Files against whoever runs the store. A second report while your first is still under review updates that report instead of filing another. `purchaseId` is attached only if it is your order from this seller.
-pub async fn create_buyer_store_report(configuration: &configuration::Configuration, slug: &str, create_buyer_seller_report_request: crate::models::CreateBuyerSellerReportRequest) -> Result<crate::models::CreateBuyerStoreReportResponse, Error<CreateBuyerStoreReportError>> {
+pub async fn create_buyer_store_report(configuration: &configuration::Configuration, params: CreateBuyerStoreReportParams) -> Result<crate::models::CreateBuyerStoreReportResponse, Error<CreateBuyerStoreReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let create_buyer_seller_report_request = params.create_buyer_seller_report_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6454,8 +8312,11 @@ pub async fn create_buyer_store_report(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_buyer_together(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerTogetherResponse, Error<CreateBuyerTogetherError>> {
+pub async fn create_buyer_together(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerTogetherResponse, Error<CreateBuyerTogetherError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6484,8 +8345,12 @@ pub async fn create_buyer_together(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_buyer_together_item(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherItemError>> {
+pub async fn create_buyer_together_item(configuration: &configuration::Configuration, params: CreateBuyerTogetherItemParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6514,8 +8379,13 @@ pub async fn create_buyer_together_item(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_together_item_vote(configuration: &configuration::Configuration, code: &str, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherItemVoteError>> {
+pub async fn create_buyer_together_item_vote(configuration: &configuration::Configuration, params: CreateBuyerTogetherItemVoteParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherItemVoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6544,8 +8414,12 @@ pub async fn create_buyer_together_item_vote(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_buyer_together_join(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::CreateBuyerTogetherResponse, Error<CreateBuyerTogetherJoinError>> {
+pub async fn create_buyer_together_join(configuration: &configuration::Configuration, params: CreateBuyerTogetherJoinParams) -> Result<crate::models::CreateBuyerTogetherResponse, Error<CreateBuyerTogetherJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6574,8 +8448,12 @@ pub async fn create_buyer_together_join(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_together_leave(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherLeaveError>> {
+pub async fn create_buyer_together_leave(configuration: &configuration::Configuration, params: CreateBuyerTogetherLeaveParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherLeaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6604,8 +8482,12 @@ pub async fn create_buyer_together_leave(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_together_message(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherMessageError>> {
+pub async fn create_buyer_together_message(configuration: &configuration::Configuration, params: CreateBuyerTogetherMessageParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerTogetherMessageError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6635,8 +8517,12 @@ pub async fn create_buyer_together_message(configuration: &configuration::Config
 }
 
 /// Needs two or more of the seller’s items in your cart. Spends nothing; the quote applies at checkout on Crossly.
-pub async fn create_buyer_total_request(configuration: &configuration::Configuration, create_buyer_total_request_request: crate::models::CreateBuyerTotalRequestRequest) -> Result<crate::models::CreateBuyerTotalRequestResponse, Error<CreateBuyerTotalRequestError>> {
+pub async fn create_buyer_total_request(configuration: &configuration::Configuration, params: CreateBuyerTotalRequestParams) -> Result<crate::models::CreateBuyerTotalRequestResponse, Error<CreateBuyerTotalRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_total_request_request = params.create_buyer_total_request_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6666,8 +8552,13 @@ pub async fn create_buyer_total_request(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_vault_list(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerVaultListResponse, Error<CreateBuyerVaultListError>> {
+pub async fn create_buyer_vault_list(configuration: &configuration::Configuration, params: CreateBuyerVaultListParams) -> Result<crate::models::CreateBuyerVaultListResponse, Error<CreateBuyerVaultListError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_vault_list_request = params.create_buyer_vault_list_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6680,6 +8571,7 @@ pub async fn create_buyer_vault_list(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_vault_list_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6696,8 +8588,12 @@ pub async fn create_buyer_vault_list(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn create_buyer_vault_unlist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<CreateBuyerVaultUnlistError>> {
+pub async fn create_buyer_vault_unlist(configuration: &configuration::Configuration, params: CreateBuyerVaultUnlistParams) -> Result<crate::models::BuyerResponse, Error<CreateBuyerVaultUnlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6726,8 +8622,13 @@ pub async fn create_buyer_vault_unlist(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_buyer_vault_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerVaultWithdrawResponse, Error<CreateBuyerVaultWithdrawError>> {
+pub async fn create_buyer_vault_withdraw(configuration: &configuration::Configuration, params: CreateBuyerVaultWithdrawParams) -> Result<crate::models::CreateBuyerVaultWithdrawResponse, Error<CreateBuyerVaultWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_vault_withdraw_request = params.create_buyer_vault_withdraw_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6740,6 +8641,7 @@ pub async fn create_buyer_vault_withdraw(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_vault_withdraw_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -6756,8 +8658,13 @@ pub async fn create_buyer_vault_withdraw(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_buyer_wholesale_catalog_apply(configuration: &configuration::Configuration, store_slug: &str, catalog_slug: &str) -> Result<crate::models::CreateBuyerWholesaleCatalogApplyResponse, Error<CreateBuyerWholesaleCatalogApplyError>> {
+pub async fn create_buyer_wholesale_catalog_apply(configuration: &configuration::Configuration, params: CreateBuyerWholesaleCatalogApplyParams) -> Result<crate::models::CreateBuyerWholesaleCatalogApplyResponse, Error<CreateBuyerWholesaleCatalogApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let store_slug = params.store_slug;
+    let catalog_slug = params.catalog_slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6786,8 +8693,11 @@ pub async fn create_buyer_wholesale_catalog_apply(configuration: &configuration:
     }
 }
 
-pub async fn create_buyer_wholesale_freight_request(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerWholesaleFreightRequestResponse, Error<CreateBuyerWholesaleFreightRequestError>> {
+pub async fn create_buyer_wholesale_freight_request(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerWholesaleFreightRequestResponse, Error<CreateBuyerWholesaleFreightRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6816,8 +8726,12 @@ pub async fn create_buyer_wholesale_freight_request(configuration: &configuratio
     }
 }
 
-pub async fn create_buyer_wholesale_invoice_pay_link(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerWholesaleInvoicePayLinkResponse, Error<CreateBuyerWholesaleInvoicePayLinkError>> {
+pub async fn create_buyer_wholesale_invoice_pay_link(configuration: &configuration::Configuration, params: CreateBuyerWholesaleInvoicePayLinkParams) -> Result<crate::models::CreateBuyerWholesaleInvoicePayLinkResponse, Error<CreateBuyerWholesaleInvoicePayLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6846,8 +8760,11 @@ pub async fn create_buyer_wholesale_invoice_pay_link(configuration: &configurati
     }
 }
 
-pub async fn create_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<CreateBuyerWholesaleOrderSheetError>> {
+pub async fn create_buyer_wholesale_order_sheet(configuration: &configuration::Configuration) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<CreateBuyerWholesaleOrderSheetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6876,8 +8793,11 @@ pub async fn create_buyer_wholesale_order_sheet(configuration: &configuration::C
     }
 }
 
-pub async fn create_buyer_wholesale_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<CreateBuyerWholesaleQuoteError>> {
+pub async fn create_buyer_wholesale_quote(configuration: &configuration::Configuration) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<CreateBuyerWholesaleQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6906,8 +8826,12 @@ pub async fn create_buyer_wholesale_quote(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_wholesale_quote_accept(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerWholesaleQuoteAcceptResponse, Error<CreateBuyerWholesaleQuoteAcceptError>> {
+pub async fn create_buyer_wholesale_quote_accept(configuration: &configuration::Configuration, params: CreateBuyerWholesaleQuoteAcceptParams) -> Result<crate::models::CreateBuyerWholesaleQuoteAcceptResponse, Error<CreateBuyerWholesaleQuoteAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6936,8 +8860,12 @@ pub async fn create_buyer_wholesale_quote_accept(configuration: &configuration::
     }
 }
 
-pub async fn create_buyer_wholesale_quote_withdraw(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<CreateBuyerWholesaleQuoteWithdrawError>> {
+pub async fn create_buyer_wholesale_quote_withdraw(configuration: &configuration::Configuration, params: CreateBuyerWholesaleQuoteWithdrawParams) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<CreateBuyerWholesaleQuoteWithdrawError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6966,8 +8894,11 @@ pub async fn create_buyer_wholesale_quote_withdraw(configuration: &configuration
     }
 }
 
-pub async fn create_buyer_wholesale_upload_validate(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateBuyerWholesaleUploadValidateResponse, Error<CreateBuyerWholesaleUploadValidateError>> {
+pub async fn create_buyer_wholesale_upload_validate(configuration: &configuration::Configuration) -> Result<crate::models::CreateBuyerWholesaleUploadValidateResponse, Error<CreateBuyerWholesaleUploadValidateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -6996,8 +8927,12 @@ pub async fn create_buyer_wholesale_upload_validate(configuration: &configuratio
     }
 }
 
-pub async fn create_buyer_wishlist(configuration: &configuration::Configuration, create_buyer_wishlist_request: crate::models::CreateBuyerWishlistRequest) -> Result<crate::models::CreateBuyerWishlistResponse, Error<CreateBuyerWishlistError>> {
+pub async fn create_buyer_wishlist(configuration: &configuration::Configuration, params: CreateBuyerWishlistParams) -> Result<crate::models::CreateBuyerWishlistResponse, Error<CreateBuyerWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_buyer_wishlist_request = params.create_buyer_wishlist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7027,8 +8962,12 @@ pub async fn create_buyer_wishlist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_buyer_wishlist_invite(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateBuyerWishlistInviteResponse, Error<CreateBuyerWishlistInviteError>> {
+pub async fn create_buyer_wishlist_invite(configuration: &configuration::Configuration, params: CreateBuyerWishlistInviteParams) -> Result<crate::models::CreateBuyerWishlistInviteResponse, Error<CreateBuyerWishlistInviteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7057,8 +8996,13 @@ pub async fn create_buyer_wishlist_invite(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_buyer_wishlist_item(configuration: &configuration::Configuration, id: &str, create_buyer_wishlist_item_request: crate::models::CreateBuyerWishlistItemRequest) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerWishlistItemError>> {
+pub async fn create_buyer_wishlist_item(configuration: &configuration::Configuration, params: CreateBuyerWishlistItemParams) -> Result<crate::models::BuyerResponse2, Error<CreateBuyerWishlistItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_wishlist_item_request = params.create_buyer_wishlist_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7088,8 +9032,12 @@ pub async fn create_buyer_wishlist_item(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_buyer_wishlist_join(configuration: &configuration::Configuration, token: &str) -> Result<crate::models::CreateBuyerWishlistJoinResponse, Error<CreateBuyerWishlistJoinError>> {
+pub async fn create_buyer_wishlist_join(configuration: &configuration::Configuration, params: CreateBuyerWishlistJoinParams) -> Result<crate::models::CreateBuyerWishlistJoinResponse, Error<CreateBuyerWishlistJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let token = params.token;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7119,8 +9067,13 @@ pub async fn create_buyer_wishlist_join(configuration: &configuration::Configura
 }
 
 /// `resetLink: true` issues a new link and kills the old one, for a link that went further than intended. To stop sharing, PATCH the list with isPublic: false.
-pub async fn create_buyer_wishlist_share(configuration: &configuration::Configuration, id: &str, create_buyer_wishlist_share_request: crate::models::CreateBuyerWishlistShareRequest) -> Result<crate::models::CreateBuyerWishlistShareResponse, Error<CreateBuyerWishlistShareError>> {
+pub async fn create_buyer_wishlist_share(configuration: &configuration::Configuration, params: CreateBuyerWishlistShareParams) -> Result<crate::models::CreateBuyerWishlistShareResponse, Error<CreateBuyerWishlistShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_wishlist_share_request = params.create_buyer_wishlist_share_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7150,8 +9103,12 @@ pub async fn create_buyer_wishlist_share(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_buyer_board(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBoardError>> {
+pub async fn delete_buyer_board(configuration: &configuration::Configuration, params: DeleteBuyerBoardParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7180,8 +9137,13 @@ pub async fn delete_buyer_board(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn delete_buyer_board_item(configuration: &configuration::Configuration, id: &str, platform_listing_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBoardItemError>> {
+pub async fn delete_buyer_board_item(configuration: &configuration::Configuration, params: DeleteBuyerBoardItemParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBoardItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform_listing_id = params.platform_listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7210,8 +9172,13 @@ pub async fn delete_buyer_board_item(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_buyer_break_spot_hold(configuration: &configuration::Configuration, id: &str, spot_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBreakSpotHoldError>> {
+pub async fn delete_buyer_break_spot_hold(configuration: &configuration::Configuration, params: DeleteBuyerBreakSpotHoldParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerBreakSpotHoldError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let spot_id = params.spot_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7240,8 +9207,12 @@ pub async fn delete_buyer_break_spot_hold(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_buyer_cart_item(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteBuyerCartItemError>> {
+pub async fn delete_buyer_cart_item(configuration: &configuration::Configuration, params: DeleteBuyerCartItemParams) -> Result<(), Error<DeleteBuyerCartItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7270,8 +9241,12 @@ pub async fn delete_buyer_cart_item(configuration: &configuration::Configuration
     }
 }
 
-pub async fn delete_buyer_cart_saved(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerCartResponse, Error<DeleteBuyerCartSavedError>> {
+pub async fn delete_buyer_cart_saved(configuration: &configuration::Configuration, params: DeleteBuyerCartSavedParams) -> Result<crate::models::BuyerCartResponse, Error<DeleteBuyerCartSavedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7300,8 +9275,12 @@ pub async fn delete_buyer_cart_saved(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_buyer_company_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerCompanyResponse, Error<DeleteBuyerCompanyMemberError>> {
+pub async fn delete_buyer_company_member(configuration: &configuration::Configuration, params: DeleteBuyerCompanyMemberParams) -> Result<crate::models::BuyerCompanyResponse, Error<DeleteBuyerCompanyMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7330,8 +9309,13 @@ pub async fn delete_buyer_company_member(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_buyer_conversation_guest(configuration: &configuration::Configuration, id: &str, user_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerConversationGuestError>> {
+pub async fn delete_buyer_conversation_guest(configuration: &configuration::Configuration, params: DeleteBuyerConversationGuestParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerConversationGuestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7360,8 +9344,13 @@ pub async fn delete_buyer_conversation_guest(configuration: &configuration::Conf
     }
 }
 
-pub async fn delete_buyer_creation_review(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerCreationReviewError>> {
+pub async fn delete_buyer_creation_review(configuration: &configuration::Configuration, params: DeleteBuyerCreationReviewParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerCreationReviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7390,8 +9379,12 @@ pub async fn delete_buyer_creation_review(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_buyer_event_rsvp(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerEventRsvpError>> {
+pub async fn delete_buyer_event_rsvp(configuration: &configuration::Configuration, params: DeleteBuyerEventRsvpParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerEventRsvpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7420,8 +9413,12 @@ pub async fn delete_buyer_event_rsvp(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_buyer_fit_ref(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerFitRefError>> {
+pub async fn delete_buyer_fit_ref(configuration: &configuration::Configuration, params: DeleteBuyerFitRefParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerFitRefError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7450,8 +9447,12 @@ pub async fn delete_buyer_fit_ref(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn delete_buyer_home_guestbook(configuration: &configuration::Configuration, id: &str) -> Result<(), Error<DeleteBuyerHomeGuestbookError>> {
+pub async fn delete_buyer_home_guestbook(configuration: &configuration::Configuration, params: DeleteBuyerHomeGuestbookParams) -> Result<(), Error<DeleteBuyerHomeGuestbookError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7480,8 +9481,12 @@ pub async fn delete_buyer_home_guestbook(configuration: &configuration::Configur
     }
 }
 
-pub async fn delete_buyer_market_bid(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerMarketBidError>> {
+pub async fn delete_buyer_market_bid(configuration: &configuration::Configuration, params: DeleteBuyerMarketBidParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerMarketBidError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7510,8 +9515,12 @@ pub async fn delete_buyer_market_bid(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn delete_buyer_market_watch(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerMarketWatchError>> {
+pub async fn delete_buyer_market_watch(configuration: &configuration::Configuration, params: DeleteBuyerMarketWatchParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerMarketWatchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7541,8 +9550,12 @@ pub async fn delete_buyer_market_watch(configuration: &configuration::Configurat
 }
 
 /// Only a pending offer can be withdrawn — an accepted price the seller agreed to cannot be taken back here.
-pub async fn delete_buyer_offer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerOfferError>> {
+pub async fn delete_buyer_offer(configuration: &configuration::Configuration, params: DeleteBuyerOfferParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7572,8 +9585,12 @@ pub async fn delete_buyer_offer(configuration: &configuration::Configuration, id
 }
 
 /// Viewing it again brings it back. Sellers’ view counts are unaffected.
-pub async fn delete_buyer_recently_viewed(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRecentlyViewedError>> {
+pub async fn delete_buyer_recently_viewed(configuration: &configuration::Configuration, params: DeleteBuyerRecentlyViewedParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRecentlyViewedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7602,8 +9619,11 @@ pub async fn delete_buyer_recently_viewed(configuration: &configuration::Configu
     }
 }
 
-pub async fn delete_buyer_recently_viewed2(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRecentlyViewed2Error>> {
+pub async fn delete_buyer_recently_viewed2(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRecentlyViewed2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7632,8 +9652,12 @@ pub async fn delete_buyer_recently_viewed2(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_buyer_registry(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRegistryError>> {
+pub async fn delete_buyer_registry(configuration: &configuration::Configuration, params: DeleteBuyerRegistryParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerRegistryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7662,8 +9686,12 @@ pub async fn delete_buyer_registry(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn delete_buyer_seller_club_join(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerSellerClubJoinError>> {
+pub async fn delete_buyer_seller_club_join(configuration: &configuration::Configuration, params: DeleteBuyerSellerClubJoinParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerSellerClubJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7692,8 +9720,12 @@ pub async fn delete_buyer_seller_club_join(configuration: &configuration::Config
     }
 }
 
-pub async fn delete_buyer_seller_loyalty_join(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerSellerLoyaltyJoinError>> {
+pub async fn delete_buyer_seller_loyalty_join(configuration: &configuration::Configuration, params: DeleteBuyerSellerLoyaltyJoinParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerSellerLoyaltyJoinError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7722,8 +9754,13 @@ pub async fn delete_buyer_seller_loyalty_join(configuration: &configuration::Con
     }
 }
 
-pub async fn delete_buyer_together_item(configuration: &configuration::Configuration, code: &str, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerTogetherItemError>> {
+pub async fn delete_buyer_together_item(configuration: &configuration::Configuration, params: DeleteBuyerTogetherItemParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerTogetherItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7752,8 +9789,12 @@ pub async fn delete_buyer_together_item(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_buyer_total_request(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerTotalRequestError>> {
+pub async fn delete_buyer_total_request(configuration: &configuration::Configuration, params: DeleteBuyerTotalRequestParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerTotalRequestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7782,8 +9823,12 @@ pub async fn delete_buyer_total_request(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_buyer_try_on(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteBuyerTryOnResponse, Error<DeleteBuyerTryOnError>> {
+pub async fn delete_buyer_try_on(configuration: &configuration::Configuration, params: DeleteBuyerTryOnParams) -> Result<crate::models::DeleteBuyerTryOnResponse, Error<DeleteBuyerTryOnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7812,8 +9857,12 @@ pub async fn delete_buyer_try_on(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn delete_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteBuyerWholesaleOrderSheetResponse, Error<DeleteBuyerWholesaleOrderSheetError>> {
+pub async fn delete_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, params: DeleteBuyerWholesaleOrderSheetParams) -> Result<crate::models::DeleteBuyerWholesaleOrderSheetResponse, Error<DeleteBuyerWholesaleOrderSheetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7842,8 +9891,12 @@ pub async fn delete_buyer_wholesale_order_sheet(configuration: &configuration::C
     }
 }
 
-pub async fn delete_buyer_wishlist(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerWishlistError>> {
+pub async fn delete_buyer_wishlist(configuration: &configuration::Configuration, params: DeleteBuyerWishlistParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7872,8 +9925,13 @@ pub async fn delete_buyer_wishlist(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn delete_buyer_wishlist_item(configuration: &configuration::Configuration, id: &str, slug: &str) -> Result<crate::models::DeleteBuyerWishlistItemResponse, Error<DeleteBuyerWishlistItemError>> {
+pub async fn delete_buyer_wishlist_item(configuration: &configuration::Configuration, params: DeleteBuyerWishlistItemParams) -> Result<crate::models::DeleteBuyerWishlistItemResponse, Error<DeleteBuyerWishlistItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7902,8 +9960,13 @@ pub async fn delete_buyer_wishlist_item(configuration: &configuration::Configura
     }
 }
 
-pub async fn delete_buyer_wishlist_member(configuration: &configuration::Configuration, id: &str, user_id: &str) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerWishlistMemberError>> {
+pub async fn delete_buyer_wishlist_member(configuration: &configuration::Configuration, params: DeleteBuyerWishlistMemberParams) -> Result<crate::models::BuyerResponse, Error<DeleteBuyerWishlistMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7932,8 +9995,12 @@ pub async fn delete_buyer_wishlist_member(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_auction_me(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerAuctionMeResponse, Error<GetBuyerAuctionMeError>> {
+pub async fn get_buyer_auction_me(configuration: &configuration::Configuration, params: GetBuyerAuctionMeParams) -> Result<crate::models::GetBuyerAuctionMeResponse, Error<GetBuyerAuctionMeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7962,8 +10029,11 @@ pub async fn get_buyer_auction_me(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_buyer_badge(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerBadgeResponse, Error<GetBuyerBadgeError>> {
+pub async fn get_buyer_badge(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerBadgeResponse, Error<GetBuyerBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -7992,8 +10062,12 @@ pub async fn get_buyer_badge(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn get_buyer_board(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerBoardResponse, Error<GetBuyerBoardError>> {
+pub async fn get_buyer_board(configuration: &configuration::Configuration, params: GetBuyerBoardParams) -> Result<crate::models::BuyerBoardResponse, Error<GetBuyerBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8022,8 +10096,12 @@ pub async fn get_buyer_board(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn get_buyer_board_shared(configuration: &configuration::Configuration, token: &str) -> Result<crate::models::BuyerBoardResponse, Error<GetBuyerBoardSharedError>> {
+pub async fn get_buyer_board_shared(configuration: &configuration::Configuration, params: GetBuyerBoardSharedParams) -> Result<crate::models::BuyerBoardResponse, Error<GetBuyerBoardSharedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let token = params.token;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8052,8 +10130,12 @@ pub async fn get_buyer_board_shared(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_buyer_break(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerBreakResponse, Error<GetBuyerBreakError>> {
+pub async fn get_buyer_break(configuration: &configuration::Configuration, params: GetBuyerBreakParams) -> Result<crate::models::GetBuyerBreakResponse, Error<GetBuyerBreakError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8082,8 +10164,12 @@ pub async fn get_buyer_break(configuration: &configuration::Configuration, id: &
     }
 }
 
-pub async fn get_buyer_case(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerCaseResponse, Error<GetBuyerCaseError>> {
+pub async fn get_buyer_case(configuration: &configuration::Configuration, params: GetBuyerCaseParams) -> Result<crate::models::GetBuyerCaseResponse, Error<GetBuyerCaseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8112,8 +10198,12 @@ pub async fn get_buyer_case(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn get_buyer_catalog_listing_my_size(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerCatalogListingMySizeResponse, Error<GetBuyerCatalogListingMySizeError>> {
+pub async fn get_buyer_catalog_listing_my_size(configuration: &configuration::Configuration, params: GetBuyerCatalogListingMySizeParams) -> Result<crate::models::GetBuyerCatalogListingMySizeResponse, Error<GetBuyerCatalogListingMySizeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8142,8 +10232,12 @@ pub async fn get_buyer_catalog_listing_my_size(configuration: &configuration::Co
     }
 }
 
-pub async fn get_buyer_catalog_listing_price(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerCatalogListingPriceResponse, Error<GetBuyerCatalogListingPriceError>> {
+pub async fn get_buyer_catalog_listing_price(configuration: &configuration::Configuration, params: GetBuyerCatalogListingPriceParams) -> Result<crate::models::GetBuyerCatalogListingPriceResponse, Error<GetBuyerCatalogListingPriceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8172,8 +10266,12 @@ pub async fn get_buyer_catalog_listing_price(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_buyer_catalog_listing_rental(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerCatalogListingRentalResponse, Error<GetBuyerCatalogListingRentalError>> {
+pub async fn get_buyer_catalog_listing_rental(configuration: &configuration::Configuration, params: GetBuyerCatalogListingRentalParams) -> Result<crate::models::GetBuyerCatalogListingRentalResponse, Error<GetBuyerCatalogListingRentalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8202,8 +10300,11 @@ pub async fn get_buyer_catalog_listing_rental(configuration: &configuration::Con
     }
 }
 
-pub async fn get_buyer_checkout_usdc(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerCheckoutUsdcResponse, Error<GetBuyerCheckoutUsdcError>> {
+pub async fn get_buyer_checkout_usdc(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerCheckoutUsdcResponse, Error<GetBuyerCheckoutUsdcError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8232,8 +10333,12 @@ pub async fn get_buyer_checkout_usdc(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_buyer_collection_offer(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerCollectionOfferResponse, Error<GetBuyerCollectionOfferError>> {
+pub async fn get_buyer_collection_offer(configuration: &configuration::Configuration, params: GetBuyerCollectionOfferParams) -> Result<crate::models::GetBuyerCollectionOfferResponse, Error<GetBuyerCollectionOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8262,8 +10367,14 @@ pub async fn get_buyer_collection_offer(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_buyer_collection_set(configuration: &configuration::Configuration, category: &str, brand: &str, model: &str) -> Result<crate::models::GetBuyerCollectionSetResponse, Error<GetBuyerCollectionSetError>> {
+pub async fn get_buyer_collection_set(configuration: &configuration::Configuration, params: GetBuyerCollectionSetParams) -> Result<crate::models::GetBuyerCollectionSetResponse, Error<GetBuyerCollectionSetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let category = params.category;
+    let brand = params.brand;
+    let model = params.model;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8292,8 +10403,11 @@ pub async fn get_buyer_collection_set(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_company(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCompanyResponse, Error<GetBuyerCompanyError>> {
+pub async fn get_buyer_company(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCompanyResponse, Error<GetBuyerCompanyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8322,8 +10436,13 @@ pub async fn get_buyer_company(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_buyer_creation(configuration: &configuration::Configuration, format: &str, id: &str) -> Result<crate::models::GetBuyerCreationResponse, Error<GetBuyerCreationError>> {
+pub async fn get_buyer_creation(configuration: &configuration::Configuration, params: GetBuyerCreationParams) -> Result<crate::models::GetBuyerCreationResponse, Error<GetBuyerCreationError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8352,8 +10471,12 @@ pub async fn get_buyer_creation(configuration: &configuration::Configuration, fo
     }
 }
 
-pub async fn get_buyer_creator(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::GetBuyerCreatorResponse, Error<GetBuyerCreatorError>> {
+pub async fn get_buyer_creator(configuration: &configuration::Configuration, params: GetBuyerCreatorParams) -> Result<crate::models::GetBuyerCreatorResponse, Error<GetBuyerCreatorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8382,8 +10505,12 @@ pub async fn get_buyer_creator(configuration: &configuration::Configuration, han
     }
 }
 
-pub async fn get_buyer_event(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerEventResponse, Error<GetBuyerEventError>> {
+pub async fn get_buyer_event(configuration: &configuration::Configuration, params: GetBuyerEventParams) -> Result<crate::models::GetBuyerEventResponse, Error<GetBuyerEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8412,8 +10539,11 @@ pub async fn get_buyer_event(configuration: &configuration::Configuration, slug:
     }
 }
 
-pub async fn get_buyer_fit_vocabulary(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerFitVocabularyResponse, Error<GetBuyerFitVocabularyError>> {
+pub async fn get_buyer_fit_vocabulary(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerFitVocabularyResponse, Error<GetBuyerFitVocabularyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8442,8 +10572,11 @@ pub async fn get_buyer_fit_vocabulary(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_gift_finder_option(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerGiftFinderOptionResponse, Error<GetBuyerGiftFinderOptionError>> {
+pub async fn get_buyer_gift_finder_option(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerGiftFinderOptionResponse, Error<GetBuyerGiftFinderOptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8472,8 +10605,45 @@ pub async fn get_buyer_gift_finder_option(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_home(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerHomeResponse, Error<GetBuyerHomeError>> {
+pub async fn get_buyer_group_buy_share_link(configuration: &configuration::Configuration, params: GetBuyerGroupBuyShareLinkParams) -> Result<crate::models::GetBuyerGroupBuyShareLinkResponse, Error<GetBuyerGroupBuyShareLinkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/group-buys/{id}/share-link", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBuyerGroupBuyShareLinkError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_buyer_home(configuration: &configuration::Configuration) -> Result<crate::models::BuyerHomeResponse, Error<GetBuyerHomeError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8502,8 +10672,44 @@ pub async fn get_buyer_home(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn get_buyer_home_placeable(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerHomePlaceableResponse, Error<GetBuyerHomePlaceableError>> {
+pub async fn get_buyer_home_pet(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerHomePetResponse, Error<GetBuyerHomePetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/home/pets", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBuyerHomePetError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_buyer_home_placeable(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerHomePlaceableResponse, Error<GetBuyerHomePlaceableError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8532,8 +10738,11 @@ pub async fn get_buyer_home_placeable(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_impact(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerImpactResponse, Error<GetBuyerImpactError>> {
+pub async fn get_buyer_impact(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerImpactResponse, Error<GetBuyerImpactError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8562,8 +10771,12 @@ pub async fn get_buyer_impact(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn get_buyer_layaway(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerLayawayResponse, Error<GetBuyerLayawayError>> {
+pub async fn get_buyer_layaway(configuration: &configuration::Configuration, params: GetBuyerLayawayParams) -> Result<crate::models::BuyerLayawayResponse, Error<GetBuyerLayawayError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8592,8 +10805,12 @@ pub async fn get_buyer_layaway(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn get_buyer_listing_audio_summary(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingAudioSummaryResponse, Error<GetBuyerListingAudioSummaryError>> {
+pub async fn get_buyer_listing_audio_summary(configuration: &configuration::Configuration, params: GetBuyerListingAudioSummaryParams) -> Result<crate::models::GetBuyerListingAudioSummaryResponse, Error<GetBuyerListingAudioSummaryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8622,8 +10839,12 @@ pub async fn get_buyer_listing_audio_summary(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_buyer_listing_bought_together(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingBoughtTogetherResponse, Error<GetBuyerListingBoughtTogetherError>> {
+pub async fn get_buyer_listing_bought_together(configuration: &configuration::Configuration, params: GetBuyerListingBoughtTogetherParams) -> Result<crate::models::GetBuyerListingBoughtTogetherResponse, Error<GetBuyerListingBoughtTogetherError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8652,8 +10873,12 @@ pub async fn get_buyer_listing_bought_together(configuration: &configuration::Co
     }
 }
 
-pub async fn get_buyer_listing_break(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingBreakResponse, Error<GetBuyerListingBreakError>> {
+pub async fn get_buyer_listing_break(configuration: &configuration::Configuration, params: GetBuyerListingBreakParams) -> Result<crate::models::GetBuyerListingBreakResponse, Error<GetBuyerListingBreakError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8682,8 +10907,12 @@ pub async fn get_buyer_listing_break(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_buyer_listing_cert(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingCertResponse, Error<GetBuyerListingCertError>> {
+pub async fn get_buyer_listing_cert(configuration: &configuration::Configuration, params: GetBuyerListingCertParams) -> Result<crate::models::GetBuyerListingCertResponse, Error<GetBuyerListingCertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8712,8 +10941,12 @@ pub async fn get_buyer_listing_cert(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_buyer_listing_fit(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingFitResponse, Error<GetBuyerListingFitError>> {
+pub async fn get_buyer_listing_fit(configuration: &configuration::Configuration, params: GetBuyerListingFitParams) -> Result<crate::models::GetBuyerListingFitResponse, Error<GetBuyerListingFitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8742,8 +10975,12 @@ pub async fn get_buyer_listing_fit(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_buyer_listing_group_buy(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingGroupBuyResponse, Error<GetBuyerListingGroupBuyError>> {
+pub async fn get_buyer_listing_group_buy(configuration: &configuration::Configuration, params: GetBuyerListingGroupBuyParams) -> Result<crate::models::GetBuyerListingGroupBuyResponse, Error<GetBuyerListingGroupBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8772,8 +11009,12 @@ pub async fn get_buyer_listing_group_buy(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_buyer_listing_impact(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingImpactResponse, Error<GetBuyerListingImpactError>> {
+pub async fn get_buyer_listing_impact(configuration: &configuration::Configuration, params: GetBuyerListingImpactParams) -> Result<crate::models::GetBuyerListingImpactResponse, Error<GetBuyerListingImpactError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8802,8 +11043,12 @@ pub async fn get_buyer_listing_impact(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_listing_resale_value(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingResaleValueResponse, Error<GetBuyerListingResaleValueError>> {
+pub async fn get_buyer_listing_resale_value(configuration: &configuration::Configuration, params: GetBuyerListingResaleValueParams) -> Result<crate::models::GetBuyerListingResaleValueResponse, Error<GetBuyerListingResaleValueError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8832,8 +11077,12 @@ pub async fn get_buyer_listing_resale_value(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_buyer_listing_subscribe_offer(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingSubscribeOfferResponse, Error<GetBuyerListingSubscribeOfferError>> {
+pub async fn get_buyer_listing_subscribe_offer(configuration: &configuration::Configuration, params: GetBuyerListingSubscribeOfferParams) -> Result<crate::models::GetBuyerListingSubscribeOfferResponse, Error<GetBuyerListingSubscribeOfferError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8862,8 +11111,12 @@ pub async fn get_buyer_listing_subscribe_offer(configuration: &configuration::Co
     }
 }
 
-pub async fn get_buyer_listing_try_on(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerListingTryOnResponse, Error<GetBuyerListingTryOnError>> {
+pub async fn get_buyer_listing_try_on(configuration: &configuration::Configuration, params: GetBuyerListingTryOnParams) -> Result<crate::models::GetBuyerListingTryOnResponse, Error<GetBuyerListingTryOnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8892,8 +11145,12 @@ pub async fn get_buyer_listing_try_on(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_live_stream_auction(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerLiveStreamAuctionResponse, Error<GetBuyerLiveStreamAuctionError>> {
+pub async fn get_buyer_live_stream_auction(configuration: &configuration::Configuration, params: GetBuyerLiveStreamAuctionParams) -> Result<crate::models::GetBuyerLiveStreamAuctionResponse, Error<GetBuyerLiveStreamAuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8922,14 +11179,57 @@ pub async fn get_buyer_live_stream_auction(configuration: &configuration::Config
     }
 }
 
-pub async fn get_buyer_market_purchase_option(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerMarketPurchaseOptionResponse, Error<GetBuyerMarketPurchaseOptionError>> {
+pub async fn get_buyer_loyalty_reward(configuration: &configuration::Configuration, params: GetBuyerLoyaltyRewardParams) -> Result<crate::models::GetBuyerLoyaltyRewardResponse, Error<GetBuyerLoyaltyRewardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let club_id = params.club_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/loyalty/{clubId}/rewards", local_var_configuration.base_path, clubId=crate::apis::urlencode(club_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetBuyerLoyaltyRewardError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_buyer_market_purchase_option(configuration: &configuration::Configuration, params: GetBuyerMarketPurchaseOptionParams) -> Result<crate::models::GetBuyerMarketPurchaseOptionResponse, Error<GetBuyerMarketPurchaseOptionError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let variant_id = params.variant_id;
+    let condition = params.condition;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/market/purchase-options", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("variantId", &variant_id.to_string())]);
+    if let Some(ref local_var_str) = condition {
+        local_var_req_builder = local_var_req_builder.query(&[("condition", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -8953,8 +11253,12 @@ pub async fn get_buyer_market_purchase_option(configuration: &configuration::Con
 }
 
 /// `inr.eligible` says whether an item-not-received case can be opened; when it cannot, `inr.reason` says why and `inr.opensAt` when it will. The same rules the order page and the action routes enforce.
-pub async fn get_buyer_order_eligibility(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerOrderEligibilityResponse, Error<GetBuyerOrderEligibilityError>> {
+pub async fn get_buyer_order_eligibility(configuration: &configuration::Configuration, params: GetBuyerOrderEligibilityParams) -> Result<crate::models::GetBuyerOrderEligibilityResponse, Error<GetBuyerOrderEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -8984,8 +11288,13 @@ pub async fn get_buyer_order_eligibility(configuration: &configuration::Configur
 }
 
 /// The same CSV the shop downloads, returned as a string in `data.csv` so a program or agent can read it without a file download. Money columns are dollars, as a spreadsheet expects.
-pub async fn get_buyer_order_export(configuration: &configuration::Configuration, from: Option<&str>, to: Option<&str>) -> Result<crate::models::GetBuyerOrderExportResponse, Error<GetBuyerOrderExportError>> {
+pub async fn get_buyer_order_export(configuration: &configuration::Configuration, params: GetBuyerOrderExportParams) -> Result<crate::models::GetBuyerOrderExportResponse, Error<GetBuyerOrderExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9020,8 +11329,12 @@ pub async fn get_buyer_order_export(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_buyer_order_price_protection(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerOrderPriceProtectionResponse, Error<GetBuyerOrderPriceProtectionError>> {
+pub async fn get_buyer_order_price_protection(configuration: &configuration::Configuration, params: GetBuyerOrderPriceProtectionParams) -> Result<crate::models::GetBuyerOrderPriceProtectionResponse, Error<GetBuyerOrderPriceProtectionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9050,8 +11363,12 @@ pub async fn get_buyer_order_price_protection(configuration: &configuration::Con
     }
 }
 
-pub async fn get_buyer_pack(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerPackResponse, Error<GetBuyerPackError>> {
+pub async fn get_buyer_pack(configuration: &configuration::Configuration, params: GetBuyerPackParams) -> Result<crate::models::GetBuyerPackResponse, Error<GetBuyerPackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9080,8 +11397,11 @@ pub async fn get_buyer_pack(configuration: &configuration::Configuration, slug: 
     }
 }
 
-pub async fn get_buyer_pack_fairness(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerPackFairnessResponse, Error<GetBuyerPackFairnessError>> {
+pub async fn get_buyer_pack_fairness(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerPackFairnessResponse, Error<GetBuyerPackFairnessError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9110,8 +11430,12 @@ pub async fn get_buyer_pack_fairness(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_buyer_party(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerPartyResponse, Error<GetBuyerPartyError>> {
+pub async fn get_buyer_party(configuration: &configuration::Configuration, params: GetBuyerPartyParams) -> Result<crate::models::GetBuyerPartyResponse, Error<GetBuyerPartyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9140,14 +11464,22 @@ pub async fn get_buyer_party(configuration: &configuration::Configuration, slug:
     }
 }
 
-pub async fn get_buyer_passport(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::GetBuyerPassportResponse, Error<GetBuyerPassportError>> {
+pub async fn get_buyer_passport(configuration: &configuration::Configuration, params: GetBuyerPassportParams) -> Result<crate::models::GetBuyerPassportResponse, Error<GetBuyerPassportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+    let uid = params.uid;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/passports/{code}", local_var_configuration.base_path, code=crate::apis::urlencode(code));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = uid {
+        local_var_req_builder = local_var_req_builder.query(&[("uid", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -9171,8 +11503,11 @@ pub async fn get_buyer_passport(configuration: &configuration::Configuration, co
 }
 
 /// Derived, never declared — there is no preferences form anywhere. `matchRate` is the share of this person's searches Crossly could answer; a low number is an inventory problem, not a personalisation one, which is why it is here.
-pub async fn get_buyer_preference(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerPreferenceResponse, Error<GetBuyerPreferenceError>> {
+pub async fn get_buyer_preference(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerPreferenceResponse, Error<GetBuyerPreferenceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9201,8 +11536,11 @@ pub async fn get_buyer_preference(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_buyer_price_guide(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerPriceGuideResponse, Error<GetBuyerPriceGuideError>> {
+pub async fn get_buyer_price_guide(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerPriceGuideResponse, Error<GetBuyerPriceGuideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9231,8 +11569,11 @@ pub async fn get_buyer_price_guide(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_buyer_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerProfileResponse, Error<GetBuyerProfileError>> {
+pub async fn get_buyer_profile(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerProfileResponse, Error<GetBuyerProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9261,8 +11602,12 @@ pub async fn get_buyer_profile(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_buyer_purchase_delivery(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerPurchaseDeliveryResponse, Error<GetBuyerPurchaseDeliveryError>> {
+pub async fn get_buyer_purchase_delivery(configuration: &configuration::Configuration, params: GetBuyerPurchaseDeliveryParams) -> Result<crate::models::GetBuyerPurchaseDeliveryResponse, Error<GetBuyerPurchaseDeliveryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9291,8 +11636,12 @@ pub async fn get_buyer_purchase_delivery(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_buyer_purchase_live_moment(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerPurchaseLiveMomentResponse, Error<GetBuyerPurchaseLiveMomentError>> {
+pub async fn get_buyer_purchase_live_moment(configuration: &configuration::Configuration, params: GetBuyerPurchaseLiveMomentParams) -> Result<crate::models::GetBuyerPurchaseLiveMomentResponse, Error<GetBuyerPurchaseLiveMomentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9321,8 +11670,12 @@ pub async fn get_buyer_purchase_live_moment(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_buyer_purchase_return(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerPurchaseReturnResponse, Error<GetBuyerPurchaseReturnError>> {
+pub async fn get_buyer_purchase_return(configuration: &configuration::Configuration, params: GetBuyerPurchaseReturnParams) -> Result<crate::models::GetBuyerPurchaseReturnResponse, Error<GetBuyerPurchaseReturnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9351,8 +11704,12 @@ pub async fn get_buyer_purchase_return(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_buyer_purchase_story(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerPurchaseStoryResponse, Error<GetBuyerPurchaseStoryError>> {
+pub async fn get_buyer_purchase_story(configuration: &configuration::Configuration, params: GetBuyerPurchaseStoryParams) -> Result<crate::models::GetBuyerPurchaseStoryResponse, Error<GetBuyerPurchaseStoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9381,8 +11738,12 @@ pub async fn get_buyer_purchase_story(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_registry(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerRegistryResponse, Error<GetBuyerRegistryError>> {
+pub async fn get_buyer_registry(configuration: &configuration::Configuration, params: GetBuyerRegistryParams) -> Result<crate::models::BuyerRegistryResponse, Error<GetBuyerRegistryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9411,8 +11772,12 @@ pub async fn get_buyer_registry(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_buyer_registry_by_token(configuration: &configuration::Configuration, token: &str) -> Result<crate::models::BuyerRegistryResponse, Error<GetBuyerRegistryByTokenError>> {
+pub async fn get_buyer_registry_by_token(configuration: &configuration::Configuration, params: GetBuyerRegistryByTokenParams) -> Result<crate::models::BuyerRegistryResponse, Error<GetBuyerRegistryByTokenError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let token = params.token;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9441,8 +11806,12 @@ pub async fn get_buyer_registry_by_token(configuration: &configuration::Configur
     }
 }
 
-pub async fn get_buyer_rental(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerRentalResponse, Error<GetBuyerRentalError>> {
+pub async fn get_buyer_rental(configuration: &configuration::Configuration, params: GetBuyerRentalParams) -> Result<crate::models::GetBuyerRentalResponse, Error<GetBuyerRentalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9471,8 +11840,11 @@ pub async fn get_buyer_rental(configuration: &configuration::Configuration, id: 
     }
 }
 
-pub async fn get_buyer_rental_eligibility(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerRentalEligibilityResponse, Error<GetBuyerRentalEligibilityError>> {
+pub async fn get_buyer_rental_eligibility(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerRentalEligibilityResponse, Error<GetBuyerRentalEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9501,8 +11873,12 @@ pub async fn get_buyer_rental_eligibility(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_seller_club(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::GetBuyerSellerClubResponse, Error<GetBuyerSellerClubError>> {
+pub async fn get_buyer_seller_club(configuration: &configuration::Configuration, params: GetBuyerSellerClubParams) -> Result<crate::models::GetBuyerSellerClubResponse, Error<GetBuyerSellerClubError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9531,8 +11907,12 @@ pub async fn get_buyer_seller_club(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_buyer_seller_loyalty(configuration: &configuration::Configuration, seller_user_id: &str) -> Result<crate::models::GetBuyerSellerLoyaltyResponse, Error<GetBuyerSellerLoyaltyError>> {
+pub async fn get_buyer_seller_loyalty(configuration: &configuration::Configuration, params: GetBuyerSellerLoyaltyParams) -> Result<crate::models::GetBuyerSellerLoyaltyResponse, Error<GetBuyerSellerLoyaltyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9561,8 +11941,12 @@ pub async fn get_buyer_seller_loyalty(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_seller_trust(configuration: &configuration::Configuration, username: &str) -> Result<crate::models::GetBuyerSellerTrustResponse, Error<GetBuyerSellerTrustError>> {
+pub async fn get_buyer_seller_trust(configuration: &configuration::Configuration, params: GetBuyerSellerTrustParams) -> Result<crate::models::GetBuyerSellerTrustResponse, Error<GetBuyerSellerTrustError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let username = params.username;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9591,8 +11975,12 @@ pub async fn get_buyer_seller_trust(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_buyer_together(configuration: &configuration::Configuration, code: &str) -> Result<crate::models::GetBuyerTogetherResponse, Error<GetBuyerTogetherError>> {
+pub async fn get_buyer_together(configuration: &configuration::Configuration, params: GetBuyerTogetherParams) -> Result<crate::models::GetBuyerTogetherResponse, Error<GetBuyerTogetherError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let code = params.code;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9621,8 +12009,11 @@ pub async fn get_buyer_together(configuration: &configuration::Configuration, co
     }
 }
 
-pub async fn get_buyer_vault_market_history(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketHistoryResponse, Error<GetBuyerVaultMarketHistoryError>> {
+pub async fn get_buyer_vault_market_history(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketHistoryResponse, Error<GetBuyerVaultMarketHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9651,8 +12042,12 @@ pub async fn get_buyer_vault_market_history(configuration: &configuration::Confi
     }
 }
 
-pub async fn get_buyer_vault_market_index(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::GetBuyerVaultMarketIndexResponse, Error<GetBuyerVaultMarketIndexError>> {
+pub async fn get_buyer_vault_market_index(configuration: &configuration::Configuration, params: GetBuyerVaultMarketIndexParams) -> Result<crate::models::GetBuyerVaultMarketIndexResponse, Error<GetBuyerVaultMarketIndexError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9681,8 +12076,12 @@ pub async fn get_buyer_vault_market_index(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_vault_market_instant_exit(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketInstantExitResponse, Error<GetBuyerVaultMarketInstantExitError>> {
+pub async fn get_buyer_vault_market_instant_exit(configuration: &configuration::Configuration, params: GetBuyerVaultMarketInstantExitParams) -> Result<crate::models::GetBuyerVaultMarketInstantExitResponse, Error<GetBuyerVaultMarketInstantExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9711,8 +12110,12 @@ pub async fn get_buyer_vault_market_instant_exit(configuration: &configuration::
     }
 }
 
-pub async fn get_buyer_vault_market_option_analytic(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetBuyerVaultMarketOptionAnalyticResponse, Error<GetBuyerVaultMarketOptionAnalyticError>> {
+pub async fn get_buyer_vault_market_option_analytic(configuration: &configuration::Configuration, params: GetBuyerVaultMarketOptionAnalyticParams) -> Result<crate::models::GetBuyerVaultMarketOptionAnalyticResponse, Error<GetBuyerVaultMarketOptionAnalyticError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9741,8 +12144,12 @@ pub async fn get_buyer_vault_market_option_analytic(configuration: &configuratio
     }
 }
 
-pub async fn get_buyer_vault_market_option_chain(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetBuyerVaultMarketOptionChainResponse, Error<GetBuyerVaultMarketOptionChainError>> {
+pub async fn get_buyer_vault_market_option_chain(configuration: &configuration::Configuration, params: GetBuyerVaultMarketOptionChainParams) -> Result<crate::models::GetBuyerVaultMarketOptionChainResponse, Error<GetBuyerVaultMarketOptionChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9771,8 +12178,12 @@ pub async fn get_buyer_vault_market_option_chain(configuration: &configuration::
     }
 }
 
-pub async fn get_buyer_vault_market_option_iv(configuration: &configuration::Configuration, underlying: &str) -> Result<crate::models::GetBuyerVaultMarketOptionIvResponse, Error<GetBuyerVaultMarketOptionIvError>> {
+pub async fn get_buyer_vault_market_option_iv(configuration: &configuration::Configuration, params: GetBuyerVaultMarketOptionIvParams) -> Result<crate::models::GetBuyerVaultMarketOptionIvResponse, Error<GetBuyerVaultMarketOptionIvError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let underlying = params.underlying;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9801,8 +12212,11 @@ pub async fn get_buyer_vault_market_option_iv(configuration: &configuration::Con
     }
 }
 
-pub async fn get_buyer_vault_market_option_position(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketOptionPositionResponse, Error<GetBuyerVaultMarketOptionPositionError>> {
+pub async fn get_buyer_vault_market_option_position(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketOptionPositionResponse, Error<GetBuyerVaultMarketOptionPositionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9831,8 +12245,11 @@ pub async fn get_buyer_vault_market_option_position(configuration: &configuratio
     }
 }
 
-pub async fn get_buyer_vault_market_option_risk(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketOptionRiskResponse, Error<GetBuyerVaultMarketOptionRiskError>> {
+pub async fn get_buyer_vault_market_option_risk(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketOptionRiskResponse, Error<GetBuyerVaultMarketOptionRiskError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9861,8 +12278,11 @@ pub async fn get_buyer_vault_market_option_risk(configuration: &configuration::C
     }
 }
 
-pub async fn get_buyer_vault_market_prediction_board(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketPredictionBoardResponse, Error<GetBuyerVaultMarketPredictionBoardError>> {
+pub async fn get_buyer_vault_market_prediction_board(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketPredictionBoardResponse, Error<GetBuyerVaultMarketPredictionBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9891,8 +12311,12 @@ pub async fn get_buyer_vault_market_prediction_board(configuration: &configurati
     }
 }
 
-pub async fn get_buyer_vault_market_prediction_event(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketPredictionEventResponse, Error<GetBuyerVaultMarketPredictionEventError>> {
+pub async fn get_buyer_vault_market_prediction_event(configuration: &configuration::Configuration, params: GetBuyerVaultMarketPredictionEventParams) -> Result<crate::models::GetBuyerVaultMarketPredictionEventResponse, Error<GetBuyerVaultMarketPredictionEventError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9921,8 +12345,11 @@ pub async fn get_buyer_vault_market_prediction_event(configuration: &configurati
     }
 }
 
-pub async fn get_buyer_vault_market_prediction_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketPredictionLeaderboardResponse, Error<GetBuyerVaultMarketPredictionLeaderboardError>> {
+pub async fn get_buyer_vault_market_prediction_leaderboard(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketPredictionLeaderboardResponse, Error<GetBuyerVaultMarketPredictionLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9951,8 +12378,12 @@ pub async fn get_buyer_vault_market_prediction_leaderboard(configuration: &confi
     }
 }
 
-pub async fn get_buyer_vault_market_prediction_market(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketPredictionMarketResponse, Error<GetBuyerVaultMarketPredictionMarketError>> {
+pub async fn get_buyer_vault_market_prediction_market(configuration: &configuration::Configuration, params: GetBuyerVaultMarketPredictionMarketParams) -> Result<crate::models::GetBuyerVaultMarketPredictionMarketResponse, Error<GetBuyerVaultMarketPredictionMarketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -9981,8 +12412,12 @@ pub async fn get_buyer_vault_market_prediction_market(configuration: &configurat
     }
 }
 
-pub async fn get_buyer_vault_market_prediction_market_history(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketPredictionMarketHistoryResponse, Error<GetBuyerVaultMarketPredictionMarketHistoryError>> {
+pub async fn get_buyer_vault_market_prediction_market_history(configuration: &configuration::Configuration, params: GetBuyerVaultMarketPredictionMarketHistoryParams) -> Result<crate::models::GetBuyerVaultMarketPredictionMarketHistoryResponse, Error<GetBuyerVaultMarketPredictionMarketHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10011,8 +12446,11 @@ pub async fn get_buyer_vault_market_prediction_market_history(configuration: &co
     }
 }
 
-pub async fn get_buyer_vault_market_share(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketShareResponse, Error<GetBuyerVaultMarketShareError>> {
+pub async fn get_buyer_vault_market_share(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketShareResponse, Error<GetBuyerVaultMarketShareError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10041,8 +12479,12 @@ pub async fn get_buyer_vault_market_share(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_vault_market_share_basket(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketShareBasketResponse, Error<GetBuyerVaultMarketShareBasketError>> {
+pub async fn get_buyer_vault_market_share_basket(configuration: &configuration::Configuration, params: GetBuyerVaultMarketShareBasketParams) -> Result<crate::models::GetBuyerVaultMarketShareBasketResponse, Error<GetBuyerVaultMarketShareBasketError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10071,8 +12513,12 @@ pub async fn get_buyer_vault_market_share_basket(configuration: &configuration::
     }
 }
 
-pub async fn get_buyer_vault_market_share_sery(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketShareSeryResponse, Error<GetBuyerVaultMarketShareSeryError>> {
+pub async fn get_buyer_vault_market_share_sery(configuration: &configuration::Configuration, params: GetBuyerVaultMarketShareSeryParams) -> Result<crate::models::GetBuyerVaultMarketShareSeryResponse, Error<GetBuyerVaultMarketShareSeryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10101,8 +12547,12 @@ pub async fn get_buyer_vault_market_share_sery(configuration: &configuration::Co
     }
 }
 
-pub async fn get_buyer_vault_market_share_sery_history(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketShareSeryHistoryResponse, Error<GetBuyerVaultMarketShareSeryHistoryError>> {
+pub async fn get_buyer_vault_market_share_sery_history(configuration: &configuration::Configuration, params: GetBuyerVaultMarketShareSeryHistoryParams) -> Result<crate::models::GetBuyerVaultMarketShareSeryHistoryResponse, Error<GetBuyerVaultMarketShareSeryHistoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10131,8 +12581,12 @@ pub async fn get_buyer_vault_market_share_sery_history(configuration: &configura
     }
 }
 
-pub async fn get_buyer_vault_market_share_sery_perk(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerVaultMarketShareSeryPerkResponse, Error<GetBuyerVaultMarketShareSeryPerkError>> {
+pub async fn get_buyer_vault_market_share_sery_perk(configuration: &configuration::Configuration, params: GetBuyerVaultMarketShareSeryPerkParams) -> Result<crate::models::GetBuyerVaultMarketShareSeryPerkResponse, Error<GetBuyerVaultMarketShareSeryPerkError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10161,8 +12615,11 @@ pub async fn get_buyer_vault_market_share_sery_perk(configuration: &configuratio
     }
 }
 
-pub async fn get_buyer_vault_market_worth(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerVaultMarketWorthResponse, Error<GetBuyerVaultMarketWorthError>> {
+pub async fn get_buyer_vault_market_worth(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerVaultMarketWorthResponse, Error<GetBuyerVaultMarketWorthError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10191,8 +12648,11 @@ pub async fn get_buyer_vault_market_worth(configuration: &configuration::Configu
     }
 }
 
-pub async fn get_buyer_wholesale_cart(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBuyerWholesaleCartResponse, Error<GetBuyerWholesaleCartError>> {
+pub async fn get_buyer_wholesale_cart(configuration: &configuration::Configuration) -> Result<crate::models::GetBuyerWholesaleCartResponse, Error<GetBuyerWholesaleCartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10221,8 +12681,13 @@ pub async fn get_buyer_wholesale_cart(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_wholesale_catalog_apply(configuration: &configuration::Configuration, store_slug: &str, catalog_slug: &str) -> Result<crate::models::GetBuyerWholesaleCatalogApplyResponse, Error<GetBuyerWholesaleCatalogApplyError>> {
+pub async fn get_buyer_wholesale_catalog_apply(configuration: &configuration::Configuration, params: GetBuyerWholesaleCatalogApplyParams) -> Result<crate::models::GetBuyerWholesaleCatalogApplyResponse, Error<GetBuyerWholesaleCatalogApplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let store_slug = params.store_slug;
+    let catalog_slug = params.catalog_slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10251,8 +12716,12 @@ pub async fn get_buyer_wholesale_catalog_apply(configuration: &configuration::Co
     }
 }
 
-pub async fn get_buyer_wholesale_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerWholesaleDropResponse, Error<GetBuyerWholesaleDropError>> {
+pub async fn get_buyer_wholesale_drop(configuration: &configuration::Configuration, params: GetBuyerWholesaleDropParams) -> Result<crate::models::GetBuyerWholesaleDropResponse, Error<GetBuyerWholesaleDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10281,8 +12750,12 @@ pub async fn get_buyer_wholesale_drop(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_buyer_wholesale_invoice_pay_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerWholesaleInvoicePayQuoteResponse, Error<GetBuyerWholesaleInvoicePayQuoteError>> {
+pub async fn get_buyer_wholesale_invoice_pay_quote(configuration: &configuration::Configuration, params: GetBuyerWholesaleInvoicePayQuoteParams) -> Result<crate::models::GetBuyerWholesaleInvoicePayQuoteResponse, Error<GetBuyerWholesaleInvoicePayQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10311,8 +12784,12 @@ pub async fn get_buyer_wholesale_invoice_pay_quote(configuration: &configuration
     }
 }
 
-pub async fn get_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<GetBuyerWholesaleOrderSheetError>> {
+pub async fn get_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, params: GetBuyerWholesaleOrderSheetParams) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<GetBuyerWholesaleOrderSheetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10341,8 +12818,12 @@ pub async fn get_buyer_wholesale_order_sheet(configuration: &configuration::Conf
     }
 }
 
-pub async fn get_buyer_wholesale_quote(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<GetBuyerWholesaleQuoteError>> {
+pub async fn get_buyer_wholesale_quote(configuration: &configuration::Configuration, params: GetBuyerWholesaleQuoteParams) -> Result<crate::models::BuyerWholesaleQuoteResponse, Error<GetBuyerWholesaleQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10371,8 +12852,12 @@ pub async fn get_buyer_wholesale_quote(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_buyer_wholesale_reorder(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetBuyerWholesaleReorderResponse, Error<GetBuyerWholesaleReorderError>> {
+pub async fn get_buyer_wholesale_reorder(configuration: &configuration::Configuration, params: GetBuyerWholesaleReorderParams) -> Result<crate::models::GetBuyerWholesaleReorderResponse, Error<GetBuyerWholesaleReorderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10402,8 +12887,11 @@ pub async fn get_buyer_wholesale_reorder(configuration: &configuration::Configur
 }
 
 /// Newest first, and only as far back as the retention window — the link between a person and a comparison is dropped after 180 days, so this thins out rather than growing forever.
-pub async fn list_buyer_activity(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerActivityResponse, Error<ListBuyerActivityError>> {
+pub async fn list_buyer_activity(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerActivityResponse, Error<ListBuyerActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10432,8 +12920,12 @@ pub async fn list_buyer_activity(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_buyer_auction_bids(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerAuctionBidsResponse, Error<ListBuyerAuctionBidsError>> {
+pub async fn list_buyer_auction_bids(configuration: &configuration::Configuration, params: ListBuyerAuctionBidsParams) -> Result<crate::models::ListBuyerAuctionBidsResponse, Error<ListBuyerAuctionBidsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10462,8 +12954,12 @@ pub async fn list_buyer_auction_bids(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_buyer_auctions(configuration: &configuration::Configuration, tab: Option<&str>) -> Result<crate::models::ListBuyerAuctionsResponse, Error<ListBuyerAuctionsError>> {
+pub async fn list_buyer_auctions(configuration: &configuration::Configuration, params: ListBuyerAuctionsParams) -> Result<crate::models::ListBuyerAuctionsResponse, Error<ListBuyerAuctionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let tab = params.tab;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10495,8 +12991,11 @@ pub async fn list_buyer_auctions(configuration: &configuration::Configuration, t
     }
 }
 
-pub async fn list_buyer_boards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerBoardsResponse, Error<ListBuyerBoardsError>> {
+pub async fn list_buyer_boards(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerBoardsResponse, Error<ListBuyerBoardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10525,8 +13024,11 @@ pub async fn list_buyer_boards(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_buyer_breaks(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerBreaksError>> {
+pub async fn list_buyer_breaks(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerBreaksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10555,8 +13057,11 @@ pub async fn list_buyer_breaks(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_buyer_buybacks(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerBuybacksError>> {
+pub async fn list_buyer_buybacks(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerBuybacksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10586,8 +13091,11 @@ pub async fn list_buyer_buybacks(configuration: &configuration::Configuration, )
 }
 
 /// Line items with the price captured when each was added. This is NOT a quote — shipping, tax and any discounts are computed at checkout against a delivery address, and the sum of these lines is not what you will be charged.
-pub async fn list_buyer_cart(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerCartResponse, Error<ListBuyerCartError>> {
+pub async fn list_buyer_cart(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerCartResponse, Error<ListBuyerCartError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10616,8 +13124,11 @@ pub async fn list_buyer_cart(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn list_buyer_cart_saved(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCartResponse, Error<ListBuyerCartSavedError>> {
+pub async fn list_buyer_cart_saved(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCartResponse, Error<ListBuyerCartSavedError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10647,8 +13158,12 @@ pub async fn list_buyer_cart_saved(configuration: &configuration::Configuration,
 }
 
 /// `yourTurn: true` means the case is waiting on you. `meta.counts` covers every case, not just this status.
-pub async fn list_buyer_cases(configuration: &configuration::Configuration, status: Option<&str>) -> Result<crate::models::ListBuyerCasesResponse, Error<ListBuyerCasesError>> {
+pub async fn list_buyer_cases(configuration: &configuration::Configuration, params: ListBuyerCasesParams) -> Result<crate::models::ListBuyerCasesResponse, Error<ListBuyerCasesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10681,8 +13196,14 @@ pub async fn list_buyer_cases(configuration: &configuration::Configuration, stat
 }
 
 /// Newest first. `pending` means an order was reported and the retailer's return window has not closed; nothing is paid until it does. `expired` means a click was never reported as converting, which is the ordinary outcome for most clicks.
-pub async fn list_buyer_cashback(configuration: &configuration::Configuration, status: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListBuyerCashbackResponse, Error<ListBuyerCashbackError>> {
+pub async fn list_buyer_cashback(configuration: &configuration::Configuration, params: ListBuyerCashbackParams) -> Result<crate::models::ListBuyerCashbackResponse, Error<ListBuyerCashbackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10720,8 +13241,12 @@ pub async fn list_buyer_cashback(configuration: &configuration::Configuration, s
     }
 }
 
-pub async fn list_buyer_catalog_listing_videos(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerCatalogListingVideosResponse, Error<ListBuyerCatalogListingVideosError>> {
+pub async fn list_buyer_catalog_listing_videos(configuration: &configuration::Configuration, params: ListBuyerCatalogListingVideosParams) -> Result<crate::models::ListBuyerCatalogListingVideosResponse, Error<ListBuyerCatalogListingVideosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10750,8 +13275,11 @@ pub async fn list_buyer_catalog_listing_videos(configuration: &configuration::Co
     }
 }
 
-pub async fn list_buyer_clubs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerClubsResponse, Error<ListBuyerClubsError>> {
+pub async fn list_buyer_clubs(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerClubsResponse, Error<ListBuyerClubsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10780,8 +13308,11 @@ pub async fn list_buyer_clubs(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_buyer_collection_sets(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerCollectionSetsError>> {
+pub async fn list_buyer_collection_sets(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerCollectionSetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10810,8 +13341,11 @@ pub async fn list_buyer_collection_sets(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_company_approvals(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerCompanyApprovalsError>> {
+pub async fn list_buyer_company_approvals(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerCompanyApprovalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10840,8 +13374,11 @@ pub async fn list_buyer_company_approvals(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_buyer_consolidations(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerConsolidationsError>> {
+pub async fn list_buyer_consolidations(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerConsolidationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10870,8 +13407,12 @@ pub async fn list_buyer_consolidations(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_conversation_guests(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerWishlistMembersResponse, Error<ListBuyerConversationGuestsError>> {
+pub async fn list_buyer_conversation_guests(configuration: &configuration::Configuration, params: ListBuyerConversationGuestsParams) -> Result<crate::models::ListBuyerWishlistMembersResponse, Error<ListBuyerConversationGuestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10900,8 +13441,12 @@ pub async fn list_buyer_conversation_guests(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_buyer_creation_reviewable(configuration: &configuration::Configuration, purchase_ref: Option<&str>) -> Result<crate::models::ListBuyerCreationReviewableResponse, Error<ListBuyerCreationReviewableError>> {
+pub async fn list_buyer_creation_reviewable(configuration: &configuration::Configuration, params: ListBuyerCreationReviewableParams) -> Result<crate::models::ListBuyerCreationReviewableResponse, Error<ListBuyerCreationReviewableError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let purchase_ref = params.purchase_ref;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10933,8 +13478,11 @@ pub async fn list_buyer_creation_reviewable(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_buyer_events(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerEventsResponse, Error<ListBuyerEventsError>> {
+pub async fn list_buyer_events(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerEventsResponse, Error<ListBuyerEventsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10963,8 +13511,11 @@ pub async fn list_buyer_events(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_buyer_feedback(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerFeedbackResponse, Error<ListBuyerFeedbackError>> {
+pub async fn list_buyer_feedback(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerFeedbackResponse, Error<ListBuyerFeedbackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -10993,8 +13544,11 @@ pub async fn list_buyer_feedback(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_buyer_feedback_pending(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerFeedbackPendingResponse, Error<ListBuyerFeedbackPendingError>> {
+pub async fn list_buyer_feedback_pending(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerFeedbackPendingResponse, Error<ListBuyerFeedbackPendingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11023,8 +13577,11 @@ pub async fn list_buyer_feedback_pending(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_buyer_fit_refs(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerFitRefsError>> {
+pub async fn list_buyer_fit_refs(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerFitRefsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11053,8 +13610,11 @@ pub async fn list_buyer_fit_refs(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_buyer_following_sellers(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerFollowingSellersResponse, Error<ListBuyerFollowingSellersError>> {
+pub async fn list_buyer_following_sellers(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerFollowingSellersResponse, Error<ListBuyerFollowingSellersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11084,8 +13644,11 @@ pub async fn list_buyer_following_sellers(configuration: &configuration::Configu
 }
 
 /// One row per gift card you redeemed. `meta.giftCreditCents` is the unspent, unexpired gift credit in your Crossly Bucks balance; `meta.nextExpiresAt` is the soonest date any of it lapses. Spending at checkout uses gift credit first.
-pub async fn list_buyer_gift_card_credit(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerGiftCardCreditResponse, Error<ListBuyerGiftCardCreditError>> {
+pub async fn list_buyer_gift_card_credit(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerGiftCardCreditResponse, Error<ListBuyerGiftCardCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11115,8 +13678,11 @@ pub async fn list_buyer_gift_card_credit(configuration: &configuration::Configur
 }
 
 /// Status, recipient and delivery for each card you paid for. The code is masked unless you sent the card to your own email address. Abandoned (unpaid) checkouts are omitted.
-pub async fn list_buyer_gift_cards(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerGiftCardsResponse, Error<ListBuyerGiftCardsError>> {
+pub async fn list_buyer_gift_cards(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerGiftCardsResponse, Error<ListBuyerGiftCardsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11145,8 +13711,11 @@ pub async fn list_buyer_gift_cards(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_buyer_gift_finder(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerGiftFinderResponse, Error<ListBuyerGiftFinderError>> {
+pub async fn list_buyer_gift_finder(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerGiftFinderResponse, Error<ListBuyerGiftFinderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11175,8 +13744,11 @@ pub async fn list_buyer_gift_finder(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_buyer_gift_sent(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerGiftSentResponse, Error<ListBuyerGiftSentError>> {
+pub async fn list_buyer_gift_sent(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerGiftSentResponse, Error<ListBuyerGiftSentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11205,8 +13777,11 @@ pub async fn list_buyer_gift_sent(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_buyer_home_builders(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerHomeBuildersResponse, Error<ListBuyerHomeBuildersError>> {
+pub async fn list_buyer_home_builders(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerHomeBuildersResponse, Error<ListBuyerHomeBuildersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11235,8 +13810,11 @@ pub async fn list_buyer_home_builders(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_buyer_home_building(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerHomeBuildingResponse, Error<ListBuyerHomeBuildingError>> {
+pub async fn list_buyer_home_building(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerHomeBuildingResponse, Error<ListBuyerHomeBuildingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11265,14 +13843,21 @@ pub async fn list_buyer_home_building(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_buyer_hotspots(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerHotspotsResponse, Error<ListBuyerHotspotsError>> {
+pub async fn list_buyer_hotspots(configuration: &configuration::Configuration, params: ListBuyerHotspotsParams) -> Result<crate::models::ListBuyerHotspotsResponse, Error<ListBuyerHotspotsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let target_type = params.target_type;
+    let target_id = params.target_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/hotspots", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("targetType", &target_type.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("targetId", &target_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -11295,8 +13880,11 @@ pub async fn list_buyer_hotspots(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_buyer_hunts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerHuntsResponse, Error<ListBuyerHuntsError>> {
+pub async fn list_buyer_hunts(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerHuntsResponse, Error<ListBuyerHuntsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11325,8 +13913,11 @@ pub async fn list_buyer_hunts(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_buyer_instant_offers(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerInstantOffersError>> {
+pub async fn list_buyer_instant_offers(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerInstantOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11355,8 +13946,11 @@ pub async fn list_buyer_instant_offers(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_layaways(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerLayawaysResponse, Error<ListBuyerLayawaysError>> {
+pub async fn list_buyer_layaways(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerLayawaysResponse, Error<ListBuyerLayawaysError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11385,8 +13979,12 @@ pub async fn list_buyer_layaways(configuration: &configuration::Configuration, )
     }
 }
 
-pub async fn list_buyer_listing_quick_questions(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerListingQuickQuestionsResponse, Error<ListBuyerListingQuickQuestionsError>> {
+pub async fn list_buyer_listing_quick_questions(configuration: &configuration::Configuration, params: ListBuyerListingQuickQuestionsParams) -> Result<crate::models::ListBuyerListingQuickQuestionsResponse, Error<ListBuyerListingQuickQuestionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11415,8 +14013,12 @@ pub async fn list_buyer_listing_quick_questions(configuration: &configuration::C
     }
 }
 
-pub async fn list_buyer_listing_seller_reviews(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerListingSellerReviewsResponse, Error<ListBuyerListingSellerReviewsError>> {
+pub async fn list_buyer_listing_seller_reviews(configuration: &configuration::Configuration, params: ListBuyerListingSellerReviewsParams) -> Result<crate::models::ListBuyerListingSellerReviewsResponse, Error<ListBuyerListingSellerReviewsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11445,8 +14047,11 @@ pub async fn list_buyer_listing_seller_reviews(configuration: &configuration::Co
     }
 }
 
-pub async fn list_buyer_live_shipments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerLiveShipmentsResponse, Error<ListBuyerLiveShipmentsError>> {
+pub async fn list_buyer_live_shipments(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerLiveShipmentsResponse, Error<ListBuyerLiveShipmentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11475,8 +14080,12 @@ pub async fn list_buyer_live_shipments(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_live_stream_lineup(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerLiveStreamLineupResponse, Error<ListBuyerLiveStreamLineupError>> {
+pub async fn list_buyer_live_stream_lineup(configuration: &configuration::Configuration, params: ListBuyerLiveStreamLineupParams) -> Result<crate::models::ListBuyerLiveStreamLineupResponse, Error<ListBuyerLiveStreamLineupError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11505,8 +14114,11 @@ pub async fn list_buyer_live_stream_lineup(configuration: &configuration::Config
     }
 }
 
-pub async fn list_buyer_loyalty(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerLoyaltyResponse, Error<ListBuyerLoyaltyError>> {
+pub async fn list_buyer_loyalty(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerLoyaltyResponse, Error<ListBuyerLoyaltyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11535,8 +14147,45 @@ pub async fn list_buyer_loyalty(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_buyer_market_bids(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerMarketBidsError>> {
+pub async fn list_buyer_loyalty_points(configuration: &configuration::Configuration, params: ListBuyerLoyaltyPointsParams) -> Result<crate::models::ListBuyerLoyaltyPointsResponse, Error<ListBuyerLoyaltyPointsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let club_id = params.club_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/loyalty/{clubId}/points", local_var_configuration.base_path, clubId=crate::apis::urlencode(club_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListBuyerLoyaltyPointsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_buyer_market_bids(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerMarketBidsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11565,8 +14214,11 @@ pub async fn list_buyer_market_bids(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_buyer_market_watches(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerMarketWatchesError>> {
+pub async fn list_buyer_market_watches(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerMarketWatchesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11596,8 +14248,12 @@ pub async fn list_buyer_market_watches(configuration: &configuration::Configurat
 }
 
 /// `awaitingBuyer: true` is a seller counter waiting on you — answer it with POST /v1/buyer/offers/{id}/respond. `redeemable: true` is an accepted offer you can pay for on Crossly. Amounts are integer cents.
-pub async fn list_buyer_offers(configuration: &configuration::Configuration, awaiting_buyer: Option<&str>) -> Result<crate::models::ListBuyerOffersResponse, Error<ListBuyerOffersError>> {
+pub async fn list_buyer_offers(configuration: &configuration::Configuration, params: ListBuyerOffersParams) -> Result<crate::models::ListBuyerOffersResponse, Error<ListBuyerOffersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let awaiting_buyer = params.awaiting_buyer;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11629,8 +14285,13 @@ pub async fn list_buyer_offers(configuration: &configuration::Configuration, awa
     }
 }
 
-pub async fn list_buyer_orders(configuration: &configuration::Configuration, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListBuyerOrdersResponse, Error<ListBuyerOrdersError>> {
+pub async fn list_buyer_orders(configuration: &configuration::Configuration, params: ListBuyerOrdersParams) -> Result<crate::models::ListBuyerOrdersResponse, Error<ListBuyerOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11665,8 +14326,11 @@ pub async fn list_buyer_orders(configuration: &configuration::Configuration, pag
     }
 }
 
-pub async fn list_buyer_pack_openings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerPackOpeningsResponse, Error<ListBuyerPackOpeningsError>> {
+pub async fn list_buyer_pack_openings(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerPackOpeningsResponse, Error<ListBuyerPackOpeningsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11695,8 +14359,11 @@ pub async fn list_buyer_pack_openings(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_buyer_packs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerPacksResponse, Error<ListBuyerPacksError>> {
+pub async fn list_buyer_packs(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerPacksResponse, Error<ListBuyerPacksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11725,8 +14392,11 @@ pub async fn list_buyer_packs(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_buyer_parties(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerPartiesResponse, Error<ListBuyerPartiesError>> {
+pub async fn list_buyer_parties(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerPartiesResponse, Error<ListBuyerPartiesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11755,8 +14425,12 @@ pub async fn list_buyer_parties(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_buyer_party_listings(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::BuyerResponse3, Error<ListBuyerPartyListingsError>> {
+pub async fn list_buyer_party_listings(configuration: &configuration::Configuration, params: ListBuyerPartyListingsParams) -> Result<crate::models::BuyerResponse3, Error<ListBuyerPartyListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11786,8 +14460,11 @@ pub async fn list_buyer_party_listings(configuration: &configuration::Configurat
 }
 
 /// Brand, last 4, expiry and whether it is your default. The `id` is what checkout and auction bids take as `paymentMethodId`.
-pub async fn list_buyer_payment_methods(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerPaymentMethodsResponse, Error<ListBuyerPaymentMethodsError>> {
+pub async fn list_buyer_payment_methods(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerPaymentMethodsResponse, Error<ListBuyerPaymentMethodsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11816,8 +14493,11 @@ pub async fn list_buyer_payment_methods(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_pickup_points(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerPickupPointsError>> {
+pub async fn list_buyer_pickup_points(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerPickupPointsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11846,8 +14526,11 @@ pub async fn list_buyer_pickup_points(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_buyer_protection_plans(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerProtectionPlansResponse, Error<ListBuyerProtectionPlansError>> {
+pub async fn list_buyer_protection_plans(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerProtectionPlansResponse, Error<ListBuyerProtectionPlansError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11876,8 +14559,11 @@ pub async fn list_buyer_protection_plans(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_buyer_registries(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerRegistriesResponse, Error<ListBuyerRegistriesError>> {
+pub async fn list_buyer_registries(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerRegistriesResponse, Error<ListBuyerRegistriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11906,8 +14592,12 @@ pub async fn list_buyer_registries(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_buyer_registry_gifts(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerRegistryGiftsResponse, Error<ListBuyerRegistryGiftsError>> {
+pub async fn list_buyer_registry_gifts(configuration: &configuration::Configuration, params: ListBuyerRegistryGiftsParams) -> Result<crate::models::ListBuyerRegistryGiftsResponse, Error<ListBuyerRegistryGiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11936,14 +14626,21 @@ pub async fn list_buyer_registry_gifts(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_registry_search(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerRegistrySearchResponse, Error<ListBuyerRegistrySearchError>> {
+pub async fn list_buyer_registry_search(configuration: &configuration::Configuration, params: ListBuyerRegistrySearchParams) -> Result<crate::models::ListBuyerRegistrySearchResponse, Error<ListBuyerRegistrySearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/registries/search", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -11966,8 +14663,11 @@ pub async fn list_buyer_registry_search(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_rentals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerRentalsResponse, Error<ListBuyerRentalsError>> {
+pub async fn list_buyer_rentals(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerRentalsResponse, Error<ListBuyerRentalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -11996,8 +14696,11 @@ pub async fn list_buyer_rentals(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_buyer_size_memory_prompts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerSizeMemoryPromptsResponse, Error<ListBuyerSizeMemoryPromptsError>> {
+pub async fn list_buyer_size_memory_prompts(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerSizeMemoryPromptsResponse, Error<ListBuyerSizeMemoryPromptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12026,8 +14729,11 @@ pub async fn list_buyer_size_memory_prompts(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_buyer_size_memory_sizes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerSizeMemorySizesResponse, Error<ListBuyerSizeMemorySizesError>> {
+pub async fn list_buyer_size_memory_sizes(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerSizeMemorySizesResponse, Error<ListBuyerSizeMemorySizesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12056,8 +14762,11 @@ pub async fn list_buyer_size_memory_sizes(configuration: &configuration::Configu
     }
 }
 
-pub async fn list_buyer_splits(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerSplitsError>> {
+pub async fn list_buyer_splits(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerSplitsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12086,14 +14795,83 @@ pub async fn list_buyer_splits(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn list_buyer_store_listings(configuration: &configuration::Configuration, slug: &str) -> Result<crate::models::ListBuyerStoreListingsResponse, Error<ListBuyerStoreListingsError>> {
+pub async fn list_buyer_store_credit(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerStoreCreditResponse, Error<ListBuyerStoreCreditError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/store-credit", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListBuyerStoreCreditError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_buyer_store_listings(configuration: &configuration::Configuration, params: ListBuyerStoreListingsParams) -> Result<crate::models::ListBuyerStoreListingsResponse, Error<ListBuyerStoreListingsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let slug = params.slug;
+    let tag = params.tag;
+    let category = params.category;
+    let sub = params.sub;
+    let q = params.q;
+    let sort = params.sort;
+    let f = params.f;
+    let limit = params.limit;
+    let offset = params.offset;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/buyer/stores/{slug}/listings", local_var_configuration.base_path, slug=crate::apis::urlencode(slug));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = tag {
+        local_var_req_builder = local_var_req_builder.query(&[("tag", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = category {
+        local_var_req_builder = local_var_req_builder.query(&[("category", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sub {
+        local_var_req_builder = local_var_req_builder.query(&[("sub", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = f {
+        local_var_req_builder = local_var_req_builder.query(&[("f", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = offset {
+        local_var_req_builder = local_var_req_builder.query(&[("offset", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -12116,8 +14894,11 @@ pub async fn list_buyer_store_listings(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_subscriptions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerSubscriptionsResponse, Error<ListBuyerSubscriptionsError>> {
+pub async fn list_buyer_subscriptions(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerSubscriptionsResponse, Error<ListBuyerSubscriptionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12146,8 +14927,11 @@ pub async fn list_buyer_subscriptions(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_buyer_together(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerTogetherResponse, Error<ListBuyerTogetherError>> {
+pub async fn list_buyer_together(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerTogetherResponse, Error<ListBuyerTogetherError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12177,8 +14961,11 @@ pub async fn list_buyer_together(configuration: &configuration::Configuration, )
 }
 
 /// A seller answers a request by quoting one shipping figure for every item of theirs in your cart. `matchesCart: false` means the cart changed since, so the quote will not apply at checkout.
-pub async fn list_buyer_total_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerTotalRequestsResponse, Error<ListBuyerTotalRequestsError>> {
+pub async fn list_buyer_total_requests(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerTotalRequestsResponse, Error<ListBuyerTotalRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12207,8 +14994,11 @@ pub async fn list_buyer_total_requests(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_try_ons(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerTryOnsResponse, Error<ListBuyerTryOnsError>> {
+pub async fn list_buyer_try_ons(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerTryOnsResponse, Error<ListBuyerTryOnsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12237,8 +15027,11 @@ pub async fn list_buyer_try_ons(configuration: &configuration::Configuration, ) 
     }
 }
 
-pub async fn list_buyer_vault(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultResponse, Error<ListBuyerVaultError>> {
+pub async fn list_buyer_vault(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultResponse, Error<ListBuyerVaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12267,8 +15060,11 @@ pub async fn list_buyer_vault(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn list_buyer_vault_market_holdings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketHoldingsResponse, Error<ListBuyerVaultMarketHoldingsError>> {
+pub async fn list_buyer_vault_market_holdings(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketHoldingsResponse, Error<ListBuyerVaultMarketHoldingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12297,8 +15093,11 @@ pub async fn list_buyer_vault_market_holdings(configuration: &configuration::Con
     }
 }
 
-pub async fn list_buyer_vault_market_indexes(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketIndexesResponse, Error<ListBuyerVaultMarketIndexesError>> {
+pub async fn list_buyer_vault_market_indexes(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketIndexesResponse, Error<ListBuyerVaultMarketIndexesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12327,8 +15126,11 @@ pub async fn list_buyer_vault_market_indexes(configuration: &configuration::Conf
     }
 }
 
-pub async fn list_buyer_vault_market_instant_exit(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketInstantExitResponse, Error<ListBuyerVaultMarketInstantExitError>> {
+pub async fn list_buyer_vault_market_instant_exit(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketInstantExitResponse, Error<ListBuyerVaultMarketInstantExitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12357,8 +15159,11 @@ pub async fn list_buyer_vault_market_instant_exit(configuration: &configuration:
     }
 }
 
-pub async fn list_buyer_vault_market_option_combos(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketOptionCombosResponse, Error<ListBuyerVaultMarketOptionCombosError>> {
+pub async fn list_buyer_vault_market_option_combos(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketOptionCombosResponse, Error<ListBuyerVaultMarketOptionCombosError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12387,8 +15192,11 @@ pub async fn list_buyer_vault_market_option_combos(configuration: &configuration
     }
 }
 
-pub async fn list_buyer_vault_market_option_notices(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketOptionNoticesResponse, Error<ListBuyerVaultMarketOptionNoticesError>> {
+pub async fn list_buyer_vault_market_option_notices(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketOptionNoticesResponse, Error<ListBuyerVaultMarketOptionNoticesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12417,8 +15225,11 @@ pub async fn list_buyer_vault_market_option_notices(configuration: &configuratio
     }
 }
 
-pub async fn list_buyer_vault_market_option_series(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketOptionSeriesResponse, Error<ListBuyerVaultMarketOptionSeriesError>> {
+pub async fn list_buyer_vault_market_option_series(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketOptionSeriesResponse, Error<ListBuyerVaultMarketOptionSeriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12447,8 +15258,11 @@ pub async fn list_buyer_vault_market_option_series(configuration: &configuration
     }
 }
 
-pub async fn list_buyer_vault_market_option_strategies(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketOptionStrategiesResponse, Error<ListBuyerVaultMarketOptionStrategiesError>> {
+pub async fn list_buyer_vault_market_option_strategies(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketOptionStrategiesResponse, Error<ListBuyerVaultMarketOptionStrategiesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12477,8 +15291,11 @@ pub async fn list_buyer_vault_market_option_strategies(configuration: &configura
     }
 }
 
-pub async fn list_buyer_vault_market_prediction_comments(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketPredictionCommentsResponse, Error<ListBuyerVaultMarketPredictionCommentsError>> {
+pub async fn list_buyer_vault_market_prediction_comments(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketPredictionCommentsResponse, Error<ListBuyerVaultMarketPredictionCommentsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12507,8 +15324,11 @@ pub async fn list_buyer_vault_market_prediction_comments(configuration: &configu
     }
 }
 
-pub async fn list_buyer_vault_market_prediction_markets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketPredictionMarketsResponse, Error<ListBuyerVaultMarketPredictionMarketsError>> {
+pub async fn list_buyer_vault_market_prediction_markets(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketPredictionMarketsResponse, Error<ListBuyerVaultMarketPredictionMarketsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12537,8 +15357,11 @@ pub async fn list_buyer_vault_market_prediction_markets(configuration: &configur
     }
 }
 
-pub async fn list_buyer_vault_market_prediction_positions(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketPredictionPositionsResponse, Error<ListBuyerVaultMarketPredictionPositionsError>> {
+pub async fn list_buyer_vault_market_prediction_positions(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketPredictionPositionsResponse, Error<ListBuyerVaultMarketPredictionPositionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12567,8 +15390,11 @@ pub async fn list_buyer_vault_market_prediction_positions(configuration: &config
     }
 }
 
-pub async fn list_buyer_vault_market_share_auto_invest(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketShareAutoInvestResponse, Error<ListBuyerVaultMarketShareAutoInvestError>> {
+pub async fn list_buyer_vault_market_share_auto_invest(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketShareAutoInvestResponse, Error<ListBuyerVaultMarketShareAutoInvestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12597,8 +15423,11 @@ pub async fn list_buyer_vault_market_share_auto_invest(configuration: &configura
     }
 }
 
-pub async fn list_buyer_vault_market_share_baskets(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketShareBasketsResponse, Error<ListBuyerVaultMarketShareBasketsError>> {
+pub async fn list_buyer_vault_market_share_baskets(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketShareBasketsResponse, Error<ListBuyerVaultMarketShareBasketsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12627,8 +15456,11 @@ pub async fn list_buyer_vault_market_share_baskets(configuration: &configuration
     }
 }
 
-pub async fn list_buyer_vault_market_share_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketShareDropsResponse, Error<ListBuyerVaultMarketShareDropsError>> {
+pub async fn list_buyer_vault_market_share_drops(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketShareDropsResponse, Error<ListBuyerVaultMarketShareDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12657,8 +15489,11 @@ pub async fn list_buyer_vault_market_share_drops(configuration: &configuration::
     }
 }
 
-pub async fn list_buyer_vault_market_share_gifts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketShareGiftsResponse, Error<ListBuyerVaultMarketShareGiftsError>> {
+pub async fn list_buyer_vault_market_share_gifts(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketShareGiftsResponse, Error<ListBuyerVaultMarketShareGiftsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12687,8 +15522,11 @@ pub async fn list_buyer_vault_market_share_gifts(configuration: &configuration::
     }
 }
 
-pub async fn list_buyer_vault_market_share_series(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketShareSeriesResponse, Error<ListBuyerVaultMarketShareSeriesError>> {
+pub async fn list_buyer_vault_market_share_series(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketShareSeriesResponse, Error<ListBuyerVaultMarketShareSeriesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12717,8 +15555,11 @@ pub async fn list_buyer_vault_market_share_series(configuration: &configuration:
     }
 }
 
-pub async fn list_buyer_vault_market_watchlist(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVaultMarketWatchlistResponse, Error<ListBuyerVaultMarketWatchlistError>> {
+pub async fn list_buyer_vault_market_watchlist(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVaultMarketWatchlistResponse, Error<ListBuyerVaultMarketWatchlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12747,8 +15588,11 @@ pub async fn list_buyer_vault_market_watchlist(configuration: &configuration::Co
     }
 }
 
-pub async fn list_buyer_video_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerVideoRequestsResponse, Error<ListBuyerVideoRequestsError>> {
+pub async fn list_buyer_video_requests(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerVideoRequestsResponse, Error<ListBuyerVideoRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12777,8 +15621,11 @@ pub async fn list_buyer_video_requests(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_wallet_perks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerWalletPerksResponse, Error<ListBuyerWalletPerksError>> {
+pub async fn list_buyer_wallet_perks(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerWalletPerksResponse, Error<ListBuyerWalletPerksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12807,8 +15654,11 @@ pub async fn list_buyer_wallet_perks(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_buyer_wholesale_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerWholesaleDropsResponse, Error<ListBuyerWholesaleDropsError>> {
+pub async fn list_buyer_wholesale_drops(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerWholesaleDropsResponse, Error<ListBuyerWholesaleDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12837,8 +15687,11 @@ pub async fn list_buyer_wholesale_drops(configuration: &configuration::Configura
     }
 }
 
-pub async fn list_buyer_wholesale_freight_requests(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleFreightRequestsError>> {
+pub async fn list_buyer_wholesale_freight_requests(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleFreightRequestsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12867,8 +15720,11 @@ pub async fn list_buyer_wholesale_freight_requests(configuration: &configuration
     }
 }
 
-pub async fn list_buyer_wholesale_order_sheets(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleOrderSheetsError>> {
+pub async fn list_buyer_wholesale_order_sheets(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleOrderSheetsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12897,8 +15753,11 @@ pub async fn list_buyer_wholesale_order_sheets(configuration: &configuration::Co
     }
 }
 
-pub async fn list_buyer_wholesale_orders(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleOrdersError>> {
+pub async fn list_buyer_wholesale_orders(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleOrdersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12927,8 +15786,11 @@ pub async fn list_buyer_wholesale_orders(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_buyer_wholesale_prebooks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerWholesalePrebooksResponse, Error<ListBuyerWholesalePrebooksError>> {
+pub async fn list_buyer_wholesale_prebooks(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerWholesalePrebooksResponse, Error<ListBuyerWholesalePrebooksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12957,8 +15819,11 @@ pub async fn list_buyer_wholesale_prebooks(configuration: &configuration::Config
     }
 }
 
-pub async fn list_buyer_wholesale_quotes(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleQuotesError>> {
+pub async fn list_buyer_wholesale_quotes(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleQuotesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -12987,8 +15852,11 @@ pub async fn list_buyer_wholesale_quotes(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_buyer_wholesale_statement(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleStatementError>> {
+pub async fn list_buyer_wholesale_statement(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13017,8 +15885,11 @@ pub async fn list_buyer_wholesale_statement(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_buyer_wholesale_suppliers(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleSuppliersError>> {
+pub async fn list_buyer_wholesale_suppliers(configuration: &configuration::Configuration) -> Result<crate::models::BuyerResponse3, Error<ListBuyerWholesaleSuppliersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13047,8 +15918,12 @@ pub async fn list_buyer_wholesale_suppliers(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_buyer_wishlist_items(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerWishlistItemsResponse, Error<ListBuyerWishlistItemsError>> {
+pub async fn list_buyer_wishlist_items(configuration: &configuration::Configuration, params: ListBuyerWishlistItemsParams) -> Result<crate::models::ListBuyerWishlistItemsResponse, Error<ListBuyerWishlistItemsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13077,8 +15952,12 @@ pub async fn list_buyer_wishlist_items(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_buyer_wishlist_members(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBuyerWishlistMembersResponse, Error<ListBuyerWishlistMembersError>> {
+pub async fn list_buyer_wishlist_members(configuration: &configuration::Configuration, params: ListBuyerWishlistMembersParams) -> Result<crate::models::ListBuyerWishlistMembersResponse, Error<ListBuyerWishlistMembersError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13107,8 +15986,11 @@ pub async fn list_buyer_wishlist_members(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_buyer_wishlists(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerWishlistsResponse, Error<ListBuyerWishlistsError>> {
+pub async fn list_buyer_wishlists(configuration: &configuration::Configuration) -> Result<crate::models::ListBuyerWishlistsResponse, Error<ListBuyerWishlistsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13137,8 +16019,13 @@ pub async fn list_buyer_wishlists(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_buyer_board(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerBoardError>> {
+pub async fn update_buyer_board(configuration: &configuration::Configuration, params: UpdateBuyerBoardParams) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerBoardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_buyer_board_request = params.update_buyer_board_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13151,6 +16038,7 @@ pub async fn update_buyer_board(configuration: &configuration::Configuration, id
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_board_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13167,8 +16055,13 @@ pub async fn update_buyer_board(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn update_buyer_board_layout(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerBoardResponse, Error<UpdateBuyerBoardLayoutError>> {
+pub async fn update_buyer_board_layout(configuration: &configuration::Configuration, params: UpdateBuyerBoardLayoutParams) -> Result<crate::models::BuyerBoardResponse, Error<UpdateBuyerBoardLayoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_buyer_board_layout_request = params.update_buyer_board_layout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13181,6 +16074,7 @@ pub async fn update_buyer_board_layout(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_board_layout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13197,8 +16091,12 @@ pub async fn update_buyer_board_layout(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_buyer_collection_set_leaderboard(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateBuyerCollectionSetLeaderboardResponse, Error<UpdateBuyerCollectionSetLeaderboardError>> {
+pub async fn update_buyer_collection_set_leaderboard(configuration: &configuration::Configuration, params: UpdateBuyerCollectionSetLeaderboardParams) -> Result<crate::models::UpdateBuyerCollectionSetLeaderboardResponse, Error<UpdateBuyerCollectionSetLeaderboardError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_collection_set_leaderboard_request = params.update_buyer_collection_set_leaderboard_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13211,6 +16109,7 @@ pub async fn update_buyer_collection_set_leaderboard(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_collection_set_leaderboard_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13227,8 +16126,11 @@ pub async fn update_buyer_collection_set_leaderboard(configuration: &configurati
     }
 }
 
-pub async fn update_buyer_company(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyError>> {
+pub async fn update_buyer_company(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13257,8 +16159,11 @@ pub async fn update_buyer_company(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn update_buyer_company_address(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyAddressError>> {
+pub async fn update_buyer_company_address(configuration: &configuration::Configuration) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyAddressError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13287,8 +16192,12 @@ pub async fn update_buyer_company_address(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_buyer_company_member(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyMemberError>> {
+pub async fn update_buyer_company_member(configuration: &configuration::Configuration, params: UpdateBuyerCompanyMemberParams) -> Result<crate::models::BuyerCompanyResponse, Error<UpdateBuyerCompanyMemberError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13318,8 +16227,14 @@ pub async fn update_buyer_company_member(configuration: &configuration::Configur
 }
 
 /// Only a buyer of it may review it (a bought copy, or a pack that held the card). One review per creation; a second call replaces it. The comment is moderated.
-pub async fn update_buyer_creation_review(configuration: &configuration::Configuration, format: &str, id: &str, update_buyer_creation_review_request: crate::models::UpdateBuyerCreationReviewRequest) -> Result<crate::models::UpdateBuyerCreationReviewResponse, Error<UpdateBuyerCreationReviewError>> {
+pub async fn update_buyer_creation_review(configuration: &configuration::Configuration, params: UpdateBuyerCreationReviewParams) -> Result<crate::models::UpdateBuyerCreationReviewResponse, Error<UpdateBuyerCreationReviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let format = params.format;
+    let id = params.id;
+    let update_buyer_creation_review_request = params.update_buyer_creation_review_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13350,8 +16265,13 @@ pub async fn update_buyer_creation_review(configuration: &configuration::Configu
 }
 
 /// Replaces the stars and comment; detailed ratings you omit stay as they were.
-pub async fn update_buyer_feedback(configuration: &configuration::Configuration, id: &str, update_buyer_feedback_request: crate::models::UpdateBuyerFeedbackRequest) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerFeedbackError>> {
+pub async fn update_buyer_feedback(configuration: &configuration::Configuration, params: UpdateBuyerFeedbackParams) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerFeedbackError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_buyer_feedback_request = params.update_buyer_feedback_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13381,8 +16301,12 @@ pub async fn update_buyer_feedback(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_buyer_home(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerHomeResponse, Error<UpdateBuyerHomeError>> {
+pub async fn update_buyer_home(configuration: &configuration::Configuration, params: UpdateBuyerHomeParams) -> Result<crate::models::BuyerHomeResponse, Error<UpdateBuyerHomeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_home_request = params.update_buyer_home_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13395,6 +16319,7 @@ pub async fn update_buyer_home(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_home_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13411,8 +16336,12 @@ pub async fn update_buyer_home(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_buyer_home_builder(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBuyerHomeBuildersResponse, Error<UpdateBuyerHomeBuilderError>> {
+pub async fn update_buyer_home_builder(configuration: &configuration::Configuration, params: UpdateBuyerHomeBuilderParams) -> Result<crate::models::ListBuyerHomeBuildersResponse, Error<UpdateBuyerHomeBuilderError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_home_builder_request = params.update_buyer_home_builder_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13425,6 +16354,7 @@ pub async fn update_buyer_home_builder(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_home_builder_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13441,8 +16371,12 @@ pub async fn update_buyer_home_builder(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_buyer_home_layout(configuration: &configuration::Configuration, ) -> Result<crate::models::BuyerHomeResponse, Error<UpdateBuyerHomeLayoutError>> {
+pub async fn update_buyer_home_layout(configuration: &configuration::Configuration, params: UpdateBuyerHomeLayoutParams) -> Result<crate::models::BuyerHomeResponse, Error<UpdateBuyerHomeLayoutError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_home_layout_request = params.update_buyer_home_layout_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13455,6 +16389,7 @@ pub async fn update_buyer_home_layout(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_home_layout_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13471,8 +16406,47 @@ pub async fn update_buyer_home_layout(configuration: &configuration::Configurati
     }
 }
 
-pub async fn update_buyer_hunt(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerHuntError>> {
+pub async fn update_buyer_home_pet_active(configuration: &configuration::Configuration, params: UpdateBuyerHomePetActiveParams) -> Result<crate::models::UpdateBuyerHomePetActiveResponse, Error<UpdateBuyerHomePetActiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_buyer_home_pet_active_request = params.update_buyer_home_pet_active_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/buyer/home/pets/active", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PUT, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_home_pet_active_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateBuyerHomePetActiveError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_buyer_hunt(configuration: &configuration::Configuration, params: UpdateBuyerHuntParams) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerHuntError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13502,8 +16476,12 @@ pub async fn update_buyer_hunt(configuration: &configuration::Configuration, id:
 }
 
 /// The default is the card express checkout offers first. Only your own saved card: any other id is a 404.
-pub async fn update_buyer_payment_method_default(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateBuyerPaymentMethodDefaultResponse, Error<UpdateBuyerPaymentMethodDefaultError>> {
+pub async fn update_buyer_payment_method_default(configuration: &configuration::Configuration, params: UpdateBuyerPaymentMethodDefaultParams) -> Result<crate::models::UpdateBuyerPaymentMethodDefaultResponse, Error<UpdateBuyerPaymentMethodDefaultError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13532,8 +16510,12 @@ pub async fn update_buyer_payment_method_default(configuration: &configuration::
     }
 }
 
-pub async fn update_buyer_purchase_story(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerPurchaseStoryError>> {
+pub async fn update_buyer_purchase_story(configuration: &configuration::Configuration, params: UpdateBuyerPurchaseStoryParams) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerPurchaseStoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13562,8 +16544,13 @@ pub async fn update_buyer_purchase_story(configuration: &configuration::Configur
     }
 }
 
-pub async fn update_buyer_registry(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerRegistryResponse, Error<UpdateBuyerRegistryError>> {
+pub async fn update_buyer_registry(configuration: &configuration::Configuration, params: UpdateBuyerRegistryParams) -> Result<crate::models::BuyerRegistryResponse, Error<UpdateBuyerRegistryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_buyer_registry_request = params.create_buyer_registry_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13576,6 +16563,7 @@ pub async fn update_buyer_registry(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_buyer_registry_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13592,8 +16580,14 @@ pub async fn update_buyer_registry(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn update_buyer_registry_item(configuration: &configuration::Configuration, id: &str, platform_listing_id: &str) -> Result<crate::models::UpdateBuyerRegistryItemResponse, Error<UpdateBuyerRegistryItemError>> {
+pub async fn update_buyer_registry_item(configuration: &configuration::Configuration, params: UpdateBuyerRegistryItemParams) -> Result<crate::models::UpdateBuyerRegistryItemResponse, Error<UpdateBuyerRegistryItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let platform_listing_id = params.platform_listing_id;
+    let update_buyer_registry_item_request = params.update_buyer_registry_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13606,6 +16600,7 @@ pub async fn update_buyer_registry_item(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_buyer_registry_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -13622,8 +16617,12 @@ pub async fn update_buyer_registry_item(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_buyer_subscription(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerSubscriptionError>> {
+pub async fn update_buyer_subscription(configuration: &configuration::Configuration, params: UpdateBuyerSubscriptionParams) -> Result<crate::models::BuyerResponse, Error<UpdateBuyerSubscriptionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13652,8 +16651,11 @@ pub async fn update_buyer_subscription(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_buyer_wholesale_cart_po(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateBuyerWholesaleCartPoResponse, Error<UpdateBuyerWholesaleCartPoError>> {
+pub async fn update_buyer_wholesale_cart_po(configuration: &configuration::Configuration) -> Result<crate::models::UpdateBuyerWholesaleCartPoResponse, Error<UpdateBuyerWholesaleCartPoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13682,8 +16684,12 @@ pub async fn update_buyer_wholesale_cart_po(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<UpdateBuyerWholesaleOrderSheetError>> {
+pub async fn update_buyer_wholesale_order_sheet(configuration: &configuration::Configuration, params: UpdateBuyerWholesaleOrderSheetParams) -> Result<crate::models::BuyerWholesaleOrderSheetResponse, Error<UpdateBuyerWholesaleOrderSheetError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -13713,8 +16719,13 @@ pub async fn update_buyer_wholesale_order_sheet(configuration: &configuration::C
 }
 
 /// A public list can be opened by anyone holding its share link; making it private again stops that link working.
-pub async fn update_buyer_wishlist(configuration: &configuration::Configuration, id: &str, update_buyer_wishlist_request: crate::models::UpdateBuyerWishlistRequest) -> Result<crate::models::UpdateBuyerWishlistResponse, Error<UpdateBuyerWishlistError>> {
+pub async fn update_buyer_wishlist(configuration: &configuration::Configuration, params: UpdateBuyerWishlistParams) -> Result<crate::models::UpdateBuyerWishlistResponse, Error<UpdateBuyerWishlistError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_buyer_wishlist_request = params.update_buyer_wishlist_request;
+
 
     let local_var_client = &local_var_configuration.client;
 

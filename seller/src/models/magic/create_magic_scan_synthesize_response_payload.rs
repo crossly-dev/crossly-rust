@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,7 +36,7 @@ pub struct CreateMagicScanSynthesizeResponsePayload {
     #[serde(rename = "weightOz", skip_serializing_if = "Option::is_none")]
     pub weight_oz: Option<f32>,
     #[serde(rename = "dimensions", skip_serializing_if = "Option::is_none")]
-    pub dimensions: Option<Box<crate::models::CreateMagicScanSynthesizeResponsePayloadDimensions>>,
+    pub dimensions: Option<Box<crate::models::CreateMeTemplateRequestDimensions>>,
     /// Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest.
     #[serde(rename = "priceCents", skip_serializing_if = "Option::is_none")]
     pub price_cents: Option<f32>,
@@ -66,12 +66,12 @@ pub struct CreateMagicScanSynthesizeResponsePayload {
     #[serde(rename = "costBasisCents", skip_serializing_if = "Option::is_none")]
     pub cost_basis_cents: Option<f32>,
     #[serde(rename = "chosenDimensions", skip_serializing_if = "Option::is_none")]
-    pub chosen_dimensions: Option<Box<crate::models::CreateMagicScanSynthesizeResponsePayloadDimensions>>,
+    pub chosen_dimensions: Option<Box<crate::models::CreateMeTemplateRequestDimensions>>,
     /// Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload.
     #[serde(rename = "imageUrls", skip_serializing_if = "Option::is_none")]
     pub image_urls: Option<Vec<String>>,
     #[serde(rename = "category", skip_serializing_if = "Option::is_none")]
-    pub category: Option<Box<crate::models::CreateMagicScanSynthesizeResponsePayloadCategory>>,
+    pub category: Option<Box<crate::models::CreateMeTemplateRequestCategoryPath>>,
     /// eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them.
     #[serde(rename = "department", skip_serializing_if = "Option::is_none")]
     pub department: Option<String>,
@@ -167,10 +167,10 @@ pub enum Condition {
     New,
     #[serde(rename = "good")]
     Good,
-    #[serde(rename = "fair")]
-    Fair,
     #[serde(rename = "like_new")]
     LikeNew,
+    #[serde(rename = "fair")]
+    Fair,
     #[serde(rename = "poor")]
     Poor,
     #[serde(rename = "refurbished")]

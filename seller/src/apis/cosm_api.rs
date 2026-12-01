@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,167 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_cosm_attestation_anchor`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmAttestationAnchorParams {
+    pub id: String,
+    pub create_cosm_attestation_anchor_request: crate::models::CreateCosmAttestationAnchorRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmAuctionParams {
+    pub create_cosm_auction_request: crate::models::CreateCosmAuctionRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_auction_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmAuctionBuyParams {
+    pub id: String,
+    pub subject_id_request: crate::models::SubjectIdRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_cosmetic_buy`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmCosmeticBuyParams {
+    pub id: String,
+    pub subject_id_request: crate::models::SubjectIdRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_cosmetic_buy_cbx`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmCosmeticBuyCbxParams {
+    pub id: String,
+    pub create_cosm_cosmetic_buy_cbx_request: crate::models::CreateCosmCosmeticBuyCbxRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_cosmetic_claim`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmCosmeticClaimParams {
+    pub id: String,
+    pub subject_id_request: crate::models::SubjectIdRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_fusion`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmFusionParams {
+    pub recipe_id: String,
+    pub subject_id_request: crate::models::SubjectIdRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_handle`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmHandleParams {
+    pub create_cosm_handle_request: crate::models::CreateCosmHandleRequest
+}
+
+/// struct for passing parameters to the method [`create_cosm_withdrawal`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateCosmWithdrawalParams {
+    pub create_cosm_withdrawal_request: crate::models::CreateCosmWithdrawalRequest
+}
+
+/// struct for passing parameters to the method [`delete_cosm_handle`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCosmHandleParams {
+    pub delete_cosm_handle_request: Option<crate::models::DeleteCosmHandleRequest>
+}
+
+/// struct for passing parameters to the method [`delete_cosm_peg`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteCosmPegParams {
+    pub listing_id: String,
+    pub delete_cosm_peg_request: Option<crate::models::DeleteCosmPegRequest>
+}
+
+/// struct for passing parameters to the method [`get_cosm_attestation_proof`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmAttestationProofParams {
+    pub id: String,
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cosm_balance`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmBalanceParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`get_cosm_employee_fee_quote`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmEmployeeFeeQuoteParams {
+    pub total_cents: f32
+}
+
+/// struct for passing parameters to the method [`get_cosm_handle`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmHandleParams {
+    pub handle: String
+}
+
+/// struct for passing parameters to the method [`get_cosm_stake_tenure`]
+#[derive(Clone, Debug, Default)]
+pub struct GetCosmStakeTenureParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_cosm_attestations`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmAttestationsParams {
+    pub kind: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_cosm_auction`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmAuctionParams {
+    pub cosmetic_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_cosm_cosmetics`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmCosmeticsParams {
+    pub tier: Option<String>,
+    pub slot: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_cosm_inventory`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmInventoryParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_cosm_pegs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmPegsParams {
+    pub seller_user_id: String
+}
+
+/// struct for passing parameters to the method [`list_cosm_unlocks`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmUnlocksParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`list_cosm_withdrawals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListCosmWithdrawalsParams {
+    pub subject_id: String
+}
+
+/// struct for passing parameters to the method [`update_cosm_cosmetic_unlock`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCosmCosmeticUnlockParams {
+    pub id: String,
+    pub update_cosm_cosmetic_unlock_request: crate::models::UpdateCosmCosmeticUnlockRequest
+}
+
+/// struct for passing parameters to the method [`update_cosm_peg`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateCosmPegParams {
+    pub update_cosm_peg_request: crate::models::UpdateCosmPegRequest
+}
 
 
 /// struct for typed errors of method [`create_cosm_attestation_anchor`]
@@ -407,8 +568,13 @@ pub enum UpdateCosmPegError {
 
 
 /// An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, `attestationMemo()` emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
-pub async fn create_cosm_attestation_anchor(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmAttestationAnchorResponse, Error<CreateCosmAttestationAnchorError>> {
+pub async fn create_cosm_attestation_anchor(configuration: &configuration::Configuration, params: CreateCosmAttestationAnchorParams) -> Result<crate::models::CreateCosmAttestationAnchorResponse, Error<CreateCosmAttestationAnchorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_cosm_attestation_anchor_request = params.create_cosm_attestation_anchor_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -421,6 +587,7 @@ pub async fn create_cosm_attestation_anchor(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_attestation_anchor_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -438,8 +605,12 @@ pub async fn create_cosm_attestation_anchor(configuration: &configuration::Confi
 }
 
 /// Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. `askBaseUnits` is a STRING of base units and must exceed 1.
-pub async fn create_cosm_auction(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCosmAuctionResponse, Error<CreateCosmAuctionError>> {
+pub async fn create_cosm_auction(configuration: &configuration::Configuration, params: CreateCosmAuctionParams) -> Result<crate::models::CreateCosmAuctionResponse, Error<CreateCosmAuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_auction_request = params.create_cosm_auction_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -452,6 +623,7 @@ pub async fn create_cosm_auction(configuration: &configuration::Configuration, )
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_auction_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -469,8 +641,13 @@ pub async fn create_cosm_auction(configuration: &configuration::Configuration, )
 }
 
 /// Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of `open` BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
-pub async fn create_cosm_auction_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmFusionResponse, Error<CreateCosmAuctionBuyError>> {
+pub async fn create_cosm_auction_buy(configuration: &configuration::Configuration, params: CreateCosmAuctionBuyParams) -> Result<crate::models::CreateCosmFusionResponse, Error<CreateCosmAuctionBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let subject_id_request = params.subject_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -483,6 +660,7 @@ pub async fn create_cosm_auction_buy(configuration: &configuration::Configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&subject_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -500,8 +678,13 @@ pub async fn create_cosm_auction_buy(configuration: &configuration::Configuratio
 }
 
 /// Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
-pub async fn create_cosm_cosmetic_buy(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmCosmeticBuyResponse, Error<CreateCosmCosmeticBuyError>> {
+pub async fn create_cosm_cosmetic_buy(configuration: &configuration::Configuration, params: CreateCosmCosmeticBuyParams) -> Result<crate::models::CreateCosmCosmeticBuyResponse, Error<CreateCosmCosmeticBuyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let subject_id_request = params.subject_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -514,6 +697,7 @@ pub async fn create_cosm_cosmetic_buy(configuration: &configuration::Configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&subject_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -531,8 +715,13 @@ pub async fn create_cosm_cosmetic_buy(configuration: &configuration::Configurati
 }
 
 /// The SKU's `priceCents` is paid from the subject's EARNED CBX at spot. `requestKey` (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
-pub async fn create_cosm_cosmetic_buy_cbx(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmCosmeticBuyCbxResponse, Error<CreateCosmCosmeticBuyCbxError>> {
+pub async fn create_cosm_cosmetic_buy_cbx(configuration: &configuration::Configuration, params: CreateCosmCosmeticBuyCbxParams) -> Result<crate::models::CreateCosmCosmeticBuyCbxResponse, Error<CreateCosmCosmeticBuyCbxError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_cosm_cosmetic_buy_cbx_request = params.create_cosm_cosmetic_buy_cbx_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -545,6 +734,7 @@ pub async fn create_cosm_cosmetic_buy_cbx(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_cosmetic_buy_cbx_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -562,8 +752,13 @@ pub async fn create_cosm_cosmetic_buy_cbx(configuration: &configuration::Configu
 }
 
 /// Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns `granted: false` with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
-pub async fn create_cosm_cosmetic_claim(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateCosmCosmeticClaimResponse, Error<CreateCosmCosmeticClaimError>> {
+pub async fn create_cosm_cosmetic_claim(configuration: &configuration::Configuration, params: CreateCosmCosmeticClaimParams) -> Result<crate::models::CreateCosmCosmeticClaimResponse, Error<CreateCosmCosmeticClaimError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let subject_id_request = params.subject_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -576,6 +771,7 @@ pub async fn create_cosm_cosmetic_claim(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&subject_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -593,8 +789,13 @@ pub async fn create_cosm_cosmetic_claim(configuration: &configuration::Configura
 }
 
 /// The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged `fusable`. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
-pub async fn create_cosm_fusion(configuration: &configuration::Configuration, recipe_id: &str) -> Result<crate::models::CreateCosmFusionResponse, Error<CreateCosmFusionError>> {
+pub async fn create_cosm_fusion(configuration: &configuration::Configuration, params: CreateCosmFusionParams) -> Result<crate::models::CreateCosmFusionResponse, Error<CreateCosmFusionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let recipe_id = params.recipe_id;
+    let subject_id_request = params.subject_id_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -607,6 +808,7 @@ pub async fn create_cosm_fusion(configuration: &configuration::Configuration, re
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&subject_id_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -624,8 +826,12 @@ pub async fn create_cosm_fusion(configuration: &configuration::Configuration, re
 }
 
 /// One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
-pub async fn create_cosm_handle(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCosmHandleResponse, Error<CreateCosmHandleError>> {
+pub async fn create_cosm_handle(configuration: &configuration::Configuration, params: CreateCosmHandleParams) -> Result<crate::models::CreateCosmHandleResponse, Error<CreateCosmHandleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_handle_request = params.create_cosm_handle_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -638,6 +844,7 @@ pub async fn create_cosm_handle(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_handle_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -655,8 +862,12 @@ pub async fn create_cosm_handle(configuration: &configuration::Configuration, ) 
 }
 
 /// Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on `externalId`. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
-pub async fn create_cosm_withdrawal(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateCosmWithdrawalResponse, Error<CreateCosmWithdrawalError>> {
+pub async fn create_cosm_withdrawal(configuration: &configuration::Configuration, params: CreateCosmWithdrawalParams) -> Result<crate::models::CreateCosmWithdrawalResponse, Error<CreateCosmWithdrawalError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_cosm_withdrawal_request = params.create_cosm_withdrawal_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -669,6 +880,7 @@ pub async fn create_cosm_withdrawal(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_cosm_withdrawal_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -686,8 +898,12 @@ pub async fn create_cosm_withdrawal(configuration: &configuration::Configuration
 }
 
 /// The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns `released: false` when the subject held none.
-pub async fn delete_cosm_handle(configuration: &configuration::Configuration, ) -> Result<crate::models::DeleteCosmHandleResponse, Error<DeleteCosmHandleError>> {
+pub async fn delete_cosm_handle(configuration: &configuration::Configuration, params: DeleteCosmHandleParams) -> Result<crate::models::DeleteCosmHandleResponse, Error<DeleteCosmHandleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let delete_cosm_handle_request = params.delete_cosm_handle_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -700,6 +916,7 @@ pub async fn delete_cosm_handle(configuration: &configuration::Configuration, ) 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&delete_cosm_handle_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -717,8 +934,13 @@ pub async fn delete_cosm_handle(configuration: &configuration::Configuration, ) 
 }
 
 /// Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
-pub async fn delete_cosm_peg(configuration: &configuration::Configuration, listing_id: &str) -> Result<crate::models::DeleteCosmPegResponse, Error<DeleteCosmPegError>> {
+pub async fn delete_cosm_peg(configuration: &configuration::Configuration, params: DeleteCosmPegParams) -> Result<crate::models::DeleteCosmPegResponse, Error<DeleteCosmPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_id = params.listing_id;
+    let delete_cosm_peg_request = params.delete_cosm_peg_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -731,6 +953,7 @@ pub async fn delete_cosm_peg(configuration: &configuration::Configuration, listi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&delete_cosm_peg_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -748,14 +971,20 @@ pub async fn delete_cosm_peg(configuration: &configuration::Configuration, listi
 }
 
 /// Returns `canonicalLeaf`, a `proof` of sibling hashes, and the `root`. VERIFY IT YOURSELF rather than trusting `verified`: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
-pub async fn get_cosm_attestation_proof(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetCosmAttestationProofResponse, Error<GetCosmAttestationProofError>> {
+pub async fn get_cosm_attestation_proof(configuration: &configuration::Configuration, params: GetCosmAttestationProofParams) -> Result<crate::models::GetCosmAttestationProofResponse, Error<GetCosmAttestationProofError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/attestations/{id}/proof", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -779,8 +1008,11 @@ pub async fn get_cosm_attestation_proof(configuration: &configuration::Configura
 }
 
 /// Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
-pub async fn get_cosm_auction_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCosmAuctionQuoteResponse, Error<GetCosmAuctionQuoteError>> {
+pub async fn get_cosm_auction_quote(configuration: &configuration::Configuration) -> Result<crate::models::GetCosmAuctionQuoteResponse, Error<GetCosmAuctionQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -810,14 +1042,19 @@ pub async fn get_cosm_auction_quote(configuration: &configuration::Configuration
 }
 
 /// Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. `taper` is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
-pub async fn get_cosm_balance(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCosmBalanceResponse, Error<GetCosmBalanceError>> {
+pub async fn get_cosm_balance(configuration: &configuration::Configuration, params: GetCosmBalanceParams) -> Result<crate::models::GetCosmBalanceResponse, Error<GetCosmBalanceError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/balance", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -841,14 +1078,19 @@ pub async fn get_cosm_balance(configuration: &configuration::Configuration, ) ->
 }
 
 /// A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
-pub async fn get_cosm_employee_fee_quote(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCosmEmployeeFeeQuoteResponse, Error<GetCosmEmployeeFeeQuoteError>> {
+pub async fn get_cosm_employee_fee_quote(configuration: &configuration::Configuration, params: GetCosmEmployeeFeeQuoteParams) -> Result<crate::models::GetCosmEmployeeFeeQuoteResponse, Error<GetCosmEmployeeFeeQuoteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let total_cents = params.total_cents;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/employee/fee-quote", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("totalCents", &total_cents.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -872,8 +1114,12 @@ pub async fn get_cosm_employee_fee_quote(configuration: &configuration::Configur
 }
 
 /// Reasons for unavailability: `invalid_shape`, `reserved`, `taken`. Handles are lowercased and constrained to a narrow character class, because anything that can be made to LOOK like another handle is an impersonation vector rather than an expressive option. Priced by length: short names are scarcer. Uniqueness is platform-wide, not per merchant — it is a URL namespace.
-pub async fn get_cosm_handle(configuration: &configuration::Configuration, handle: &str) -> Result<crate::models::GetCosmHandleResponse, Error<GetCosmHandleError>> {
+pub async fn get_cosm_handle(configuration: &configuration::Configuration, params: GetCosmHandleParams) -> Result<crate::models::GetCosmHandleResponse, Error<GetCosmHandleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let handle = params.handle;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -903,14 +1149,19 @@ pub async fn get_cosm_handle(configuration: &configuration::Configuration, handl
 }
 
 /// The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
-pub async fn get_cosm_stake_tenure(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCosmStakeTenureResponse, Error<GetCosmStakeTenureError>> {
+pub async fn get_cosm_stake_tenure(configuration: &configuration::Configuration, params: GetCosmStakeTenureParams) -> Result<crate::models::GetCosmStakeTenureResponse, Error<GetCosmStakeTenureError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/stake-tenure", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -934,8 +1185,11 @@ pub async fn get_cosm_stake_tenure(configuration: &configuration::Configuration,
 }
 
 /// The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. `reconciles` is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain `total_minted` emitted by `cosm-minter` is the authoritative figure and this becomes the convenient one.
-pub async fn get_cosm_supply(configuration: &configuration::Configuration, ) -> Result<crate::models::GetCosmSupplyResponse, Error<GetCosmSupplyError>> {
+pub async fn get_cosm_supply(configuration: &configuration::Configuration) -> Result<crate::models::GetCosmSupplyResponse, Error<GetCosmSupplyError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -965,14 +1219,25 @@ pub async fn get_cosm_supply(configuration: &configuration::Configuration, ) -> 
 }
 
 /// Two claims become verifiable here. `cosm_emission` commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. `cbx_liability` commits every balance, which is the half of proof-of-reserve usually hand-waved. READ `anchoredAt` BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. `totalBaseUnits` lets you check the sum without rebuilding the tree.
-pub async fn list_cosm_attestations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmAttestationsResponse, Error<ListCosmAttestationsError>> {
+pub async fn list_cosm_attestations(configuration: &configuration::Configuration, params: ListCosmAttestationsParams) -> Result<crate::models::ListCosmAttestationsResponse, Error<ListCosmAttestationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/attestations", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -996,14 +1261,21 @@ pub async fn list_cosm_attestations(configuration: &configuration::Configuration
 }
 
 /// A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. `feeBaseUnits` was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
-pub async fn list_cosm_auction(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmAuctionResponse, Error<ListCosmAuctionError>> {
+pub async fn list_cosm_auction(configuration: &configuration::Configuration, params: ListCosmAuctionParams) -> Result<crate::models::ListCosmAuctionResponse, Error<ListCosmAuctionError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let cosmetic_id = params.cosmetic_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/auction", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cosmetic_id {
+        local_var_req_builder = local_var_req_builder.query(&[("cosmeticId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1027,14 +1299,25 @@ pub async fn list_cosm_auction(configuration: &configuration::Configuration, ) -
 }
 
 /// Tiers are DISJOINT and no SKU carries two prices: `premium` is cash only, `earned` is COSM only, `stake_exclusive` cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. `priceCents` is set only on premium, `priceBaseUnits` only on earned.
-pub async fn list_cosm_cosmetics(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmCosmeticsResponse, Error<ListCosmCosmeticsError>> {
+pub async fn list_cosm_cosmetics(configuration: &configuration::Configuration, params: ListCosmCosmeticsParams) -> Result<crate::models::ListCosmCosmeticsResponse, Error<ListCosmCosmeticsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let tier = params.tier;
+    let slot = params.slot;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/cosmetics", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = tier {
+        local_var_req_builder = local_var_req_builder.query(&[("tier", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = slot {
+        local_var_req_builder = local_var_req_builder.query(&[("slot", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1058,8 +1341,11 @@ pub async fn list_cosm_cosmetics(configuration: &configuration::Configuration, )
 }
 
 /// Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. `progressBps` is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
-pub async fn list_cosm_goals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmGoalsResponse, Error<ListCosmGoalsError>> {
+pub async fn list_cosm_goals(configuration: &configuration::Configuration) -> Result<crate::models::ListCosmGoalsResponse, Error<ListCosmGoalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1089,14 +1375,19 @@ pub async fn list_cosm_goals(configuration: &configuration::Configuration, ) -> 
 }
 
 /// `bound` is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. `editionNumber` identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
-pub async fn list_cosm_inventory(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmInventoryResponse, Error<ListCosmInventoryError>> {
+pub async fn list_cosm_inventory(configuration: &configuration::Configuration, params: ListCosmInventoryParams) -> Result<crate::models::ListCosmInventoryResponse, Error<ListCosmInventoryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/inventory", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1120,14 +1411,19 @@ pub async fn list_cosm_inventory(configuration: &configuration::Configuration, )
 }
 
 /// A peg holds a CBX ask at a dollar target. `lastReason` says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
-pub async fn list_cosm_pegs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmPegsResponse, Error<ListCosmPegsError>> {
+pub async fn list_cosm_pegs(configuration: &configuration::Configuration, params: ListCosmPegsParams) -> Result<crate::models::ListCosmPegsResponse, Error<ListCosmPegsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let seller_user_id = params.seller_user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/pegs", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("sellerUserId", &seller_user_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1151,8 +1447,11 @@ pub async fn list_cosm_pegs(configuration: &configuration::Configuration, ) -> R
 }
 
 /// `demanded` is what activity would have earned at full rate; `emitted` is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. `ceilingBound` should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
-pub async fn list_cosm_supply_epochs(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmSupplyEpochsResponse, Error<ListCosmSupplyEpochsError>> {
+pub async fn list_cosm_supply_epochs(configuration: &configuration::Configuration) -> Result<crate::models::ListCosmSupplyEpochsResponse, Error<ListCosmSupplyEpochsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1182,8 +1481,11 @@ pub async fn list_cosm_supply_epochs(configuration: &configuration::Configuratio
 }
 
 /// Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
-pub async fn list_cosm_supply_schedule(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmSupplyScheduleResponse, Error<ListCosmSupplyScheduleError>> {
+pub async fn list_cosm_supply_schedule(configuration: &configuration::Configuration) -> Result<crate::models::ListCosmSupplyScheduleResponse, Error<ListCosmSupplyScheduleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1213,14 +1515,19 @@ pub async fn list_cosm_supply_schedule(configuration: &configuration::Configurat
 }
 
 /// Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
-pub async fn list_cosm_unlocks(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmUnlocksResponse, Error<ListCosmUnlocksError>> {
+pub async fn list_cosm_unlocks(configuration: &configuration::Configuration, params: ListCosmUnlocksParams) -> Result<crate::models::ListCosmUnlocksResponse, Error<ListCosmUnlocksError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/unlocks", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1244,14 +1551,19 @@ pub async fn list_cosm_unlocks(configuration: &configuration::Configuration, ) -
 }
 
 /// COSM does not leave the platform yet. `open` is false and `outstanding` lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
-pub async fn list_cosm_withdrawals(configuration: &configuration::Configuration, ) -> Result<crate::models::ListCosmWithdrawalsResponse, Error<ListCosmWithdrawalsError>> {
+pub async fn list_cosm_withdrawals(configuration: &configuration::Configuration, params: ListCosmWithdrawalsParams) -> Result<crate::models::ListCosmWithdrawalsResponse, Error<ListCosmWithdrawalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let subject_id = params.subject_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/cosm/withdrawals", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("subjectId", &subject_id.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1275,8 +1587,13 @@ pub async fn list_cosm_withdrawals(configuration: &configuration::Configuration,
 }
 
 /// A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
-pub async fn update_cosm_cosmetic_unlock(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::UpdateCosmCosmeticUnlockResponse, Error<UpdateCosmCosmeticUnlockError>> {
+pub async fn update_cosm_cosmetic_unlock(configuration: &configuration::Configuration, params: UpdateCosmCosmeticUnlockParams) -> Result<crate::models::UpdateCosmCosmeticUnlockResponse, Error<UpdateCosmCosmeticUnlockError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_cosm_cosmetic_unlock_request = params.update_cosm_cosmetic_unlock_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1289,6 +1606,7 @@ pub async fn update_cosm_cosmetic_unlock(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_cosm_cosmetic_unlock_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1306,8 +1624,12 @@ pub async fn update_cosm_cosmetic_unlock(configuration: &configuration::Configur
 }
 
 /// Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: `maxChangeBps` stops one bad reading posting an absurd ask (it converges over cycles instead), `floorBaseUnits` and `ceilingBaseUnits` are YOUR limits so a sustained real move never posts a price you did not consider, and `minChangeBps` stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
-pub async fn update_cosm_peg(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateCosmPegResponse, Error<UpdateCosmPegError>> {
+pub async fn update_cosm_peg(configuration: &configuration::Configuration, params: UpdateCosmPegParams) -> Result<crate::models::UpdateCosmPegResponse, Error<UpdateCosmPegError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_cosm_peg_request = params.update_cosm_peg_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1320,6 +1642,7 @@ pub async fn update_cosm_peg(configuration: &configuration::Configuration, ) -> 
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_cosm_peg_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

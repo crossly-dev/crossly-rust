@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,341 @@ use reqwest;
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
 
+/// struct for passing parameters to the method [`create_approval_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateApprovalDecideParams {
+    /// The item kind from GET /v1/approvals.
+    pub kind: String,
+    /// The item id from GET /v1/approvals.
+    pub id: String,
+    pub create_approval_decide_request: crate::models::CreateApprovalDecideRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowParams {
+    pub create_workflow_request: crate::models::CreateWorkflowRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_activate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowActivateParams {
+    /// Workflow id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_approval_decide`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowApprovalDecideParams {
+    /// Approval id from GET /v1/workflow-approvals.
+    pub id: String,
+    pub create_workflow_approval_decide_request: crate::models::CreateWorkflowApprovalDecideRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowChainParams {
+    pub create_workflow_chain_request: crate::models::CreateWorkflowChainRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_chain_run_now`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowChainRunNowParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_chain_toggle`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowChainToggleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_deactivate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowDeactivateParams {
+    /// Workflow id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_draft_from_prompt`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowDraftFromPromptParams {
+    pub create_workflow_draft_from_prompt_request: crate::models::CreateWorkflowDraftFromPromptRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowDuplicateParams {
+    /// Workflow id.
+    pub id: String,
+    pub create_workflow_duplicate_request: crate::models::CreateWorkflowDuplicateRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_expression_preview`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowExpressionPreviewParams {
+    pub create_workflow_expression_preview_request: crate::models::CreateWorkflowExpressionPreviewRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_import`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowImportParams {
+    pub create_workflow_import_request: Option<crate::models::CreateWorkflowImportRequest>
+}
+
+/// struct for passing parameters to the method [`create_workflow_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowRunParams {
+    /// Workflow id.
+    pub id: String,
+    pub create_workflow_run_request: crate::models::CreateWorkflowRunRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_run_cancel`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowRunCancelParams {
+    /// Workflow run id.
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_run_on`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowRunOnParams {
+    pub create_workflow_run_on_request: crate::models::CreateWorkflowRunOnRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_run_retry`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowRunRetryParams {
+    /// Workflow run id.
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_sale_end`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowSaleEndParams {
+    /// Sale id from GET /v1/workflows/sales/active.
+    pub sale_event_id: String
+}
+
+/// struct for passing parameters to the method [`create_workflow_template_use`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowTemplateUseParams {
+    /// Template id from GET /v1/workflows/templates.
+    pub id: String,
+    pub create_workflow_template_use_request: crate::models::CreateWorkflowTemplateUseRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_test`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowTestParams {
+    /// Workflow id.
+    pub id: String,
+    pub create_workflow_test_request: crate::models::CreateWorkflowTestRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_validate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowValidateParams {
+    pub create_workflow_validate_request: crate::models::CreateWorkflowValidateRequest
+}
+
+/// struct for passing parameters to the method [`create_workflow_version_restore`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowVersionRestoreParams {
+    /// Workflow id.
+    pub id: String,
+    /// The version number to restore.
+    pub v: i32,
+    pub create_workflow_version_restore_request: Option<crate::models::CreateWorkflowVersionRestoreRequest>
+}
+
+/// struct for passing parameters to the method [`create_workflow_webhook_rotate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorkflowWebhookRotateParams {
+    /// Workflow id.
+    pub id: String,
+    /// The on.webhook trigger node id.
+    pub node_id: String,
+    pub create_workflow_webhook_rotate_request: crate::models::CreateWorkflowWebhookRotateRequest
+}
+
+/// struct for passing parameters to the method [`delete_workflow`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorkflowParams {
+    /// Workflow id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_workflow_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorkflowChainParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_workflow`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorkflowParams {
+    /// Workflow id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_workflow_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorkflowChainParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_workflow_export`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorkflowExportParams {
+    /// Workflow id.
+    pub id: String,
+    /// Keep the nodes' pinned test data.
+    pub pinned_data: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_workflow_run`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorkflowRunParams {
+    /// Workflow run id.
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`get_workflow_run_node`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorkflowRunNodeParams {
+    /// Workflow run id.
+    pub run_id: String,
+    /// Node id within the run's graph.
+    pub node_id: String
+}
+
+/// struct for passing parameters to the method [`list_approvals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListApprovalsParams {
+    /// Comma-separated: workflow, reprice, detected_event. Default all.
+    pub kinds: Option<String>,
+    /// Waiting or decided.
+    pub state: Option<String>,
+    /// 1-indexed page.
+    pub page: Option<i32>,
+    /// Rows per page (1-100).
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_workflow_approvals`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowApprovalsParams {
+    /// Comma-separated: pending, approved, rejected, expired. Default pending.
+    pub status: Option<String>,
+    /// Only approvals of this workflow.
+    pub workflow_id: Option<String>,
+    /// 1-indexed page.
+    pub page: Option<i32>,
+    /// Rows per page (1-100).
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_workflow_runs`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowRunsParams {
+    /// Workflow id.
+    pub id: String,
+    /// Comma-separated run statuses: queued, running, waiting, succeeded, failed, cancelled.
+    pub status: Option<String>,
+    /// live (triggers), test (editor test run) or dry (safe test: no writes).
+    pub mode: Option<String>,
+    /// Runs queued at or after this time (ISO 8601).
+    pub since: Option<String>,
+    /// Runs queued at or before this time (ISO 8601).
+    pub until: Option<String>,
+    /// 1-indexed page.
+    pub page: Option<i32>,
+    /// Rows per page (1-100).
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_workflow_runs2`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowRuns2Params {
+    /// Only runs of this workflow.
+    pub workflow_id: Option<String>,
+    /// Comma-separated run statuses: queued, running, waiting, succeeded, failed, cancelled.
+    pub status: Option<String>,
+    /// live (triggers), test (editor test run) or dry (safe test: no writes).
+    pub mode: Option<String>,
+    /// Runs queued at or after this time (ISO 8601).
+    pub since: Option<String>,
+    /// Runs queued at or before this time (ISO 8601).
+    pub until: Option<String>,
+    /// 1-indexed page.
+    pub page: Option<i32>,
+    /// Rows per page (1-100).
+    pub limit: Option<i32>
+}
+
+/// struct for passing parameters to the method [`list_workflow_templates`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowTemplatesParams {
+    /// Exact template category, e.g. \"Sales & markdowns\".
+    pub category: Option<String>,
+    /// Matches name, description, category or tags.
+    pub q: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_workflow_versions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowVersionsParams {
+    /// Workflow id.
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_workflows`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorkflowsParams {
+    /// Only active (true) or paused (false) workflows.
+    pub active: Option<String>,
+    /// Only workflows carrying this tag.
+    pub tag: Option<String>,
+    /// Only workflows started by this trigger node type, e.g. on.listing.sold.
+    pub trigger: Option<String>,
+    /// Only workflows started by any trigger of this group: inbox = a buyer message or offer.
+    pub trigger_family: Option<String>,
+    /// Name contains (case-insensitive).
+    pub q: Option<String>,
+    /// The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
+    pub legacy_ref: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_workflow`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorkflowParams {
+    /// Workflow id.
+    pub id: String,
+    pub update_workflow_request: crate::models::UpdateWorkflowRequest
+}
+
+/// struct for passing parameters to the method [`update_workflow_chain`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorkflowChainParams {
+    pub id: String,
+    pub create_workflow_chain_request: crate::models::CreateWorkflowChainRequest
+}
+
+
+/// struct for typed errors of method [`create_approval_decide`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateApprovalDecideError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`create_workflow`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -97,6 +432,19 @@ pub enum CreateWorkflowChainToggleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateWorkflowDeactivateError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_workflow_draft_from_prompt`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateWorkflowDraftFromPromptError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -379,6 +727,19 @@ pub enum GetWorkflowRunNodeError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_approvals`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListApprovalsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_workflow_approvals`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -510,8 +871,49 @@ pub enum UpdateWorkflowChainError {
 }
 
 
-pub async fn create_workflow(configuration: &configuration::Configuration, create_workflow_request: crate::models::CreateWorkflowRequest) -> Result<crate::models::CreateWorkflowResponse, Error<CreateWorkflowError>> {
+pub async fn create_approval_decide(configuration: &configuration::Configuration, params: CreateApprovalDecideParams) -> Result<crate::models::CreateApprovalDecideResponse, Error<CreateApprovalDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let id = params.id;
+    let create_approval_decide_request = params.create_approval_decide_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/approvals/{kind}/{id}/decide", local_var_configuration.base_path, kind=crate::apis::urlencode(kind), id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_approval_decide_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateApprovalDecideError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_workflow(configuration: &configuration::Configuration, params: CreateWorkflowParams) -> Result<crate::models::CreateWorkflowResponse, Error<CreateWorkflowError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_request = params.create_workflow_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -541,8 +943,12 @@ pub async fn create_workflow(configuration: &configuration::Configuration, creat
     }
 }
 
-pub async fn create_workflow_activate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowActivateError>> {
+pub async fn create_workflow_activate(configuration: &configuration::Configuration, params: CreateWorkflowActivateParams) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowActivateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -571,8 +977,13 @@ pub async fn create_workflow_activate(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_workflow_approval_decide(configuration: &configuration::Configuration, id: &str, create_workflow_approval_decide_request: crate::models::CreateWorkflowApprovalDecideRequest) -> Result<crate::models::CreateWorkflowApprovalDecideResponse, Error<CreateWorkflowApprovalDecideError>> {
+pub async fn create_workflow_approval_decide(configuration: &configuration::Configuration, params: CreateWorkflowApprovalDecideParams) -> Result<crate::models::CreateWorkflowApprovalDecideResponse, Error<CreateWorkflowApprovalDecideError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_approval_decide_request = params.create_workflow_approval_decide_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -603,8 +1014,12 @@ pub async fn create_workflow_approval_decide(configuration: &configuration::Conf
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn create_workflow_chain(configuration: &configuration::Configuration, ) -> Result<crate::models::IdResponse, Error<CreateWorkflowChainError>> {
+pub async fn create_workflow_chain(configuration: &configuration::Configuration, params: CreateWorkflowChainParams) -> Result<crate::models::IdResponse, Error<CreateWorkflowChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_chain_request = params.create_workflow_chain_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -617,6 +1032,7 @@ pub async fn create_workflow_chain(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_workflow_chain_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -634,8 +1050,12 @@ pub async fn create_workflow_chain(configuration: &configuration::Configuration,
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn create_workflow_chain_run_now(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorkflowChainRunNowResponse, Error<CreateWorkflowChainRunNowError>> {
+pub async fn create_workflow_chain_run_now(configuration: &configuration::Configuration, params: CreateWorkflowChainRunNowParams) -> Result<crate::models::CreateWorkflowChainRunNowResponse, Error<CreateWorkflowChainRunNowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -665,8 +1085,12 @@ pub async fn create_workflow_chain_run_now(configuration: &configuration::Config
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn create_workflow_chain_toggle(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::CreateWorkflowChainToggleResponse, Error<CreateWorkflowChainToggleError>> {
+pub async fn create_workflow_chain_toggle(configuration: &configuration::Configuration, params: CreateWorkflowChainToggleParams) -> Result<crate::models::CreateWorkflowChainToggleResponse, Error<CreateWorkflowChainToggleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -695,8 +1119,12 @@ pub async fn create_workflow_chain_toggle(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_workflow_deactivate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowDeactivateError>> {
+pub async fn create_workflow_deactivate(configuration: &configuration::Configuration, params: CreateWorkflowDeactivateParams) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowDeactivateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -725,8 +1153,48 @@ pub async fn create_workflow_deactivate(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_workflow_duplicate(configuration: &configuration::Configuration, id: &str, create_workflow_duplicate_request: crate::models::CreateWorkflowDuplicateRequest) -> Result<crate::models::CreateWorkflowDuplicateResponse, Error<CreateWorkflowDuplicateError>> {
+pub async fn create_workflow_draft_from_prompt(configuration: &configuration::Configuration, params: CreateWorkflowDraftFromPromptParams) -> Result<crate::models::CreateWorkflowDraftFromPromptResponse, Error<CreateWorkflowDraftFromPromptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_draft_from_prompt_request = params.create_workflow_draft_from_prompt_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/workflows/draft-from-prompt", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_workflow_draft_from_prompt_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateWorkflowDraftFromPromptError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_workflow_duplicate(configuration: &configuration::Configuration, params: CreateWorkflowDuplicateParams) -> Result<crate::models::CreateWorkflowDuplicateResponse, Error<CreateWorkflowDuplicateError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_duplicate_request = params.create_workflow_duplicate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -756,8 +1224,12 @@ pub async fn create_workflow_duplicate(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_workflow_expression_preview(configuration: &configuration::Configuration, create_workflow_expression_preview_request: crate::models::CreateWorkflowExpressionPreviewRequest) -> Result<crate::models::CreateWorkflowExpressionPreviewResponse, Error<CreateWorkflowExpressionPreviewError>> {
+pub async fn create_workflow_expression_preview(configuration: &configuration::Configuration, params: CreateWorkflowExpressionPreviewParams) -> Result<crate::models::CreateWorkflowExpressionPreviewResponse, Error<CreateWorkflowExpressionPreviewError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_expression_preview_request = params.create_workflow_expression_preview_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -787,8 +1259,12 @@ pub async fn create_workflow_expression_preview(configuration: &configuration::C
     }
 }
 
-pub async fn create_workflow_import(configuration: &configuration::Configuration, request_body: ::std::collections::HashMap<String, serde_json::Value>) -> Result<crate::models::CreateWorkflowImportResponse, Error<CreateWorkflowImportError>> {
+pub async fn create_workflow_import(configuration: &configuration::Configuration, params: CreateWorkflowImportParams) -> Result<crate::models::CreateWorkflowImportResponse, Error<CreateWorkflowImportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_import_request = params.create_workflow_import_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -801,7 +1277,7 @@ pub async fn create_workflow_import(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&request_body);
+    local_var_req_builder = local_var_req_builder.json(&create_workflow_import_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -818,8 +1294,13 @@ pub async fn create_workflow_import(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_workflow_run(configuration: &configuration::Configuration, id: &str, create_workflow_run_request: crate::models::CreateWorkflowRunRequest) -> Result<crate::models::CreateWorkflowRunResponse, Error<CreateWorkflowRunError>> {
+pub async fn create_workflow_run(configuration: &configuration::Configuration, params: CreateWorkflowRunParams) -> Result<crate::models::CreateWorkflowRunResponse, Error<CreateWorkflowRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_run_request = params.create_workflow_run_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -849,8 +1330,12 @@ pub async fn create_workflow_run(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn create_workflow_run_cancel(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::CreateWorkflowRunCancelResponse, Error<CreateWorkflowRunCancelError>> {
+pub async fn create_workflow_run_cancel(configuration: &configuration::Configuration, params: CreateWorkflowRunCancelParams) -> Result<crate::models::CreateWorkflowRunCancelResponse, Error<CreateWorkflowRunCancelError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -879,8 +1364,12 @@ pub async fn create_workflow_run_cancel(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_workflow_run_on(configuration: &configuration::Configuration, create_workflow_run_on_request: crate::models::CreateWorkflowRunOnRequest) -> Result<crate::models::CreateWorkflowRunOnResponse, Error<CreateWorkflowRunOnError>> {
+pub async fn create_workflow_run_on(configuration: &configuration::Configuration, params: CreateWorkflowRunOnParams) -> Result<crate::models::CreateWorkflowRunOnResponse, Error<CreateWorkflowRunOnError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_run_on_request = params.create_workflow_run_on_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -910,8 +1399,12 @@ pub async fn create_workflow_run_on(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_workflow_run_retry(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::CreateWorkflowRunRetryResponse, Error<CreateWorkflowRunRetryError>> {
+pub async fn create_workflow_run_retry(configuration: &configuration::Configuration, params: CreateWorkflowRunRetryParams) -> Result<crate::models::CreateWorkflowRunRetryResponse, Error<CreateWorkflowRunRetryError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -940,8 +1433,12 @@ pub async fn create_workflow_run_retry(configuration: &configuration::Configurat
     }
 }
 
-pub async fn create_workflow_sale_end(configuration: &configuration::Configuration, sale_event_id: &str) -> Result<crate::models::CreateWorkflowSaleEndResponse, Error<CreateWorkflowSaleEndError>> {
+pub async fn create_workflow_sale_end(configuration: &configuration::Configuration, params: CreateWorkflowSaleEndParams) -> Result<crate::models::CreateDiscountSaleEndResponse, Error<CreateWorkflowSaleEndError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let sale_event_id = params.sale_event_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -970,8 +1467,13 @@ pub async fn create_workflow_sale_end(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_workflow_template_use(configuration: &configuration::Configuration, id: &str, create_workflow_template_use_request: crate::models::CreateWorkflowTemplateUseRequest) -> Result<crate::models::CreateWorkflowResponse, Error<CreateWorkflowTemplateUseError>> {
+pub async fn create_workflow_template_use(configuration: &configuration::Configuration, params: CreateWorkflowTemplateUseParams) -> Result<crate::models::CreateWorkflowResponse, Error<CreateWorkflowTemplateUseError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_template_use_request = params.create_workflow_template_use_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1001,8 +1503,13 @@ pub async fn create_workflow_template_use(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_workflow_test(configuration: &configuration::Configuration, id: &str, create_workflow_test_request: crate::models::CreateWorkflowTestRequest) -> Result<crate::models::CreateWorkflowTestResponse, Error<CreateWorkflowTestError>> {
+pub async fn create_workflow_test(configuration: &configuration::Configuration, params: CreateWorkflowTestParams) -> Result<crate::models::CreateWorkflowTestResponse, Error<CreateWorkflowTestError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_test_request = params.create_workflow_test_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1032,8 +1539,12 @@ pub async fn create_workflow_test(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn create_workflow_validate(configuration: &configuration::Configuration, create_workflow_validate_request: crate::models::CreateWorkflowValidateRequest) -> Result<crate::models::CreateWorkflowValidateResponse, Error<CreateWorkflowValidateError>> {
+pub async fn create_workflow_validate(configuration: &configuration::Configuration, params: CreateWorkflowValidateParams) -> Result<crate::models::CreateWorkflowValidateResponse, Error<CreateWorkflowValidateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_workflow_validate_request = params.create_workflow_validate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1063,8 +1574,14 @@ pub async fn create_workflow_validate(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_workflow_version_restore(configuration: &configuration::Configuration, id: &str, v: i32) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowVersionRestoreError>> {
+pub async fn create_workflow_version_restore(configuration: &configuration::Configuration, params: CreateWorkflowVersionRestoreParams) -> Result<crate::models::WorkflowResponse, Error<CreateWorkflowVersionRestoreError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let v = params.v;
+    let create_workflow_version_restore_request = params.create_workflow_version_restore_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1077,6 +1594,7 @@ pub async fn create_workflow_version_restore(configuration: &configuration::Conf
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_workflow_version_restore_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1093,8 +1611,14 @@ pub async fn create_workflow_version_restore(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_workflow_webhook_rotate(configuration: &configuration::Configuration, id: &str, node_id: &str, create_workflow_webhook_rotate_request: crate::models::CreateWorkflowWebhookRotateRequest) -> Result<crate::models::CreateWorkflowWebhookRotateResponse, Error<CreateWorkflowWebhookRotateError>> {
+pub async fn create_workflow_webhook_rotate(configuration: &configuration::Configuration, params: CreateWorkflowWebhookRotateParams) -> Result<crate::models::CreateWorkflowWebhookRotateResponse, Error<CreateWorkflowWebhookRotateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let node_id = params.node_id;
+    let create_workflow_webhook_rotate_request = params.create_workflow_webhook_rotate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1124,8 +1648,12 @@ pub async fn create_workflow_webhook_rotate(configuration: &configuration::Confi
     }
 }
 
-pub async fn delete_workflow(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::DeleteWorkflowResponse, Error<DeleteWorkflowError>> {
+pub async fn delete_workflow(configuration: &configuration::Configuration, params: DeleteWorkflowParams) -> Result<crate::models::DeleteWorkflowResponse, Error<DeleteWorkflowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1155,8 +1683,12 @@ pub async fn delete_workflow(configuration: &configuration::Configuration, id: &
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn delete_workflow_chain(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<DeleteWorkflowChainError>> {
+pub async fn delete_workflow_chain(configuration: &configuration::Configuration, params: DeleteWorkflowChainParams) -> Result<crate::models::OkResponse, Error<DeleteWorkflowChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1185,8 +1717,12 @@ pub async fn delete_workflow_chain(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_workflow(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorkflowResponse, Error<GetWorkflowError>> {
+pub async fn get_workflow(configuration: &configuration::Configuration, params: GetWorkflowParams) -> Result<crate::models::GetWorkflowResponse, Error<GetWorkflowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1215,8 +1751,11 @@ pub async fn get_workflow(configuration: &configuration::Configuration, id: &str
     }
 }
 
-pub async fn get_workflow_catalog(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorkflowCatalogResponse, Error<GetWorkflowCatalogError>> {
+pub async fn get_workflow_catalog(configuration: &configuration::Configuration) -> Result<crate::models::GetWorkflowCatalogResponse, Error<GetWorkflowCatalogError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1246,8 +1785,12 @@ pub async fn get_workflow_catalog(configuration: &configuration::Configuration, 
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn get_workflow_chain(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::GetWorkflowChainResponse, Error<GetWorkflowChainError>> {
+pub async fn get_workflow_chain(configuration: &configuration::Configuration, params: GetWorkflowChainParams) -> Result<crate::models::GetWorkflowChainResponse, Error<GetWorkflowChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1276,8 +1819,13 @@ pub async fn get_workflow_chain(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn get_workflow_export(configuration: &configuration::Configuration, id: &str, pinned_data: Option<&str>) -> Result<crate::models::GetWorkflowExportResponse, Error<GetWorkflowExportError>> {
+pub async fn get_workflow_export(configuration: &configuration::Configuration, params: GetWorkflowExportParams) -> Result<crate::models::GetWorkflowExportResponse, Error<GetWorkflowExportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let pinned_data = params.pinned_data;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1309,8 +1857,12 @@ pub async fn get_workflow_export(configuration: &configuration::Configuration, i
     }
 }
 
-pub async fn get_workflow_run(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::GetWorkflowRunResponse, Error<GetWorkflowRunError>> {
+pub async fn get_workflow_run(configuration: &configuration::Configuration, params: GetWorkflowRunParams) -> Result<crate::models::GetWorkflowRunResponse, Error<GetWorkflowRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1339,8 +1891,13 @@ pub async fn get_workflow_run(configuration: &configuration::Configuration, run_
     }
 }
 
-pub async fn get_workflow_run_node(configuration: &configuration::Configuration, run_id: &str, node_id: &str) -> Result<crate::models::GetWorkflowRunNodeResponse, Error<GetWorkflowRunNodeError>> {
+pub async fn get_workflow_run_node(configuration: &configuration::Configuration, params: GetWorkflowRunNodeParams) -> Result<crate::models::GetWorkflowRunNodeResponse, Error<GetWorkflowRunNodeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+    let node_id = params.node_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1369,8 +1926,64 @@ pub async fn get_workflow_run_node(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn list_workflow_approvals(configuration: &configuration::Configuration, status: Option<&str>, workflow_id: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListWorkflowApprovalsResponse, Error<ListWorkflowApprovalsError>> {
+pub async fn list_approvals(configuration: &configuration::Configuration, params: ListApprovalsParams) -> Result<crate::models::ListApprovalsResponse, Error<ListApprovalsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kinds = params.kinds;
+    let state = params.state;
+    let page = params.page;
+    let limit = params.limit;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/approvals", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = kinds {
+        local_var_req_builder = local_var_req_builder.query(&[("kinds", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = state {
+        local_var_req_builder = local_var_req_builder.query(&[("state", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListApprovalsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_workflow_approvals(configuration: &configuration::Configuration, params: ListWorkflowApprovalsParams) -> Result<crate::models::ListWorkflowApprovalsResponse, Error<ListWorkflowApprovalsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let workflow_id = params.workflow_id;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1412,8 +2025,11 @@ pub async fn list_workflow_approvals(configuration: &configuration::Configuratio
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn list_workflow_chains(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorkflowChainsResponse, Error<ListWorkflowChainsError>> {
+pub async fn list_workflow_chains(configuration: &configuration::Configuration) -> Result<crate::models::ListWorkflowChainsResponse, Error<ListWorkflowChainsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1442,8 +2058,18 @@ pub async fn list_workflow_chains(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn list_workflow_runs(configuration: &configuration::Configuration, id: &str, status: Option<&str>, mode: Option<&str>, since: Option<String>, until: Option<String>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListWorkflowRunsResponse, Error<ListWorkflowRunsError>> {
+pub async fn list_workflow_runs(configuration: &configuration::Configuration, params: ListWorkflowRunsParams) -> Result<crate::models::ListWorkflowRunsResponse, Error<ListWorkflowRunsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let status = params.status;
+    let mode = params.mode;
+    let since = params.since;
+    let until = params.until;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1490,8 +2116,18 @@ pub async fn list_workflow_runs(configuration: &configuration::Configuration, id
     }
 }
 
-pub async fn list_workflow_runs2(configuration: &configuration::Configuration, workflow_id: Option<&str>, status: Option<&str>, mode: Option<&str>, since: Option<String>, until: Option<String>, page: Option<i32>, limit: Option<i32>) -> Result<crate::models::ListWorkflowRunsResponse, Error<ListWorkflowRuns2Error>> {
+pub async fn list_workflow_runs2(configuration: &configuration::Configuration, params: ListWorkflowRuns2Params) -> Result<crate::models::ListWorkflowRunsResponse, Error<ListWorkflowRuns2Error>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let workflow_id = params.workflow_id;
+    let status = params.status;
+    let mode = params.mode;
+    let since = params.since;
+    let until = params.until;
+    let page = params.page;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1541,8 +2177,11 @@ pub async fn list_workflow_runs2(configuration: &configuration::Configuration, w
     }
 }
 
-pub async fn list_workflow_sale_active(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorkflowSaleActiveResponse, Error<ListWorkflowSaleActiveError>> {
+pub async fn list_workflow_sale_active(configuration: &configuration::Configuration) -> Result<crate::models::ListWorkflowSaleActiveResponse, Error<ListWorkflowSaleActiveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1571,8 +2210,13 @@ pub async fn list_workflow_sale_active(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_workflow_templates(configuration: &configuration::Configuration, category: Option<&str>, q: Option<&str>) -> Result<crate::models::ListWorkflowTemplatesResponse, Error<ListWorkflowTemplatesError>> {
+pub async fn list_workflow_templates(configuration: &configuration::Configuration, params: ListWorkflowTemplatesParams) -> Result<crate::models::ListWorkflowTemplatesResponse, Error<ListWorkflowTemplatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let category = params.category;
+    let q = params.q;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1607,8 +2251,12 @@ pub async fn list_workflow_templates(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn list_workflow_versions(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListWorkflowVersionsResponse, Error<ListWorkflowVersionsError>> {
+pub async fn list_workflow_versions(configuration: &configuration::Configuration, params: ListWorkflowVersionsParams) -> Result<crate::models::ListWorkflowVersionsResponse, Error<ListWorkflowVersionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1637,8 +2285,17 @@ pub async fn list_workflow_versions(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_workflows(configuration: &configuration::Configuration, active: Option<&str>, tag: Option<&str>, trigger: Option<&str>, q: Option<&str>, legacy_ref: Option<&str>) -> Result<crate::models::ListWorkflowsResponse, Error<ListWorkflowsError>> {
+pub async fn list_workflows(configuration: &configuration::Configuration, params: ListWorkflowsParams) -> Result<crate::models::ListWorkflowsResponse, Error<ListWorkflowsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let active = params.active;
+    let tag = params.tag;
+    let trigger = params.trigger;
+    let trigger_family = params.trigger_family;
+    let q = params.q;
+    let legacy_ref = params.legacy_ref;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1653,6 +2310,9 @@ pub async fn list_workflows(configuration: &configuration::Configuration, active
     }
     if let Some(ref local_var_str) = trigger {
         local_var_req_builder = local_var_req_builder.query(&[("trigger", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = trigger_family {
+        local_var_req_builder = local_var_req_builder.query(&[("triggerFamily", &local_var_str.to_string())]);
     }
     if let Some(ref local_var_str) = q {
         local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
@@ -1682,8 +2342,13 @@ pub async fn list_workflows(configuration: &configuration::Configuration, active
     }
 }
 
-pub async fn update_workflow(configuration: &configuration::Configuration, id: &str, update_workflow_request: crate::models::UpdateWorkflowRequest) -> Result<crate::models::WorkflowResponse, Error<UpdateWorkflowError>> {
+pub async fn update_workflow(configuration: &configuration::Configuration, params: UpdateWorkflowParams) -> Result<crate::models::WorkflowResponse, Error<UpdateWorkflowError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_workflow_request = params.update_workflow_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1714,8 +2379,13 @@ pub async fn update_workflow(configuration: &configuration::Configuration, id: &
 }
 
 /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-pub async fn update_workflow_chain(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::OkResponse, Error<UpdateWorkflowChainError>> {
+pub async fn update_workflow_chain(configuration: &configuration::Configuration, params: UpdateWorkflowChainParams) -> Result<crate::models::OkResponse, Error<UpdateWorkflowChainError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_workflow_chain_request = params.create_workflow_chain_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1728,6 +2398,7 @@ pub async fn update_workflow_chain(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_workflow_chain_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

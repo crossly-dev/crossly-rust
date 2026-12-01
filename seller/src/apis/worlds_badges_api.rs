@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,45 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_experience_badge`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceBadgeParams {
+    pub experience_id: String,
+    pub create_world_experience_badge_request: Option<crate::models::CreateWorldExperienceBadgeRequest>
+}
+
+/// struct for passing parameters to the method [`get_world_experience_badge`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceBadgeParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_game_badge`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldGameBadgeParams {
+    pub game: String
+}
+
+/// struct for passing parameters to the method [`get_world_player_badge`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldPlayerBadgeParams {
+    pub username: String
+}
+
+/// struct for passing parameters to the method [`update_world_badge_profile`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldBadgeProfileParams {
+    pub update_world_badge_profile_request: Option<crate::models::UpdateWorldBadgeProfileRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_badge`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceBadgeParams {
+    pub experience_id: String,
+    pub badge_id: String,
+    pub update_world_experience_badge_request: Option<crate::models::UpdateWorldExperienceBadgeRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_experience_badge`]
@@ -107,8 +146,13 @@ pub enum UpdateWorldExperienceBadgeError {
 }
 
 
-pub async fn create_world_experience_badge(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceBadgeResponse, Error<CreateWorldExperienceBadgeError>> {
+pub async fn create_world_experience_badge(configuration: &configuration::Configuration, params: CreateWorldExperienceBadgeParams) -> Result<crate::models::CreateWorldExperienceBadgeResponse, Error<CreateWorldExperienceBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_badge_request = params.create_world_experience_badge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -121,6 +165,7 @@ pub async fn create_world_experience_badge(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_badge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -137,8 +182,11 @@ pub async fn create_world_experience_badge(configuration: &configuration::Config
     }
 }
 
-pub async fn get_world_badge_mine(configuration: &configuration::Configuration, ) -> Result<crate::models::GetWorldBadgeMineResponse, Error<GetWorldBadgeMineError>> {
+pub async fn get_world_badge_mine(configuration: &configuration::Configuration) -> Result<crate::models::GetWorldBadgeMineResponse, Error<GetWorldBadgeMineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -167,8 +215,12 @@ pub async fn get_world_badge_mine(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_experience_badge(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceBadgeResponse, Error<GetWorldExperienceBadgeError>> {
+pub async fn get_world_experience_badge(configuration: &configuration::Configuration, params: GetWorldExperienceBadgeParams) -> Result<crate::models::GetWorldExperienceBadgeResponse, Error<GetWorldExperienceBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -197,8 +249,12 @@ pub async fn get_world_experience_badge(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_game_badge(configuration: &configuration::Configuration, game: &str) -> Result<crate::models::GetWorldGameBadgeResponse, Error<GetWorldGameBadgeError>> {
+pub async fn get_world_game_badge(configuration: &configuration::Configuration, params: GetWorldGameBadgeParams) -> Result<crate::models::GetWorldGameBadgeResponse, Error<GetWorldGameBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let game = params.game;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -227,8 +283,12 @@ pub async fn get_world_game_badge(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn get_world_player_badge(configuration: &configuration::Configuration, username: &str) -> Result<crate::models::GetWorldPlayerBadgeResponse, Error<GetWorldPlayerBadgeError>> {
+pub async fn get_world_player_badge(configuration: &configuration::Configuration, params: GetWorldPlayerBadgeParams) -> Result<crate::models::GetWorldPlayerBadgeResponse, Error<GetWorldPlayerBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let username = params.username;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -257,8 +317,12 @@ pub async fn get_world_player_badge(configuration: &configuration::Configuration
     }
 }
 
-pub async fn update_world_badge_profile(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateWorldBadgeProfileResponse, Error<UpdateWorldBadgeProfileError>> {
+pub async fn update_world_badge_profile(configuration: &configuration::Configuration, params: UpdateWorldBadgeProfileParams) -> Result<crate::models::UpdateWorldBadgeProfileResponse, Error<UpdateWorldBadgeProfileError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_world_badge_profile_request = params.update_world_badge_profile_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -271,6 +335,7 @@ pub async fn update_world_badge_profile(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_badge_profile_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -287,8 +352,14 @@ pub async fn update_world_badge_profile(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_world_experience_badge(configuration: &configuration::Configuration, experience_id: &str, badge_id: &str) -> Result<crate::models::CreateWorldExperienceBadgeResponse, Error<UpdateWorldExperienceBadgeError>> {
+pub async fn update_world_experience_badge(configuration: &configuration::Configuration, params: UpdateWorldExperienceBadgeParams) -> Result<crate::models::CreateWorldExperienceBadgeResponse, Error<UpdateWorldExperienceBadgeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let badge_id = params.badge_id;
+    let update_world_experience_badge_request = params.update_world_experience_badge_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -301,6 +372,7 @@ pub async fn update_world_experience_badge(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_badge_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

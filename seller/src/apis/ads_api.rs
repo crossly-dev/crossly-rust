@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,281 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_ad_offsite_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateAdOffsiteCampaignParams {
+    pub create_ad_offsite_campaign_request: crate::models::CreateAdOffsiteCampaignRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_ad_bulk_add`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAdBulkAddParams {
+    pub create_listing_ad_bulk_add_request: crate::models::CreateListingAdBulkAddRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAdCampaignParams {
+    pub platform: String,
+    pub create_listing_ad_campaign_request: crate::models::CreateListingAdCampaignRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_ad_campaign_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAdCampaignListingParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub create_listing_ad_campaign_listing_request: crate::models::CreateListingAdCampaignListingRequest
+}
+
+/// struct for passing parameters to the method [`create_listing_ad_campaign_listing_remove`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateListingAdCampaignListingRemoveParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub create_sponsored_ad_boost_remove_request: crate::models::CreateSponsoredAdBoostRemoveRequest
+}
+
+/// struct for passing parameters to the method [`create_marketplace_ad_campaign_enrol`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMarketplaceAdCampaignEnrolParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub create_marketplace_ad_campaign_enrol_request: crate::models::CreateMarketplaceAdCampaignEnrolRequest
+}
+
+/// struct for passing parameters to the method [`create_marketplace_ad_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMarketplaceAdRuleParams {
+    pub create_marketplace_ad_rule_request: crate::models::CreateMarketplaceAdRuleRequest
+}
+
+/// struct for passing parameters to the method [`create_marketplace_ad_rule_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMarketplaceAdRuleRunParams {
+    pub id: String,
+    pub create_marketplace_ad_rule_run_request: Option<crate::models::CreateMarketplaceAdRuleRunRequest>
+}
+
+/// struct for passing parameters to the method [`create_sponsored_ad_billing_topup_link`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSponsoredAdBillingTopupLinkParams {
+    pub create_sponsored_ad_billing_topup_link_request: crate::models::CreateSponsoredAdBillingTopupLinkRequest
+}
+
+/// struct for passing parameters to the method [`create_sponsored_ad_boost_remove`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSponsoredAdBoostRemoveParams {
+    pub create_sponsored_ad_boost_remove_request: crate::models::CreateSponsoredAdBoostRemoveRequest
+}
+
+/// struct for passing parameters to the method [`create_sponsored_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSponsoredAdCampaignParams {
+    pub create_sponsored_ad_campaign_request: crate::models::CreateSponsoredAdCampaignRequest
+}
+
+/// struct for passing parameters to the method [`create_sponsored_ad_campaign_duplicate`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSponsoredAdCampaignDuplicateParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`create_sponsored_ad_campaign_status`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateSponsoredAdCampaignStatusParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`delete_marketplace_ad_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteMarketplaceAdRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_ad_offsite_eligibility`]
+#[derive(Clone, Debug, Default)]
+pub struct GetAdOffsiteEligibilityParams {
+    pub network: String,
+    pub category: String
+}
+
+/// struct for passing parameters to the method [`get_listing_ad_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct GetListingAdListingParams {
+    pub listing_id: String
+}
+
+/// struct for passing parameters to the method [`get_marketplace_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMarketplaceAdCampaignParams {
+    pub platform: String,
+    pub campaign_id: String
+}
+
+/// struct for passing parameters to the method [`get_marketplace_ad_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMarketplaceAdRuleParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_billing`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdBillingParams {
+    pub refresh: Option<bool>
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_billing_statement`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdBillingStatementParams {
+    pub month: String
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_billing_statement_pdf`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdBillingStatementPdfParams {
+    pub month: String
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_billing_topup_receipt`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdBillingTopupReceiptParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdCampaignParams {
+    pub id: String,
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_fund`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdFundParams {
+    pub refresh: Option<bool>
+}
+
+/// struct for passing parameters to the method [`get_sponsored_ad_report`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSponsoredAdReportParams {
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_listing_ad_campaigns`]
+#[derive(Clone, Debug, Default)]
+pub struct ListListingAdCampaignsParams {
+    pub platform: String,
+    pub refresh: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_marketplace_ad_campaign_candidates`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMarketplaceAdCampaignCandidatesParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub q: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_marketplace_ad_campaign_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMarketplaceAdCampaignListingsParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub q: Option<String>,
+    pub status: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_marketplace_ads`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMarketplaceAdsParams {
+    pub q: Option<String>,
+    pub platform: Option<String>,
+    pub status: Option<String>,
+    pub sort: Option<String>,
+    /// Attribution window for sales while promoted, in days.
+    pub days: Option<f32>,
+    pub refresh: Option<String>,
+    pub page: Option<f32>,
+    pub page_size: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_sponsored_ad_billing_history`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSponsoredAdBillingHistoryParams {
+    pub kind: Option<String>,
+    pub before: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`list_sponsored_ad_campaigns`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSponsoredAdCampaignsParams {
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_sponsored_ad_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListSponsoredAdListingsParams {
+    pub from: Option<String>,
+    pub to: Option<String>
+}
+
+/// struct for passing parameters to the method [`update_ad_offsite`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateAdOffsiteParams {
+    pub update_ad_offsite_request: crate::models::UpdateAdOffsiteRequest
+}
+
+/// struct for passing parameters to the method [`update_listing_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingAdCampaignParams {
+    pub platform: String,
+    pub campaign_id: String,
+    pub update_listing_ad_campaign_request: crate::models::UpdateListingAdCampaignRequest
+}
+
+/// struct for passing parameters to the method [`update_listing_ad_listing_rate`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateListingAdListingRateParams {
+    pub platform: String,
+    pub platform_listing_id: String,
+    pub update_listing_ad_listing_rate_request: crate::models::UpdateListingAdListingRateRequest
+}
+
+/// struct for passing parameters to the method [`update_marketplace_ad_rule`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateMarketplaceAdRuleParams {
+    pub id: String,
+    pub update_marketplace_ad_rule_request: crate::models::UpdateMarketplaceAdRuleRequest
+}
+
+/// struct for passing parameters to the method [`update_sponsored_ad_billing_auto_topup`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSponsoredAdBillingAutoTopupParams {
+    pub update_sponsored_ad_billing_auto_topup_request: crate::models::UpdateSponsoredAdBillingAutoTopupRequest
+}
+
+/// struct for passing parameters to the method [`update_sponsored_ad_boost`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSponsoredAdBoostParams {
+    pub update_sponsored_ad_boost_request: crate::models::UpdateSponsoredAdBoostRequest
+}
+
+/// struct for passing parameters to the method [`update_sponsored_ad_campaign`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateSponsoredAdCampaignParams {
+    pub id: String,
+    pub update_sponsored_ad_campaign_request: crate::models::UpdateSponsoredAdCampaignRequest
+}
 
 
 /// struct for typed errors of method [`create_ad_offsite_campaign`]
@@ -93,6 +368,45 @@ pub enum CreateListingAdCampaignListingRemoveError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_marketplace_ad_campaign_enrol`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMarketplaceAdCampaignEnrolError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_marketplace_ad_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMarketplaceAdRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_marketplace_ad_rule_run`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMarketplaceAdRuleRunError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_sponsored_ad_billing_topup_link`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -158,6 +472,19 @@ pub enum CreateSponsoredAdCampaignStatusError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_marketplace_ad_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteMarketplaceAdRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_ad_offsite`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -201,6 +528,32 @@ pub enum GetAdOffsiteReportError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetListingAdListingError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_marketplace_ad_campaign`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMarketplaceAdCampaignError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_marketplace_ad_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMarketplaceAdRuleError {
     Status400(crate::models::Error),
     Status401(crate::models::Error),
     Status403(crate::models::Error),
@@ -340,6 +693,58 @@ pub enum ListListingAdPlatformsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_marketplace_ad_campaign_candidates`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMarketplaceAdCampaignCandidatesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_marketplace_ad_campaign_listings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMarketplaceAdCampaignListingsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_marketplace_ad_rules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMarketplaceAdRulesError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_marketplace_ads`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMarketplaceAdsError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_sponsored_ad_billing_history`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -444,6 +849,19 @@ pub enum UpdateListingAdListingRateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_marketplace_ad_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMarketplaceAdRuleError {
+    Status400(crate::models::Error),
+    Status401(crate::models::Error),
+    Status403(crate::models::Error),
+    Status404(crate::models::Error),
+    Status429(crate::models::Error),
+    Status500(crate::models::Error),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_sponsored_ad_billing_auto_topup`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -498,8 +916,12 @@ pub enum UpdateSponsoredAdSettingError {
 
 
 /// Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \"mint\" or \"authenticated\" when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
-pub async fn create_ad_offsite_campaign(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAdOffsiteCampaignResponse, Error<CreateAdOffsiteCampaignError>> {
+pub async fn create_ad_offsite_campaign(configuration: &configuration::Configuration, params: CreateAdOffsiteCampaignParams) -> Result<crate::models::CreateAdOffsiteCampaignResponse, Error<CreateAdOffsiteCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_ad_offsite_campaign_request = params.create_ad_offsite_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -512,6 +934,7 @@ pub async fn create_ad_offsite_campaign(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_ad_offsite_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -529,8 +952,11 @@ pub async fn create_ad_offsite_campaign(configuration: &configuration::Configura
 }
 
 /// Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
-pub async fn create_ad_offsite_resume(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateAdOffsiteResumeResponse, Error<CreateAdOffsiteResumeError>> {
+pub async fn create_ad_offsite_resume(configuration: &configuration::Configuration) -> Result<crate::models::CreateAdOffsiteResumeResponse, Error<CreateAdOffsiteResumeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -559,8 +985,12 @@ pub async fn create_ad_offsite_resume(configuration: &configuration::Configurati
     }
 }
 
-pub async fn create_listing_ad_bulk_add(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateListingAdBulkAddResponse, Error<CreateListingAdBulkAddError>> {
+pub async fn create_listing_ad_bulk_add(configuration: &configuration::Configuration, params: CreateListingAdBulkAddParams) -> Result<crate::models::CreateListingAdBulkAddResponse, Error<CreateListingAdBulkAddError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_listing_ad_bulk_add_request = params.create_listing_ad_bulk_add_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -573,6 +1003,7 @@ pub async fn create_listing_ad_bulk_add(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_ad_bulk_add_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -589,8 +1020,13 @@ pub async fn create_listing_ad_bulk_add(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_ad_campaign(configuration: &configuration::Configuration, platform: &str) -> Result<crate::models::CreateListingAdCampaignResponse, Error<CreateListingAdCampaignError>> {
+pub async fn create_listing_ad_campaign(configuration: &configuration::Configuration, params: CreateListingAdCampaignParams) -> Result<crate::models::CreateListingAdCampaignResponse, Error<CreateListingAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let create_listing_ad_campaign_request = params.create_listing_ad_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -603,6 +1039,7 @@ pub async fn create_listing_ad_campaign(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_ad_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -619,8 +1056,14 @@ pub async fn create_listing_ad_campaign(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_listing_ad_campaign_listing(configuration: &configuration::Configuration, platform: &str, campaign_id: &str) -> Result<crate::models::CreateListingAdCampaignListingResponse, Error<CreateListingAdCampaignListingError>> {
+pub async fn create_listing_ad_campaign_listing(configuration: &configuration::Configuration, params: CreateListingAdCampaignListingParams) -> Result<crate::models::CreateListingAdCampaignListingResponse, Error<CreateListingAdCampaignListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let create_listing_ad_campaign_listing_request = params.create_listing_ad_campaign_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -633,6 +1076,7 @@ pub async fn create_listing_ad_campaign_listing(configuration: &configuration::C
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_listing_ad_campaign_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -649,8 +1093,14 @@ pub async fn create_listing_ad_campaign_listing(configuration: &configuration::C
     }
 }
 
-pub async fn create_listing_ad_campaign_listing_remove(configuration: &configuration::Configuration, platform: &str, campaign_id: &str) -> Result<crate::models::CreateListingAdCampaignListingResponse, Error<CreateListingAdCampaignListingRemoveError>> {
+pub async fn create_listing_ad_campaign_listing_remove(configuration: &configuration::Configuration, params: CreateListingAdCampaignListingRemoveParams) -> Result<crate::models::CreateListingAdCampaignListingResponse, Error<CreateListingAdCampaignListingRemoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let create_sponsored_ad_boost_remove_request = params.create_sponsored_ad_boost_remove_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -663,6 +1113,7 @@ pub async fn create_listing_ad_campaign_listing_remove(configuration: &configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sponsored_ad_boost_remove_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -679,8 +1130,120 @@ pub async fn create_listing_ad_campaign_listing_remove(configuration: &configura
     }
 }
 
-pub async fn create_sponsored_ad_billing_topup_link(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSponsoredAdBillingTopupLinkResponse, Error<CreateSponsoredAdBillingTopupLinkError>> {
+pub async fn create_marketplace_ad_campaign_enrol(configuration: &configuration::Configuration, params: CreateMarketplaceAdCampaignEnrolParams) -> Result<crate::models::CreateMarketplaceAdCampaignEnrolResponse, Error<CreateMarketplaceAdCampaignEnrolError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let create_marketplace_ad_campaign_enrol_request = params.create_marketplace_ad_campaign_enrol_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol", local_var_configuration.base_path, platform=crate::apis::urlencode(platform), campaignId=crate::apis::urlencode(campaign_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_marketplace_ad_campaign_enrol_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMarketplaceAdCampaignEnrolError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_marketplace_ad_rule(configuration: &configuration::Configuration, params: CreateMarketplaceAdRuleParams) -> Result<crate::models::MarketplaceAdRuleResponse, Error<CreateMarketplaceAdRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_marketplace_ad_rule_request = params.create_marketplace_ad_rule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_marketplace_ad_rule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMarketplaceAdRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_marketplace_ad_rule_run(configuration: &configuration::Configuration, params: CreateMarketplaceAdRuleRunParams) -> Result<crate::models::CreateMarketplaceAdRuleRunResponse, Error<CreateMarketplaceAdRuleRunError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let create_marketplace_ad_rule_run_request = params.create_marketplace_ad_rule_run_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules/{id}/run", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&create_marketplace_ad_rule_run_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<CreateMarketplaceAdRuleRunError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn create_sponsored_ad_billing_topup_link(configuration: &configuration::Configuration, params: CreateSponsoredAdBillingTopupLinkParams) -> Result<crate::models::CreateSponsoredAdBillingTopupLinkResponse, Error<CreateSponsoredAdBillingTopupLinkError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sponsored_ad_billing_topup_link_request = params.create_sponsored_ad_billing_topup_link_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -693,6 +1256,7 @@ pub async fn create_sponsored_ad_billing_topup_link(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sponsored_ad_billing_topup_link_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -709,8 +1273,12 @@ pub async fn create_sponsored_ad_billing_topup_link(configuration: &configuratio
     }
 }
 
-pub async fn create_sponsored_ad_boost_remove(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateSponsoredAdBoostRemoveResponse, Error<CreateSponsoredAdBoostRemoveError>> {
+pub async fn create_sponsored_ad_boost_remove(configuration: &configuration::Configuration, params: CreateSponsoredAdBoostRemoveParams) -> Result<crate::models::CreateSponsoredAdBoostRemoveResponse, Error<CreateSponsoredAdBoostRemoveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sponsored_ad_boost_remove_request = params.create_sponsored_ad_boost_remove_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -723,6 +1291,7 @@ pub async fn create_sponsored_ad_boost_remove(configuration: &configuration::Con
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sponsored_ad_boost_remove_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -739,8 +1308,12 @@ pub async fn create_sponsored_ad_boost_remove(configuration: &configuration::Con
     }
 }
 
-pub async fn create_sponsored_ad_campaign(configuration: &configuration::Configuration, ) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignError>> {
+pub async fn create_sponsored_ad_campaign(configuration: &configuration::Configuration, params: CreateSponsoredAdCampaignParams) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_sponsored_ad_campaign_request = params.create_sponsored_ad_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -753,6 +1326,7 @@ pub async fn create_sponsored_ad_campaign(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_sponsored_ad_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -769,8 +1343,12 @@ pub async fn create_sponsored_ad_campaign(configuration: &configuration::Configu
     }
 }
 
-pub async fn create_sponsored_ad_campaign_duplicate(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignDuplicateError>> {
+pub async fn create_sponsored_ad_campaign_duplicate(configuration: &configuration::Configuration, params: CreateSponsoredAdCampaignDuplicateParams) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignDuplicateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -799,8 +1377,12 @@ pub async fn create_sponsored_ad_campaign_duplicate(configuration: &configuratio
     }
 }
 
-pub async fn create_sponsored_ad_campaign_status(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignStatusError>> {
+pub async fn create_sponsored_ad_campaign_status(configuration: &configuration::Configuration, params: CreateSponsoredAdCampaignStatusParams) -> Result<crate::models::SponsoredAdCampaignResponse, Error<CreateSponsoredAdCampaignStatusError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -829,9 +1411,46 @@ pub async fn create_sponsored_ad_campaign_status(configuration: &configuration::
     }
 }
 
-/// Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. `minReturnBps` is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
-pub async fn get_ad_offsite(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAdOffsiteResponse, Error<GetAdOffsiteError>> {
+pub async fn delete_marketplace_ad_rule(configuration: &configuration::Configuration, params: DeleteMarketplaceAdRuleParams) -> Result<crate::models::DeleteStoryResponse, Error<DeleteMarketplaceAdRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<DeleteMarketplaceAdRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+/// Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. `minReturnBps` is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
+pub async fn get_ad_offsite(configuration: &configuration::Configuration) -> Result<crate::models::GetAdOffsiteResponse, Error<GetAdOffsiteError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -861,14 +1480,21 @@ pub async fn get_ad_offsite(configuration: &configuration::Configuration, ) -> R
 }
 
 /// Reasons: `not_opted_in`, `auto_paused`, `network_not_allowed`, `category_not_allowlisted`, `no_adapter`, `no_budget`. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
-pub async fn get_ad_offsite_eligibility(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAdOffsiteEligibilityResponse, Error<GetAdOffsiteEligibilityError>> {
+pub async fn get_ad_offsite_eligibility(configuration: &configuration::Configuration, params: GetAdOffsiteEligibilityParams) -> Result<crate::models::GetAdOffsiteEligibilityResponse, Error<GetAdOffsiteEligibilityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let network = params.network;
+    let category = params.category;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/ads/offsite/eligibility", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("network", &network.to_string())]);
+    local_var_req_builder = local_var_req_builder.query(&[("category", &category.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -892,8 +1518,11 @@ pub async fn get_ad_offsite_eligibility(configuration: &configuration::Configura
 }
 
 /// Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. `mediaCostCents` versus `managementFeeCents` answers \"how much of my budget reached the auction\" — the two are recorded separately so the answer survives. `spilloverConversions` is sales your ads produced on OTHER sellers' items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. `returnBps` is attributed revenue as bps of spend; compare it with your `minReturnBps` floor.
-pub async fn get_ad_offsite_report(configuration: &configuration::Configuration, ) -> Result<crate::models::GetAdOffsiteReportResponse, Error<GetAdOffsiteReportError>> {
+pub async fn get_ad_offsite_report(configuration: &configuration::Configuration) -> Result<crate::models::GetAdOffsiteReportResponse, Error<GetAdOffsiteReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -922,8 +1551,12 @@ pub async fn get_ad_offsite_report(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_listing_ad_listing(configuration: &configuration::Configuration, listing_id: &str) -> Result<crate::models::GetListingAdListingResponse, Error<GetListingAdListingError>> {
+pub async fn get_listing_ad_listing(configuration: &configuration::Configuration, params: GetListingAdListingParams) -> Result<crate::models::GetListingAdListingResponse, Error<GetListingAdListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let listing_id = params.listing_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -952,14 +1585,90 @@ pub async fn get_listing_ad_listing(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_sponsored_ad_billing(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSponsoredAdBillingResponse, Error<GetSponsoredAdBillingError>> {
+pub async fn get_marketplace_ad_campaign(configuration: &configuration::Configuration, params: GetMarketplaceAdCampaignParams) -> Result<crate::models::GetMarketplaceAdCampaignResponse, Error<GetMarketplaceAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/{platform}/campaigns/{campaignId}", local_var_configuration.base_path, platform=crate::apis::urlencode(platform), campaignId=crate::apis::urlencode(campaign_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetMarketplaceAdCampaignError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_marketplace_ad_rule(configuration: &configuration::Configuration, params: GetMarketplaceAdRuleParams) -> Result<crate::models::MarketplaceAdRuleResponse, Error<GetMarketplaceAdRuleError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<GetMarketplaceAdRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn get_sponsored_ad_billing(configuration: &configuration::Configuration, params: GetSponsoredAdBillingParams) -> Result<crate::models::GetSponsoredAdBillingResponse, Error<GetSponsoredAdBillingError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let refresh = params.refresh;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/billing", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = refresh {
+        local_var_req_builder = local_var_req_builder.query(&[("refresh", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -982,8 +1691,12 @@ pub async fn get_sponsored_ad_billing(configuration: &configuration::Configurati
     }
 }
 
-pub async fn get_sponsored_ad_billing_statement(configuration: &configuration::Configuration, month: &str) -> Result<crate::models::GetSponsoredAdBillingStatementResponse, Error<GetSponsoredAdBillingStatementError>> {
+pub async fn get_sponsored_ad_billing_statement(configuration: &configuration::Configuration, params: GetSponsoredAdBillingStatementParams) -> Result<crate::models::GetSponsoredAdBillingStatementResponse, Error<GetSponsoredAdBillingStatementError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let month = params.month;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1012,8 +1725,12 @@ pub async fn get_sponsored_ad_billing_statement(configuration: &configuration::C
     }
 }
 
-pub async fn get_sponsored_ad_billing_statement_pdf(configuration: &configuration::Configuration, month: &str) -> Result<std::path::PathBuf, Error<GetSponsoredAdBillingStatementPdfError>> {
+pub async fn get_sponsored_ad_billing_statement_pdf(configuration: &configuration::Configuration, params: GetSponsoredAdBillingStatementPdfParams) -> Result<std::path::PathBuf, Error<GetSponsoredAdBillingStatementPdfError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let month = params.month;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1042,8 +1759,12 @@ pub async fn get_sponsored_ad_billing_statement_pdf(configuration: &configuratio
     }
 }
 
-pub async fn get_sponsored_ad_billing_topup_receipt(configuration: &configuration::Configuration, id: &str) -> Result<std::path::PathBuf, Error<GetSponsoredAdBillingTopupReceiptError>> {
+pub async fn get_sponsored_ad_billing_topup_receipt(configuration: &configuration::Configuration, params: GetSponsoredAdBillingTopupReceiptParams) -> Result<std::path::PathBuf, Error<GetSponsoredAdBillingTopupReceiptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1072,14 +1793,26 @@ pub async fn get_sponsored_ad_billing_topup_receipt(configuration: &configuratio
     }
 }
 
-pub async fn get_sponsored_ad_campaign(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SponsoredAdCampaignResponse, Error<GetSponsoredAdCampaignError>> {
+pub async fn get_sponsored_ad_campaign(configuration: &configuration::Configuration, params: GetSponsoredAdCampaignParams) -> Result<crate::models::SponsoredAdCampaignResponse, Error<GetSponsoredAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/campaigns/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1102,14 +1835,21 @@ pub async fn get_sponsored_ad_campaign(configuration: &configuration::Configurat
     }
 }
 
-pub async fn get_sponsored_ad_fund(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSponsoredAdFundResponse, Error<GetSponsoredAdFundError>> {
+pub async fn get_sponsored_ad_fund(configuration: &configuration::Configuration, params: GetSponsoredAdFundParams) -> Result<crate::models::GetSponsoredAdFundResponse, Error<GetSponsoredAdFundError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let refresh = params.refresh;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/funds", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = refresh {
+        local_var_req_builder = local_var_req_builder.query(&[("refresh", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1132,14 +1872,25 @@ pub async fn get_sponsored_ad_fund(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn get_sponsored_ad_report(configuration: &configuration::Configuration, ) -> Result<crate::models::GetSponsoredAdReportResponse, Error<GetSponsoredAdReportError>> {
+pub async fn get_sponsored_ad_report(configuration: &configuration::Configuration, params: GetSponsoredAdReportParams) -> Result<crate::models::GetSponsoredAdReportResponse, Error<GetSponsoredAdReportError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/report", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1162,8 +1913,11 @@ pub async fn get_sponsored_ad_report(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn get_sponsored_ad_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::SponsoredAdResponse, Error<GetSponsoredAdSettingError>> {
+pub async fn get_sponsored_ad_setting(configuration: &configuration::Configuration) -> Result<crate::models::SponsoredAdResponse, Error<GetSponsoredAdSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1192,14 +1946,22 @@ pub async fn get_sponsored_ad_setting(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_listing_ad_campaigns(configuration: &configuration::Configuration, platform: &str) -> Result<crate::models::ListListingAdCampaignsResponse, Error<ListListingAdCampaignsError>> {
+pub async fn list_listing_ad_campaigns(configuration: &configuration::Configuration, params: ListListingAdCampaignsParams) -> Result<crate::models::ListListingAdCampaignsResponse, Error<ListListingAdCampaignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let refresh = params.refresh;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/listing-ads/{platform}/campaigns", local_var_configuration.base_path, platform=crate::apis::urlencode(platform));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = refresh {
+        local_var_req_builder = local_var_req_builder.query(&[("refresh", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1222,8 +1984,11 @@ pub async fn list_listing_ad_campaigns(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_listing_ad_platforms(configuration: &configuration::Configuration, ) -> Result<crate::models::ListListingAdPlatformsResponse, Error<ListListingAdPlatformsError>> {
+pub async fn list_listing_ad_platforms(configuration: &configuration::Configuration) -> Result<crate::models::ListListingAdPlatformsResponse, Error<ListListingAdPlatformsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1252,14 +2017,225 @@ pub async fn list_listing_ad_platforms(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_sponsored_ad_billing_history(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSponsoredAdBillingHistoryResponse, Error<ListSponsoredAdBillingHistoryError>> {
+pub async fn list_marketplace_ad_campaign_candidates(configuration: &configuration::Configuration, params: ListMarketplaceAdCampaignCandidatesParams) -> Result<crate::models::ListMarketplaceAdCampaignCandidatesResponse, Error<ListMarketplaceAdCampaignCandidatesError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let q = params.q;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates", local_var_configuration.base_path, platform=crate::apis::urlencode(platform), campaignId=crate::apis::urlencode(campaign_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListMarketplaceAdCampaignCandidatesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_marketplace_ad_campaign_listings(configuration: &configuration::Configuration, params: ListMarketplaceAdCampaignListingsParams) -> Result<crate::models::ListMarketplaceAdCampaignListingsResponse, Error<ListMarketplaceAdCampaignListingsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let q = params.q;
+    let status = params.status;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings", local_var_configuration.base_path, platform=crate::apis::urlencode(platform), campaignId=crate::apis::urlencode(campaign_id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListMarketplaceAdCampaignListingsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_marketplace_ad_rules(configuration: &configuration::Configuration) -> Result<crate::models::ListMarketplaceAdRulesResponse, Error<ListMarketplaceAdRulesError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListMarketplaceAdRulesError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_marketplace_ads(configuration: &configuration::Configuration, params: ListMarketplaceAdsParams) -> Result<crate::models::ListMarketplaceAdsResponse, Error<ListMarketplaceAdsError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let platform = params.platform;
+    let status = params.status;
+    let sort = params.sort;
+    let days = params.days;
+    let refresh = params.refresh;
+    let page = params.page;
+    let page_size = params.page_size;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads", local_var_configuration.base_path);
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_str) = q {
+        local_var_req_builder = local_var_req_builder.query(&[("q", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = platform {
+        local_var_req_builder = local_var_req_builder.query(&[("platform", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = sort {
+        local_var_req_builder = local_var_req_builder.query(&[("sort", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = days {
+        local_var_req_builder = local_var_req_builder.query(&[("days", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = refresh {
+        local_var_req_builder = local_var_req_builder.query(&[("refresh", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page {
+        local_var_req_builder = local_var_req_builder.query(&[("page", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = page_size {
+        local_var_req_builder = local_var_req_builder.query(&[("pageSize", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<ListMarketplaceAdsError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn list_sponsored_ad_billing_history(configuration: &configuration::Configuration, params: ListSponsoredAdBillingHistoryParams) -> Result<crate::models::ListSponsoredAdBillingHistoryResponse, Error<ListSponsoredAdBillingHistoryError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let kind = params.kind;
+    let before = params.before;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/billing/history", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = kind {
+        local_var_req_builder = local_var_req_builder.query(&[("kind", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = before {
+        local_var_req_builder = local_var_req_builder.query(&[("before", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1282,8 +2258,11 @@ pub async fn list_sponsored_ad_billing_history(configuration: &configuration::Co
     }
 }
 
-pub async fn list_sponsored_ad_billing_statements(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSponsoredAdBillingStatementsResponse, Error<ListSponsoredAdBillingStatementsError>> {
+pub async fn list_sponsored_ad_billing_statements(configuration: &configuration::Configuration) -> Result<crate::models::ListSponsoredAdBillingStatementsResponse, Error<ListSponsoredAdBillingStatementsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1312,8 +2291,11 @@ pub async fn list_sponsored_ad_billing_statements(configuration: &configuration:
     }
 }
 
-pub async fn list_sponsored_ad_boosts(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSponsoredAdBoostsResponse, Error<ListSponsoredAdBoostsError>> {
+pub async fn list_sponsored_ad_boosts(configuration: &configuration::Configuration) -> Result<crate::models::ListSponsoredAdBoostsResponse, Error<ListSponsoredAdBoostsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1342,14 +2324,25 @@ pub async fn list_sponsored_ad_boosts(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_sponsored_ad_campaigns(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSponsoredAdCampaignsResponse, Error<ListSponsoredAdCampaignsError>> {
+pub async fn list_sponsored_ad_campaigns(configuration: &configuration::Configuration, params: ListSponsoredAdCampaignsParams) -> Result<crate::models::ListSponsoredAdCampaignsResponse, Error<ListSponsoredAdCampaignsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/campaigns", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1372,14 +2365,25 @@ pub async fn list_sponsored_ad_campaigns(configuration: &configuration::Configur
     }
 }
 
-pub async fn list_sponsored_ad_listings(configuration: &configuration::Configuration, ) -> Result<crate::models::ListSponsoredAdListingsResponse, Error<ListSponsoredAdListingsError>> {
+pub async fn list_sponsored_ad_listings(configuration: &configuration::Configuration, params: ListSponsoredAdListingsParams) -> Result<crate::models::ListSponsoredAdListingsResponse, Error<ListSponsoredAdListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let from = params.from;
+    let to = params.to;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/sponsored-ads/listings", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = from {
+        local_var_req_builder = local_var_req_builder.query(&[("from", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = to {
+        local_var_req_builder = local_var_req_builder.query(&[("to", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -1403,8 +2407,12 @@ pub async fn list_sponsored_ad_listings(configuration: &configuration::Configura
 }
 
 /// The toggle. Nothing else in the system sets `enabled` — no onboarding default, no bulk enable, no admin override. `maxOffsiteShareBps` caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. `minReturnBps` sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE's item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
-pub async fn update_ad_offsite(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateAdOffsiteResponse, Error<UpdateAdOffsiteError>> {
+pub async fn update_ad_offsite(configuration: &configuration::Configuration, params: UpdateAdOffsiteParams) -> Result<crate::models::UpdateAdOffsiteResponse, Error<UpdateAdOffsiteError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_ad_offsite_request = params.update_ad_offsite_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1417,6 +2425,7 @@ pub async fn update_ad_offsite(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_ad_offsite_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1433,8 +2442,14 @@ pub async fn update_ad_offsite(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_listing_ad_campaign(configuration: &configuration::Configuration, platform: &str, campaign_id: &str) -> Result<crate::models::CreateListingAdCampaignResponse, Error<UpdateListingAdCampaignError>> {
+pub async fn update_listing_ad_campaign(configuration: &configuration::Configuration, params: UpdateListingAdCampaignParams) -> Result<crate::models::CreateListingAdCampaignResponse, Error<UpdateListingAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let campaign_id = params.campaign_id;
+    let update_listing_ad_campaign_request = params.update_listing_ad_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1447,6 +2462,7 @@ pub async fn update_listing_ad_campaign(configuration: &configuration::Configura
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_listing_ad_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1463,8 +2479,14 @@ pub async fn update_listing_ad_campaign(configuration: &configuration::Configura
     }
 }
 
-pub async fn update_listing_ad_listing_rate(configuration: &configuration::Configuration, platform: &str, platform_listing_id: &str) -> Result<crate::models::UpdateListingAdListingRateResponse, Error<UpdateListingAdListingRateError>> {
+pub async fn update_listing_ad_listing_rate(configuration: &configuration::Configuration, params: UpdateListingAdListingRateParams) -> Result<crate::models::UpdateListingAdListingRateResponse, Error<UpdateListingAdListingRateError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let platform = params.platform;
+    let platform_listing_id = params.platform_listing_id;
+    let update_listing_ad_listing_rate_request = params.update_listing_ad_listing_rate_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1477,6 +2499,7 @@ pub async fn update_listing_ad_listing_rate(configuration: &configuration::Confi
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_listing_ad_listing_rate_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1493,8 +2516,48 @@ pub async fn update_listing_ad_listing_rate(configuration: &configuration::Confi
     }
 }
 
-pub async fn update_sponsored_ad_billing_auto_topup(configuration: &configuration::Configuration, ) -> Result<crate::models::SponsoredAdResponse, Error<UpdateSponsoredAdBillingAutoTopupError>> {
+pub async fn update_marketplace_ad_rule(configuration: &configuration::Configuration, params: UpdateMarketplaceAdRuleParams) -> Result<crate::models::MarketplaceAdRuleResponse, Error<UpdateMarketplaceAdRuleError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_marketplace_ad_rule_request = params.update_marketplace_ad_rule_request;
+
+
+    let local_var_client = &local_var_configuration.client;
+
+    let local_var_uri_str = format!("{}/v1/marketplace-ads/rules/{id}", local_var_configuration.base_path, id=crate::apis::urlencode(id));
+    let mut local_var_req_builder = local_var_client.request(reqwest::Method::PATCH, local_var_uri_str.as_str());
+
+    if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+        local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+    }
+    if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+        local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+    };
+    local_var_req_builder = local_var_req_builder.json(&update_marketplace_ad_rule_request);
+
+    let local_var_req = local_var_req_builder.build()?;
+    let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
+
+    let local_var_status = local_var_resp.status();
+    let local_var_content = local_var_resp.text().await?;
+
+    if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+        serde_json::from_str(&local_var_content).map_err(Error::from)
+    } else {
+        let local_var_entity: Option<UpdateMarketplaceAdRuleError> = serde_json::from_str(&local_var_content).ok();
+        let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+        Err(Error::ResponseError(local_var_error))
+    }
+}
+
+pub async fn update_sponsored_ad_billing_auto_topup(configuration: &configuration::Configuration, params: UpdateSponsoredAdBillingAutoTopupParams) -> Result<crate::models::SponsoredAdResponse, Error<UpdateSponsoredAdBillingAutoTopupError>> {
+    let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_sponsored_ad_billing_auto_topup_request = params.update_sponsored_ad_billing_auto_topup_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1507,6 +2570,7 @@ pub async fn update_sponsored_ad_billing_auto_topup(configuration: &configuratio
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_sponsored_ad_billing_auto_topup_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1523,8 +2587,12 @@ pub async fn update_sponsored_ad_billing_auto_topup(configuration: &configuratio
     }
 }
 
-pub async fn update_sponsored_ad_boost(configuration: &configuration::Configuration, ) -> Result<crate::models::UpdateSponsoredAdBoostResponse, Error<UpdateSponsoredAdBoostError>> {
+pub async fn update_sponsored_ad_boost(configuration: &configuration::Configuration, params: UpdateSponsoredAdBoostParams) -> Result<crate::models::UpdateSponsoredAdBoostResponse, Error<UpdateSponsoredAdBoostError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let update_sponsored_ad_boost_request = params.update_sponsored_ad_boost_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1537,6 +2605,7 @@ pub async fn update_sponsored_ad_boost(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_sponsored_ad_boost_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1553,8 +2622,13 @@ pub async fn update_sponsored_ad_boost(configuration: &configuration::Configurat
     }
 }
 
-pub async fn update_sponsored_ad_campaign(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::SponsoredAdCampaignResponse, Error<UpdateSponsoredAdCampaignError>> {
+pub async fn update_sponsored_ad_campaign(configuration: &configuration::Configuration, params: UpdateSponsoredAdCampaignParams) -> Result<crate::models::SponsoredAdCampaignResponse, Error<UpdateSponsoredAdCampaignError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_sponsored_ad_campaign_request = params.update_sponsored_ad_campaign_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -1567,6 +2641,7 @@ pub async fn update_sponsored_ad_campaign(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_sponsored_ad_campaign_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -1583,8 +2658,11 @@ pub async fn update_sponsored_ad_campaign(configuration: &configuration::Configu
     }
 }
 
-pub async fn update_sponsored_ad_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::SponsoredAdResponse, Error<UpdateSponsoredAdSettingError>> {
+pub async fn update_sponsored_ad_setting(configuration: &configuration::Configuration) -> Result<crate::models::SponsoredAdResponse, Error<UpdateSponsoredAdSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 

@@ -25,12 +25,15 @@ Method | HTTP request | Description
 
 ## create_toolbox_asset
 
-> crate::models::ToolboxAssetResponse create_toolbox_asset()
+> crate::models::ToolboxAssetResponse create_toolbox_asset(create_toolbox_asset_request)
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_toolbox_asset_request** | Option<**CreateToolboxAssetRequest**> |  |  |
 
 ### Return type
 
@@ -42,7 +45,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -106,7 +109,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_toolbox_asset_use
 
-> crate::models::CreateToolboxAssetUseResponse create_toolbox_asset_use(asset_id)
+> crate::models::CreateToolboxAssetUseResponse create_toolbox_asset_use(asset_id, create_toolbox_asset_use_request)
 Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
 
 ### Parameters
@@ -115,6 +118,7 @@ Get the asset's nodes stamped with its id for a place you can edit; insert:true 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **asset_id** | **String** |  | [required] |
+**create_toolbox_asset_use_request** | Option<**CreateToolboxAssetUseRequest**> |  |  |
 
 ### Return type
 
@@ -126,7 +130,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -134,7 +138,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_toolbox_asset_version
 
-> crate::models::ToolboxAssetResponse create_toolbox_asset_version(asset_id)
+> crate::models::ToolboxAssetResponse create_toolbox_asset_version(asset_id, create_toolbox_asset_version_request)
 A new version (reviewed); the live one keeps serving until it is approved.
 
 ### Parameters
@@ -143,6 +147,7 @@ A new version (reviewed); the live one keeps serving until it is approved.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **asset_id** | **String** |  | [required] |
+**create_toolbox_asset_version_request** | Option<**CreateToolboxAssetVersionRequest**> |  |  |
 
 ### Return type
 
@@ -154,7 +159,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -162,7 +167,7 @@ Name | Type | Description  | Required | Notes
 
 ## create_toolbox_purchase_refund
 
-> crate::models::CreateWorldMeReceiptRefundResponse create_toolbox_purchase_refund(purchase_id)
+> crate::models::CreateWorldMeReceiptRefundResponse create_toolbox_purchase_refund(purchase_id, reason_request2)
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
 
 ### Parameters
@@ -171,6 +176,7 @@ Refund a licence within 14 days while no published version of yours uses the ass
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **purchase_id** | **String** |  | [required] |
+**reason_request2** | Option<**ReasonRequest2**> |  |  |
 
 ### Return type
 
@@ -182,7 +188,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -302,12 +308,21 @@ Name | Type | Description  | Required | Notes
 
 ## list_toolbox_assets
 
-> crate::models::ListToolboxAssetsResponse list_toolbox_assets()
+> crate::models::ListToolboxAssetsResponse list_toolbox_assets(q, kind, price, sort, min_rating, cursor, limit)
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | Option<**String**> |  |  |
+**kind** | Option<**String**> |  |  |
+**price** | Option<**String**> |  |  |
+**sort** | Option<**String**> |  |  |
+**min_rating** | Option<**f32**> |  |  |
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -377,12 +392,16 @@ This endpoint does not need any parameter.
 
 ## list_toolbox_sales
 
-> crate::models::ListToolboxSalesResponse list_toolbox_sales()
+> crate::models::ListToolboxSalesResponse list_toolbox_sales(cursor, limit)
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**cursor** | Option<**String**> |  |  |
+**limit** | Option<**f32**> |  |  |
 
 ### Return type
 
@@ -402,7 +421,7 @@ This endpoint does not need any parameter.
 
 ## update_toolbox_asset
 
-> crate::models::ToolboxAssetResponse update_toolbox_asset(asset_id)
+> crate::models::ToolboxAssetResponse update_toolbox_asset(asset_id, update_toolbox_asset_request)
 Edit name, description, tags, thumbnail or price.
 
 ### Parameters
@@ -411,6 +430,7 @@ Edit name, description, tags, thumbnail or price.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **asset_id** | **String** |  | [required] |
+**update_toolbox_asset_request** | Option<**UpdateToolboxAssetRequest**> |  |  |
 
 ### Return type
 
@@ -422,7 +442,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -430,7 +450,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_toolbox_asset_rating_mine
 
-> crate::models::UpdateToolboxAssetRatingMineResponse update_toolbox_asset_rating_mine(asset_id)
+> crate::models::UpdateToolboxAssetRatingMineResponse update_toolbox_asset_rating_mine(asset_id, update_toolbox_asset_rating_mine_request)
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
 
 ### Parameters
@@ -439,6 +459,7 @@ Rate an asset you bought or installed: 1–5 stars and an optional review (1000 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **asset_id** | **String** |  | [required] |
+**update_toolbox_asset_rating_mine_request** | Option<**UpdateToolboxAssetRatingMineRequest**> |  |  |
 
 ### Return type
 
@@ -450,7 +471,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

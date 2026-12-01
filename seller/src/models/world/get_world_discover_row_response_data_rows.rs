@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,10 +43,10 @@ impl GetWorldDiscoverRowResponseDataRows {
 pub enum Id {
     #[serde(rename = "worlds")]
     Worlds,
-    #[serde(rename = "continue")]
-    _Continue,
     #[serde(rename = "featured")]
     Featured,
+    #[serde(rename = "continue")]
+    _Continue,
     #[serde(rename = "friends")]
     Friends,
     #[serde(rename = "classic")]
@@ -71,10 +71,10 @@ pub enum Id {
     Genreshopping,
     #[serde(rename = "genre:other")]
     Genreother,
-    #[serde(rename = "genre:strategy")]
-    Genrestrategy,
     #[serde(rename = "genre:social")]
     Genresocial,
+    #[serde(rename = "genre:strategy")]
+    Genrestrategy,
     #[serde(rename = "genre:hangout")]
     Genrehangout,
     #[serde(rename = "genre:simulation")]
@@ -127,10 +127,10 @@ pub enum Genre {
     Shopping,
     #[serde(rename = "other")]
     Other,
-    #[serde(rename = "strategy")]
-    Strategy,
     #[serde(rename = "social")]
     Social,
+    #[serde(rename = "strategy")]
+    Strategy,
     #[serde(rename = "hangout")]
     Hangout,
     #[serde(rename = "simulation")]

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,14 +25,14 @@ pub struct CreateOrderPickupResponseData {
     pub carrier: String,
     #[serde(rename = "confirmation", skip_serializing_if = "Option::is_none")]
     pub confirmation: Option<String>,
+    #[serde(rename = "instructions", skip_serializing_if = "Option::is_none")]
+    pub instructions: Option<String>,
     #[serde(rename = "orderIds")]
     pub order_ids: Vec<String>,
     #[serde(rename = "minTime")]
     pub min_time: String,
     #[serde(rename = "maxTime")]
     pub max_time: String,
-    #[serde(rename = "instructions", skip_serializing_if = "Option::is_none")]
-    pub instructions: Option<String>,
     #[serde(rename = "shippoPickupId")]
     pub shippo_pickup_id: String,
     #[serde(rename = "pickupDate")]
@@ -54,10 +54,10 @@ impl CreateOrderPickupResponseData {
             status,
             carrier,
             confirmation: None,
+            instructions: None,
             order_ids,
             min_time,
             max_time,
-            instructions: None,
             shippo_pickup_id,
             pickup_date,
             confirmed_start: None,

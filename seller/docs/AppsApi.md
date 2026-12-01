@@ -5,7 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_app**](AppsApi.md#get_app) | **GET** /v1/apps/{clientId} | Get one listed app by client id or profile slug. 404 if it is not in the directory.
-[**get_app_earning**](AppsApi.md#get_app_earning) | **GET** /v1/apps/{id}/earnings | Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+[**get_app_earning**](AppsApi.md#get_app_earning) | **GET** /v1/apps/{id}/earnings | Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
 [**get_app_listing_allowance**](AppsApi.md#get_app_listing_allowance) | **GET** /v1/apps/{id}/listing-allowance | Your OAuth app's listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
 [**list_apps**](AppsApi.md#list_apps) | **GET** /v1/apps | Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
 
@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 ## get_app_earning
 
 > crate::models::GetAppEarningResponse get_app_earning(id)
-Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
 
 ### Parameters
 

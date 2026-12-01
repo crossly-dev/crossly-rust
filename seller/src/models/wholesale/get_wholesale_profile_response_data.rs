@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,10 +25,10 @@ pub struct GetWholesaleProfileResponseData {
     pub min_order_quantity: Option<f32>,
     #[serde(rename = "sellerUserId")]
     pub seller_user_id: String,
-    #[serde(rename = "minOrderCents", skip_serializing_if = "Option::is_none")]
-    pub min_order_cents: Option<f32>,
     #[serde(rename = "contactEmail", skip_serializing_if = "Option::is_none")]
     pub contact_email: Option<String>,
+    #[serde(rename = "minOrderCents", skip_serializing_if = "Option::is_none")]
+    pub min_order_cents: Option<f32>,
     #[serde(rename = "tagline", skip_serializing_if = "Option::is_none")]
     pub tagline: Option<String>,
     #[serde(rename = "logoUrl", skip_serializing_if = "Option::is_none")]
@@ -37,10 +37,10 @@ pub struct GetWholesaleProfileResponseData {
     pub banner_url: Option<String>,
     #[serde(rename = "returnPolicy", skip_serializing_if = "Option::is_none")]
     pub return_policy: Option<String>,
-    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
-    pub return_preset_id: Option<String>,
     #[serde(rename = "shippingPresetId", skip_serializing_if = "Option::is_none")]
     pub shipping_preset_id: Option<String>,
+    #[serde(rename = "returnPresetId", skip_serializing_if = "Option::is_none")]
+    pub return_preset_id: Option<String>,
     #[serde(rename = "paymentPresetId", skip_serializing_if = "Option::is_none")]
     pub payment_preset_id: Option<String>,
     #[serde(rename = "requiresBusinessVerification")]
@@ -104,14 +104,14 @@ impl GetWholesaleProfileResponseData {
             storefront_id: None,
             min_order_quantity: None,
             seller_user_id,
-            min_order_cents: None,
             contact_email: None,
+            min_order_cents: None,
             tagline: None,
             logo_url: None,
             banner_url: None,
             return_policy: None,
-            return_preset_id: None,
             shipping_preset_id: None,
+            return_preset_id: None,
             payment_preset_id: None,
             requires_business_verification,
             directory_categories,

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,29 +21,29 @@ pub struct CreateSpatialPropertyDeedListResponseData {
     pub status: String,
     #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
     pub storefront_id: Option<String>,
-    #[serde(rename = "buyerUserId", skip_serializing_if = "Option::is_none")]
-    pub buyer_user_id: Option<String>,
-    #[serde(rename = "priceCents")]
-    pub price_cents: f32,
     #[serde(rename = "sellerUserId")]
     pub seller_user_id: String,
     #[serde(rename = "closedAt", skip_serializing_if = "Option::is_none")]
     pub closed_at: Option<String>,
+    #[serde(rename = "buyerUserId", skip_serializing_if = "Option::is_none")]
+    pub buyer_user_id: Option<String>,
+    #[serde(rename = "priceCents")]
+    pub price_cents: f32,
     #[serde(rename = "deedId")]
     pub deed_id: String,
 }
 
 impl CreateSpatialPropertyDeedListResponseData {
-    pub fn new(id: String, created_at: String, status: String, price_cents: f32, seller_user_id: String, deed_id: String) -> CreateSpatialPropertyDeedListResponseData {
+    pub fn new(id: String, created_at: String, status: String, seller_user_id: String, price_cents: f32, deed_id: String) -> CreateSpatialPropertyDeedListResponseData {
         CreateSpatialPropertyDeedListResponseData {
             id,
             created_at,
             status,
             storefront_id: None,
-            buyer_user_id: None,
-            price_cents,
             seller_user_id,
             closed_at: None,
+            buyer_user_id: None,
+            price_cents,
             deed_id,
         }
     }

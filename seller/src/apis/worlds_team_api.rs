@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,138 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_world_collaboration_accept`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldCollaborationAcceptParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_collaboration_decline`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldCollaborationDeclineParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_activity_revert`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceActivityRevertParams {
+    pub experience_id: String,
+    pub activity_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_collaborator`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperienceCollaboratorParams {
+    pub experience_id: String,
+    pub create_world_experience_collaborator_request: Option<crate::models::CreateWorldExperienceCollaboratorRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_collab_op`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceCollabOpParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub create_world_experience_place_collab_op_request: Option<crate::models::CreateWorldExperiencePlaceCollabOpRequest>
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_collab_save`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceCollabSaveParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`create_world_experience_place_collab_script_commit`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateWorldExperiencePlaceCollabScriptCommitParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_id: String,
+    pub create_world_experience_place_collab_script_commit_request: Option<crate::models::CreateWorldExperiencePlaceCollabScriptCommitRequest>
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_collaborator`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperienceCollaboratorParams {
+    pub experience_id: String,
+    pub user_id: String
+}
+
+/// struct for passing parameters to the method [`delete_world_experience_place_collab_script`]
+#[derive(Clone, Debug, Default)]
+pub struct DeleteWorldExperiencePlaceCollabScriptParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_collab`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceCollabParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_place_collab_op`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperiencePlaceCollabOpParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub since: f32
+}
+
+/// struct for passing parameters to the method [`get_world_experience_split`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceSplitParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`get_world_experience_team`]
+#[derive(Clone, Debug, Default)]
+pub struct GetWorldExperienceTeamParams {
+    pub experience_id: String
+}
+
+/// struct for passing parameters to the method [`list_world_experience_activity`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperienceActivityParams {
+    pub experience_id: String,
+    pub cursor: Option<String>,
+    pub limit: Option<f32>,
+    pub place_id: Option<String>
+}
+
+/// struct for passing parameters to the method [`list_world_experience_place_collab_scripts`]
+#[derive(Clone, Debug, Default)]
+pub struct ListWorldExperiencePlaceCollabScriptsParams {
+    pub experience_id: String,
+    pub place_id: String
+}
+
+/// struct for passing parameters to the method [`update_world_experience_collaborator`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceCollaboratorParams {
+    pub experience_id: String,
+    pub user_id: String,
+    pub update_world_experience_collaborator_request: Option<crate::models::UpdateWorldExperienceCollaboratorRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_place_collab_script`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperiencePlaceCollabScriptParams {
+    pub experience_id: String,
+    pub place_id: String,
+    pub node_id: String,
+    pub update_world_interactive_design_draft_request: Option<crate::models::UpdateWorldInteractiveDesignDraftRequest>
+}
+
+/// struct for passing parameters to the method [`update_world_experience_split`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateWorldExperienceSplitParams {
+    pub experience_id: String,
+    pub update_world_experience_split_request: Option<crate::models::UpdateWorldExperienceSplitRequest>
+}
 
 
 /// struct for typed errors of method [`create_world_collaboration_accept`]
@@ -263,8 +395,12 @@ pub enum UpdateWorldExperienceSplitError {
 }
 
 
-pub async fn create_world_collaboration_accept(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldCollaborationAcceptResponse, Error<CreateWorldCollaborationAcceptError>> {
+pub async fn create_world_collaboration_accept(configuration: &configuration::Configuration, params: CreateWorldCollaborationAcceptParams) -> Result<crate::models::CreateWorldCollaborationAcceptResponse, Error<CreateWorldCollaborationAcceptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -293,8 +429,12 @@ pub async fn create_world_collaboration_accept(configuration: &configuration::Co
     }
 }
 
-pub async fn create_world_collaboration_decline(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldCollaborationDeclineResponse, Error<CreateWorldCollaborationDeclineError>> {
+pub async fn create_world_collaboration_decline(configuration: &configuration::Configuration, params: CreateWorldCollaborationDeclineParams) -> Result<crate::models::CreateWorldCollaborationDeclineResponse, Error<CreateWorldCollaborationDeclineError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -323,8 +463,13 @@ pub async fn create_world_collaboration_decline(configuration: &configuration::C
     }
 }
 
-pub async fn create_world_experience_activity_revert(configuration: &configuration::Configuration, experience_id: &str, activity_id: &str) -> Result<crate::models::CreateWorldExperienceActivityRevertResponse, Error<CreateWorldExperienceActivityRevertError>> {
+pub async fn create_world_experience_activity_revert(configuration: &configuration::Configuration, params: CreateWorldExperienceActivityRevertParams) -> Result<crate::models::CreateWorldExperienceActivityRevertResponse, Error<CreateWorldExperienceActivityRevertError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let activity_id = params.activity_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -353,8 +498,13 @@ pub async fn create_world_experience_activity_revert(configuration: &configurati
     }
 }
 
-pub async fn create_world_experience_collaborator(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::CreateWorldExperienceCollaboratorResponse, Error<CreateWorldExperienceCollaboratorError>> {
+pub async fn create_world_experience_collaborator(configuration: &configuration::Configuration, params: CreateWorldExperienceCollaboratorParams) -> Result<crate::models::CreateWorldExperienceCollaboratorResponse, Error<CreateWorldExperienceCollaboratorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let create_world_experience_collaborator_request = params.create_world_experience_collaborator_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -367,6 +517,7 @@ pub async fn create_world_experience_collaborator(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_collaborator_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -383,8 +534,14 @@ pub async fn create_world_experience_collaborator(configuration: &configuration:
     }
 }
 
-pub async fn create_world_experience_place_collab_op(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceCollabOpResponse, Error<CreateWorldExperiencePlaceCollabOpError>> {
+pub async fn create_world_experience_place_collab_op(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceCollabOpParams) -> Result<crate::models::CreateWorldExperiencePlaceCollabOpResponse, Error<CreateWorldExperiencePlaceCollabOpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let create_world_experience_place_collab_op_request = params.create_world_experience_place_collab_op_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -397,6 +554,7 @@ pub async fn create_world_experience_place_collab_op(configuration: &configurati
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_collab_op_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -413,8 +571,13 @@ pub async fn create_world_experience_place_collab_op(configuration: &configurati
     }
 }
 
-pub async fn create_world_experience_place_collab_save(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceCollabSaveResponse, Error<CreateWorldExperiencePlaceCollabSaveError>> {
+pub async fn create_world_experience_place_collab_save(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceCollabSaveParams) -> Result<crate::models::CreateWorldExperiencePlaceCollabSaveResponse, Error<CreateWorldExperiencePlaceCollabSaveError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -443,8 +606,15 @@ pub async fn create_world_experience_place_collab_save(configuration: &configura
     }
 }
 
-pub async fn create_world_experience_place_collab_script_commit(configuration: &configuration::Configuration, experience_id: &str, place_id: &str, node_id: &str) -> Result<crate::models::CreateWorldExperiencePlaceCollabScriptCommitResponse, Error<CreateWorldExperiencePlaceCollabScriptCommitError>> {
+pub async fn create_world_experience_place_collab_script_commit(configuration: &configuration::Configuration, params: CreateWorldExperiencePlaceCollabScriptCommitParams) -> Result<crate::models::CreateWorldExperiencePlaceCollabScriptCommitResponse, Error<CreateWorldExperiencePlaceCollabScriptCommitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_id = params.node_id;
+    let create_world_experience_place_collab_script_commit_request = params.create_world_experience_place_collab_script_commit_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -457,6 +627,7 @@ pub async fn create_world_experience_place_collab_script_commit(configuration: &
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_world_experience_place_collab_script_commit_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -473,8 +644,13 @@ pub async fn create_world_experience_place_collab_script_commit(configuration: &
     }
 }
 
-pub async fn delete_world_experience_collaborator(configuration: &configuration::Configuration, experience_id: &str, user_id: &str) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceCollaboratorError>> {
+pub async fn delete_world_experience_collaborator(configuration: &configuration::Configuration, params: DeleteWorldExperienceCollaboratorParams) -> Result<crate::models::DeleteSpatialSceneGrantResponse, Error<DeleteWorldExperienceCollaboratorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let user_id = params.user_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -503,8 +679,14 @@ pub async fn delete_world_experience_collaborator(configuration: &configuration:
     }
 }
 
-pub async fn delete_world_experience_place_collab_script(configuration: &configuration::Configuration, experience_id: &str, place_id: &str, node_id: &str) -> Result<crate::models::DeleteWorldExperiencePlaceCollabScriptResponse, Error<DeleteWorldExperiencePlaceCollabScriptError>> {
+pub async fn delete_world_experience_place_collab_script(configuration: &configuration::Configuration, params: DeleteWorldExperiencePlaceCollabScriptParams) -> Result<crate::models::DeleteWorldExperiencePlaceCollabScriptResponse, Error<DeleteWorldExperiencePlaceCollabScriptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_id = params.node_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -533,8 +715,13 @@ pub async fn delete_world_experience_place_collab_script(configuration: &configu
     }
 }
 
-pub async fn get_world_experience_place_collab(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceCollabResponse, Error<GetWorldExperiencePlaceCollabError>> {
+pub async fn get_world_experience_place_collab(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceCollabParams) -> Result<crate::models::GetWorldExperiencePlaceCollabResponse, Error<GetWorldExperiencePlaceCollabError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -563,14 +750,21 @@ pub async fn get_world_experience_place_collab(configuration: &configuration::Co
     }
 }
 
-pub async fn get_world_experience_place_collab_op(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::GetWorldExperiencePlaceCollabOpResponse, Error<GetWorldExperiencePlaceCollabOpError>> {
+pub async fn get_world_experience_place_collab_op(configuration: &configuration::Configuration, params: GetWorldExperiencePlaceCollabOpParams) -> Result<crate::models::GetWorldExperiencePlaceCollabOpResponse, Error<GetWorldExperiencePlaceCollabOpError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let since = params.since;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/places/{placeId}/collab/ops", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id), placeId=crate::apis::urlencode(place_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    local_var_req_builder = local_var_req_builder.query(&[("since", &since.to_string())]);
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -593,8 +787,12 @@ pub async fn get_world_experience_place_collab_op(configuration: &configuration:
     }
 }
 
-pub async fn get_world_experience_split(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceSplitResponse, Error<GetWorldExperienceSplitError>> {
+pub async fn get_world_experience_split(configuration: &configuration::Configuration, params: GetWorldExperienceSplitParams) -> Result<crate::models::GetWorldExperienceSplitResponse, Error<GetWorldExperienceSplitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -623,8 +821,12 @@ pub async fn get_world_experience_split(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_world_experience_team(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceTeamResponse, Error<GetWorldExperienceTeamError>> {
+pub async fn get_world_experience_team(configuration: &configuration::Configuration, params: GetWorldExperienceTeamParams) -> Result<crate::models::GetWorldExperienceTeamResponse, Error<GetWorldExperienceTeamError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -653,8 +855,11 @@ pub async fn get_world_experience_team(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_collaborations(configuration: &configuration::Configuration, ) -> Result<crate::models::ListWorldCollaborationsResponse, Error<ListWorldCollaborationsError>> {
+pub async fn list_world_collaborations(configuration: &configuration::Configuration) -> Result<crate::models::ListWorldCollaborationsResponse, Error<ListWorldCollaborationsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -683,14 +888,30 @@ pub async fn list_world_collaborations(configuration: &configuration::Configurat
     }
 }
 
-pub async fn list_world_experience_activity(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::ListWorldExperienceActivityResponse, Error<ListWorldExperienceActivityError>> {
+pub async fn list_world_experience_activity(configuration: &configuration::Configuration, params: ListWorldExperienceActivityParams) -> Result<crate::models::ListWorldExperienceActivityResponse, Error<ListWorldExperienceActivityError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let cursor = params.cursor;
+    let limit = params.limit;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/worlds/experiences/{experienceId}/activity", local_var_configuration.base_path, experienceId=crate::apis::urlencode(experience_id));
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = cursor {
+        local_var_req_builder = local_var_req_builder.query(&[("cursor", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = place_id {
+        local_var_req_builder = local_var_req_builder.query(&[("placeId", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -713,8 +934,13 @@ pub async fn list_world_experience_activity(configuration: &configuration::Confi
     }
 }
 
-pub async fn list_world_experience_place_collab_scripts(configuration: &configuration::Configuration, experience_id: &str, place_id: &str) -> Result<crate::models::ListWorldExperiencePlaceCollabScriptsResponse, Error<ListWorldExperiencePlaceCollabScriptsError>> {
+pub async fn list_world_experience_place_collab_scripts(configuration: &configuration::Configuration, params: ListWorldExperiencePlaceCollabScriptsParams) -> Result<crate::models::ListWorldExperiencePlaceCollabScriptsResponse, Error<ListWorldExperiencePlaceCollabScriptsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -743,8 +969,14 @@ pub async fn list_world_experience_place_collab_scripts(configuration: &configur
     }
 }
 
-pub async fn update_world_experience_collaborator(configuration: &configuration::Configuration, experience_id: &str, user_id: &str) -> Result<crate::models::CreateWorldExperienceCollaboratorResponse, Error<UpdateWorldExperienceCollaboratorError>> {
+pub async fn update_world_experience_collaborator(configuration: &configuration::Configuration, params: UpdateWorldExperienceCollaboratorParams) -> Result<crate::models::CreateWorldExperienceCollaboratorResponse, Error<UpdateWorldExperienceCollaboratorError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let user_id = params.user_id;
+    let update_world_experience_collaborator_request = params.update_world_experience_collaborator_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -757,6 +989,7 @@ pub async fn update_world_experience_collaborator(configuration: &configuration:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_collaborator_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -773,8 +1006,15 @@ pub async fn update_world_experience_collaborator(configuration: &configuration:
     }
 }
 
-pub async fn update_world_experience_place_collab_script(configuration: &configuration::Configuration, experience_id: &str, place_id: &str, node_id: &str) -> Result<crate::models::UpdateWorldExperiencePlaceCollabScriptResponse, Error<UpdateWorldExperiencePlaceCollabScriptError>> {
+pub async fn update_world_experience_place_collab_script(configuration: &configuration::Configuration, params: UpdateWorldExperiencePlaceCollabScriptParams) -> Result<crate::models::UpdateWorldExperiencePlaceCollabScriptResponse, Error<UpdateWorldExperiencePlaceCollabScriptError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let place_id = params.place_id;
+    let node_id = params.node_id;
+    let update_world_interactive_design_draft_request = params.update_world_interactive_design_draft_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -787,6 +1027,7 @@ pub async fn update_world_experience_place_collab_script(configuration: &configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_interactive_design_draft_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -803,8 +1044,13 @@ pub async fn update_world_experience_place_collab_script(configuration: &configu
     }
 }
 
-pub async fn update_world_experience_split(configuration: &configuration::Configuration, experience_id: &str) -> Result<crate::models::GetWorldExperienceSplitResponse, Error<UpdateWorldExperienceSplitError>> {
+pub async fn update_world_experience_split(configuration: &configuration::Configuration, params: UpdateWorldExperienceSplitParams) -> Result<crate::models::GetWorldExperienceSplitResponse, Error<UpdateWorldExperienceSplitError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let experience_id = params.experience_id;
+    let update_world_experience_split_request = params.update_world_experience_split_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -817,6 +1063,7 @@ pub async fn update_world_experience_split(configuration: &configuration::Config
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_world_experience_split_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

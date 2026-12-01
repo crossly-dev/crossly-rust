@@ -1,3 +1,7 @@
+pub mod update_showroom2_request;
+pub use self::update_showroom2_request::UpdateShowroom2Request;
+pub mod update_showroom2_request_ops_item;
+pub use self::update_showroom2_request_ops_item::UpdateShowroom2RequestOpsItem;
 pub mod update_showroom2_response;
 pub use self::update_showroom2_response::UpdateShowroom2Response;
 pub mod update_showroom2_response_data;

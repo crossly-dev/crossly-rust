@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,63 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_magic_auto_decision_undo`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicAutoDecisionUndoParams {
+    pub decision_id: String
+}
+
+/// struct for passing parameters to the method [`create_magic_auto_item`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicAutoItemParams {
+    pub create_magic_auto_item_request: crate::models::CreateMagicAutoItemRequest
+}
+
+/// struct for passing parameters to the method [`create_magic_auto_run`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicAutoRunParams {
+    pub run_id: String,
+    pub create_magic_auto_run_request: Option<crate::models::CreateMagicAutoRunRequest>
+}
+
+/// struct for passing parameters to the method [`create_magic_auto_run_swipe`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicAutoRunSwipeParams {
+    pub run_id: String,
+    pub create_magic_auto_run_swipe_request: Option<crate::models::CreateMagicAutoRunSwipeRequest>
+}
+
+/// struct for passing parameters to the method [`create_magic_scan`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicScanParams {
+    pub create_magic_scan_request: crate::models::CreateMagicScanRequest
+}
+
+/// struct for passing parameters to the method [`create_magic_scan_synthesize`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateMagicScanSynthesizeParams {
+    pub run_id: String,
+    pub create_magic_scan_synthesize_request: crate::models::CreateMagicScanSynthesizeRequest
+}
+
+/// struct for passing parameters to the method [`get_magic_draft`]
+#[derive(Clone, Debug, Default)]
+pub struct GetMagicDraftParams {
+    pub draft_id: String
+}
+
+/// struct for passing parameters to the method [`list_magic_auto_run_decisions`]
+#[derive(Clone, Debug, Default)]
+pub struct ListMagicAutoRunDecisionsParams {
+    pub run_id: String
+}
+
+/// struct for passing parameters to the method [`update_magic_auto_setting`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateMagicAutoSettingParams {
+    pub get_magic_auto_setting_response: crate::models::GetMagicAutoSettingResponse
+}
 
 
 /// struct for typed errors of method [`create_magic_auto_decision_undo`]
@@ -159,8 +216,12 @@ pub enum UpdateMagicAutoSettingError {
 }
 
 
-pub async fn create_magic_auto_decision_undo(configuration: &configuration::Configuration, decision_id: &str) -> Result<crate::models::CreateMagicAutoDecisionUndoResponse, Error<CreateMagicAutoDecisionUndoError>> {
+pub async fn create_magic_auto_decision_undo(configuration: &configuration::Configuration, params: CreateMagicAutoDecisionUndoParams) -> Result<crate::models::CreateMagicAutoDecisionUndoResponse, Error<CreateMagicAutoDecisionUndoError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let decision_id = params.decision_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -189,8 +250,12 @@ pub async fn create_magic_auto_decision_undo(configuration: &configuration::Conf
     }
 }
 
-pub async fn create_magic_auto_item(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateMagicAutoItemResponse, Error<CreateMagicAutoItemError>> {
+pub async fn create_magic_auto_item(configuration: &configuration::Configuration, params: CreateMagicAutoItemParams) -> Result<crate::models::CreateMagicAutoItemResponse, Error<CreateMagicAutoItemError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_magic_auto_item_request = params.create_magic_auto_item_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -203,6 +268,7 @@ pub async fn create_magic_auto_item(configuration: &configuration::Configuration
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_magic_auto_item_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -219,8 +285,13 @@ pub async fn create_magic_auto_item(configuration: &configuration::Configuration
     }
 }
 
-pub async fn create_magic_auto_run(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::CreateMagicAutoRunResponse, Error<CreateMagicAutoRunError>> {
+pub async fn create_magic_auto_run(configuration: &configuration::Configuration, params: CreateMagicAutoRunParams) -> Result<crate::models::CreateMagicAutoRunResponse, Error<CreateMagicAutoRunError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+    let create_magic_auto_run_request = params.create_magic_auto_run_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -233,6 +304,7 @@ pub async fn create_magic_auto_run(configuration: &configuration::Configuration,
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_magic_auto_run_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -249,8 +321,13 @@ pub async fn create_magic_auto_run(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn create_magic_auto_run_swipe(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::CreateMagicAutoRunSwipeResponse, Error<CreateMagicAutoRunSwipeError>> {
+pub async fn create_magic_auto_run_swipe(configuration: &configuration::Configuration, params: CreateMagicAutoRunSwipeParams) -> Result<crate::models::CreateMagicAutoRunSwipeResponse, Error<CreateMagicAutoRunSwipeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+    let create_magic_auto_run_swipe_request = params.create_magic_auto_run_swipe_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -263,6 +340,7 @@ pub async fn create_magic_auto_run_swipe(configuration: &configuration::Configur
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_magic_auto_run_swipe_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -279,8 +357,12 @@ pub async fn create_magic_auto_run_swipe(configuration: &configuration::Configur
     }
 }
 
-pub async fn create_magic_scan(configuration: &configuration::Configuration, ) -> Result<crate::models::CreateMagicScanResponse, Error<CreateMagicScanError>> {
+pub async fn create_magic_scan(configuration: &configuration::Configuration, params: CreateMagicScanParams) -> Result<crate::models::CreateMagicScanResponse, Error<CreateMagicScanError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_magic_scan_request = params.create_magic_scan_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -293,6 +375,7 @@ pub async fn create_magic_scan(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_magic_scan_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -309,8 +392,13 @@ pub async fn create_magic_scan(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn create_magic_scan_synthesize(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::CreateMagicScanSynthesizeResponse, Error<CreateMagicScanSynthesizeError>> {
+pub async fn create_magic_scan_synthesize(configuration: &configuration::Configuration, params: CreateMagicScanSynthesizeParams) -> Result<crate::models::CreateMagicScanSynthesizeResponse, Error<CreateMagicScanSynthesizeError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+    let create_magic_scan_synthesize_request = params.create_magic_scan_synthesize_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -323,6 +411,7 @@ pub async fn create_magic_scan_synthesize(configuration: &configuration::Configu
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_magic_scan_synthesize_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -340,8 +429,11 @@ pub async fn create_magic_scan_synthesize(configuration: &configuration::Configu
 }
 
 /// mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
-pub async fn get_magic_auto_setting(configuration: &configuration::Configuration, ) -> Result<crate::models::GetMagicAutoSettingResponse, Error<GetMagicAutoSettingError>> {
+pub async fn get_magic_auto_setting(configuration: &configuration::Configuration) -> Result<crate::models::GetMagicAutoSettingResponse, Error<GetMagicAutoSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -370,8 +462,12 @@ pub async fn get_magic_auto_setting(configuration: &configuration::Configuration
     }
 }
 
-pub async fn get_magic_draft(configuration: &configuration::Configuration, draft_id: &str) -> Result<crate::models::GetMagicDraftResponse, Error<GetMagicDraftError>> {
+pub async fn get_magic_draft(configuration: &configuration::Configuration, params: GetMagicDraftParams) -> Result<crate::models::GetMagicDraftResponse, Error<GetMagicDraftError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let draft_id = params.draft_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -400,8 +496,12 @@ pub async fn get_magic_draft(configuration: &configuration::Configuration, draft
     }
 }
 
-pub async fn list_magic_auto_run_decisions(configuration: &configuration::Configuration, run_id: &str) -> Result<crate::models::ListMagicAutoRunDecisionsResponse, Error<ListMagicAutoRunDecisionsError>> {
+pub async fn list_magic_auto_run_decisions(configuration: &configuration::Configuration, params: ListMagicAutoRunDecisionsParams) -> Result<crate::models::ListMagicAutoRunDecisionsResponse, Error<ListMagicAutoRunDecisionsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let run_id = params.run_id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -430,8 +530,11 @@ pub async fn list_magic_auto_run_decisions(configuration: &configuration::Config
     }
 }
 
-pub async fn list_magic_recent(configuration: &configuration::Configuration, ) -> Result<crate::models::ListMagicRecentResponse, Error<ListMagicRecentError>> {
+pub async fn list_magic_recent(configuration: &configuration::Configuration) -> Result<crate::models::ListMagicRecentResponse, Error<ListMagicRecentError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -460,8 +563,12 @@ pub async fn list_magic_recent(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn update_magic_auto_setting(configuration: &configuration::Configuration, update_magic_auto_setting_request: crate::models::UpdateMagicAutoSettingRequest) -> Result<crate::models::GetMagicAutoSettingResponse, Error<UpdateMagicAutoSettingError>> {
+pub async fn update_magic_auto_setting(configuration: &configuration::Configuration, params: UpdateMagicAutoSettingParams) -> Result<crate::models::GetMagicAutoSettingResponse, Error<UpdateMagicAutoSettingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let get_magic_auto_setting_response = params.get_magic_auto_setting_response;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -474,7 +581,7 @@ pub async fn update_magic_auto_setting(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
-    local_var_req_builder = local_var_req_builder.json(&update_magic_auto_setting_request);
+    local_var_req_builder = local_var_req_builder.json(&get_magic_auto_setting_response);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

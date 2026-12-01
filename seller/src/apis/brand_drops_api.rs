@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,45 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`create_brand_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct CreateBrandDropParams {
+    pub create_brand_drop_request: crate::models::CreateBrandDropRequest
+}
+
+/// struct for passing parameters to the method [`get_brand_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct GetBrandDropParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_brand_drop_listings`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBrandDropListingsParams {
+    pub id: String
+}
+
+/// struct for passing parameters to the method [`list_brand_drops`]
+#[derive(Clone, Debug, Default)]
+pub struct ListBrandDropsParams {
+    pub status: Option<String>,
+    pub limit: Option<f32>
+}
+
+/// struct for passing parameters to the method [`update_brand_drop`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBrandDropParams {
+    pub id: String,
+    pub update_brand_drop_request: Option<crate::models::UpdateBrandDropRequest>
+}
+
+/// struct for passing parameters to the method [`update_brand_drop_listing`]
+#[derive(Clone, Debug, Default)]
+pub struct UpdateBrandDropListingParams {
+    pub id: String,
+    pub update_brand_drop_listing_request: crate::models::UpdateBrandDropListingRequest
+}
 
 
 /// struct for typed errors of method [`create_brand_drop`]
@@ -107,8 +146,12 @@ pub enum UpdateBrandDropListingError {
 }
 
 
-pub async fn create_brand_drop(configuration: &configuration::Configuration, ) -> Result<crate::models::BrandDropResponse, Error<CreateBrandDropError>> {
+pub async fn create_brand_drop(configuration: &configuration::Configuration, params: CreateBrandDropParams) -> Result<crate::models::BrandDropResponse, Error<CreateBrandDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let create_brand_drop_request = params.create_brand_drop_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -121,6 +164,7 @@ pub async fn create_brand_drop(configuration: &configuration::Configuration, ) -
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&create_brand_drop_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -137,8 +181,12 @@ pub async fn create_brand_drop(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn get_brand_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BrandDropResponse, Error<GetBrandDropError>> {
+pub async fn get_brand_drop(configuration: &configuration::Configuration, params: GetBrandDropParams) -> Result<crate::models::BrandDropResponse, Error<GetBrandDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -167,8 +215,11 @@ pub async fn get_brand_drop(configuration: &configuration::Configuration, id: &s
     }
 }
 
-pub async fn get_brand_drop_partner(configuration: &configuration::Configuration, ) -> Result<crate::models::GetBrandDropPartnerResponse, Error<GetBrandDropPartnerError>> {
+pub async fn get_brand_drop_partner(configuration: &configuration::Configuration) -> Result<crate::models::GetBrandDropPartnerResponse, Error<GetBrandDropPartnerError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -197,8 +248,12 @@ pub async fn get_brand_drop_partner(configuration: &configuration::Configuration
     }
 }
 
-pub async fn list_brand_drop_listings(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBrandDropListingsResponse, Error<ListBrandDropListingsError>> {
+pub async fn list_brand_drop_listings(configuration: &configuration::Configuration, params: ListBrandDropListingsParams) -> Result<crate::models::ListBrandDropListingsResponse, Error<ListBrandDropListingsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -227,14 +282,25 @@ pub async fn list_brand_drop_listings(configuration: &configuration::Configurati
     }
 }
 
-pub async fn list_brand_drops(configuration: &configuration::Configuration, ) -> Result<crate::models::ListBrandDropsResponse, Error<ListBrandDropsError>> {
+pub async fn list_brand_drops(configuration: &configuration::Configuration, params: ListBrandDropsParams) -> Result<crate::models::ListBrandDropsResponse, Error<ListBrandDropsError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let status = params.status;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 
     let local_var_uri_str = format!("{}/v1/brand-drops", local_var_configuration.base_path);
     let mut local_var_req_builder = local_var_client.request(reqwest::Method::GET, local_var_uri_str.as_str());
 
+    if let Some(ref local_var_str) = status {
+        local_var_req_builder = local_var_req_builder.query(&[("status", &local_var_str.to_string())]);
+    }
+    if let Some(ref local_var_str) = limit {
+        local_var_req_builder = local_var_req_builder.query(&[("limit", &local_var_str.to_string())]);
+    }
     if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
         local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
     }
@@ -257,8 +323,13 @@ pub async fn list_brand_drops(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn update_brand_drop(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::BrandDropResponse, Error<UpdateBrandDropError>> {
+pub async fn update_brand_drop(configuration: &configuration::Configuration, params: UpdateBrandDropParams) -> Result<crate::models::BrandDropResponse, Error<UpdateBrandDropError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_brand_drop_request = params.update_brand_drop_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -271,6 +342,7 @@ pub async fn update_brand_drop(configuration: &configuration::Configuration, id:
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_brand_drop_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;
@@ -287,8 +359,13 @@ pub async fn update_brand_drop(configuration: &configuration::Configuration, id:
     }
 }
 
-pub async fn update_brand_drop_listing(configuration: &configuration::Configuration, id: &str) -> Result<crate::models::ListBrandDropListingsResponse, Error<UpdateBrandDropListingError>> {
+pub async fn update_brand_drop_listing(configuration: &configuration::Configuration, params: UpdateBrandDropListingParams) -> Result<crate::models::ListBrandDropListingsResponse, Error<UpdateBrandDropListingError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let id = params.id;
+    let update_brand_drop_listing_request = params.update_brand_drop_listing_request;
+
 
     let local_var_client = &local_var_configuration.client;
 
@@ -301,6 +378,7 @@ pub async fn update_brand_drop_listing(configuration: &configuration::Configurat
     if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
         local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
     };
+    local_var_req_builder = local_var_req_builder.json(&update_brand_drop_listing_request);
 
     let local_var_req = local_var_req_builder.build()?;
     let local_var_resp = crate::client::execute(local_var_configuration, local_var_req).await?;

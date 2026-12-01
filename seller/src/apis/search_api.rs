@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,17 @@ use reqwest;
 
 use crate::apis::ResponseContent;
 use super::{Error, configuration};
+
+/// struct for passing parameters to the method [`get_search`]
+#[derive(Clone, Debug, Default)]
+pub struct GetSearchParams {
+    /// What to search for (operators allowed).
+    pub q: Option<String>,
+    /// Comma-separated groups to search: inventory, listings, orders, sales, customers, conversations, offers, shipments, returns.
+    pub types: Option<String>,
+    /// Hits per group.
+    pub limit: Option<i32>
+}
 
 
 /// struct for typed errors of method [`get_search`]
@@ -29,8 +40,14 @@ pub enum GetSearchError {
 }
 
 
-pub async fn get_search(configuration: &configuration::Configuration, q: Option<&str>, types: Option<&str>, limit: Option<i32>) -> Result<crate::models::GetSearchResponse, Error<GetSearchError>> {
+pub async fn get_search(configuration: &configuration::Configuration, params: GetSearchParams) -> Result<crate::models::GetSearchResponse, Error<GetSearchError>> {
     let local_var_configuration = configuration;
+
+    // unbox the parameters
+    let q = params.q;
+    let types = params.types;
+    let limit = params.limit;
+
 
     let local_var_client = &local_var_configuration.client;
 

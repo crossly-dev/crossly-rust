@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,10 +25,10 @@ pub struct UpdateProductionPoResponsePo {
     pub notes: Option<String>,
     #[serde(rename = "supplierName", skip_serializing_if = "Option::is_none")]
     pub supplier_name: Option<String>,
-    #[serde(rename = "trackingCode", skip_serializing_if = "Option::is_none")]
-    pub tracking_code: Option<String>,
     #[serde(rename = "merchantId")]
     pub merchant_id: String,
+    #[serde(rename = "trackingCode", skip_serializing_if = "Option::is_none")]
+    pub tracking_code: Option<String>,
     #[serde(rename = "candidateId")]
     pub candidate_id: String,
     #[serde(rename = "supplierContact", skip_serializing_if = "Option::is_none")]
@@ -70,8 +70,8 @@ impl UpdateProductionPoResponsePo {
             status,
             notes: None,
             supplier_name: None,
-            tracking_code: None,
             merchant_id,
+            tracking_code: None,
             candidate_id,
             supplier_contact: None,
             freight_mode: None,

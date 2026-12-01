@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -17,28 +17,34 @@ pub struct GetAiStatusResponse {
     pub has_key: bool,
     #[serde(rename = "aiEnabled")]
     pub ai_enabled: bool,
-    #[serde(rename = "activeProvider")]
-    pub active_provider: ActiveProvider,
-    #[serde(rename = "providers")]
-    pub providers: ::std::collections::HashMap<String, serde_json::Value>,
+    #[serde(rename = "activeProvider", skip_serializing_if = "Option::is_none")]
+    pub active_provider: Option<ActiveProvider>,
     #[serde(rename = "capabilities")]
-    pub capabilities: Box<crate::models::GetAiStatusResponseCapabilities>,
+    pub capabilities: Box<crate::models::GetAiStatusResponseOneOfCapabilities>,
+    #[serde(rename = "actions")]
+    pub actions: Option<serde_json::Value>,
+    #[serde(rename = "limited", skip_serializing_if = "Option::is_none")]
+    pub limited: Option<bool>,
+    #[serde(rename = "providers", skip_serializing_if = "Option::is_none")]
+    pub providers: Option<::std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "customConfig", skip_serializing_if = "Option::is_none")]
-    pub custom_config: Option<Box<crate::models::GetAiStatusResponseCustomConfig>>,
-    #[serde(rename = "image")]
-    pub image: Box<crate::models::GetAiStatusResponseImage>,
+    pub custom_config: Option<Box<crate::models::CreateAiKeyResponseKeyCustomConfig>>,
+    #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
+    pub image: Option<Box<crate::models::GetAiRoutingResponseImage>>,
 }
 
 impl GetAiStatusResponse {
-    pub fn new(has_key: bool, ai_enabled: bool, active_provider: ActiveProvider, providers: ::std::collections::HashMap<String, serde_json::Value>, capabilities: crate::models::GetAiStatusResponseCapabilities, image: crate::models::GetAiStatusResponseImage) -> GetAiStatusResponse {
+    pub fn new(has_key: bool, ai_enabled: bool, capabilities: crate::models::GetAiStatusResponseOneOfCapabilities, actions: Option<serde_json::Value>) -> GetAiStatusResponse {
         GetAiStatusResponse {
             has_key,
             ai_enabled,
-            active_provider,
-            providers,
+            active_provider: None,
             capabilities: Box::new(capabilities),
+            actions,
+            limited: None,
+            providers: None,
             custom_config: None,
-            image: Box::new(image),
+            image: None,
         }
     }
 }

@@ -1,7 +1,7 @@
 /*
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -13,6 +13,8 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct ListRentalOffersItem {
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<crate::models::GetRentalPolicyResponseData>>,
     #[serde(rename = "slug")]
     pub slug: String,
     #[serde(rename = "listingId")]
@@ -27,12 +29,12 @@ pub struct ListRentalOffersItem {
     pub updated_at: String,
     #[serde(rename = "active")]
     pub active: bool,
+    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
+    pub storefront_id: Option<String>,
     #[serde(rename = "quantity")]
     pub quantity: f32,
     #[serde(rename = "platformListingId")]
     pub platform_listing_id: String,
-    #[serde(rename = "storefrontId", skip_serializing_if = "Option::is_none")]
-    pub storefront_id: Option<String>,
     #[serde(rename = "options")]
     pub options: ::std::collections::HashMap<String, serde_json::Value>,
     #[serde(rename = "sellerUserId")]
@@ -62,6 +64,7 @@ pub struct ListRentalOffersItem {
 impl ListRentalOffersItem {
     pub fn new(slug: String, listing_id: String, title: String, image_url: String, created_at: String, updated_at: String, active: bool, quantity: f32, platform_listing_id: String, options: ::std::collections::HashMap<String, serde_json::Value>, seller_user_id: String, deposit_cents: f32, min_days: f32, max_days: f32, daily_cents: f32, buffer_days: f32, rent_only: bool, require_approval: bool, blackout_ranges: Vec<crate::models::StartEnd>) -> ListRentalOffersItem {
         ListRentalOffersItem {
+            policy: None,
             slug,
             listing_id,
             title,
@@ -69,9 +72,9 @@ impl ListRentalOffersItem {
             created_at,
             updated_at,
             active,
+            storefront_id: None,
             quantity,
             platform_listing_id,
-            storefront_id: None,
             options,
             seller_user_id,
             deposit_cents,
