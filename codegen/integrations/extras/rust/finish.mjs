@@ -204,6 +204,8 @@ const walk = (d) =>
 // derives Default for, so a call names only what it sets: `ListListingsParams { page: Some(1), ..Default::default() }`.
 // A model enum (or a oneOf) has no Default, so a struct with one as a REQUIRED field cannot derive it: drop Default
 // there (that operation's caller fills every required field anyway).
+// The 5.4.0 Params template also writes a uuid field's type twice (uuid is a string too, and both the isString and
+// the isUuid branch emit `String`): `StringString`, `Vec<String>Vec<String>`. Collapsed here.
 {
   const noDefault = new Set();
   for (const f of walk(join(dir, 'src', 'models'))) {
@@ -216,16 +218,16 @@ const walk = (d) =>
   for (const f of readdirSync(join(dir, 'src', 'apis')).filter((n) => n.endsWith('_api.rs'))) {
     const p = join(dir, 'src', 'apis', f);
     const t = readFileSync(p, 'utf8');
-    const next = t.replace(
-      /#\[derive\(Clone, Debug, Default\)\](\r?\npub struct \w+Params \{[\s\S]*?\r?\n\})/g,
-      (all, body) => {
+    const next = t
+      .replace(/\bStringString\b/g, 'String')
+      .replace(/\bVec<String>Vec<String>/g, 'Vec<String>')
+      .replace(/#\[derive\(Clone, Debug, Default\)\](\r?\npub struct \w+Params \{[\s\S]*?\r?\n\})/g, (all, body) => {
         const required = [...body.matchAll(/^\s*pub \w+: (?!Option<)([^\r\n]+?),?\s*$/gm)].map((m) => m[1]);
         const blocks = required.some((ty) => [...ty.matchAll(/\b([A-Z]\w*)\b/g)].some((m) => noDefault.has(m[1])));
         if (!blocks) return all;
         dropped++;
         return `#[derive(Clone, Debug)]${body}`;
-      },
-    );
+      });
     if (next !== t) writeFileSync(p, next);
   }
   if (dropped) console.log(`${dropped} <Op>Params struct(s) without Default (a required field has none)`);
