@@ -26,15 +26,16 @@ Crossly account. A 401 from a call that looks right usually means the other clie
 ## First call
 
 ```rust
-use crossly::apis::listings_api;
+use crossly::apis::listings_api::{self, ListListingsParams};
 use crossly::client::CrosslyError;
 
 // 30 s timeout, retries on 429/5xx with backoff (honouring Retry-After), an Idempotency-Key on
 // every POST/PATCH, User-Agent crossly-rust/<version>.
 let config = crossly::client::config(std::env::var("CROSSLY_TOKEN")?); // crossly_pat_…
 
-// page, limit, platform, status, sku, updated_since, kind, tag, still_live
-let page = listings_api::list_listings(&config, Some(1), Some(25), None, None, None, None, None, None, None)
+// Each operation takes one <Op>Params struct: set what you need, Default fills the rest.
+let params = ListListingsParams { page: Some(1), limit: Some(25), ..Default::default() };
+let page = listings_api::list_listings(&config, params)
     .await
     .map_err(CrosslyError::from)?;
 for item in page.data {
@@ -74,7 +75,7 @@ the server sent (up to `max_retry_after`, 60 s, beyond which the response is ret
 
 ```rust
 use std::time::Duration;
-use crossly::apis::listings_api;
+use crossly::apis::listings_api::{self, ListListingsParams};
 use crossly::client::{paginate, ConfigBuilder, RetryPolicy, StreamExt};
 
 let config = ConfigBuilder::new(token)
@@ -84,7 +85,7 @@ let config = ConfigBuilder::new(token)
 
 // Every row of a list endpoint, a page at a time, as a Stream:
 let mut rows = paginate(100, |page, limit| {
-    listings_api::list_listings(&config, Some(page), Some(limit), None, None, None, None, None, None, None)
+    listings_api::list_listings(&config, ListListingsParams { page: Some(page), limit: Some(limit), ..Default::default() })
 });
 while let Some(row) = rows.next().await {
     println!("{}", row?.id);

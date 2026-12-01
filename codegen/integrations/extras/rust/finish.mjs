@@ -32,7 +32,8 @@ if (!['seller', 'buyer'].includes(api) || !existsSync(join(dir, 'Cargo.toml'))) 
 // CURRENT hand-written files, and a tree generated before they existed has none.
 const CODEGEN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 for (const v of JSON.parse(readFileSync(join(CODEGEN, 'repo.json'), 'utf8')).vendor ?? []) {
-  if (v.to.startsWith(`${api}/`)) copyFileSync(join(CODEGEN, 'integrations', v.from), join(dir, v.to.slice(api.length + 1)));
+  if (v.to.startsWith(`${api}/`))
+    copyFileSync(join(CODEGEN, 'integrations', v.from), join(dir, v.to.slice(api.length + 1)));
 }
 for (const f of ['client.rs', 'webhooks.rs', 'webhooks_http.rs']) {
   if (!existsSync(join(dir, 'src', f))) die(`src/${f} was not vendored (codegen/repo.json vendor list)`);
@@ -135,11 +136,18 @@ let cfg = readFileSync(join(dir, cfgRel), 'utf8');
 if (!cfg.includes('pub retry: crate::client::RetryPolicy')) {
   const before = cfg;
   cfg = cfg
-    .replace(/(\n(\s*)pub api_key: Option<ApiKey>,\n)/, '$1$2/// Retries, backoff and idempotency keys for every call (crate::client).\n$2pub retry: crate::client::RetryPolicy,\n')
+    .replace(
+      /(\n(\s*)pub api_key: Option<ApiKey>,\n)/,
+      '$1$2/// Retries, backoff and idempotency keys for every call (crate::client).\n$2pub retry: crate::client::RetryPolicy,\n',
+    )
     .replace(/(\n(\s*)api_key: None,\n)/, '$1$2retry: crate::client::RetryPolicy::default(),\n');
-  if ((cfg.match(/RetryPolicy/g) ?? []).length !== 2 || cfg === before) die(`could not add the retry field to ${cfgRel}`);
+  if ((cfg.match(/RetryPolicy/g) ?? []).length !== 2 || cfg === before)
+    die(`could not add the retry field to ${cfgRel}`);
 }
-cfg = cfg.replace(/user_agent: Some\("OpenAPI-Generator\/[^"]*"\.to_owned\(\)\)/, 'user_agent: Some(crate::client::user_agent())');
+cfg = cfg.replace(
+  /user_agent: Some\("OpenAPI-Generator\/[^"]*"\.to_owned\(\)\)/,
+  'user_agent: Some(crate::client::user_agent())',
+);
 if (!cfg.includes('Some(crate::client::user_agent())')) die(`default user_agent not found in ${cfgRel}`);
 put(cfgRel, cfg);
 
@@ -152,7 +160,8 @@ for (const f of readdirSync(join(dir, 'src', 'apis')).filter((n) => n.endsWith('
   const t = readFileSync(p, 'utf8');
   sites += t.split(OURS).length - 1 + t.split(SEND).length - 1;
   if (t.includes(SEND)) writeFileSync(p, t.replaceAll(SEND, OURS));
-  if (/\.execute\(local_var_req\)/.test(readFileSync(p, 'utf8').replaceAll(OURS, ''))) die(`${f}: a send that bypasses client::execute`);
+  if (/\.execute\(local_var_req\)/.test(readFileSync(p, 'utf8').replaceAll(OURS, '')))
+    die(`${f}: a send that bypasses client::execute`);
 }
 if (sites === 0) die('no generated call sites found (template changed?)');
 
@@ -183,9 +192,43 @@ const walk = (d) =>
           : `/// Any JSON value.\npub type ${n} = serde_json::Value;\n`,
       )
       .join('');
-    writeFileSync(modRs, `${readFileSync(modRs, 'utf8').trimEnd()}\n\n// Declared by finish.mjs: types the generator references but never writes.\n${aliases}`);
+    writeFileSync(
+      modRs,
+      `${readFileSync(modRs, 'utf8').trimEnd()}\n\n// Declared by finish.mjs: types the generator references but never writes.\n${aliases}`,
+    );
     console.log(`declared ${missing.length} undeclared anyOf/oneOf type(s): ${missing.join(', ')}`);
   }
+}
+
+// 4c. Every operation takes one `<Op>Params` struct (generate-sdks.mjs sets x-group-parameters), which the template
+// derives Default for, so a call names only what it sets: `ListListingsParams { page: Some(1), ..Default::default() }`.
+// A model enum (or a oneOf) has no Default, so a struct with one as a REQUIRED field cannot derive it: drop Default
+// there (that operation's caller fills every required field anyway).
+{
+  const noDefault = new Set();
+  for (const f of walk(join(dir, 'src', 'models'))) {
+    const t = readFileSync(f, 'utf8');
+    for (const m of t.matchAll(/#\[derive\(([^)\n]*)\)\]\s*(?:#\[[^\n]*\]\s*)*pub (?:enum|struct) (\w+)/g)) {
+      if (!/\bDefault\b/.test(m[1])) noDefault.add(m[2]);
+    }
+  }
+  let dropped = 0;
+  for (const f of readdirSync(join(dir, 'src', 'apis')).filter((n) => n.endsWith('_api.rs'))) {
+    const p = join(dir, 'src', 'apis', f);
+    const t = readFileSync(p, 'utf8');
+    const next = t.replace(
+      /#\[derive\(Clone, Debug, Default\)\](\r?\npub struct \w+Params \{[\s\S]*?\r?\n\})/g,
+      (all, body) => {
+        const required = [...body.matchAll(/^\s*pub \w+: (?!Option<)([^\r\n]+?),?\s*$/gm)].map((m) => m[1]);
+        const blocks = required.some((ty) => [...ty.matchAll(/\b([A-Z]\w*)\b/g)].some((m) => noDefault.has(m[1])));
+        if (!blocks) return all;
+        dropped++;
+        return `#[derive(Clone, Debug)]${body}`;
+      },
+    );
+    if (next !== t) writeFileSync(p, next);
+  }
+  if (dropped) console.log(`${dropped} <Op>Params struct(s) without Default (a required field has none)`);
 }
 
 // 5. src/paged.rs
@@ -208,4 +251,6 @@ put(
   `// Written by codegen/integrations/extras/rust/finish.mjs: every { data, pagination } response model.\n` +
     `use crate::client::Paged;\n\n${impls.join('\n')}`,
 );
-console.log(`finished ${api} (${name} ${version}): ${sites} calls through client::execute, ${impls.length} paged models`);
+console.log(
+  `finished ${api} (${name} ${version}): ${sites} calls through client::execute, ${impls.length} paged models`,
+);

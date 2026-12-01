@@ -339,7 +339,10 @@ fn is_last_page(rows: usize, p: Option<&crate::models::Pagination>, page: i32, l
 /// ```ignore
 /// # async fn run(config: crossly::apis::configuration::Configuration) -> Result<(), crossly::client::CrosslyError> {
 /// use crossly::client::{paginate, StreamExt};
-/// let mut rows = paginate(100, |page, limit| crossly::apis::listings_api::list_listings(&config, Some(page), Some(limit), None, None, None));
+/// use crossly::apis::listings_api::{list_listings, ListListingsParams};
+/// let mut rows = paginate(100, |page, limit| {
+///     list_listings(&config, ListListingsParams { page: Some(page), limit: Some(limit), ..Default::default() })
+/// });
 /// while let Some(row) = rows.next().await {
 ///     let row = row?;
 ///     println!("{}", row.id);
